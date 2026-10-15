@@ -1,0 +1,285 @@
+import type {
+  Order,
+  Programme,
+  Job,
+  PublicSettings,
+  Material,
+  Report,
+  Feedback,
+  Refund,
+} from "./types";
+import { ApiError } from "./core";
+import { usageJobDataSql } from "./usage";
+import { seedProgrammes } from "./seed";
+export type RuntimeEnv = {
+  DB?: D1Database;
+  BUCKET?: R2Bucket;
+  ADMIN_EMAILS?: string;
+  ADMIN_BOOTSTRAP_TOKEN?: string;
+  APP_ENCRYPTION_KEY?: string;
+  DEEPSEEK_API_KEY?: string;
+  TIKHUB_API_KEY?: string;
+  TEST_PAYMENTS_ENABLED?: string;
+};
+export type Settings = PublicSettings & { encryptedApiKey?: string };
+export const now = () => new Date().toISOString();
+export const uid = () => crypto.randomUUID();
+export class Store {
+  db: D1Database;
+  env: RuntimeEnv;
+  constructor(env: RuntimeEnv) {
+    if (!env.DB)
+      throw new ApiError(
+        503,
+        "DATABASE_UNAVAILABLE",
+        "数据库尚未连接，请联系运营者",
+      );
+    this.db = env.DB;
+    this.env = env;
+  }
+  async run(sql: string, ...values: unknown[]) {
+    return this.db
+      .prepare(sql)
+      .bind(...values)
+      .run();
+  }
+  async first<T>(sql: string, ...values: unknown[]) {
+    return this.db
+      .prepare(sql)
+      .bind(...values)
+      .first<T>();
+  }
+  async all<T>(sql: string, ...values: unknown[]) {
+    return (
+      await this.db
+        .prepare(sql)
+        .bind(...values)
+        .all<T>()
+    ).results;
+  }
+  async json<T>(table: string, id: string): Promise<T | null> {
+    const row = await this.first<{ data: string }>(
+      `SELECT data FROM ${table} WHERE id=?`,
+      id,
+    );
+    return row ? JSON.parse(row.data) : null;
+  }
+  async list<T>(table: string, where = "", ...values: unknown[]): Promise<T[]> {
+    return (
+      await this.all<{ data: string }>(
+        `SELECT data FROM ${table} ${where}`,
+        ...values,
+      )
+    ).map((r) => JSON.parse(r.data));
+  }
+  async init() {
+    for (const p of seedProgrammes) {
+      await this.run(
+        "INSERT OR IGNORE INTO programmes(id,data) VALUES(?,?)",
+        p.id,
+        JSON.stringify(p),
+      );
+      await this.run(
+        "INSERT OR IGNORE INTO knowledge_versions(id,programme_id,version,data) VALUES(?,?,?,?)",
+        p.id + "-1",
+        p.id,
+        1,
+        JSON.stringify(p),
+      );
+    }
+  }
+  async settings(): Promise<Settings> {
+    const stored =
+      (await this.json<Partial<Settings>>("settings", "main")) ?? {};
+    return {
+      ...{
+        price: 99,
+        contact: "请通过订单反馈联系运营者",
+        serviceDescription:
+          "面向一个学生、一个具体专业的双语面试准备包。历史资料、个人经历、核心回答、扩展追问及练习计划。当前仅启用无真实资金流转的测试付款。",
+        testPayments: this.env.TEST_PAYMENTS_ENABLED === "true",
+        providerConfigured: !!this.env.DEEPSEEK_API_KEY,
+        model: "deepseek-flash",
+      },
+      ...stored,
+      testPayments: this.env.TEST_PAYMENTS_ENABLED === "true",
+      providerConfigured: !!(
+        stored.encryptedApiKey || this.env.DEEPSEEK_API_KEY
+      ),
+    };
+  }
+  async publicSettings(): Promise<PublicSettings> {
+    const s = await this.settings();
+    return {
+      price: s.price,
+      contact: s.contact,
+      serviceDescription: s.serviceDescription,
+      testPayments: s.testPayments,
+      providerConfigured: s.providerConfigured,
+      model: s.model,
+    };
+  }
+  async saveSettings(settings: Settings) {
+    await this.run(
+      "INSERT INTO settings(id,data) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data",
+      "main",
+      JSON.stringify(settings),
+    );
+  }
+  async programme(id: string) {
+    const p = await this.json<Programme>("programmes", id);
+    if (!p) throw new ApiError(404, "PROGRAMME_NOT_FOUND", "项目不存在");
+    return p;
+  }
+  async programmeSave(p: Programme) {
+    const data = JSON.stringify(p);
+    await this.db.batch([
+      this.db
+        .prepare(
+          "INSERT INTO programmes(id,data) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data",
+        )
+        .bind(p.id, data),
+      this.db
+        .prepare(
+          "INSERT OR IGNORE INTO knowledge_versions(id,programme_id,version,data) VALUES(?,?,?,?)",
+        )
+        .bind(p.id + "-" + p.version, p.id, p.version, data),
+    ]);
+  }
+  async programmePatch(p: Programme, expectedVersion: number) {
+    const data = JSON.stringify(p);
+    const results = await this.db.batch([
+      this.db
+        .prepare(
+          "UPDATE programmes SET data=? WHERE id=? AND json_extract(data,'$.version')=? AND NOT EXISTS(SELECT 1 FROM collections WHERE programme_id=programmes.id AND status='running')",
+        )
+        .bind(data, p.id, expectedVersion),
+      this.db
+        .prepare(
+          "INSERT OR IGNORE INTO knowledge_versions(id,programme_id,version,data) SELECT ?,id,?,data FROM programmes WHERE id=? AND data=?",
+        )
+        .bind(p.id + "-" + p.version, p.version, p.id, data),
+    ]);
+    if (!results[0].meta.changes)
+      throw new ApiError(
+        409,
+        "PROGRAMME_CHANGED",
+        "专业资料正在采集或版本已变化，请稍后刷新再修改",
+      );
+  }
+  async order(id: string, userId?: string): Promise<Order> {
+    const row = await this.first<{
+      data: string;
+      status: string;
+      payment_status: string;
+      material_version: number;
+    }>(
+      "SELECT * FROM orders WHERE id=?" + (userId ? " AND user_id=?" : ""),
+      ...[id, ...(userId ? [userId] : [])],
+    );
+    if (!row) throw new ApiError(404, "ORDER_NOT_FOUND", "订单不存在");
+    const o: Order = {
+      ...JSON.parse(row.data),
+      status: row.status,
+      paymentStatus: row.payment_status,
+      materialVersion: row.material_version,
+    };
+    o.materials = await this.list<Material>(
+      "materials",
+      "WHERE order_id=?",
+      id,
+    );
+    const jobs = await this.all<{ data: string; status: string }>(
+      "SELECT data,status FROM jobs WHERE order_id=? ORDER BY version DESC",
+      id,
+    );
+    o.job = jobs[0]
+      ? { ...JSON.parse(jobs[0].data), status: jobs[0].status }
+      : undefined;
+    o.reports = await this.list<Report>(
+      "reports",
+      "WHERE order_id=? ORDER BY version DESC",
+      id,
+    );
+    o.report = o.reports[0];
+    o.feedbacks = await this.list<Feedback>(
+      "feedbacks",
+      "WHERE order_id=?",
+      id,
+    );
+    o.refunds = await this.list<Refund>("refunds", "WHERE order_id=?", id);
+    return o;
+  }
+  orderGuard(o: Order, expectedVersion: number) {
+    return {
+      sql: "id=? AND payment_status=? AND material_version=? AND status NOT IN ('refunding','refunded','cancelled','processing')",
+      params: [o.id, o.paymentStatus, expectedVersion],
+    };
+  }
+  orderUpdate(o: Order, expectedVersion: number) {
+    const data = {
+        ...o,
+        materials: [],
+        job: undefined,
+        report: undefined,
+        reports: undefined,
+        feedbacks: undefined,
+        refunds: undefined,
+        updatedAt: now(),
+      },
+      guard = this.orderGuard(o, expectedVersion);
+    return this.db
+      .prepare(
+        `UPDATE orders SET status=?,material_version=?,data=? WHERE ${guard.sql}`,
+      )
+      .bind(o.status, o.materialVersion, JSON.stringify(data), ...guard.params);
+  }
+  async mutateOrder(
+    o: Order,
+    expectedVersion: number,
+    mutations: D1PreparedStatement[] = [],
+  ) {
+    const results = await this.db.batch([
+      ...mutations,
+      this.orderUpdate(o, expectedVersion),
+    ]);
+    if (!results.at(-1)?.meta.changes)
+      throw new ApiError(
+        409,
+        "ORDER_CHANGED",
+        "订单付款、退款、处理状态或材料版本已变化，请刷新后重试",
+      );
+  }
+  async saveOrder(o: Order, expectedVersion = o.materialVersion - 1) {
+    await this.mutateOrder(o, expectedVersion);
+  }
+  async createOrder(o: Order) {
+    await this.run(
+      "INSERT INTO orders(id,user_id,status,payment_status,material_version,data) VALUES(?,?,?,?,?,?)",
+      o.id,
+      o.userId,
+      o.status,
+      o.paymentStatus,
+      o.materialVersion,
+      JSON.stringify(o),
+    );
+  }
+  async audit(actor: string, action: string, target: string) {
+    await this.run(
+      "INSERT INTO audits(id,actor,action,target,created_at) VALUES(?,?,?,?,?)",
+      uid(),
+      actor,
+      action,
+      target,
+      now(),
+    );
+  }
+  async jobSave(j: Job) {
+    await this.run(
+      `UPDATE jobs SET status=?,data=${usageJobDataSql} WHERE id=?`,
+      j.status,
+      JSON.stringify({ ...j, updatedAt: now() }),
+      j.id,
+    );
+  }
+}

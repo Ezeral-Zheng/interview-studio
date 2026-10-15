@@ -1,0 +1,143 @@
+import type { Material } from "./types";
+import { reportSchema, schemaIssuePaths } from "./report-schema";
+export class ApiError extends Error {
+  status: number;
+  code: string;
+  constructor(status: number, code: string, message: string) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+export function assertProcessable(order: {
+  paymentStatus: string;
+  status: string;
+}) {
+  if (!["paid", "test_paid"].includes(order.paymentStatus))
+    throw new ApiError(409, "PAYMENT_REQUIRED", "请先完成服务端确认的付款");
+  if (["refunding", "refunded", "cancelled"].includes(order.status))
+    throw new ApiError(409, "PROCESSING_STOPPED", "退款或取消已停止处理");
+}
+export function canPublish(
+  order: { paymentStatus: string; status: string; materialVersion: number },
+  version: number,
+  checked: boolean,
+) {
+  try {
+    assertProcessable(order);
+    return checked && order.materialVersion === version;
+  } catch {
+    return false;
+  }
+}
+const numbers = (s: string) =>
+  [...s.matchAll(/\d+(?:\.\d+)?%?/g)]
+    .map((m) => m[0])
+    .sort()
+    .join(",");
+export function checkReport(
+  input: unknown,
+  programmeId: string,
+  materials: Material[],
+) {
+  const parsed = reportSchema.safeParse(input);
+  if (!parsed.success)
+    return [
+      {
+        name: "报告运行时结构",
+        passed: false,
+        detail: "报告字段缺失或类型无效：" + schemaIssuePaths(parsed.error),
+      },
+    ];
+  const r = parsed.data;
+  const core = Array.isArray(r.core) ? r.core : [],
+    ext = Array.isArray(r.extensions) ? r.extensions : [],
+    sources = Array.isArray(r.sources) ? r.sources : [],
+    facts = Array.isArray(r.facts) ? r.facts : [];
+  const ids = new Set(sources.map((s) => s.id)),
+    fids = new Set(facts.map((f) => f.id));
+  const check = (name: string, passed: boolean, detail: string) => ({
+    name,
+    passed,
+    detail,
+  });
+  return [
+    check(
+      "五部分结构",
+      !!r.overview &&
+        !!r.positioning &&
+        !!r.priorities?.length &&
+        !!r.themes?.length &&
+        !!r.strengths?.length &&
+        !!r.plan?.length,
+      "面经概览、个人定位、核心问答、扩展追问、练习计划均须完整",
+    ),
+    check(
+      "目标项目",
+      r.programmeId === programmeId,
+      "报告固定目标专业与资料版本",
+    ),
+    check(
+      "完整问答数量",
+      core.length >= 8 &&
+        core.length <= 12 &&
+        ext.length >= 12 &&
+        ext.length <= 20,
+      "核心8–12题；扩展12–20题",
+    ),
+    check(
+      "有效来源",
+      sources.length > 0 &&
+        [...core, ...ext].every(
+          (q) =>
+            Array.isArray(q.sourceIds) &&
+            q.sourceIds.every((id) => ids.has(id)),
+        ) &&
+        core
+          .filter((q) => q.type === "history")
+          .every((q) => q.sourceIds.length > 0),
+      "历史题须有关联来源，其余题不得引用未知来源",
+    ),
+    check(
+      "个人事实依据",
+      facts.length >= 2 &&
+        facts.every(
+          (f) =>
+            !!f.quote &&
+            materials.some(
+              (m) => m.id === f.materialId && m.text?.includes(f.quote),
+            ),
+        ) &&
+        core.every(
+          (q) =>
+            Array.isArray(q.evidence) &&
+            q.evidence.length > 0 &&
+            q.evidence.every((id) => fids.has(id)),
+        ),
+      "每条个人事实必须对应材料原文精确短引；核心题关联事实ID",
+    ),
+    check(
+      "双语与关键数字",
+      core.every(
+        (q) =>
+          !!q.zh &&
+          !!q.en &&
+          !!q.english &&
+          !!q.chinese &&
+          q.logic?.length > 0 &&
+          q.tips?.length > 0 &&
+          numbers(q.english) === numbers(q.chinese),
+      ) && ext.every((q) => !!q.zh && !!q.en && q.outline?.length > 0),
+      "核心回答中英文齐全，关键数字一致",
+    ),
+  ];
+}
+export function escapeHtml(s: unknown) {
+  return String(s ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ]!,
+  );
+}

@@ -1,0 +1,183 @@
+// Currency contract: Order.amount, Refund.amount and PublicSettings.price are CNY yuan (not cents).
+export type Source = {
+  id: string;
+  title: string;
+  url: string;
+  excerpt: string;
+  type: string;
+  publishedAt?: string;
+};
+export type KnowledgeQuestion = {
+  id: string;
+  zh: string;
+  en: string;
+  theme: string;
+  sourceIds: string[];
+  intent: string;
+};
+export type Programme = {
+  id: string;
+  school: string;
+  name: string;
+  shortName: string;
+  aliases: string[];
+  status: string;
+  sourceCount: number;
+  questionCount: number;
+  summary: string;
+  updatedAt: string;
+  version: number;
+  sources?: Source[];
+  questions?: KnowledgeQuestion[];
+};
+export type Material = {
+  id: string;
+  kind: "ps" | "cv" | "invitation" | "extra";
+  name: string;
+  size: number;
+  type: string;
+  parsed: boolean;
+  createdAt: string;
+  text?: string;
+};
+export type QuestionCard = {
+  id: string;
+  zh: string;
+  en: string;
+  type: "history" | "personal" | "practice";
+  priority: string;
+  intent: string;
+  logic: string[];
+  english: string;
+  chinese: string;
+  tips: string[];
+  sourceIds: string[];
+  evidence: string[];
+};
+export type Report = {
+  id: string;
+  version: number;
+  title: string;
+  programmeId: string;
+  fictional: boolean;
+  createdAt: string;
+  knowledgeVersion: number;
+  summary: string;
+  priorities: string[];
+  overview: string;
+  themes: { name: string; intent: string; avoid: string }[];
+  positioning: string;
+  strengths: { title: string; evidence: string }[];
+  core: QuestionCard[];
+  extensions: {
+    zh: string;
+    en: string;
+    intent: string;
+    outline: string[];
+    sourceIds: string[];
+  }[];
+  plan: { day: string; tasks: string[] }[];
+  gaps: string[];
+  sources: Source[];
+  facts: { id: string; materialId: string; quote: string }[];
+  checks: { name: string; passed: boolean; detail: string }[];
+  model: string;
+};
+export type Job = {
+  id: string;
+  orderId: string;
+  stage: string;
+  status: string;
+  attempts: number;
+  error?: string;
+  errorCode?: string;
+  createdAt: string;
+  updatedAt: string;
+  events: { stage: string; at: string; detail: string }[];
+  tokens?: number;
+  reservedTokens?: number;
+};
+export type Feedback = {
+  id: string;
+  orderId: string;
+  userId: string;
+  type: string;
+  message: string;
+  status: string;
+  reply?: string;
+  createdAt: string;
+};
+export type Refund = {
+  id: string;
+  orderId: string;
+  reason: string;
+  status: string;
+  amount: number;
+  note?: string;
+  createdAt: string;
+};
+export type Order = {
+  id: string;
+  userId: string;
+  programmeId: string;
+  school: string;
+  programmeName: string;
+  status: string;
+  paymentStatus: string;
+  amount: number;
+  testMode: boolean;
+  fictional: boolean;
+  createdAt: string;
+  updatedAt: string;
+  materialVersion: number;
+  materials: Material[];
+  job?: Job;
+  report?: Report;
+  reports?: Report[];
+  feedbacks?: Feedback[];
+  refunds?: Refund[];
+};
+export type PublicSettings = {
+  price: number;
+  contact: string;
+  serviceDescription: string;
+  testPayments: boolean;
+  providerConfigured: boolean;
+  model: string;
+};
+export type User = {
+  id: string;
+  email: string;
+  name: string;
+  isAdmin: boolean;
+};
+export type Bootstrap = {
+  user: User | null;
+  programmes: Programme[];
+  settings: PublicSettings;
+  orders: Order[];
+};
+export type AdminData = {
+  programmes: Programme[];
+  orders: Order[];
+  jobs: Job[];
+  feedbacks: Feedback[];
+  refunds: Refund[];
+  audits: {
+    id: string;
+    actor: string;
+    action: string;
+    target: string;
+    createdAt: string;
+  }[];
+  settings: PublicSettings;
+  stats: {
+    paid: number;
+    delivered: number;
+    failed: number;
+    refunds: number;
+    sources: number;
+    tokens: number;
+    collections: number;
+  };
+};

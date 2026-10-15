@@ -1,0 +1,434 @@
+import { assertProcessable, canPublish, checkReport, ApiError } from "./core";
+import { Store, uid, now } from "./store";
+import { parseMaterial } from "./parser";
+import { generateReport, auditReport } from "./model";
+import { makeSampleReport } from "./sample";
+import type { Job, Material, Report } from "./types";
+import {
+  usageJobDataSql,
+  reserveUsage,
+  reconcileUsage,
+  usageTotals,
+} from "./usage";
+type RuntimeJob = Job & { leaseToken?: string; leaseExpiresAt?: number };
+export async function ensureJob(store: Store, id: string) {
+  const o = await store.order(id);
+  assertProcessable(o);
+  const j: Job = {
+    id: uid(),
+    orderId: id,
+    stage: "parse",
+    status: "pending",
+    attempts: 0,
+    createdAt: now(),
+    updatedAt: now(),
+    events: [],
+  };
+  await store.run(
+    "INSERT OR IGNORE INTO jobs(id,order_id,version,status,data) VALUES(?,?,?,?,?)",
+    j.id,
+    id,
+    o.materialVersion,
+    "pending",
+    JSON.stringify(j),
+  );
+  return (await store.order(id)).job!;
+}
+export async function resumeWaitingProgramme(
+  store: Store,
+  programmeId: string,
+) {
+  const waiting = await store.all<{ id: string }>(
+    "SELECT orders.id FROM orders JOIN jobs ON jobs.order_id=orders.id AND jobs.version=orders.material_version WHERE json_extract(orders.data,'$.programmeId')=? AND orders.payment_status IN ('paid','test_paid') AND orders.status IN ('needs_input','failed','paid') AND jobs.status IN ('needs_input','failed','pending') AND json_extract(jobs.data,'$.stage')='knowledge'",
+    programmeId,
+  );
+  const attempted = new Set<string>();
+  for (let offset = 0; offset < waiting.length; offset += 3) {
+    const batch = waiting
+      .slice(offset, offset + 3)
+      .filter((row) => !attempted.has(row.id));
+    for (const row of batch) attempted.add(row.id);
+    await Promise.allSettled(batch.map((row) => processOrder(store, row.id)));
+  }
+}
+async function ensureKnowledge(
+  store: Store,
+  programmeId: string,
+  actor: string,
+) {
+  let programme = await store.programme(programmeId);
+  if (programme.status === "ready") return programme;
+  let run = await store.first<{ status: string }>(
+    "SELECT status FROM collections WHERE programme_id=?",
+    programmeId,
+  );
+  if (!run && programme.status === "accepted") {
+    const { collectProgramme } = await import("./collection");
+    try {
+      await collectProgramme(store, programme, actor);
+    } catch (error) {
+      if (
+        !(error instanceof ApiError) ||
+        error.code !== "COLLECTION_ALREADY_STARTED"
+      )
+        throw error;
+    }
+  }
+  for (let attempt = 0; attempt < 20; attempt++) {
+    programme = await store.programme(programmeId);
+    if (programme.status === "ready") return programme;
+    run = await store.first<{ status: string }>(
+      "SELECT status FROM collections WHERE programme_id=?",
+      programmeId,
+    );
+    if (!run || run.status !== "running")
+      throw new ApiError(
+        422,
+        "KNOWLEDGE_NOT_READY",
+        "首次专业资料的归属或覆盖仍不足，等待运营者补充资料或协商退款；不会重复自动采集或伪造历史题",
+      );
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+  programme = await store.programme(programmeId);
+  if (programme.status === "ready") return programme;
+  throw new ApiError(
+    422,
+    "KNOWLEDGE_WAITING",
+    "项目首次资料仍在准备，已保留材料解析；资料完成后会自动恢复有限批次的等待订单，也可联系运营者查看进度",
+  );
+}
+export async function processOrder(store: Store, id: string) {
+  const initial = await store.order(id);
+  assertProcessable(initial);
+  const version = initial.materialVersion;
+  let job: RuntimeJob = await ensureJob(store, id);
+  if (job.status === "done" || job.status === "cancelled" || job.attempts >= 3)
+    return;
+  job = {
+    ...job,
+    status: "running",
+    attempts: job.attempts + 1,
+    error: undefined,
+    errorCode: undefined,
+    leaseToken: uid(),
+    leaseExpiresAt: Date.now() + 10 * 60 * 1000,
+  };
+  const claim = await store.run(
+    `UPDATE jobs SET status='running',data=${usageJobDataSql} WHERE id=? AND (status IN ('pending','failed','needs_input') OR (status='running' AND COALESCE(json_extract(data,'$.leaseExpiresAt'),0)<?))`,
+    JSON.stringify(job),
+    job.id,
+    Date.now(),
+  );
+  if (!claim.meta.changes) return;
+  async function saveOwned() {
+    const updated = await store.run(
+      `UPDATE jobs SET status=?,data=${usageJobDataSql} WHERE id=? AND status='running' AND json_extract(data,'$.leaseToken')=?`,
+      job.status,
+      JSON.stringify({ ...job, updatedAt: now() }),
+      job.id,
+      job.leaseToken,
+    );
+    if (!updated.meta.changes)
+      throw new ApiError(
+        409,
+        "LEASE_LOST",
+        "任务已取消或被恢复处理，本次结果不会发布",
+      );
+  }
+  async function fence() {
+    const order = await store.order(id);
+    assertProcessable(order);
+    if (
+      order.materialVersion !== version ||
+      order.job?.id !== job.id ||
+      order.job?.status === "cancelled" ||
+      (order.job as RuntimeJob)?.leaseToken !== job.leaseToken
+    )
+      throw new ApiError(
+        409,
+        "STALE_INPUT",
+        "材料版本已变化或任务已取消，本次结果不会发布",
+      );
+    return order;
+  }
+  async function stage(name: string, detail: string) {
+    await fence();
+    job.stage = name;
+    job.events.push({ stage: name, at: now(), detail });
+    await saveOwned();
+    await store.run(
+      "UPDATE orders SET status='processing' WHERE id=? AND material_version=? AND status NOT IN ('refunding','refunded','cancelled')",
+      id,
+      version,
+    );
+  }
+  function providerAccounting(kind: "generate" | "audit") {
+    let callId: string | undefined;
+    return {
+      start: async () => {
+        await fence();
+        callId = await reserveUsage(
+          store,
+          job.id,
+          id,
+          version,
+          job.leaseToken!,
+          kind,
+        );
+      },
+      record: async (amount: number) => {
+        if (!callId)
+          throw new ApiError(
+            500,
+            "USAGE_RESERVATION_MISSING",
+            "Model call has no reservation",
+          );
+        await reconcileUsage(store, callId, amount);
+      },
+    };
+  }
+
+  try {
+    await stage("parse", "付款已确认，开始读取私人资料");
+    const materialRows = await store.all<{
+      id: string;
+      object_key: string;
+      data: string;
+      parsed_text: string | null;
+    }>("SELECT * FROM materials WHERE order_id=?", id);
+    const materials: Material[] = [];
+    for (const row of materialRows) {
+      await fence();
+      const m: Material = JSON.parse(row.data);
+      let text = row.parsed_text;
+      if (!text) {
+        if (!store.env.BUCKET)
+          throw new ApiError(503, "STORAGE_UNAVAILABLE", "私人文件存储未配置");
+        const object = await store.env.BUCKET.get(row.object_key);
+        if (!object)
+          throw new ApiError(
+            422,
+            "MATERIAL_MISSING",
+            "原材料已丢失，请重新上传",
+          );
+        const bytes = new Uint8Array(await object.arrayBuffer());
+        text = await parseMaterial(bytes, m.name, m.type);
+        m.parsed = true;
+        await store.run(
+          "UPDATE materials SET parsed_text=?,data=? WHERE id=?",
+          text,
+          JSON.stringify(m),
+          m.id,
+        );
+      }
+      materials.push({ ...m, text });
+    }
+    if (
+      !materials.some((m) => m.kind === "ps") ||
+      !materials.some((m) => m.kind === "cv")
+    )
+      throw new ApiError(
+        422,
+        "CORE_MATERIALS_REQUIRED",
+        "请补交PS和CV后恢复；不会静默降级为通用报告",
+      );
+    await stage("knowledge", "读取已入库专业历史资料；不自动重复采集");
+    const programme = await ensureKnowledge(
+      store,
+      initial.programmeId,
+      initial.userId,
+    );
+    if (
+      programme.status !== "ready" ||
+      !programme.sources?.length ||
+      !programme.questions?.length
+    )
+      throw new ApiError(
+        422,
+        "KNOWLEDGE_NOT_READY",
+        "该专业资料尚未达到交付条件，请联系运营者完善或申请退款",
+      );
+    await stage(
+      "generate",
+      initial.fictional
+        ? "生成明确标注的虚构样例"
+        : "根据私人材料与历史资料生成双语报告",
+    );
+    let report: Report;
+    if (initial.fictional) {
+      if (materials.some((m) => !m.name.startsWith("虚构学生-")))
+        throw new ApiError(
+          409,
+          "FICTIONAL_MATERIAL_MISMATCH",
+          "真实上传不能使用虚构样例生成",
+        );
+      report = makeSampleReport(programme, materials, version);
+    } else {
+      const accounting = providerAccounting("generate");
+      const result = await generateReport(
+        store,
+        programme,
+        materials,
+        version,
+        "",
+        accounting.record,
+        accounting.start,
+      );
+      report = result.report;
+    }
+    await stage("check", "检查结构、来源、原文事实和双语关键数字");
+    let checks = checkReport(report, programme.id, materials);
+    if (!initial.fictional && checks.every((c) => c.passed)) {
+      const auditAccounting = providerAccounting("audit");
+      const audit = await auditReport(
+        store,
+        report,
+        programme,
+        materials,
+        undefined,
+        auditAccounting.record,
+        auditAccounting.start,
+      );
+      checks.push({
+        name: "模型辅助事实检查",
+        passed: audit.passed,
+        detail: audit.detail,
+      });
+    }
+    if (checks.some((c) => !c.passed) && !initial.fictional) {
+      if ((await usageTotals(store, id, version)).committed > 30000)
+        throw new ApiError(
+          422,
+          "TOKEN_BUDGET",
+          "生成已达到本次预算，请联系运营者检查",
+        );
+      const correctionAccounting = providerAccounting("generate");
+      const correction = await generateReport(
+        store,
+        programme,
+        materials,
+        version,
+        JSON.stringify(checks.filter((c) => !c.passed)),
+        correctionAccounting.record,
+        correctionAccounting.start,
+      );
+      report = correction.report;
+      checks = checkReport(report, programme.id, materials);
+      if (checks.every((c) => c.passed)) {
+        const correctedAuditAccounting = providerAccounting("audit");
+        const audit = await auditReport(
+          store,
+          report,
+          programme,
+          materials,
+          undefined,
+          correctedAuditAccounting.record,
+          correctedAuditAccounting.start,
+        );
+        checks.push({
+          name: "模型辅助事实检查",
+          passed: audit.passed,
+          detail: audit.detail,
+        });
+      }
+    }
+    if ((await usageTotals(store, id, version)).committed > 60000)
+      throw new ApiError(
+        422,
+        "TOKEN_BUDGET",
+        "生成达到预算上限，未发布，请联系运营者",
+      );
+    report.checks = checks;
+    if (checks.some((c) => !c.passed))
+      throw new ApiError(
+        422,
+        "QUALITY_CHECK_FAILED",
+        "系统检查未通过：" +
+          checks
+            .filter((c) => !c.passed)
+            .map((c) => c.name)
+            .join("、") +
+          "。请联系运营者或补充材料",
+      );
+    await stage("export", "网页与打印版使用同一份已检查报告");
+    const current = await fence();
+    if (!canPublish(current, version, true))
+      throw new ApiError(409, "PUBLICATION_BLOCKED", "当前订单状态不允许发布");
+    // D1 batch is transactional. The publication predicate is rechecked by SQL, after all provider work.
+    const predicate =
+      "id=? AND material_version=? AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled') AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND jobs.status='running' AND json_extract(jobs.data,'$.leaseToken')=?) AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id AND version=orders.material_version)<=60000";
+    const results = await store.db.batch([
+      store.db
+        .prepare(
+          `INSERT OR IGNORE INTO reports(id,order_id,version,data) SELECT ?,?,?,? FROM orders WHERE ${predicate}`,
+        )
+        .bind(
+          report.id,
+          id,
+          version,
+          JSON.stringify(report),
+          id,
+          version,
+          job.id,
+          job.leaseToken,
+        ),
+      store.db
+        .prepare(
+          `UPDATE orders SET status='delivered' WHERE ${predicate} AND EXISTS(SELECT 1 FROM reports WHERE order_id=? AND version=?)`,
+        )
+        .bind(id, version, job.id, job.leaseToken, id, version),
+    ]);
+    if (!results[1].meta.changes)
+      throw new ApiError(
+        409,
+        "PUBLICATION_BLOCKED",
+        "退款、取消或材料更新阻止了过期报告发布",
+      );
+    job.status = "done";
+    job.stage = "done";
+    job.events.push({
+      stage: "done",
+      at: now(),
+      detail: "系统检查通过，已自动交付",
+    });
+    await saveOwned();
+  } catch (error) {
+    const e =
+      error instanceof ApiError
+        ? error
+        : new ApiError(500, "PROCESS_FAILED", "处理失败，请重试或联系运营者");
+    job.error = e.message;
+    job.errorCode = e.code;
+    job.status = e.status === 422 ? "needs_input" : "failed";
+    job.events.push({ stage: job.stage, at: now(), detail: e.message });
+    const live = await store.order(id).catch(() => null);
+    if (!live) return;
+    if (
+      ["refunding", "refunded", "cancelled"].includes(live.status) ||
+      live.materialVersion !== version ||
+      live.job?.status === "cancelled"
+    ) {
+      job.status = "cancelled";
+    }
+    try {
+      await saveOwned();
+    } catch {
+      return;
+    }
+    await store.run(
+      "UPDATE orders SET status=? WHERE id=? AND material_version=? AND status NOT IN ('refunding','refunded','cancelled')",
+      job.status === "cancelled"
+        ? "cancelled"
+        : job.status === "needs_input"
+          ? "needs_input"
+          : "failed",
+      id,
+      version,
+    );
+    if (
+      e.code === "KNOWLEDGE_WAITING" &&
+      (await store.programme(initial.programmeId)).status === "ready"
+    )
+      await processOrder(store, id);
+  }
+}
