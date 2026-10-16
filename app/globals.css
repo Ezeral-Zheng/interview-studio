@@ -3520,3 +3520,61 @@ td .text-link {
   color: var(--muted);
   padding: 10px;
 }
+
+.question-post-editor {
+  margin: 22px 0;
+}
+.question-post-editor h4,
+.question-post-links h4 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.post-url-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.post-url-row .field {
+  flex: 1;
+  min-width: 0;
+}
+.post-url-row input {
+  min-width: 0;
+}
+.question-post-links {
+  margin: 18px 0;
+  min-width: 0;
+}
+.question-post-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.question-post-links li {
+  margin: 10px 0;
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.question-post-links li > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.question-post-links a,
+.source-list a,
+.admin-sources small {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.question-post-links .text-link,
+.source-list .text-link {
+  display: inline;
+  font-size: 13px;
+}
+.question-post-links svg,
+.source-list .text-link svg {
+  display: inline;
+  vertical-align: middle;
+  flex-shrink: 0;
+  margin-left: 4px;
+}

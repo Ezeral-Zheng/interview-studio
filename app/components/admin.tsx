@@ -54,6 +54,8 @@ import {
   stageText,
 } from "./ui";
 import { ReportView } from "./report";
+import { PostLinks } from "./post-links";
+import { referencedSources } from "@/lib/post-links";
 type Tab = "overview" | "library" | "orders" | "jobs" | "support" | "settings";
 export function Admin() {
   const [bootstrap, setBootstrap] = useState<Bootstrap | null>(null),
@@ -90,7 +92,8 @@ export function Admin() {
       shortName: "",
       aliases: "",
     }),
-    [mergeId, setMergeId] = useState("");
+    [mergeId, setMergeId] = useState(""),
+    [questionUrls, setQuestionUrls] = useState<string[]>([]);
   const reload = async () => {
     const r = await api<AdminData>("/admin");
     setData(r);
@@ -129,13 +132,14 @@ export function Admin() {
       const r = await api<{ programme: Programme }>("/admin/programmes/" + id);
       setProgramme(r.programme);
     });
-  const saveProgramme = (patch: unknown) =>
+  const saveProgramme = (patch: unknown, onSaved?: () => void) =>
     act(async () => {
       const r = await api<{ programme: Programme }>(
         "/admin/programmes/" + programme!.id,
         { method: "PATCH", body: JSON.stringify(patch) },
       );
       setProgramme(r.programme);
+      onSaved?.();
       await reload();
       setSuccess("专业资料已保存为新版本");
     });
@@ -1030,7 +1034,8 @@ export function Admin() {
               action={
                 <Button
                   variant="secondary"
-                  onClick={() =>
+                  onClick={() => {
+                    setQuestionUrls([]);
                     setEditingQuestion({
                       id: "q-" + crypto.randomUUID().slice(0, 8),
                       zh: "",
@@ -1038,8 +1043,8 @@ export function Admin() {
                       theme: "项目准备",
                       sourceIds: [],
                       intent: "",
-                    })
-                  }
+                    });
+                  }}
                 >
                   <Plus size={15} />
                   添加题目
@@ -1055,14 +1060,26 @@ export function Admin() {
                     <p>{q.en}</p>
                     <div className="tag-row">
                       <Tag>{q.theme}</Tag>
-                      <small>{q.sourceIds.join(" · ")}</small>
                     </div>
+                    <PostLinks
+                      sources={referencedSources(
+                        programme.sources ?? [],
+                        q.sourceIds,
+                      )}
+                    />
                   </div>
                   <button
                     className="icon-btn"
                     aria-label={"编辑" + q.zh}
                     onClick={() => {
                       setEditingQuestion({ ...q });
+                      setQuestionUrls(
+                        q.sourceIds.map(
+                          (id) =>
+                            programme.sources?.find((s) => s.id === id)?.url ??
+                            "",
+                        ),
+                      );
                       setMergeId("");
                     }}
                   >
@@ -1100,6 +1117,7 @@ export function Admin() {
                   <Tag>{src.id}</Tag>
                   <div>
                     <strong>{src.title}</strong>
+                    <small>{src.url}</small>
                     <small>
                       {src.type} · {src.excerpt}
                     </small>
@@ -1159,33 +1177,72 @@ export function Admin() {
               }
             />
           </label>
-          <label className="field">
-            支持来源（逗号分隔ID）
-            <input
-              value={editingQuestion.sourceIds.join(", ")}
-              onChange={(e) =>
-                setEditingQuestion({
-                  ...editingQuestion,
-                  sourceIds: e.target.value
-                    .split(/[,，]/)
-                    .map((x) => x.trim())
-                    .filter(Boolean),
-                })
-              }
-            />
-            <small>
-              可用ID：{programme.sources?.map((s) => s.id).join("、")}
-            </small>
-          </label>
+          <div className="question-post-editor">
+            <h4>相关小红书帖子链接</h4>
+            <p className="small-copy">
+              每条帖子单独填写并保存；已有帖子的标题和摘要会自动沿用。新增帖子的摘要可在来源记录中补充。
+            </p>
+            {questionUrls.map((url, index) => (
+              <div className="post-url-row" key={index}>
+                <label className="field">
+                  帖子 {index + 1}
+                  <input
+                    type="url"
+                    value={url}
+                    placeholder="https://www.xiaohongshu.com/explore/…"
+                    onChange={(e) =>
+                      setQuestionUrls((urls) =>
+                        urls.map((v, i) => (i === index ? e.target.value : v)),
+                      )
+                    }
+                  />
+                </label>
+                <Button
+                  variant="ghost"
+                  aria-label={`移除帖子 ${index + 1}`}
+                  onClick={() =>
+                    setQuestionUrls((urls) =>
+                      urls.filter((_, i) => i !== index),
+                    )
+                  }
+                >
+                  <X size={16} />
+                </Button>
+              </div>
+            ))}
+            {!questionUrls.length && (
+              <p className="small-copy">暂未关联帖子，点击下方添加。</p>
+            )}
+            <Button
+              variant="secondary"
+              onClick={() => setQuestionUrls((urls) => [...urls, ""])}
+            >
+              <Plus size={15} />
+              添加帖子链接
+            </Button>
+          </div>
           <Button
-            disabled={busy || !editingQuestion.zh || !editingQuestion.en}
+            disabled={
+              busy ||
+              !editingQuestion.zh ||
+              !editingQuestion.en ||
+              questionUrls.some((url) => !url.trim())
+            }
             onClick={() => {
               const items = [...(programme.questions || [])],
                 i = items.findIndex((x) => x.id === editingQuestion.id);
               if (i >= 0) items[i] = editingQuestion;
               else items.push(editingQuestion);
-              saveProgramme({ questions: items });
-              setEditingQuestion(null);
+              saveProgramme(
+                {
+                  questions: items,
+                  questionLinks: {
+                    questionId: editingQuestion.id,
+                    urls: questionUrls,
+                  },
+                },
+                () => setEditingQuestion(null),
+              );
             }}
           >
             保存为新版本
@@ -1214,25 +1271,30 @@ export function Admin() {
               </label>
               <Button
                 variant="secondary"
-                disabled={!mergeId || busy}
+                disabled={
+                  !mergeId || busy || questionUrls.some((url) => !url.trim())
+                }
                 onClick={() => {
-                  const items = (programme.questions || [])
-                    .filter((q) => q.id !== editingQuestion.id)
-                    .map((q) =>
-                      q.id === mergeId
-                        ? {
-                            ...q,
-                            sourceIds: Array.from(
-                              new Set([
-                                ...q.sourceIds,
-                                ...editingQuestion.sourceIds,
-                              ]),
-                            ),
-                          }
-                        : q,
-                    );
-                  saveProgramme({ questions: items });
-                  setEditingQuestion(null);
+                  const items = (programme.questions || []).filter(
+                    (q) => q.id !== editingQuestion.id,
+                  );
+                  const target = programme.questions!.find(
+                    (q) => q.id === mergeId,
+                  )!;
+                  const targetUrls = target.sourceIds.map(
+                    (id) =>
+                      programme.sources?.find((s) => s.id === id)?.url ?? "",
+                  );
+                  saveProgramme(
+                    {
+                      questions: items,
+                      questionLinks: {
+                        questionId: mergeId,
+                        urls: [...targetUrls, ...questionUrls],
+                      },
+                    },
+                    () => setEditingQuestion(null),
+                  );
                 }}
               >
                 确认合并

@@ -11,6 +11,8 @@ import {
   Link2,
   Target,
 } from "lucide-react";
+import { referencedSources } from "@/lib/post-links";
+import { PostLinks } from "./post-links";
 import type { Report, QuestionCard, Source } from "@/lib/types";
 import { Button, Tag, Modal, External, Notice } from "./ui";
 export function ReportView({
@@ -299,6 +301,9 @@ export function ReportView({
                         })}
                       </details>
                     )}
+                    <PostLinks
+                      sources={referencedSources(report.sources, q.sourceIds)}
+                    />
                     <div className="question-footer">
                       <button
                         className="text-link"
@@ -347,6 +352,9 @@ export function ReportView({
                   <li key={j}>{o}</li>
                 ))}
               </ol>
+              <PostLinks
+                sources={referencedSources(report.sources, q.sourceIds)}
+              />
               {q.sourceIds.length > 0 && (
                 <button
                   className="text-link"
@@ -425,7 +433,7 @@ function SectionSources({ sources }: { sources: Source[] }) {
           </div>
           <h3>{s.title}</h3>
           <p>{s.excerpt}</p>
-          <External href={s.url}>打开原帖</External>
+          <External href={s.url}>{s.url}</External>
         </article>
       ))}
     </div>

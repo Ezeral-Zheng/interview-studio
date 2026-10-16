@@ -6,6 +6,7 @@ import { encryptSecret } from "./crypto";
 import { testProvider } from "./model";
 import { processOrder } from "./process";
 import { usageJobDataSql } from "./usage";
+import { withQuestionPostLinks, referencedSources } from "./post-links";
 import type {
   User,
   Order,
@@ -255,13 +256,19 @@ async function upload(store: Store, o: Order, req: Request) {
 
 function printReport(report: Report) {
   const h = escapeHtml;
+  const links = (ids: string[]) => {
+    const sources = referencedSources(report.sources, ids);
+    return sources.length
+      ? `<div class="post-links"><b>相关小红书帖子</b><ul>${sources.map((s) => `<li><a href="${h(s.url)}" target="_blank" rel="noreferrer">${h(s.title)}</a><br><a href="${h(s.url)}" target="_blank" rel="noreferrer">${h(s.url)}</a></li>`).join("")}</ul></div>`
+      : "<p>个人／延伸练习，无对应历史帖子。</p>";
+  };
   const cards = report.core
     .map(
       (q) =>
-        `<article><h3>${h(q.zh)}</h3><p>${h(q.en)}</p><p><b>考察意图：</b>${h(q.intent)}</p><p>${h(q.logic.join(" → "))}</p><p>${h(q.english)}</p><p>${h(q.chinese)}</p><p>来源：${h(q.sourceIds.join(", ") || "个人／延伸练习")} · 事实：${h(q.evidence.join(", "))}</p></article>`,
+        `<article><h3>${h(q.zh)}</h3><p>${h(q.en)}</p><p><b>考察意图：</b>${h(q.intent)}</p><p>${h(q.logic.join(" → "))}</p><p>${h(q.english)}</p><p>${h(q.chinese)}</p>${links(q.sourceIds)}<p>事实：${h(q.evidence.join(", "))}</p></article>`,
     )
     .join("");
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${h(report.title)}</title><style>body{font:15px/1.7 system-ui,sans-serif;max-width:850px;margin:40px auto;color:#152b28}h1,h2,h3{line-height:1.35}article{break-inside:avoid;border-top:1px solid #ccd8d4;padding:12px 0}button{padding:10px 16px}p{white-space:pre-line}@media print{button{display:none}body{margin:0;max-width:none}@page{size:A4;margin:18mm}}</style></head><body><button onclick="window.print()">打印 / 另存为 PDF</button><h1>${h(report.title)}</h1><p>${h(report.summary)}</p><p>版本 ${report.version} · ${h(report.createdAt)} · 知识库版本 ${report.knowledgeVersion}</p><h2>优先练习</h2><ol>${report.priorities.map((x) => `<li>${h(x)}</li>`).join("")}</ol><h2>一、项目面经概览</h2><p>${h(report.overview)}</p>${report.themes.map((t) => `<p><b>${h(t.name)}</b>：${h(t.intent)}；${h(t.avoid)}</p>`).join("")}<h2>二、个人定位</h2><p>${h(report.positioning)}</p>${report.strengths.map((s) => `<p><b>${h(s.title)}</b>：${h(s.evidence)}</p>`).join("")}<h2>三、核心双语问答</h2>${cards}<h2>四、扩展追问</h2>${report.extensions.map((q) => `<article><h3>${h(q.zh)}</h3><p>${h(q.en)}</p><p>${h(q.intent)}</p><p>${h(q.outline.join(" → "))}</p></article>`).join("")}<h2>五、练习计划</h2>${report.plan.map((p) => `<p><b>${h(p.day)}</b>：${h(p.tasks.join("；"))}</p>`).join("")}<h2>待核实与限制</h2>${report.gaps.map((g) => `<p>${h(g)}</p>`).join("")}<h2>来源与个人事实依据</h2>${report.sources.map((s) => `<p>${h(s.id)} · ${h(s.title)} · ${h(s.type)}<br>${h(s.excerpt)}<br><a href="${h(s.url)}">${h(s.url)}</a></p>`).join("")}${report.facts.map((f) => `<p>${h(f.id)} / ${h(f.materialId)}：${h(f.quote)}</p>`).join("")}<p>历史原始链接可能失效，依据为已保存历史记录。报告不保证命中面试题或录取。</p></body></html>`;
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${h(report.title)}</title><style>body{font:15px/1.7 system-ui,sans-serif;max-width:850px;margin:40px auto;color:#152b28}h1,h2,h3{line-height:1.35}article{break-inside:avoid;border-top:1px solid #ccd8d4;padding:12px 0}button{padding:10px 16px}p{white-space:pre-line}a{overflow-wrap:anywhere}.post-links li{margin:8px 0;break-inside:avoid}@media print{button{display:none}body{margin:0;max-width:none}@page{size:A4;margin:18mm}}</style></head><body><button onclick="window.print()">打印 / 另存为 PDF</button><h1>${h(report.title)}</h1><p>${h(report.summary)}</p><p>版本 ${report.version} · ${h(report.createdAt)} · 知识库版本 ${report.knowledgeVersion}</p><h2>优先练习</h2><ol>${report.priorities.map((x) => `<li>${h(x)}</li>`).join("")}</ol><h2>一、项目面经概览</h2><p>${h(report.overview)}</p>${report.themes.map((t) => `<p><b>${h(t.name)}</b>：${h(t.intent)}；${h(t.avoid)}</p>`).join("")}<h2>二、个人定位</h2><p>${h(report.positioning)}</p>${report.strengths.map((s) => `<p><b>${h(s.title)}</b>：${h(s.evidence)}</p>`).join("")}<h2>三、核心双语问答</h2>${cards}<h2>四、扩展追问</h2>${report.extensions.map((q) => `<article><h3>${h(q.zh)}</h3><p>${h(q.en)}</p><p>${h(q.intent)}</p><p>${h(q.outline.join(" → "))}</p>${links(q.sourceIds)}</article>`).join("")}<h2>五、练习计划</h2>${report.plan.map((p) => `<p><b>${h(p.day)}</b>：${h(p.tasks.join("；"))}</p>`).join("")}<h2>待核实与限制</h2>${report.gaps.map((g) => `<p>${h(g)}</p>`).join("")}<h2>来源与个人事实依据</h2>${report.sources.map((s) => `<p>${h(s.id)} · ${h(s.title)} · ${h(s.type)}<br>${h(s.excerpt)}<br><a href="${h(s.url)}">${h(s.url)}</a></p>`).join("")}${report.facts.map((f) => `<p>${h(f.id)} / ${h(f.materialId)}：${h(f.quote)}</p>`).join("")}<p>历史原始链接可能失效，依据为已保存历史记录。报告不保证命中面试题或录取。</p></body></html>`;
 }
 export async function handleApi(
   request: Request,
@@ -772,6 +779,21 @@ async function adminApi(
       if (b.sources !== undefined) p.sources = b.sources as Source[];
       if (b.questions !== undefined)
         p.questions = b.questions as KnowledgeQuestion[];
+      if (b.questionLinks !== undefined) {
+        const links = b.questionLinks as {
+          questionId?: unknown;
+          urls?: unknown;
+        } | null;
+        if (!links || typeof links !== "object")
+          throw new ApiError(400, "INVALID_POST_LINK", "帖子关联格式无效");
+        const next = withQuestionPostLinks(
+          p,
+          required(links.questionId, "题目ID", 100),
+          links.urls,
+        );
+        p.sources = next.sources;
+        p.questions = next.questions;
+      }
       checkSources(p.sources ?? [], p.questions ?? []);
       if (b.status !== undefined) {
         if (
