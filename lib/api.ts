@@ -1,3 +1,11 @@
+import {
+  authMode,
+  requireSameOrigin,
+  sessionIdentity,
+  requestEmailCode,
+  verifyEmailCode,
+  logoutSession,
+} from "./auth";
 import { Store, uid, now } from "./store";
 import type { RuntimeEnv } from "./store";
 import { ApiError, assertProcessable, escapeHtml } from "./core";
@@ -138,7 +146,7 @@ async function identityUser(
   };
 }
 function requireUser(user: User | null): User {
-  if (!user) throw new ApiError(401, "AUTH_REQUIRED", "请先使用ChatGPT登录");
+  if (!user) throw new ApiError(401, "AUTH_REQUIRED", "请先登录");
   return user;
 }
 function requireAdmin(user: User | null): User {
@@ -334,7 +342,37 @@ export async function handleApi(
         .split("/")
         .filter(Boolean),
       method = request.method;
-    const user = await identityUser(store, identity);
+    if (authMode(env) === "email") requireSameOrigin(request);
+    const user = await identityUser(
+      store,
+      authMode(env) === "email"
+        ? await sessionIdentity(store, request)
+        : identity,
+    );
+    if (path[0] === "auth" && path.length === 2 && authMode(env) === "email") {
+      if (path[1] === "code" && method === "POST")
+        return response(
+          await requestEmailCode(store, request, await body(request)),
+        );
+      if (path[1] === "verify" && method === "POST") {
+        const verified = await verifyEmailCode(
+          store,
+          request,
+          await body(request),
+        );
+        const result = response({
+          user: await identityUser(store, verified.identity),
+        });
+        result.headers.set("Set-Cookie", verified.cookie);
+        return result;
+      }
+      if (path[1] === "session" && method === "GET") return response({ user });
+      if (path[1] === "logout" && method === "POST") {
+        const result = response({ ok: true });
+        result.headers.set("Set-Cookie", await logoutSession(store, request));
+        return result;
+      }
+    }
     if (path[0] === "bootstrap" && method === "GET") {
       const orders = user
         ? await store.all<{ id: string }>(
@@ -345,7 +383,7 @@ export async function handleApi(
       return response({
         user,
         programmes: await store.list<Programme>("programmes"),
-        settings: await store.publicSettings(),
+        settings: await store.publicSettings(request),
         orders: await Promise.all(orders.map((o) => store.order(o.id))),
       });
     }
@@ -778,7 +816,7 @@ async function adminApi(
       feedbacks,
       refunds,
       audits,
-      settings: await store.publicSettings(),
+      settings: await store.publicSettings(request),
       stats: {
         paid: orders.filter((o) =>
           ["paid", "test_paid"].includes(o.paymentStatus),
@@ -946,7 +984,7 @@ async function adminApi(
     }
     await store.saveSettings(s);
     await store.audit(user.id, "update_service_settings", "main");
-    return response({ settings: await store.publicSettings() });
+    return response({ settings: await store.publicSettings(request) });
   }
   if (path[0] === "settings" && path[1] === "test" && method === "POST") {
     const result = await testProvider(store);

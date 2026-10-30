@@ -11,7 +11,12 @@ import type {
 import { ApiError } from "./core";
 import { usageJobDataSql } from "./usage";
 import { seedProgrammes } from "./seed";
+import { emailDeliveryConfigured, localEmailPreview } from "./email";
 export type RuntimeEnv = {
+  AUTH_MODE?: "email" | "site";
+  AUTH_LOCAL_PREVIEW?: string;
+  EMAIL_API_KEY?: string;
+  EMAIL_FROM?: string;
   DB?: D1Database;
   BUCKET?: R2Bucket;
   ADMIN_EMAILS?: string;
@@ -110,9 +115,12 @@ export class Store {
       ),
     };
   }
-  async publicSettings(): Promise<PublicSettings> {
+  async publicSettings(request?: Request): Promise<PublicSettings> {
     const s = await this.settings();
     return {
+      authMode: this.env.AUTH_MODE === "email" ? "email" : "site",
+      emailDeliveryConfigured: emailDeliveryConfigured(this.env),
+      localEmailPreview: localEmailPreview(this.env, request),
       price: s.price,
       contact: s.contact,
       serviceDescription: s.serviceDescription,

@@ -141,6 +141,9 @@ export type Order = {
   refunds?: Refund[];
 };
 export type PublicSettings = {
+  authMode?: "email" | "site";
+  emailDeliveryConfigured?: boolean;
+  localEmailPreview?: boolean;
   price: number;
   contact: string;
   serviceDescription: string;

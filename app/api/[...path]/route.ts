@@ -6,7 +6,7 @@ async function dispatch(request: Request) {
   return handleApi(
     request,
     env as RuntimeEnv,
-    await getChatGPTUser(),
+    (env as RuntimeEnv).AUTH_MODE === "email" ? null : await getChatGPTUser(),
     (promise) => waitUntil(promise),
   );
 }
