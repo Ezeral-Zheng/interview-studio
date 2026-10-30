@@ -1271,6 +1271,8 @@ async function adminApi(
       ]);
     } else if (b.action === "reject") {
       r.status = "rejected";
+      // Only this request's winning CAS may restore order, job or queue state later in the batch.
+      const rejectionDecisionId = uid();
       const currentReport = o.report?.version === o.materialVersion;
       const resumable = o.job && o.job.status === "cancelled" && !currentReport;
       const restored = resumable
@@ -1291,10 +1293,10 @@ async function adminApi(
           .prepare(
             "UPDATE refunds SET status=?,data=? WHERE id=? AND status='requested' AND NOT EXISTS(SELECT 1 FROM payment_intents WHERE refund_id=refunds.id)",
           )
-          .bind(r.status, JSON.stringify(r), r.id),
+          .bind(r.status, JSON.stringify({ ...r, rejectionDecisionId }), r.id),
         store.db
           .prepare(
-            "UPDATE orders SET status=? WHERE id=? AND status='refunding' AND EXISTS(SELECT 1 FROM refunds WHERE id=? AND status='rejected')",
+            "UPDATE orders SET status=? WHERE id=? AND status='refunding' AND EXISTS(SELECT 1 FROM refunds WHERE id=? AND status='rejected' AND json_extract(refunds.data,'$.rejectionDecisionId')=?)",
           )
           .bind(
             currentReport
@@ -1304,13 +1306,14 @@ async function adminApi(
                 : "paid",
             o.id,
             r.id,
+            rejectionDecisionId,
           ),
       ];
       if (restored)
         statements.push(
           store.db
             .prepare(
-              `UPDATE jobs SET status=?,data=${usageJobDataSql} WHERE id=? AND version=? AND status='cancelled' AND EXISTS(SELECT 1 FROM refunds WHERE id=? AND status='rejected') AND EXISTS(SELECT 1 FROM orders WHERE id=? AND payment_status IN ('paid','test_paid') AND status IN ('paid','failed'))`,
+              `UPDATE jobs SET status=?,data=${usageJobDataSql} WHERE id=? AND version=? AND status='cancelled' AND EXISTS(SELECT 1 FROM refunds WHERE id=? AND status='rejected' AND json_extract(refunds.data,'$.rejectionDecisionId')=?) AND EXISTS(SELECT 1 FROM orders WHERE id=? AND payment_status IN ('paid','test_paid') AND status IN ('paid','failed'))`,
             )
             .bind(
               restored.status,
@@ -1318,11 +1321,18 @@ async function adminApi(
               restored.id,
               o.materialVersion,
               r.id,
+              rejectionDecisionId,
               o.id,
             ),
         );
       statements.push(
-        resumeRejectedRefundStatement(store, o.id, o.materialVersion, r.id),
+        resumeRejectedRefundStatement(
+          store,
+          o.id,
+          o.materialVersion,
+          r.id,
+          rejectionDecisionId,
+        ),
       );
       const rejected = await store.db.batch(statements);
       if (!rejected[0].meta.changes)

@@ -718,3 +718,97 @@ test("refund rejection invalidates a cancelled worker's unexpired outbox lease b
   await drainWorkQueue(store);
   assert.equal((await store.order(id)).status, "delivered");
 });
+
+for (const scenario of [
+  { name: "before job creation", pendingJob: false, secondRefund: false },
+  { name: "with a pending job", pendingJob: true, secondRefund: false },
+  {
+    name: "during a later refund request",
+    pendingJob: true,
+    secondRefund: true,
+  },
+])
+  test(`losing stale refund rejection preserves a newly claimed outbox lease ${scenario.name}`, async () => {
+    const { env, store, id, sql } = await paidFixture();
+    if (scenario.secondRefund) await ensureJob(store, id);
+    await call(env, `/orders/${id}/refund`, "POST", {
+      reason: "Review before worker creation",
+    });
+    const { recoverWork, assertWorkLease } = await import("../lib/work-queue");
+    await recoverWork(store);
+    const order = await store.order(id),
+      refund = order.refunds![0];
+    let release!: () => void, entered!: () => void;
+    const blocked = new Promise<void>((resolve) => (release = resolve));
+    const started = new Promise<void>((resolve) => (entered = resolve));
+    const batch = env.DB.batch.bind(env.DB);
+    let paused = false;
+    env.DB.batch = async (statements: { query: string; args: unknown[] }[]) => {
+      if (
+        !paused &&
+        statements[0]?.query.startsWith("UPDATE refunds SET status=") &&
+        statements[0]?.args[0] === "rejected"
+      ) {
+        paused = true;
+        entered();
+        await blocked;
+      }
+      return batch(statements);
+    };
+    const reject = () =>
+      call(
+        env,
+        `/admin/refunds/${refund.id}`,
+        "POST",
+        { action: "reject", note: "Review payment" },
+        admin,
+      );
+    const loser = reject();
+    try {
+      await started;
+      assert.equal((await reject()).status, 200);
+      await store.run(
+        "UPDATE work_queue SET status='running',lease_token='new-worker',lease_until=? WHERE order_id=?",
+        Date.now() + 600000,
+        id,
+      );
+      if (scenario.pendingJob) await ensureJob(store, id);
+      if (scenario.secondRefund)
+        await call(env, `/orders/${id}/refund`, "POST", {
+          reason: "A later refund must stay pending",
+        });
+      const beforeOrder = sql
+        .prepare("SELECT * FROM orders WHERE id=?")
+        .get(id);
+      const beforeJob = sql
+        .prepare("SELECT * FROM jobs WHERE order_id=?")
+        .get(id);
+      const before = sql
+        .prepare("SELECT * FROM work_queue WHERE order_id=?")
+        .get(id)!;
+      release();
+      const stale = await loser;
+      assert.equal(stale.status, 409);
+      assert.equal(stale.body.code, "REFUND_STATE_CONFLICT");
+      assert.deepEqual(
+        sql.prepare("SELECT * FROM work_queue WHERE order_id=?").get(id),
+        before,
+      );
+      assert.deepEqual(
+        sql.prepare("SELECT * FROM orders WHERE id=?").get(id),
+        beforeOrder,
+      );
+      assert.deepEqual(
+        sql.prepare("SELECT * FROM jobs WHERE order_id=?").get(id),
+        beforeJob,
+      );
+      await assertWorkLease(store, {
+        orderId: id,
+        version: order.materialVersion,
+        token: "new-worker",
+      });
+    } finally {
+      release();
+      await loser;
+    }
+  });
