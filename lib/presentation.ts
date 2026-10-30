@@ -73,6 +73,7 @@ export function needsMaterialInput(order: Order): boolean {
   if (order.awaitingMaterials && ["paid", "needs_input"].includes(order.status))
     return true;
   if (
+    order.awaitingMaterials === undefined &&
     order.status === "paid" &&
     order.report &&
     order.materialVersion > order.report.version &&

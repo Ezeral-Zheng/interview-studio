@@ -248,3 +248,30 @@ test("local payment reads poll only active unexpired pending checkout", () => {
       false,
     );
 });
+
+test("explicitly submitted revision polls while its previous published job is still the latest job", () => {
+  const snapshot = {
+    status: "paid",
+    paymentStatus: "paid",
+    materialVersion: 3,
+    awaitingMaterials: false,
+    report: { version: 2 },
+    job: { status: "done", stage: "done" },
+  } as Order;
+  assert.equal(needsMaterialInput(snapshot), false);
+  assert.equal(shouldPollOrder(snapshot, false), true);
+  assert.equal(needsMaterialInput({ ...snapshot, job: undefined }), false);
+  assert.equal(shouldPollOrder({ ...snapshot, job: undefined }, false), true);
+  assert.equal(
+    needsMaterialInput({ ...snapshot, awaitingMaterials: true }),
+    true,
+  );
+  assert.equal(
+    shouldPollOrder({ ...snapshot, awaitingMaterials: true }, false),
+    false,
+  );
+  assert.equal(
+    needsMaterialInput({ ...snapshot, awaitingMaterials: undefined }),
+    true,
+  );
+});
