@@ -3,6 +3,7 @@ import {
   text,
   integer,
   uniqueIndex,
+  primaryKey,
 } from "drizzle-orm/sqlite-core";
 export const programmes = sqliteTable("programmes", {
   id: text("id").primaryKey(),
@@ -106,3 +107,55 @@ export const usageCalls = sqliteTable("usage_calls", {
   status: text("status").notNull(),
   createdAt: text("created_at").notNull(),
 });
+
+// Funds ledger survives deletion of private order data; deliberately no foreign-key cascade.
+export const paymentIntents = sqliteTable(
+  "payment_intents",
+  {
+    id: text("id").primaryKey(),
+    orderId: text("order_id").notNull().unique(),
+    userId: text("user_id").notNull(),
+    provider: text("provider").notNull(),
+    tradeNo: text("trade_no").notNull(),
+    providerTradeNo: text("provider_trade_no"),
+    idempotencyKey: text("idempotency_key").notNull(),
+    amountCents: integer("amount_cents").notNull(),
+    currency: text("currency").notNull(),
+    appId: text("app_id").notNull(),
+    sellerId: text("seller_id").notNull(),
+    status: text("status").notNull(),
+    redirectUrl: text("redirect_url").notNull(),
+    expiresAt: text("expires_at").notNull(),
+    createdAt: text("created_at").notNull(),
+    updatedAt: text("updated_at").notNull(),
+    syncAfter: integer("sync_after").notNull().default(0),
+    refundRequestNo: text("refund_request_no"),
+    refundId: text("refund_id"),
+    refundStatus: text("refund_status"),
+    refundLeaseToken: text("refund_lease_token"),
+    refundLeaseUntil: integer("refund_lease_until").notNull().default(0),
+  },
+  (t) => [
+    uniqueIndex("payment_intent_trade").on(t.provider, t.tradeNo),
+    uniqueIndex("payment_intent_gateway_trade").on(
+      t.provider,
+      t.providerTradeNo,
+    ),
+    uniqueIndex("payment_intent_user_key").on(t.userId, t.idempotencyKey),
+    uniqueIndex("payment_intent_refund_request").on(
+      t.provider,
+      t.refundRequestNo,
+    ),
+  ],
+);
+export const providerEvents = sqliteTable(
+  "provider_events",
+  {
+    provider: text("provider").notNull(),
+    eventId: text("event_id").notNull(),
+    intentId: text("intent_id").notNull(),
+    status: text("status").notNull(),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.provider, t.eventId] })],
+);

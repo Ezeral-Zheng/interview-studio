@@ -1,3 +1,4 @@
+import { approveAlipayRefund } from "./payments";
 import { Store, now } from "./store";
 import type { Order, Job, Refund } from "./types";
 import { usageJobDataSql } from "./usage";
@@ -8,6 +9,12 @@ export async function refundUnavailableKnowledge(
   version: number,
 ) {
   const test = order.testMode && order.paymentStatus === "test_paid";
+  const alipay =
+    !test &&
+    (await store.first<{ id: string }>(
+      "SELECT id FROM payment_intents WHERE order_id=?",
+      order.id,
+    ));
   const refund: Refund = {
     id: "auto-knowledge-" + order.id,
     orderId: order.id,
@@ -16,7 +23,9 @@ export async function refundUnavailableKnowledge(
     amount: order.amount,
     note: test
       ? "测试订单已自动退回测试支付状态，未发生真实资金收退。"
-      : "已自动登记退款，正式退款渠道尚未接通，需运营者完成原路退款。",
+      : alipay
+        ? "已自动登记支付宝原路全额退款，等待渠道确认。"
+        : "已自动登记退款，正式退款渠道尚未接通，需运营者核对原路退款。",
     createdAt: now(),
   };
   const guard =
@@ -60,8 +69,25 @@ export async function refundUnavailableKnowledge(
         order.id,
         refund.id,
       ),
+    ...(alipay
+      ? [
+          store.db
+            .prepare(
+              "UPDATE payment_intents SET refund_id=COALESCE(refund_id,?),refund_request_no=COALESCE(refund_request_no,?),refund_status=COALESCE(refund_status,'failed') WHERE order_id=? AND status='paid' AND EXISTS(SELECT 1 FROM refunds WHERE id=? AND status='requested') AND EXISTS(SELECT 1 FROM orders WHERE id=? AND status='refunding')",
+            )
+            .bind(
+              refund.id,
+              "refund-" + alipay.id,
+              order.id,
+              refund.id,
+              order.id,
+            ),
+        ]
+      : []),
   ]);
-  if (results[1].meta.changes)
+  if (results[1].meta.changes) {
     await store.audit(order.userId, "auto_refund_knowledge", order.id);
+    if (alipay) await approveAlipayRefund(store, refund);
+  }
   return Boolean(results[1].meta.changes);
 }

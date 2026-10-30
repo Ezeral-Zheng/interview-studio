@@ -11,6 +11,7 @@ import type {
 import { ApiError } from "./core";
 import { usageJobDataSql } from "./usage";
 import { seedProgrammes } from "./seed";
+import { alipayConfigured } from "./alipay";
 import { emailDeliveryConfigured, localEmailPreview } from "./email";
 export type RuntimeEnv = {
   AUTH_MODE?: "email" | "site";
@@ -27,6 +28,11 @@ export type RuntimeEnv = {
   BAIDU_OCR_API_KEY?: string;
   BAIDU_OCR_SECRET_KEY?: string;
   TEST_PAYMENTS_ENABLED?: string;
+  ALIPAY_APP_ID?: string;
+  ALIPAY_SELLER_ID?: string;
+  ALIPAY_PRIVATE_KEY?: string;
+  ALIPAY_PUBLIC_KEY?: string;
+  APP_PUBLIC_URL?: string;
 };
 export type Settings = PublicSettings & { encryptedApiKey?: string };
 export const now = () => new Date().toISOString();
@@ -118,6 +124,16 @@ export class Store {
   async publicSettings(request?: Request): Promise<PublicSettings> {
     const s = await this.settings();
     return {
+      alipayConfigured: alipayConfigured(this.env),
+      paymentMethods: [
+        ...(s.testPayments ? ["test" as const] : []),
+        ...(alipayConfigured(this.env) ? ["alipay" as const] : []),
+      ],
+      paymentMode: alipayConfigured(this.env)
+        ? "live"
+        : s.testPayments
+          ? "test"
+          : "unavailable",
       authMode: this.env.AUTH_MODE === "email" ? "email" : "site",
       emailDeliveryConfigured: emailDeliveryConfigured(this.env),
       localEmailPreview: localEmailPreview(this.env, request),
@@ -225,7 +241,7 @@ export class Store {
   }
   orderGuard(o: Order, expectedVersion: number) {
     return {
-      sql: "id=? AND payment_status=? AND material_version=? AND status NOT IN ('refunding','refunded','cancelled','processing')",
+      sql: "id=? AND payment_status=? AND material_version=? AND status NOT IN ('refunding','refunded','cancelled','processing') AND NOT EXISTS(SELECT 1 FROM payment_intents WHERE order_id=orders.id AND status='pending')",
       params: [o.id, o.paymentStatus, expectedVersion],
     };
   }

@@ -140,7 +140,20 @@ export type Order = {
   feedbacks?: Feedback[];
   refunds?: Refund[];
 };
+export type Payment = {
+  id: string;
+  provider: "alipay";
+  status: "pending" | "paid" | "closed" | "refunded" | "needs_review";
+  amount: number;
+  currency: "CNY";
+  redirectUrl?: string;
+  expiresAt: string;
+  refundStatus?: string;
+};
 export type PublicSettings = {
+  paymentMethods?: ("test" | "alipay")[];
+  alipayConfigured?: boolean;
+  paymentMode?: "live" | "test" | "unavailable";
   authMode?: "email" | "site";
   emailDeliveryConfigured?: boolean;
   localEmailPreview?: boolean;
@@ -177,6 +190,7 @@ export type AdminData = {
     createdAt: string;
   }[];
   settings: PublicSettings;
+  paymentExceptions?: Payment[];
   stats: {
     paid: number;
     delivered: number;

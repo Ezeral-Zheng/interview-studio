@@ -6,6 +6,15 @@ import {
   verifyEmailCode,
   logoutSession,
 } from "./auth";
+import {
+  createAlipayPayment,
+  assertNoLivePayment,
+  paymentForOrder,
+  syncAlipayPayment,
+  receiveAlipayWebhook,
+  approveAlipayRefund,
+  paymentExceptions,
+} from "./payments";
 import { Store, uid, now } from "./store";
 import type { RuntimeEnv } from "./store";
 import { ApiError, assertProcessable, escapeHtml } from "./core";
@@ -184,6 +193,17 @@ async function materialBytes(
   });
 }
 async function editable(store: Store, o: Order) {
+  if (
+    await store.first(
+      "SELECT id FROM payment_intents WHERE order_id=? AND status='pending'",
+      o.id,
+    )
+  )
+    throw new ApiError(
+      409,
+      "CHECKOUT_PENDING",
+      "支付宝收银台付款待确认，请先同步支付状态后再修改材料",
+    );
   if (["refunding", "refunded", "cancelled"].includes(o.status))
     throw new ApiError(409, "ORDER_LOCKED", "订单已退款或取消，不能修改材料");
   if (o.status === "delivered")
@@ -342,6 +362,27 @@ export async function handleApi(
         .split("/")
         .filter(Boolean),
       method = request.method;
+    if (url.pathname === "/api/payments/webhooks/alipay" && method === "POST") {
+      try {
+        const result = await receiveAlipayWebhook(store, request);
+        if (result.confirmed && retain)
+          retain(runProcess(store, result.orderId, retain).catch(() => {}));
+        return new Response("success", {
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "no-store",
+          },
+        });
+      } catch {
+        return new Response("fail", {
+          status: 400,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "no-store",
+          },
+        });
+      }
+    }
     if (authMode(env) === "email") requireSameOrigin(request);
     const user = await identityUser(
       store,
@@ -613,8 +654,29 @@ export async function handleApi(
           await deleteMaterialObjects(env, row.object_key);
         return response({ order: await store.order(o.id) });
       }
+      if (path.length === 3 && path[2] === "payment" && method === "GET")
+        return response({
+          order: o,
+          payment: await paymentForOrder(store, o.id),
+        });
+      if (
+        path.length === 3 &&
+        path[2] === "payment-sync" &&
+        method === "POST"
+      ) {
+        const result = await syncAlipayPayment(store, o.id);
+        if (result.confirmed && retain)
+          retain(runProcess(store, o.id, retain).catch(() => {}));
+        return response({
+          order: await store.order(o.id),
+          payment: result.payment,
+        });
+      }
       if (path[2] === "pay" && method === "POST") {
         const b = await body(request);
+        if (b.provider === "alipay")
+          return response(await createAlipayPayment(store, o, b));
+        await assertNoLivePayment(store, o.id);
         if (b.provider !== "test" || env.TEST_PAYMENTS_ENABLED !== "true")
           throw new ApiError(
             409,
@@ -648,7 +710,7 @@ export async function handleApi(
         await store.db.batch([
           store.db
             .prepare(
-              "INSERT OR IGNORE INTO payment_events(id,order_id,idempotency_key,amount,status,created_at) SELECT ?,id,?,?,'test_paid',? FROM orders WHERE id=? AND payment_status='unpaid' AND status='draft'",
+              "INSERT OR IGNORE INTO payment_events(id,order_id,idempotency_key,amount,status,created_at) SELECT ?,id,?,?,'test_paid',? FROM orders WHERE id=? AND payment_status='unpaid' AND status='draft' AND NOT EXISTS(SELECT 1 FROM payment_intents WHERE order_id=orders.id)",
             )
             .bind(uid(), key, o.amount, now(), o.id),
           store.db
@@ -815,6 +877,7 @@ async function adminApi(
       jobs,
       feedbacks,
       refunds,
+      paymentExceptions: await paymentExceptions(store),
       audits,
       settings: await store.publicSettings(request),
       stats: {
@@ -1094,17 +1157,22 @@ async function adminApi(
   if (path[0] === "refunds" && path[1] && method === "POST") {
     const r = await store.json<Refund>("refunds", path[1]);
     if (!r) throw new ApiError(404, "REFUND_NOT_FOUND", "退款申请不存在");
-    if (r.status !== "requested") return response({ ok: true });
     const b = await body(request),
       o = await store.order(r.orderId);
     r.note = required(b.note, "处理说明", 2000);
+    if (!o.testMode && b.action === "approve") {
+      if (!["requested", "processing", "failed"].includes(r.status))
+        return response({ ok: true });
+      const result = await approveAlipayRefund(store, r);
+      await store.audit(
+        user.id,
+        "refund_" + (result.refund?.status || "processing"),
+        r.id,
+      );
+      return response({ ok: true, ...result, order: await store.order(o.id) });
+    }
+    if (r.status !== "requested") return response({ ok: true });
     if (b.action === "approve") {
-      if (!o.testMode)
-        throw new ApiError(
-          409,
-          "REAL_REFUND_UNCONFIGURED",
-          "正式支付退款渠道未接通，不能把内部操作记为已退款",
-        );
       r.status = "test_refunded";
       await store.db.batch([
         store.db

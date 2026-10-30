@@ -1,0 +1,1081 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- malformed provider data and D1 test boundary. */
+import test from "node:test";
+import assert from "node:assert/strict";
+import { setup, call, admin, other } from "./harness";
+import { handleApi } from "../lib/api";
+import { Store } from "../lib/store";
+import { refundUnavailableKnowledge } from "../lib/knowledge-refund";
+import { sampleMaterials, makeSampleReport } from "../lib/sample";
+import {
+  cents,
+  canonical,
+  rsaSign,
+  rsaVerify,
+  signedResponse,
+  alipayRequest,
+} from "../lib/alipay";
+import {
+  reconcilePendingPayments,
+  reconcilePendingRefunds,
+} from "../lib/payments";
+const keys = await crypto.subtle.generateKey(
+  {
+    name: "RSASSA-PKCS1-v1_5",
+    modulusLength: 2048,
+    publicExponent: new Uint8Array([1, 0, 1]),
+    hash: "SHA-256",
+  },
+  true,
+  ["sign", "verify"],
+);
+const base64 = (b: ArrayBuffer) => Buffer.from(b).toString("base64");
+const privateKey = `-----BEGIN PRIVATE KEY-----\n${base64(await crypto.subtle.exportKey("pkcs8", keys.privateKey))}\n-----END PRIVATE KEY-----`;
+const publicKey = `-----BEGIN PUBLIC KEY-----\n${base64(await crypto.subtle.exportKey("spki", keys.publicKey))}\n-----END PUBLIC KEY-----`;
+function configured() {
+  const h = setup();
+  Object.assign(h.env, {
+    DEEPSEEK_API_KEY: "fake-never-called",
+    ALIPAY_APP_ID: "202600001",
+    ALIPAY_SELLER_ID: "208800001",
+    ALIPAY_PRIVATE_KEY: privateKey,
+    ALIPAY_PUBLIC_KEY: publicKey,
+    APP_PUBLIC_URL: "https://merchant.example",
+  });
+  return h;
+}
+async function checkout(h: ReturnType<typeof configured>, device = "desktop") {
+  const o = (await call(h.env, "/orders", "POST", { programmeId: "afa" })).body
+    .order;
+  for (const kind of ["ps", "cv"])
+    await call(h.env, `/orders/${o.id}/materials`, "POST", {
+      kind,
+      name: kind + ".txt",
+      text: "Real student material with verifiable education and work history.",
+    });
+  const res = await call(h.env, `/orders/${o.id}/pay`, "POST", {
+    provider: "alipay",
+    device,
+    idempotencyKey: "checkout-" + o.id,
+  });
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  return res.body;
+}
+async function notification(
+  h: ReturnType<typeof configured>,
+  payment: any,
+  extra: Record<string, string> = {},
+  duplicate = false,
+  retain?: (promise: Promise<unknown>) => void,
+) {
+  const fields = {
+    app_id: h.env.ALIPAY_APP_ID,
+    seller_id: h.env.ALIPAY_SELLER_ID,
+    out_trade_no: payment.id,
+    total_amount: "99.00",
+    trade_status: "TRADE_SUCCESS",
+    notify_id: "notify-" + payment.id,
+    ...extra,
+  };
+  const params = new URLSearchParams({
+    ...fields,
+    sign_type: "RSA2",
+    sign: await rsaSign(canonical(fields), privateKey),
+  });
+  if (duplicate) params.append("total_amount", "99.00");
+  return handleApi(
+    new Request("https://merchant.example/api/payments/webhooks/alipay", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: params.toString(),
+    }),
+    h.env,
+    null,
+    retain,
+  );
+}
+async function providerResponse(method: string, data: Record<string, unknown>) {
+  const node = method.replaceAll(".", "_") + "_response";
+  const raw = JSON.stringify(data);
+  return new Response(
+    `{"${node}":${raw},"sign":${JSON.stringify(await rsaSign(raw, privateKey))}}`,
+    { headers: { "Content-Type": "application/json" } },
+  );
+}
+function fakeProvider(
+  h: ReturnType<typeof configured>,
+  callback: (method: string, biz: any) => Promise<Response>,
+) {
+  const original = globalThis.fetch;
+  globalThis.fetch = async (_input, init) => {
+    const p = new URLSearchParams(String(init?.body));
+    return callback(p.get("method")!, JSON.parse(p.get("biz_content")!));
+  };
+  return () => {
+    globalThis.fetch = original;
+  };
+}
+function row(h: ReturnType<typeof configured>, id: string) {
+  return h.sql
+    .prepare("SELECT * FROM payment_intents WHERE id=?")
+    .get(id) as any;
+}
+
+test("money conversion is exact and rejects fractional cents and unsafe values", () => {
+  assert.equal(cents("99.01"), 9901);
+  assert.equal(cents(99), 9900);
+  for (const v of ["1.001", "1e2", "-1", "0", NaN, Infinity, 1.999])
+    assert.throws(() => cents(v));
+});
+test("RSA2 accepts escaped PEM and bare SPKI, rejects PKCS1 and changed data", async () => {
+  const sig = await rsaSign("a=中文&b=1", privateKey.replaceAll("\n", "\\n"));
+  assert.equal(
+    await rsaVerify(
+      "a=中文&b=1",
+      sig,
+      publicKey.replace(/-----[^-]+-----|\s/g, ""),
+    ),
+    true,
+  );
+  assert.equal(await rsaVerify("changed", sig, publicKey), false);
+  await assert.rejects(() =>
+    rsaSign(
+      "x",
+      "-----BEGIN RSA PRIVATE KEY-----\nAAAA\n-----END RSA PRIVATE KEY-----",
+    ),
+  );
+});
+test("signed provider JSON uses original response bytes and rejects tampering/duplicate top-level fields", async () => {
+  const raw =
+    '{ "code" : "10000", "out_trade_no":"one", "total_amount":"99.00" }';
+  const sign = await rsaSign(raw, privateKey);
+  const text = `{"alipay_trade_query_response":${raw},"sign":${JSON.stringify(sign)}}`;
+  assert.equal(
+    (await signedResponse(text, "alipay.trade.query", publicKey)).code,
+    "10000",
+  );
+  await assert.rejects(() =>
+    signedResponse(
+      text.replace("99.00", "98.00"),
+      "alipay.trade.query",
+      publicKey,
+    ),
+  );
+  await assert.rejects(() =>
+    signedResponse(
+      text.replace('"sign":', '"sign":"fake","sign":'),
+      "alipay.trade.query",
+      publicKey,
+    ),
+  );
+});
+test("checkout requires complete HTTPS server configuration, no secrets in settings", async () => {
+  const h = setup();
+  const s = (await call(h.env, "/bootstrap")).body.settings;
+  assert.equal(s.alipayConfigured, false);
+  assert.deepEqual(s.paymentMethods, ["test"]);
+  const o = (await call(h.env, "/orders", "POST", { programmeId: "afa" })).body
+    .order;
+  assert.equal(
+    (
+      await call(h.env, `/orders/${o.id}/pay`, "POST", {
+        provider: "alipay",
+        device: "desktop",
+        idempotencyKey: "k",
+      })
+    ).body.code,
+    "PAYMENT_UNCONFIGURED",
+  );
+  const ready = configured();
+  const exposed = JSON.stringify(
+    (await call(ready.env, "/bootstrap")).body.settings,
+  );
+  assert(!exposed.includes("PRIVATE"));
+  assert(!exposed.includes("208800001"));
+  ready.env.APP_PUBLIC_URL = "http://merchant.example";
+  assert.equal(
+    (await call(ready.env, "/bootstrap")).body.settings.alipayConfigured,
+    false,
+  );
+});
+test("desktop/mobile checkout signs official product and server amount; repeated requests return one intent", async () => {
+  for (const device of ["desktop", "mobile"]) {
+    const h = configured();
+    const first = await checkout(h, device);
+    const p = first.payment;
+    assert.equal(p.status, "pending");
+    assert.equal(first.order.testMode, false);
+    const u = new URL(p.redirectUrl);
+    assert.equal(u.origin, "https://openapi.alipay.com");
+    const fields = Object.fromEntries(u.searchParams);
+    assert.equal(
+      await rsaVerify(canonical(fields), fields.sign, publicKey),
+      true,
+    );
+    const biz = JSON.parse(fields.biz_content);
+    assert.equal(biz.total_amount, "99.00");
+    assert.equal(
+      biz.product_code,
+      device === "desktop" ? "FAST_INSTANT_TRADE_PAY" : "QUICK_WAP_WAY",
+    );
+    const second = await call(h.env, `/orders/${first.order.id}/pay`, "POST", {
+      provider: "alipay",
+      device,
+      idempotencyKey: "different",
+      amount: 0.01,
+    });
+    assert.deepEqual(second.body.payment, p);
+    assert.equal(
+      (h.sql.prepare("SELECT count(*) n FROM payment_intents").get() as any).n,
+      1,
+    );
+    assert.equal(
+      (
+        await call(
+          h.env,
+          `/orders/${first.order.id}/payment`,
+          "GET",
+          undefined,
+          other,
+        )
+      ).status,
+      404,
+    );
+    assert.equal(
+      (
+        await call(
+          h.env,
+          `/orders/${first.order.id}/payment?trade_status=TRADE_SUCCESS`,
+        )
+      ).body.order.paymentStatus,
+      "unpaid",
+    );
+  }
+});
+test("real checkout rejects fictional sample material and test/live mixing", async () => {
+  const h = configured();
+  const o = (await call(h.env, "/orders", "POST", { programmeId: "afa" })).body
+    .order;
+  await call(h.env, `/orders/${o.id}/sample-materials`, "POST", {});
+  assert.equal(
+    (
+      await call(h.env, `/orders/${o.id}/pay`, "POST", {
+        provider: "alipay",
+        device: "desktop",
+        idempotencyKey: "x",
+      })
+    ).body.code,
+    "FICTIONAL_PAYMENT_FORBIDDEN",
+  );
+  const c = await checkout(h);
+  assert.equal(
+    (
+      await call(h.env, `/orders/${c.order.id}/pay`, "POST", {
+        provider: "test",
+        idempotencyKey: "t",
+      })
+    ).body.code,
+    "PAYMENT_MODE_CONFLICT",
+  );
+  await call(h.env, `/orders/${o.id}/pay`, "POST", {
+    provider: "test",
+    idempotencyKey: "t2",
+  });
+  assert.equal(
+    (
+      await call(h.env, `/orders/${o.id}/pay`, "POST", {
+        provider: "alipay",
+        device: "desktop",
+        idempotencyKey: "l",
+      })
+    ).body.code,
+    "PAYMENT_MODE_CONFLICT",
+  );
+});
+test("webhook rejects wrong signatures, amount, app, seller, duplicate fields and unknown trades", async () => {
+  const h = configured();
+  const c = await checkout(h);
+  for (const extra of [
+    { total_amount: "0.01" },
+    { app_id: "bad" },
+    { seller_id: "bad" },
+    { out_trade_no: "unknown" },
+    { trade_status: "TRADE_SUCCESS", currency: "USD" },
+  ] as Record<string, string>[])
+    assert.equal(
+      await (await notification(h, c.payment, extra)).text(),
+      "fail",
+    );
+  assert.equal(
+    await (await notification(h, c.payment, {}, true)).text(),
+    "fail",
+  );
+  const bad = await handleApi(
+    new Request("https://merchant.example/api/payments/webhooks/alipay", {
+      method: "POST",
+      body: "sign=bad&sign_type=RSA2",
+    }),
+    h.env,
+    null,
+  );
+  assert.equal(await bad.text(), "fail");
+  assert.equal(
+    (await new Store(h.env).order(c.order.id)).paymentStatus,
+    "unpaid",
+  );
+});
+test("concurrent valid webhook bypasses cookie CSRF only on exact route and confirms once without synchronous generation", async () => {
+  const h = configured();
+  const c = await checkout(h);
+  h.env.AUTH_MODE = "email";
+  const results = await Promise.all([
+    notification(h, c.payment),
+    notification(h, c.payment),
+  ]);
+  for (const r of results) assert.equal(await r.text(), "success");
+  assert.equal(row(h, c.payment.id).status, "paid");
+  assert.equal(
+    (await new Store(h.env).order(c.order.id)).paymentStatus,
+    "paid",
+  );
+  assert.equal(
+    (h.sql.prepare("SELECT count(*) n FROM provider_events").get() as any).n,
+    1,
+  );
+  assert.equal(
+    (h.sql.prepare("SELECT count(*) n FROM reports").get() as any).n,
+    0,
+  );
+  const similar = await handleApi(
+    new Request("https://merchant.example/api/payments/webhooks/alipay/extra", {
+      method: "POST",
+      body: "x",
+    }),
+    h.env,
+    null,
+  );
+  assert.equal(similar.status, 403);
+});
+test("late success after deleted/cancelled order stays visible needs_review and never resurrects", async () => {
+  for (const removed of [true, false]) {
+    const h = configured();
+    const c = await checkout(h);
+    if (removed) await call(h.env, `/orders/${c.order.id}`, "DELETE");
+    else
+      h.sql
+        .prepare("UPDATE orders SET status='cancelled' WHERE id=?")
+        .run(c.order.id);
+    assert.equal(await (await notification(h, c.payment)).text(), "success");
+    assert.equal(row(h, c.payment.id).status, "needs_review");
+    if (!removed)
+      assert.equal(
+        (await new Store(h.env).order(c.order.id)).status,
+        "cancelled",
+      );
+    const data = (await call(h.env, "/admin", "GET", undefined, admin)).body;
+    assert(data.paymentExceptions.some((p: any) => p.id === c.payment.id));
+  }
+});
+test("signed trade query recovers missed notification and is throttled", async () => {
+  const h = configured();
+  const c = await checkout(h);
+  let calls = 0;
+  const restore = fakeProvider(h, async (method, biz) => {
+    calls++;
+    assert.equal(method, "alipay.trade.query");
+    assert.equal(biz.out_trade_no, c.payment.id);
+    return providerResponse(method, {
+      code: "10000",
+      app_id: h.env.ALIPAY_APP_ID,
+      seller_id: h.env.ALIPAY_SELLER_ID,
+      out_trade_no: c.payment.id,
+      total_amount: "99.00",
+      trade_status: "TRADE_SUCCESS",
+    });
+  });
+  try {
+    const r = await call(
+      h.env,
+      `/orders/${c.order.id}/payment-sync`,
+      "POST",
+      {},
+    );
+    assert.equal(r.body.order.paymentStatus, "paid");
+    await call(h.env, `/orders/${c.order.id}/payment-sync`, "POST", {});
+    assert.equal(calls, 1);
+  } finally {
+    restore();
+  }
+});
+test("trade query rejects signed mismatched amount and merchant", async () => {
+  for (const wrong of [
+    { total_amount: "1.00" },
+    { seller_id: "other" },
+    { app_id: "other" },
+  ]) {
+    const h = configured();
+    const c = await checkout(h);
+    const restore = fakeProvider(h, async (method) =>
+      providerResponse(method, {
+        code: "10000",
+        out_trade_no: c.payment.id,
+        total_amount: "99.00",
+        seller_id: h.env.ALIPAY_SELLER_ID,
+        ...wrong,
+      }),
+    );
+    try {
+      assert.equal(
+        (await call(h.env, `/orders/${c.order.id}/payment-sync`, "POST", {}))
+          .status,
+        502,
+      );
+      assert.equal(row(h, c.payment.id).status, "pending");
+    } finally {
+      restore();
+    }
+  }
+});
+async function refundFixture() {
+  const h = configured();
+  const c = await checkout(h);
+  await notification(h, c.payment);
+  const req = await call(h.env, `/orders/${c.order.id}/refund`, "POST", {
+    reason: "Refund requested",
+  });
+  return { h, c, r: req.body.order.refunds[0] };
+}
+test("approved real refund Y uses stable request id, full amount, and confirms once under concurrency", async () => {
+  const { h, c, r } = await refundFixture();
+  let calls = 0;
+  const restore = fakeProvider(h, async (method, biz) => {
+    calls++;
+    assert.equal(method, "alipay.trade.refund");
+    assert.equal(biz.refund_amount, "99.00");
+    assert.equal(biz.out_request_no, "refund-" + c.payment.id);
+    return providerResponse(method, {
+      code: "10000",
+      out_trade_no: c.payment.id,
+      refund_fee: "99.00",
+      fund_change: "Y",
+    });
+  });
+  try {
+    await Promise.all([
+      call(
+        h.env,
+        `/admin/refunds/${r.id}`,
+        "POST",
+        { action: "approve", note: "approved" },
+        admin,
+      ),
+      call(
+        h.env,
+        `/admin/refunds/${r.id}`,
+        "POST",
+        { action: "approve", note: "approved" },
+        admin,
+      ),
+    ]);
+    assert.equal(calls, 1);
+    assert.equal(row(h, c.payment.id).status, "refunded");
+    assert.equal(
+      (await new Store(h.env).order(c.order.id)).paymentStatus,
+      "refunded",
+    );
+    await notification(h, c.payment, { notify_id: "later" });
+    assert.equal(row(h, c.payment.id).status, "refunded");
+  } finally {
+    restore();
+  }
+});
+test("refund N requires signed refund query and unconfirmed result remains processing", async () => {
+  const { h, c, r } = await refundFixture();
+  let confirmed = false;
+  const restore = fakeProvider(h, async (method, biz) =>
+    method === "alipay.trade.refund"
+      ? providerResponse(method, {
+          code: "10000",
+          out_trade_no: c.payment.id,
+          refund_fee: "99.00",
+          fund_change: "N",
+        })
+      : providerResponse(method, {
+          code: "10000",
+          out_trade_no: c.payment.id,
+          out_request_no: biz.out_request_no,
+          refund_amount: "99.00",
+          refund_status: confirmed ? "REFUND_SUCCESS" : "REFUND_PROCESSING",
+        }),
+  );
+  try {
+    await call(
+      h.env,
+      `/admin/refunds/${r.id}`,
+      "POST",
+      { action: "approve", note: "approved" },
+      admin,
+    );
+    assert.equal(row(h, c.payment.id).refund_status, "processing");
+    assert.equal(
+      (await new Store(h.env).order(c.order.id)).status,
+      "refunding",
+    );
+    confirmed = true;
+    await reconcilePendingRefunds(new Store(h.env));
+    assert.equal(row(h, c.payment.id).status, "refunded");
+  } finally {
+    restore();
+  }
+});
+test("refund network/provider failure retries with same request id and refuses wrong signed amount", async () => {
+  const { h, c, r } = await refundFixture();
+  const requests: string[] = [];
+  let phase = 0;
+  const restore = fakeProvider(h, async (method, biz) => {
+    requests.push(biz.out_request_no);
+    if (phase === 0) throw Error("secret provider network detail");
+    return providerResponse(method, {
+      code: "10000",
+      out_trade_no: c.payment.id,
+      refund_fee: phase === 1 ? "1.00" : "99.00",
+      fund_change: "Y",
+    });
+  });
+  try {
+    const first = await call(
+      h.env,
+      `/admin/refunds/${r.id}`,
+      "POST",
+      { action: "approve", note: "approved" },
+      admin,
+    );
+    assert(!JSON.stringify(first.body).includes("secret provider"));
+    assert.equal(row(h, c.payment.id).refund_status, "failed");
+    phase = 1;
+    await reconcilePendingRefunds(new Store(h.env));
+    assert.notEqual(row(h, c.payment.id).status, "refunded");
+    phase = 2;
+    await reconcilePendingRefunds(new Store(h.env));
+    assert.equal(row(h, c.payment.id).status, "refunded");
+    assert.equal(new Set(requests).size, 1);
+  } finally {
+    restore();
+  }
+});
+test("maintenance reconciles pending payments without model calls", async () => {
+  const h = configured();
+  const c = await checkout(h);
+  const restore = fakeProvider(h, async (method) =>
+    providerResponse(method, {
+      code: "10000",
+      seller_id: h.env.ALIPAY_SELLER_ID,
+      out_trade_no: c.payment.id,
+      total_amount: "99.00",
+      trade_status: "TRADE_SUCCESS",
+    }),
+  );
+  try {
+    await reconcilePendingPayments(new Store(h.env));
+    assert.equal(row(h, c.payment.id).status, "paid");
+  } finally {
+    restore();
+  }
+});
+test("official request errors and invalid response signatures never expose provider body", async () => {
+  const h = configured();
+  const original = globalThis.fetch;
+  globalThis.fetch = async () =>
+    new Response('{"secret":"credential-details"}');
+  try {
+    await assert.rejects(
+      () => alipayRequest(h.env, "alipay.trade.query", { out_trade_no: "x" }),
+      (e) => !String(e).includes("credential-details"),
+    );
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test("pending real checkout locks material edits and fictional sample replacement", async () => {
+  const h = configured();
+  const c = await checkout(h);
+  for (const [path, method, b] of [
+    [
+      `/orders/${c.order.id}/materials/${c.order.materials[0].id}`,
+      "DELETE",
+      undefined,
+    ],
+    [`/orders/${c.order.id}/sample-materials`, "POST", {}],
+    [
+      `/orders/${c.order.id}/materials`,
+      "POST",
+      { kind: "ps", name: "changed.txt", text: "replacement" },
+    ],
+  ] as const) {
+    const result = await call(h.env, path, method, b);
+    assert.equal(result.status, 409);
+    assert.equal(result.body.code, "CHECKOUT_PENDING");
+  }
+});
+test("closed trade cannot silently lose a later success or resurrect cancelled rights", async () => {
+  const h = configured();
+  const c = await checkout(h);
+  await notification(h, c.payment, {
+    trade_status: "TRADE_CLOSED",
+    notify_id: "closed",
+  });
+  assert.equal(row(h, c.payment.id).status, "closed");
+  await notification(h, c.payment, { notify_id: "success-after-closed" });
+  assert.equal(row(h, c.payment.id).status, "needs_review");
+  assert.equal(
+    (await new Store(h.env).order(c.order.id)).paymentStatus,
+    "unpaid",
+  );
+});
+test("missing fund_change requires a verified full refund query rather than assuming success", async () => {
+  const { h, c, r } = await refundFixture();
+  const restore = fakeProvider(h, async (method, biz) =>
+    method === "alipay.trade.refund"
+      ? providerResponse(method, { code: "10000", out_trade_no: c.payment.id })
+      : providerResponse(method, {
+          code: "10000",
+          out_trade_no: c.payment.id,
+          out_request_no: biz.out_request_no,
+          refund_amount: "99.00",
+          refund_status: "REFUND_SUCCESS",
+        }),
+  );
+  try {
+    await call(
+      h.env,
+      `/admin/refunds/${r.id}`,
+      "POST",
+      { action: "approve", note: "approved" },
+      admin,
+    );
+    assert.equal(row(h, c.payment.id).status, "refunded");
+  } finally {
+    restore();
+  }
+});
+test("real checkout requires configured generation and knowledge collection capability", async () => {
+  const h = configured();
+  const c = await checkout(h);
+  const order = (await call(h.env, "/orders", "POST", { programmeId: "afa" }))
+    .body.order;
+  for (const kind of ["ps", "cv"])
+    await call(h.env, `/orders/${order.id}/materials`, "POST", {
+      kind,
+      name: kind + ".txt",
+      text: "real student data",
+    });
+  delete h.env.DEEPSEEK_API_KEY;
+  const input = {
+    provider: "alipay",
+    device: "desktop",
+    idempotencyKey: "service-required",
+  };
+  assert.equal(
+    (await call(h.env, `/orders/${order.id}/pay`, "POST", input)).body.code,
+    "SERVICE_UNCONFIGURED",
+  );
+  h.env.DEEPSEEK_API_KEY = "fake";
+  const p = await new Store(h.env).programme("afa");
+  p.status = "accepted";
+  await new Store(h.env).programmeSave(p);
+  assert.equal(
+    (await call(h.env, `/orders/${order.id}/pay`, "POST", input)).body.code,
+    "KNOWLEDGE_UNCONFIGURED",
+  );
+  assert.equal(row(h, c.payment.id).status, "pending");
+});
+
+test("webhook verifies signature over fields decoded once and never stores buyer details", async () => {
+  const h = configured();
+  const c = await checkout(h);
+  const good = {
+    app_id: h.env.ALIPAY_APP_ID,
+    seller_id: h.env.ALIPAY_SELLER_ID,
+    out_trade_no: c.payment.id,
+    total_amount: "99.00",
+    trade_status: "TRADE_SUCCESS",
+    notify_id: "encoded",
+    buyer_id: "PRIVATE_BUYER",
+    subject: "literal %2F & 中文 +",
+  };
+  const fields = {
+    ...good,
+    sign_type: "RSA2",
+    sign: await rsaSign(canonical(good), privateKey),
+  };
+  const wrong = new URLSearchParams({ ...fields, subject: "changed" });
+  const bad = await handleApi(
+    new Request("https://merchant.example/api/payments/webhooks/alipay", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: wrong.toString(),
+    }),
+    h.env,
+    null,
+  );
+  assert.equal(await bad.text(), "fail");
+  assert.equal(row(h, c.payment.id).status, "pending");
+  const ok = await handleApi(
+    new Request("https://merchant.example/api/payments/webhooks/alipay", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(fields).toString(),
+    }),
+    h.env,
+    null,
+  );
+  assert.equal(await ok.text(), "success");
+  for (const table of ["payment_intents", "provider_events"])
+    assert(
+      !JSON.stringify(h.sql.prepare("SELECT * FROM " + table).all()).includes(
+        "PRIVATE_BUYER",
+      ),
+    );
+});
+test("knowledge-unavailable automatically executes verified full live refund under job lease", async () => {
+  const h = configured();
+  const c = await checkout(h);
+  await notification(h, c.payment);
+  const store = new Store(h.env);
+  const order = await store.order(c.order.id);
+  const at = new Date().toISOString();
+  const job = {
+    id: "job-auto",
+    orderId: order.id,
+    stage: "knowledge",
+    status: "running",
+    attempts: 1,
+    createdAt: at,
+    updatedAt: at,
+    events: [],
+    leaseToken: "owned",
+  };
+  await store.run(
+    "INSERT INTO jobs(id,order_id,version,status,data) VALUES(?,?,?,?,?)",
+    job.id,
+    order.id,
+    order.materialVersion,
+    "running",
+    JSON.stringify(job),
+  );
+  const restore = fakeProvider(h, async (method) =>
+    providerResponse(method, {
+      code: "10000",
+      out_trade_no: c.payment.id,
+      refund_fee: "99.00",
+      fund_change: "Y",
+    }),
+  );
+  try {
+    assert.equal(
+      await refundUnavailableKnowledge(
+        store,
+        order,
+        job,
+        order.materialVersion,
+      ),
+      true,
+    );
+    assert.equal(row(h, c.payment.id).status, "refunded");
+    const result = await store.order(order.id);
+    assert.equal(result.paymentStatus, "refunded");
+    assert.equal(result.refunds![0].status, "refunded");
+    assert.equal(result.job!.status, "cancelled");
+  } finally {
+    restore();
+  }
+});
+test("refund query rejects wrong refund number, trade, merchant and refund amount", async () => {
+  for (const wrong of [
+    { out_request_no: "wrong" },
+    { out_trade_no: "wrong" },
+    { seller_id: "wrong" },
+    { app_id: "wrong" },
+    { refund_amount: "1.00" },
+  ]) {
+    const { h, c, r } = await refundFixture();
+    const restore = fakeProvider(h, async (method, biz) =>
+      method === "alipay.trade.refund"
+        ? providerResponse(method, {
+            code: "10000",
+            out_trade_no: c.payment.id,
+            refund_fee: "99.00",
+            fund_change: "N",
+          })
+        : providerResponse(method, {
+            code: "10000",
+            out_trade_no: c.payment.id,
+            out_request_no: biz.out_request_no,
+            refund_amount: "99.00",
+            refund_status: "REFUND_SUCCESS",
+            ...wrong,
+          }),
+    );
+    try {
+      await call(
+        h.env,
+        `/admin/refunds/${r.id}`,
+        "POST",
+        { action: "approve", note: "approved" },
+        admin,
+      );
+      assert.equal(row(h, c.payment.id).status, "paid");
+      assert.equal(row(h, c.payment.id).refund_status, "failed");
+    } finally {
+      restore();
+    }
+  }
+});
+test("refund maintenance survives private order/refund deletion and keeps financial result", async () => {
+  const { h, c, r } = await refundFixture();
+  let finish = false;
+  const restore = fakeProvider(h, async (method, biz) =>
+    method === "alipay.trade.refund"
+      ? providerResponse(method, {
+          code: "10000",
+          out_trade_no: c.payment.id,
+          refund_fee: "99.00",
+          fund_change: "N",
+        })
+      : providerResponse(method, {
+          code: "10000",
+          out_trade_no: c.payment.id,
+          out_request_no: biz.out_request_no,
+          refund_amount: "99.00",
+          refund_status: finish ? "REFUND_SUCCESS" : "PENDING",
+        }),
+  );
+  try {
+    await call(
+      h.env,
+      `/admin/refunds/${r.id}`,
+      "POST",
+      { action: "approve", note: "approved" },
+      admin,
+    );
+    await call(h.env, `/orders/${c.order.id}`, "DELETE");
+    finish = true;
+    await reconcilePendingRefunds(new Store(h.env));
+    assert.equal(row(h, c.payment.id).status, "refunded");
+    assert.equal(
+      (h.sql.prepare("SELECT count(*) n FROM orders").get() as any).n,
+      0,
+    );
+  } finally {
+    restore();
+  }
+});
+test("webhook background continuation generates once for concurrent valid notifications", async () => {
+  const h = configured();
+  const store = new Store(h.env);
+  const o = (await call(h.env, "/orders", "POST", { programmeId: "afa" })).body
+    .order;
+  const fixtures = sampleMaterials("afa");
+  for (const f of fixtures)
+    await call(h.env, `/orders/${o.id}/materials`, "POST", {
+      kind: f.kind,
+      name: "student-" + f.kind + ".txt",
+      text: f.text,
+    });
+  const c = (
+    await call(h.env, `/orders/${o.id}/pay`, "POST", {
+      provider: "alipay",
+      device: "desktop",
+      idempotencyKey: "background",
+    })
+  ).body;
+  assert(c.payment);
+  const reportOrder = await store.order(o.id);
+  const materials = reportOrder.materials.map((m) => ({
+    ...m,
+    text: fixtures.find((f) => f.kind === m.kind)!.text,
+  }));
+  const report = {
+    ...makeSampleReport(
+      await store.programme("afa"),
+      materials,
+      reportOrder.materialVersion,
+    ),
+    fictional: false,
+  };
+  const original = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async (_url, init) => {
+    calls++;
+    const payload = JSON.parse(String(init?.body));
+    return Response.json({
+      choices: [
+        {
+          message: {
+            content: JSON.stringify(
+              payload.max_tokens === 2200
+                ? { passed: true, issues: [], needsInput: "" }
+                : report,
+            ),
+          },
+          finish_reason: "stop",
+        },
+      ],
+      usage: { total_tokens: 1000 },
+    });
+  };
+  const pending: Promise<unknown>[] = [];
+  const retain = (p: Promise<unknown>) => {
+    pending.push(p);
+  };
+  try {
+    const results = await Promise.all([
+      notification(h, c.payment, {}, false, retain),
+      notification(h, c.payment, {}, false, retain),
+    ]);
+    for (const r of results) assert.equal(await r.text(), "success");
+    await Promise.all(pending);
+    assert.equal((await store.order(o.id)).status, "delivered");
+    assert.equal(calls, 2);
+    assert.equal(
+      (h.sql.prepare("SELECT count(*) n FROM reports").get() as any).n,
+      1,
+    );
+    assert.equal((await store.order(o.id)).job!.attempts, 1);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test("official signed trade query without optional merchant response fields recovers payment", async () => {
+  const h = configured();
+  const c = await checkout(h);
+  const restore = fakeProvider(h, async (method) =>
+    providerResponse(method, {
+      code: "10000",
+      out_trade_no: c.payment.id,
+      total_amount: "99.00",
+      trade_status: "TRADE_SUCCESS",
+    }),
+  );
+  try {
+    const result = await call(
+      h.env,
+      `/orders/${c.order.id}/payment-sync`,
+      "POST",
+      {},
+    );
+    assert.equal(result.status, 200);
+    assert.equal(result.body.order.paymentStatus, "paid");
+  } finally {
+    restore();
+  }
+});
+test("checkout shares one absolute Asia/Shanghai expiration with both official gateways", async () => {
+  for (const device of ["desktop", "mobile"]) {
+    const h = configured();
+    const c = await checkout(h, device);
+    const biz = JSON.parse(
+      new URL(c.payment.redirectUrl).searchParams.get("biz_content")!,
+    );
+    assert.equal(typeof biz.time_expire, "string");
+    assert.equal(
+      Date.parse(biz.time_expire.replace(" ", "T") + "+08:00"),
+      Date.parse(c.payment.expiresAt),
+    );
+    assert.equal(biz.timeout_express, undefined);
+    h.sql
+      .prepare(
+        "UPDATE payment_intents SET expires_at='2000-01-01T00:00:00.000Z' WHERE id=?",
+      )
+      .run(c.payment.id);
+    assert.equal(
+      (
+        await call(h.env, `/orders/${c.order.id}/pay`, "POST", {
+          provider: "alipay",
+          device,
+          idempotencyKey: "expired",
+        })
+      ).body.code,
+      "PAYMENT_EXPIRED",
+    );
+  }
+});
+test("trade closed after paid fences generation as funds needing review, without claiming a refund", async () => {
+  const h = configured();
+  const c = await checkout(h);
+  await notification(h, c.payment);
+  await notification(h, c.payment, {
+    notify_id: "externally-closed",
+    trade_status: "TRADE_CLOSED",
+  });
+  assert.equal(row(h, c.payment.id).status, "needs_review");
+  const o = await new Store(h.env).order(c.order.id);
+  assert.equal(o.status, "refunding");
+  assert.equal(o.paymentStatus, "paid");
+  assert.equal(
+    (await call(h.env, `/orders/${c.order.id}/process`, "POST", {})).status,
+    409,
+  );
+  await notification(h, c.payment, { notify_id: "late-success" });
+  assert.equal(row(h, c.payment.id).status, "needs_review");
+  assert.equal((await new Store(h.env).order(c.order.id)).status, "refunding");
+});
+test("refund claim crashed before provider request can query then retry the same stable request", async () => {
+  const { h, c, r } = await refundFixture();
+  h.sql
+    .prepare(
+      "UPDATE payment_intents SET refund_id=?,refund_request_no=?,refund_status='processing' WHERE id=?",
+    )
+    .run(r.id, "refund-" + c.payment.id, c.payment.id);
+  let requests = 0;
+  const restore = fakeProvider(h, async (method) =>
+    method === "alipay.trade.fastpay.refund.query"
+      ? providerResponse(method, {
+          code: "40004",
+          sub_code: "ACQ.REFUND_NOT_EXIST",
+        })
+      : (requests++,
+        providerResponse(method, {
+          code: "10000",
+          out_trade_no: c.payment.id,
+          refund_fee: "99.00",
+          fund_change: "Y",
+        })),
+  );
+  try {
+    await reconcilePendingRefunds(new Store(h.env));
+    assert.equal(row(h, c.payment.id).refund_status, "failed");
+    await reconcilePendingRefunds(new Store(h.env));
+    assert.equal(requests, 1);
+    assert.equal(row(h, c.payment.id).status, "refunded");
+  } finally {
+    restore();
+  }
+});
+
+test("signed provider amounts with fractional cents and non-CNY transaction currency are rejected as provider failures", async () => {
+  for (const extra of [{ total_amount: "99.001" }, { trans_currency: "USD" }]) {
+    const h = configured();
+    const c = await checkout(h);
+    const restore = fakeProvider(h, async (method) =>
+      providerResponse(method, {
+        code: "10000",
+        out_trade_no: c.payment.id,
+        total_amount: "99.00",
+        trade_status: "TRADE_SUCCESS",
+        ...extra,
+      }),
+    );
+    try {
+      assert.equal(
+        (await call(h.env, `/orders/${c.order.id}/payment-sync`, "POST", {}))
+          .body.code,
+        "PAYMENT_PROVIDER_INVALID",
+      );
+      assert.equal(row(h, c.payment.id).status, "pending");
+    } finally {
+      restore();
+    }
+  }
+});
