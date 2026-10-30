@@ -2,15 +2,66 @@ import { Store, now } from "./store";
 import { ApiError } from "./core";
 import {
   schoolCatalogue,
-  resolveProgramme,
   normalizeSchoolText,
   matchesProgrammeSchool,
 } from "./schools";
 import type { Programme } from "./types";
 import {
+  programmeCatalogue,
   findCatalogueEntry,
   normalizeProgrammeTitle,
 } from "./programme-catalogue";
+import { officialAbbreviationsForProgramme } from "./programme-abbreviations";
+const genericDegree = /^(msc|ma|mba|meng|ms|phd|mres|mphil)$/i;
+// These audited streams only confirm the parent abbreviation, never their own identity.
+// Source: data/programme-catalogues/abbreviations/hk-sg-audit.json.
+const aliasCache = new Map<string, string[]>();
+const parentOnlyAbbreviations = new Set([
+  "catalogue-406310ca2393ba62c4ce",
+  "catalogue-74e60d9283aefc860e4a",
+  "catalogue-6f681a275361e20b1e13",
+  "catalogue-b087d9a5acc8b4ba44eb",
+  "catalogue-a1f2fba4ac963ba3cd0e",
+  "catalogue-2ca5a2d42f85b6389be0",
+  "catalogue-77a145d38b99f7c05042",
+  "catalogue-832d3f7ffdb5175b003e",
+  "catalogue-bc516d369383c72b521f",
+  "catalogue-067eb61453dfdc9a08a6",
+  "catalogue-623517425ee26bdbccc4",
+  "catalogue-4302e8201bce3d454569",
+  "catalogue-e14acf03de596f69860d",
+  "catalogue-d59f206fa39e3c94d731",
+]);
+function confirmedAliases(entry: {
+  id: string;
+  schoolId: string;
+  name: string;
+}) {
+  if (parentOnlyAbbreviations.has(entry.id)) return [];
+  const cached = aliasCache.get(entry.id);
+  if (cached) return cached;
+  const aliases = (
+    officialAbbreviationsForProgramme(entry.id)?.programmeAbbreviations || []
+  ).filter((alias) => {
+    const key = normalizeProgrammeTitle(alias);
+    if (genericDegree.test(key)) return false;
+    const matches = new Set(
+      programmeCatalogue
+        .filter(
+          (other) =>
+            other.schoolId === entry.schoolId &&
+            (
+              officialAbbreviationsForProgramme(other.id)
+                ?.programmeAbbreviations || []
+            ).some((a) => normalizeProgrammeTitle(a) === key),
+        )
+        .map((other) => normalizeProgrammeTitle(other.name)),
+    );
+    return matches.size === 1;
+  });
+  aliasCache.set(entry.id, aliases);
+  return aliases;
+}
 export async function resolveOrderProgramme(
   store: Store,
   input: Record<string, unknown>,
@@ -48,9 +99,17 @@ export async function resolveOrderProgramme(
           "学校与所选专业不一致，请重新选择",
         );
     }
+    const canonicalSchool = schoolCatalogue.find((school) =>
+      matchesProgrammeSchool(p, school),
+    );
+    if (canonicalSchool)
+      return resolveOrderProgramme(store, {
+        schoolId: canonicalSchool.id,
+        programmeName: p.name,
+      });
   } else {
     const school = schoolCatalogue.find((s) => s.id === input.schoolId);
-    const name =
+    let name =
       typeof input.programmeName === "string" ? input.programmeName.trim() : "";
     if (!school)
       throw new ApiError(400, "INVALID_SCHOOL", "请从学校列表中选择目标学校");
@@ -64,22 +123,69 @@ export async function resolveOrderProgramme(
         "INVALID_PROGRAMME",
         "请填写不超过200字的完整专业名称",
       );
+    const entries = programmeCatalogue.filter(
+      (entry) => entry.schoolId === school.id,
+    );
+    const key = normalizeProgrammeTitle(name);
+    const exact = entries.find(
+      (entry) => normalizeProgrammeTitle(entry.name) === key,
+    );
+    const aliasMatches = entries.filter((entry) =>
+      confirmedAliases(entry).some(
+        (alias) => normalizeProgrammeTitle(alias) === key,
+      ),
+    );
+    const catalogue =
+      exact ||
+      (new Set(aliasMatches.map((entry) => normalizeProgrammeTitle(entry.name)))
+        .size === 1
+        ? aliasMatches[0]
+        : undefined);
+    if (catalogue) name = catalogue.name;
+    const canonicalKey = normalizeProgrammeTitle(name);
+    const mapped = await store.first<{ programme_id: string }>(
+      "SELECT programme_id FROM programme_keys WHERE school_id=? AND canonical_key=?",
+      school.id,
+      canonicalKey,
+    );
     const programmes = await store.list<Programme>("programmes");
-    const existing =
-      resolveProgramme(programmes, school, "other", name) ??
-      programmes.find(
-        (p) =>
-          matchesProgrammeSchool(p, school) &&
-          normalizeProgrammeTitle(p.name) === normalizeProgrammeTitle(name),
+    const matches = programmes.filter(
+      (p) =>
+        matchesProgrammeSchool(p, school) &&
+        (normalizeProgrammeTitle(p.name) === canonicalKey ||
+          (!genericDegree.test(canonicalKey) &&
+            !entries.some(
+              (entry) =>
+                (
+                  officialAbbreviationsForProgramme(entry.id)
+                    ?.programmeAbbreviations || []
+                ).some(
+                  (alias) => normalizeProgrammeTitle(alias) === canonicalKey,
+                ) &&
+                !confirmedAliases(entry).some(
+                  (alias) => normalizeProgrammeTitle(alias) === canonicalKey,
+                ),
+            ) &&
+            [p.shortName, ...p.aliases].some(
+              (alias) => normalizeProgrammeTitle(alias) === canonicalKey,
+            ))),
+    );
+    const fullMatches = matches
+      .filter((p) => normalizeProgrammeTitle(p.name) === canonicalKey)
+      .sort(
+        (a, b) =>
+          Number(b.status === "ready") - Number(a.status === "ready") ||
+          a.id.localeCompare(b.id),
       );
+    const existing = mapped
+      ? await store.programme(mapped.programme_id)
+      : fullMatches[0] || (matches.length === 1 ? matches[0] : undefined);
     if (existing) p = existing;
     else {
       const digest = new Uint8Array(
         await crypto.subtle.digest(
           "SHA-256",
-          new TextEncoder().encode(
-            school.id + "\0" + normalizeSchoolText(name),
-          ),
+          new TextEncoder().encode(school.id + "\0" + canonicalKey),
         ),
       );
       const id =
@@ -92,8 +198,8 @@ export async function resolveOrderProgramme(
         schoolId: school.id,
         school: school.nameZh,
         name,
-        shortName: name,
-        aliases: [],
+        shortName: catalogue ? confirmedAliases(catalogue)[0] || name : name,
+        aliases: catalogue ? confirmedAliases(catalogue) : [],
         schoolAliases: [school.name],
         status: "accepted",
         sourceCount: 0,
@@ -117,6 +223,18 @@ export async function resolveOrderProgramme(
       ]);
       p = await store.programme(id);
     }
+    await store.run(
+      "INSERT OR IGNORE INTO programme_keys(school_id,canonical_key,programme_id) VALUES(?,?,?)",
+      school.id,
+      canonicalKey,
+      p.id,
+    );
+    const canonical = await store.first<{ programme_id: string }>(
+      "SELECT programme_id FROM programme_keys WHERE school_id=? AND canonical_key=?",
+      school.id,
+      canonicalKey,
+    );
+    p = await store.programme(canonical!.programme_id);
   }
   if (
     p.status === "pending" &&

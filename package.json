@@ -13,7 +13,8 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
     "test": "node --import ./tests/register.mjs --experimental-strip-types --test tests/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "maintenance": "node --env-file=.dev.vars scripts/run-maintenance.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

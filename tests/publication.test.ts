@@ -143,10 +143,7 @@ test("SQL publication predicate rejects a refund arriving after the final applic
     })) as typeof fetch;
   const batch = env.DB.batch.bind(env.DB);
   env.DB.batch = async (statements: any[]) => {
-    if (
-      statements.length === 2 &&
-      statements[0].query.startsWith("INSERT OR IGNORE INTO reports")
-    )
+    if (statements[0]?.query.startsWith("INSERT OR IGNORE INTO reports"))
       sql.prepare("UPDATE orders SET status='refunding' WHERE id=?").run(id);
     return batch(statements);
   };
@@ -375,6 +372,48 @@ test("in-flight usage reservations survive refund cancellation and a replacement
     assert.equal(o.report, undefined);
   } finally {
     release();
+    globalThis.fetch = original;
+  }
+});
+
+test("SQL publication rejects an outbox lease that expires after application checks", async () => {
+  const { env, id, report, sql, store } = await realFixture();
+  env.BACKGROUND_PROCESSING = "true";
+  const original = globalThis.fetch;
+  globalThis.fetch = (async (_url: any, init: any) =>
+    Response.json({
+      choices: [
+        {
+          message: {
+            content: JSON.stringify(
+              JSON.parse(init.body).max_tokens === 2200
+                ? { passed: true, issues: [] }
+                : report,
+            ),
+          },
+          finish_reason: "stop",
+        },
+      ],
+      usage: { total_tokens: 100 },
+    })) as typeof fetch;
+  const batch = env.DB.batch.bind(env.DB);
+  env.DB.batch = async (statements: any[]) => {
+    if (statements[0]?.query.startsWith("INSERT OR IGNORE INTO reports"))
+      sql
+        .prepare("UPDATE work_queue SET lease_until=0 WHERE order_id=?")
+        .run(id);
+    return batch(statements);
+  };
+  try {
+    await call(env, `/orders/${id}/pay`, "POST", {
+      provider: "test",
+      idempotencyKey: "outbox-final-fence",
+    });
+    const { drainWorkQueue } = await import("../lib/work-queue");
+    await drainWorkQueue(store);
+    assert.equal(sql.prepare("SELECT COUNT(*) n FROM reports").get()!.n, 0);
+    assert.notEqual((await store.order(id)).status, "delivered");
+  } finally {
     globalThis.fetch = original;
   }
 });

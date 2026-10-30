@@ -1,3 +1,4 @@
+import { enqueueStatement } from "./work-queue";
 import { ApiError } from "./core";
 import { Store, uid, now } from "./store";
 import type { Order, Payment, Refund } from "./types";
@@ -291,6 +292,7 @@ async function recordTrade(
       )
       .bind(p.order_id, p.id),
   ];
+  statements.push(enqueueStatement(store, p.order_id));
   const result = await store.db.batch(statements);
   return Boolean(result[2].meta.changes);
 }

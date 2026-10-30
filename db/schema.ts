@@ -159,3 +159,79 @@ export const providerEvents = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.provider, t.eventId] })],
 );
+
+export const authUsers = sqliteTable("auth_users", {
+  id: text("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  createdAt: integer("created_at").notNull(),
+});
+export const authEmailCodes = sqliteTable("auth_email_codes", {
+  id: text("id").primaryKey(),
+  email: text("email").notNull(),
+  ipHash: text("ip_hash").notNull(),
+  codeHash: text("code_hash").notNull(),
+  status: text("status").notNull(),
+  attempts: integer("attempts").notNull().default(0),
+  createdAt: integer("created_at").notNull(),
+  expiresAt: integer("expires_at").notNull(),
+  consumedAt: integer("consumed_at"),
+  deliveryId: text("delivery_id"),
+});
+export const authSessions = sqliteTable("auth_sessions", {
+  tokenHash: text("token_hash").primaryKey(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => authUsers.id),
+  createdAt: integer("created_at").notNull(),
+  expiresAt: integer("expires_at").notNull(),
+});
+export const workQueue = sqliteTable(
+  "work_queue",
+  {
+    orderId: text("order_id").notNull(),
+    inputVersion: integer("input_version").notNull(),
+    status: text("status").notNull().default("pending"),
+    nextRunAt: integer("next_run_at").notNull().default(0),
+    leaseToken: text("lease_token"),
+    leaseUntil: integer("lease_until").notNull().default(0),
+    failures: integer("failures").notNull().default(0),
+    errorCode: text("error_code"),
+    updatedAt: text("updated_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.orderId, t.inputVersion] })],
+);
+export const programmeKeys = sqliteTable(
+  "programme_keys",
+  {
+    schoolId: text("school_id").notNull(),
+    canonicalKey: text("canonical_key").notNull(),
+    programmeId: text("programme_id").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.schoolId, t.canonicalKey] })],
+);
+export const knowledgeUsage = sqliteTable(
+  "knowledge_usage",
+  {
+    orderId: text("order_id").notNull(),
+    inputVersion: integer("input_version").notNull(),
+    programmeId: text("programme_id").notNull(),
+    knowledgeVersion: integer("knowledge_version").notNull(),
+    cacheHit: integer("cache_hit").notNull(),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => [
+    primaryKey({
+      columns: [
+        t.orderId,
+        t.inputVersion,
+        t.programmeId,
+        t.knowledgeVersion,
+        t.cacheHit,
+      ],
+    }),
+  ],
+);
+export const maintenanceState = sqliteTable("maintenance_state", {
+  id: text("id").primaryKey(),
+  data: text("data").notNull(),
+});

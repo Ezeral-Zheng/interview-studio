@@ -1,0 +1,536 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { setup, call } from "./harness";
+import { Store } from "../lib/store";
+import { drainWorkQueue } from "../lib/work-queue";
+async function paidFixture() {
+  const fixture = setup();
+  fixture.env.BACKGROUND_PROCESSING = "true";
+  const id = (
+    await call(fixture.env, "/orders", "POST", { programmeId: "afa" })
+  ).body.order.id;
+  await call(fixture.env, `/orders/${id}/sample-materials`, "POST", {});
+  const result = await call(fixture.env, `/orders/${id}/pay`, "POST", {
+    provider: "test",
+    idempotencyKey: id,
+  });
+  return { ...fixture, id, result, store: new Store(fixture.env) };
+}
+test("paid work is durable without waitUntil and a restarted worker delivers it once", async () => {
+  const { store, id, result, sql } = await paidFixture();
+  assert.equal(result.body.order.status, "paid");
+  assert.equal(sql.prepare("SELECT COUNT(*) n FROM work_queue").get()!.n, 1);
+  await Promise.all([
+    drainWorkQueue(store),
+    drainWorkQueue(new Store(store.env)),
+  ]);
+  assert.equal((await store.order(id)).status, "delivered");
+  assert.equal(sql.prepare("SELECT COUNT(*) n FROM reports").get()!.n, 1);
+});
+import {
+  programmeCatalogue,
+  normalizeProgrammeTitle,
+} from "../lib/programme-catalogue";
+import { officialAbbreviationsForProgramme } from "../lib/programme-abbreviations";
+test("catalogue, expanded full title and unique official abbreviation share canonical knowledge", async () => {
+  const { env } = setup();
+  const entry = programmeCatalogue.find((p) => {
+    const aliases =
+      officialAbbreviationsForProgramme(p.id)?.programmeAbbreviations || [];
+    return aliases.some(
+      (a) =>
+        a.length >= 4 &&
+        programmeCatalogue.filter(
+          (e) =>
+            e.schoolId === p.schoolId &&
+            (
+              officialAbbreviationsForProgramme(e.id)?.programmeAbbreviations ||
+              []
+            ).some(
+              (b) => normalizeProgrammeTitle(b) === normalizeProgrammeTitle(a),
+            ),
+        ).length === 1,
+    );
+  })!;
+  const alias = officialAbbreviationsForProgramme(
+    entry.id,
+  )!.programmeAbbreviations.find(
+    (a) =>
+      a.length >= 4 &&
+      programmeCatalogue.filter(
+        (e) =>
+          e.schoolId === entry.schoolId &&
+          (
+            officialAbbreviationsForProgramme(e.id)?.programmeAbbreviations ||
+            []
+          ).some(
+            (b) => normalizeProgrammeTitle(b) === normalizeProgrammeTitle(a),
+          ),
+      ).length === 1,
+  )!;
+  const first = await call(env, "/orders", "POST", {
+    schoolId: entry.schoolId,
+    catalogueId: entry.id,
+  });
+  const second = await call(env, "/orders", "POST", {
+    schoolId: entry.schoolId,
+    programmeName: alias,
+  });
+  assert.equal(first.status, 200);
+  assert.equal(second.body.order.programmeId, first.body.order.programmeId);
+});
+import { handleApi } from "../lib/api";
+import { runMaintenance } from "../lib/maintenance";
+test("maintenance requires a strong bearer independently of email login and origin", async () => {
+  const { env } = setup();
+  env.AUTH_MODE = "email";
+  env.MAINTENANCE_TOKEN = "a".repeat(40);
+  const request = (token: string, path = "/api/internal/maintenance") =>
+    handleApi(
+      new Request("https://test.local" + path, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token },
+      }),
+      env,
+      null,
+    );
+  assert.equal((await request("bad")).status, 401);
+  assert.equal((await request(env.MAINTENANCE_TOKEN)).status, 200);
+  assert.equal(
+    (await request(env.MAINTENANCE_TOKEN, "/api/orders")).status,
+    403,
+  );
+  env.MAINTENANCE_TOKEN = "short";
+  assert.equal((await request("short")).status, 503);
+});
+test("retention erases original, parse cache and all embedded text while preserving delivered report", async () => {
+  const { store, id, objects, sql } = await paidFixture();
+  await drainWorkQueue(store);
+  const row = sql
+    .prepare(
+      "SELECT id,object_key,data FROM materials WHERE order_id=? LIMIT 1",
+    )
+    .get(id)!;
+  const metadata = {
+    ...JSON.parse(String(row.data)),
+    createdAt: "2020-01-01T00:00:00.000Z",
+    text: "private-secret",
+    documentParse: { text: "private-secret" },
+  };
+  await store.run(
+    "UPDATE materials SET data=? WHERE id=?",
+    JSON.stringify(metadata),
+    row.id,
+  );
+  objects.set(
+    String(row.object_key) + ".parsed.json",
+    new TextEncoder().encode("private-secret"),
+  );
+  await runMaintenance(store);
+  const cleaned = sql
+    .prepare("SELECT data,parsed_text FROM materials WHERE id=?")
+    .get(row.id)!;
+  assert.equal(cleaned.parsed_text, null);
+  assert.equal(String(cleaned.data).includes("private-secret"), false);
+  assert.equal(JSON.parse(String(cleaned.data)).parsed, false);
+  assert.ok(JSON.parse(String(cleaned.data)).expiredAt);
+  assert.equal(objects.has(String(row.object_key)), false);
+  assert.equal(objects.has(String(row.object_key) + ".parsed.json"), false);
+  assert.ok((await store.order(id)).report);
+});
+import { unzipSync, strFromU8 } from "fflate";
+import { other, admin } from "./harness";
+test("DOCX export is a genuine sourced bilingual OpenXML document, owner scoped and version scoped", async () => {
+  const { env, store, id } = await paidFixture();
+  await drainWorkQueue(store);
+  const order = await store.order(id);
+  const res = await handleApi(
+    new Request(
+      `https://test.local/api/orders/${id}/export.docx?version=${order.materialVersion}`,
+    ),
+    env,
+    { userId: "u1", email: "student@test.local", displayName: "Student" },
+  );
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("Content-Type")!, /wordprocessingml/);
+  const zip = unzipSync(new Uint8Array(await res.arrayBuffer()));
+  assert.ok(zip["[Content_Types].xml"]);
+  const document = strFromU8(zip["word/document.xml"]);
+  const rels = strFromU8(zip["word/_rels/document.xml.rels"]);
+  for (const text of [
+    order.report!.core[0].english,
+    order.report!.core[0].chinese,
+    "五、练习计划",
+    "检查记录",
+    order.report!.extensions[0].intent,
+  ])
+    assert.ok(
+      document.includes(
+        text
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;"),
+      ),
+    );
+  assert.match(document, /<w:hyperlink/);
+  assert.ok(rels.includes("xiaohongshu.com"));
+  assert.equal(
+    (await call(env, `/orders/${id}/export.docx`, "GET", undefined, other))
+      .status,
+    404,
+  );
+  assert.equal(
+    (await call(env, `/orders/${id}/export.docx?version=999`)).status,
+    404,
+  );
+  const adminRes = await handleApi(
+    new Request(`https://test.local/api/orders/${id}/export.docx`),
+    env,
+    admin,
+  );
+  assert.equal(adminRes.status, 200);
+});
+import { reserveUsage } from "../lib/usage";
+import { ensureJob } from "../lib/process";
+test("cumulative order token reservations include previous revisions and uncertain calls", async () => {
+  const { store, id, sql } = await paidFixture();
+  const job = await ensureJob(store, id);
+  await store.run(
+    "UPDATE jobs SET status='running',data=json_set(data,'$.leaseToken','budget-lease','$.leaseExpiresAt',?) WHERE id=?",
+    Date.now() + 60000,
+    job.id,
+  );
+  for (let v = 1; v <= 5; v++)
+    await store.run(
+      "INSERT INTO usage_calls(id,job_id,order_id,version,kind,reserved_tokens,status,created_at) VALUES(?,?,?,?,?,30000,'reserved',?)",
+      `previous-${v}`,
+      job.id,
+      id,
+      -v,
+      "generate",
+      new Date().toISOString(),
+    );
+  await reserveUsage(
+    store,
+    job.id,
+    id,
+    (await store.order(id)).materialVersion,
+    "budget-lease",
+    "generate",
+  );
+  await assert.rejects(
+    reserveUsage(
+      store,
+      job.id,
+      id,
+      (await store.order(id)).materialVersion,
+      "budget-lease",
+      "audit",
+    ),
+    /预算/,
+  );
+  assert.equal(sql.prepare("SELECT COUNT(*) n FROM usage_calls").get()!.n, 6);
+});
+test("ready knowledge records actual reuse without a TikHub request", async () => {
+  const { store, sql } = await paidFixture();
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => {
+    throw new Error("ready library must not call providers");
+  };
+  try {
+    await drainWorkQueue(store);
+  } finally {
+    globalThis.fetch = original;
+  }
+  const usage = sql
+    .prepare(
+      "SELECT cache_hit,programme_id,knowledge_version FROM knowledge_usage",
+    )
+    .get()!;
+  assert.equal(usage.cache_hit, 1);
+  assert.equal(usage.programme_id, "afa");
+});
+test("owner history is paginated and light; readiness and real cache metrics require admin", async () => {
+  const { env, store, id } = await paidFixture();
+  await drainWorkQueue(store);
+  for (let i = 0; i < 2; i++)
+    await call(env, "/orders", "POST", { programmeId: "tle" });
+  const history = await call(env, "/orders?limit=2");
+  assert.equal(history.status, 200);
+  assert.equal(history.body.orders.length, 2);
+  assert.ok(history.body.nextCursor);
+  for (const order of history.body.orders) {
+    assert.deepEqual(order.materials, []);
+    assert.equal(order.reports, undefined);
+    assert.equal(order.report, undefined);
+  }
+  const second = await call(
+    env,
+    "/orders?limit=2&cursor=" + history.body.nextCursor,
+  );
+  assert.equal(second.body.orders.length, 1);
+  assert.equal(second.body.orders[0].id, id);
+  assert.equal(
+    (await call(env, "/orders", "GET", undefined, other)).body.orders.length,
+    0,
+  );
+  assert.equal((await call(env, "/admin/readiness")).status, 403);
+  const readiness = await call(
+    env,
+    "/admin/readiness",
+    "GET",
+    undefined,
+    admin,
+  );
+  assert.equal(readiness.status, 200);
+  assert.equal(readiness.body.cacheMetrics.hits, 1);
+  assert.equal(readiness.body.readiness.checks.model.healthy, null);
+  assert.equal(JSON.stringify(readiness.body).includes("test-secret"), false);
+});
+import { programmeCatalogue as catalogue } from "../lib/programme-catalogue";
+test("shared parent abbreviations and degree labels cannot merge catalogue streams", async () => {
+  const { env } = setup();
+  const ids = [
+    "catalogue-74e60d9283aefc860e4a",
+    "catalogue-6f681a275361e20b1e13",
+  ];
+  const entries = ids.map((id) => catalogue.find((p) => p.id === id)!);
+  const orders = await Promise.all(
+    entries.map((p) =>
+      call(env, "/orders", "POST", { schoolId: p.schoolId, catalogueId: p.id }),
+    ),
+  );
+  assert.notEqual(
+    orders[0].body.order.programmeId,
+    orders[1].body.order.programmeId,
+  );
+  const generic = await call(env, "/orders", "POST", {
+    schoolId: entries[0].schoolId,
+    programmeName: "MA",
+  });
+  assert.ok(
+    orders.every(
+      (result) =>
+        result.body.order.programmeId !== generic.body.order.programmeId,
+    ),
+  );
+  const parentAlias = officialAbbreviationsForProgramme(entries[0].id)!
+    .programmeAbbreviations[0];
+  const parent = await call(env, "/orders", "POST", {
+    schoolId: entries[0].schoolId,
+    programmeName: parentAlias,
+  });
+  assert.ok(
+    orders.every(
+      (result) =>
+        result.body.order.programmeId !== parent.body.order.programmeId,
+    ),
+  );
+});
+test("shared collection waiting defers without spending attempts and preserves initiating usage on retry", async () => {
+  const { env, sql } = setup();
+  env.BACKGROUND_PROCESSING = "true";
+  env.TIKHUB_API_KEY = "fake-only";
+  const entry = catalogue.find(
+    (p) => p.id === "catalogue-74e60d9283aefc860e4a",
+  )!;
+  const ids: string[] = [];
+  for (let i = 0; i < 2; i++) {
+    const result = await call(env, "/orders", "POST", {
+      schoolId: entry.schoolId,
+      catalogueId: entry.id,
+    });
+    const id = result.body.order.id;
+    await call(env, `/orders/${id}/sample-materials`, "POST", {});
+    await call(env, `/orders/${id}/pay`, "POST", {
+      provider: "test",
+      idempotencyKey: id,
+    });
+    ids.push(id);
+  }
+  const store = new Store(env),
+    original = globalThis.fetch;
+  let release!: () => void, entered!: () => void;
+  const blocked = new Promise<void>((r) => (release = r)),
+    started = new Promise<void>((r) => (entered = r));
+  const noteIds = Array.from(
+    { length: 3 },
+    (_, i) => "1234567890abcdef1234567" + i,
+  );
+  let requests = 0;
+  globalThis.fetch = async (value) => {
+    requests++;
+    const url = new URL(String(value));
+    if (url.pathname.endsWith("search_notes")) {
+      entered();
+      await blocked;
+      return Response.json({
+        code: 200,
+        data: { items: noteIds.map((id) => ({ id, title: "面经" })) },
+      });
+    }
+    const programme = await store.programme(
+      (await store.order(ids[0])).programmeId,
+    );
+    return Response.json({
+      code: 200,
+      data: {
+        id: url.searchParams.get("note_id"),
+        title: programme.school + " " + programme.name + " 面经",
+        desc: "面试自我介绍。Why申请动机。项目经历和Python工具。",
+      },
+    });
+  };
+  try {
+    const first = drainWorkQueue(store, 1);
+    await started;
+    assert.equal(
+      sql
+        .prepare("SELECT json_extract(data,'$.requests') n FROM collections")
+        .get()!.n,
+      1,
+    );
+    await drainWorkQueue(new Store(env), 1);
+    const waiting = await store.order(ids[1]);
+    assert.equal(waiting.job!.status, "pending");
+    assert.equal(waiting.job!.attempts, 0);
+    assert.equal(waiting.job!.errorCode, "KNOWLEDGE_WAITING");
+    release();
+    await first;
+    await store.run(
+      "UPDATE jobs SET data=json_remove(data,'$.nextRunAt') WHERE order_id=?",
+      ids[1],
+    );
+    await store.run(
+      "UPDATE work_queue SET next_run_at=0 WHERE order_id=?",
+      ids[1],
+    );
+    await drainWorkQueue(new Store(env), 1);
+    assert.equal((await store.order(ids[0])).status, "delivered");
+    assert.equal((await store.order(ids[1])).status, "delivered");
+    assert.equal(requests, 4);
+    const usages = sql
+      .prepare(
+        "SELECT order_id,cache_hit FROM knowledge_usage ORDER BY cache_hit",
+      )
+      .all();
+    assert.equal(usages.length, 2);
+    assert.equal(usages[0].order_id, ids[0]);
+    assert.equal(usages[0].cache_hit, 0);
+    assert.equal(usages[1].order_id, ids[1]);
+    assert.equal(usages[1].cache_hit, 1);
+  } finally {
+    release();
+    globalThis.fetch = original;
+  }
+});
+test("expired collection claims retain billed request count and cannot publish a late response", async () => {
+  const { env, sql } = setup();
+  env.TIKHUB_API_KEY = "fake";
+  const store = new Store(env);
+  await store.init();
+  const programme = (
+    await call(env, "/orders", "POST", {
+      schoolId: catalogue[0].schoolId,
+      programmeName: "Unique late collection",
+    })
+  ).body.order.programmeId;
+  const { collectProgramme } = await import("../lib/collection");
+  const { expireCollections } = await import("../lib/maintenance");
+  let release!: () => void, entered!: () => void;
+  const blocked = new Promise<void>((r) => (release = r)),
+    started = new Promise<void>((r) => (entered = r));
+  const pending = collectProgramme(
+    store,
+    await store.programme(programme),
+    "admin",
+    async () => {
+      entered();
+      await blocked;
+      return Response.json({ code: 200, data: { items: [] } });
+    },
+  );
+  await started;
+  await store.run(
+    "UPDATE collections SET data=json_set(data,'$.startedAt','2020-01-01T00:00:00.000Z') WHERE programme_id=?",
+    programme,
+  );
+  assert.equal(await expireCollections(store), 1);
+  release();
+  await assert.rejects(pending, /终止/);
+  const row = sql
+    .prepare("SELECT status,data FROM collections WHERE programme_id=?")
+    .get(programme)!;
+  assert.equal(row.status, "failed");
+  assert.equal(JSON.parse(String(row.data)).requests, 1);
+  assert.equal((await store.programme(programme)).status, "needs_review");
+});
+test("expired raw material cannot silently be reused for a revision", async () => {
+  const { store, env, id } = await paidFixture();
+  await drainWorkQueue(store);
+  await store.run(
+    "UPDATE materials SET data=json_set(data,'$.createdAt','2020-01-01T00:00:00.000Z') WHERE order_id=?",
+    id,
+  );
+  const { expireMaterials } = await import("../lib/maintenance");
+  await expireMaterials(store);
+  await call(env, `/orders/${id}/revise`, "POST", {});
+  await call(env, `/orders/${id}/process`, "POST", {});
+  await drainWorkQueue(store);
+  const order = await store.order(id);
+  assert.equal(order.status, "needs_input");
+  assert.equal(order.job!.errorCode, "MATERIAL_EXPIRED");
+  assert.equal(order.reports!.length, 1);
+});
+test("rejected refunds restore cancelled outbox work for a resumable paid job", async () => {
+  const { env, store, id } = await paidFixture();
+  await ensureJob(store, id);
+  await call(env, `/orders/${id}/refund`, "POST", {
+    reason: "Before processing",
+  });
+  const { recoverWork } = await import("../lib/work-queue");
+  await recoverWork(store);
+  const refund = (await store.order(id)).refunds![0];
+  await call(
+    env,
+    `/admin/refunds/${refund.id}`,
+    "POST",
+    { action: "reject", note: "恢复已确认的订单" },
+    admin,
+  );
+  await drainWorkQueue(store);
+  assert.equal((await store.order(id)).status, "delivered");
+});
+import {
+  maintenanceOptions,
+  maintenanceRequest,
+} from "../scripts/run-maintenance.mjs";
+test("maintenance companion rejects public HTTP, argv credentials and redirects without forwarding bearer", async () => {
+  const token = "local-test-only-" + "a".repeat(32);
+  assert.throws(() =>
+    maintenanceOptions(["--url", "http://example.com"], {
+      MAINTENANCE_TOKEN: token,
+    }),
+  );
+  assert.throws(() =>
+    maintenanceOptions(["--token", token], { MAINTENANCE_TOKEN: token }),
+  );
+  const options = maintenanceOptions(
+    ["--url", "http://127.0.0.1:5178", "--interval", "30000"],
+    { MAINTENANCE_TOKEN: token },
+  );
+  let requestInit: RequestInit | undefined;
+  await maintenanceRequest(options, (async (
+    _url: unknown,
+    init: RequestInit,
+  ) => {
+    requestInit = init;
+    return Response.json({ completedAt: "now" });
+  }) as typeof fetch);
+  assert.equal(requestInit!.redirect, "error");
+  assert.equal(
+    new Headers(requestInit!.headers).get("Authorization"),
+    "Bearer " + token,
+  );
+  assert.equal(options.url.pathname, "/api/internal/maintenance");
+});

@@ -14,6 +14,10 @@ import { seedProgrammes } from "./seed";
 import { alipayConfigured } from "./alipay";
 import { emailDeliveryConfigured, localEmailPreview } from "./email";
 export type RuntimeEnv = {
+  BACKGROUND_PROCESSING?: string;
+  MAINTENANCE_TOKEN?: string;
+  MATERIAL_RETENTION_DAYS?: string;
+  ORDER_TOKEN_BUDGET?: string;
   AUTH_MODE?: "email" | "site";
   AUTH_LOCAL_PREVIEW?: string;
   EMAIL_API_KEY?: string;
@@ -238,6 +242,55 @@ export class Store {
     );
     o.refunds = await this.list<Refund>("refunds", "WHERE order_id=?", id);
     return o;
+  }
+  async orderHistory(userId: string, params = new URLSearchParams()) {
+    const limit = Math.min(20, Math.max(1, Number(params.get("limit")) || 20));
+    const cursor = params.get("cursor");
+    if (cursor && !/^[1-9]\d{0,15}$/.test(cursor))
+      throw new ApiError(400, "INVALID_CURSOR", "订单分页位置无效");
+    const status = params.get("status") || "",
+      query = (params.get("q") || "").trim().slice(0, 100);
+    const rows = await this.all<{
+      cursor: number;
+      data: string;
+      status: string;
+      payment_status: string;
+      material_version: number;
+    }>(
+      "SELECT rowid cursor,data,status,payment_status,material_version FROM orders WHERE user_id=? AND (?='' OR rowid<?) AND (?='' OR status=?) AND (?='' OR instr(lower(id||' '||COALESCE(json_extract(data,'$.school'),'')||' '||COALESCE(json_extract(data,'$.programmeName'),'')),lower(?))>0) ORDER BY rowid DESC LIMIT ?",
+      userId,
+      cursor || "",
+      Number(cursor) || Number.MAX_SAFE_INTEGER,
+      status,
+      status,
+      query,
+      query,
+      Math.floor(limit) + 1,
+    );
+    const page = rows.slice(0, Math.floor(limit));
+    const orders: Order[] = page.map((row) => {
+      const data = JSON.parse(row.data) as Order;
+      return {
+        id: data.id,
+        userId: data.userId,
+        programmeId: data.programmeId,
+        school: data.school,
+        programmeName: data.programmeName,
+        status: row.status,
+        paymentStatus: row.payment_status,
+        amount: data.amount,
+        testMode: data.testMode,
+        fictional: data.fictional,
+        createdAt: data.createdAt,
+        updatedAt: data.updatedAt,
+        materialVersion: row.material_version,
+        materials: [],
+      };
+    });
+    return {
+      orders,
+      nextCursor: rows.length > limit ? String(page.at(-1)!.cursor) : null,
+    };
   }
   orderGuard(o: Order, expectedVersion: number) {
     return {

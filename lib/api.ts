@@ -1,3 +1,7 @@
+import { alipayConfigured } from "./alipay";
+import { operationsReadiness, cacheMetrics } from "./readiness";
+import { reportDocx } from "./report-docx";
+import { authorizeMaintenance, runMaintenance } from "./maintenance";
 import {
   authMode,
   requireSameOrigin,
@@ -22,6 +26,7 @@ import { sampleMaterials, makeSampleReport } from "./sample";
 import { encryptSecret } from "./crypto";
 import { testProvider } from "./model";
 import { processOrder } from "./process";
+import { enqueueWork, enqueueStatement, drainWorkQueue } from "./work-queue";
 import { deleteMaterialObjects } from "./baidu-parser";
 import { usageJobDataSql } from "./usage";
 import { withQuestionPostLinks, referencedSources } from "./post-links";
@@ -41,6 +46,11 @@ import type {
 export type Identity = { userId: string; email: string; displayName: string };
 type Retain = (promise: Promise<unknown>) => void;
 async function runProcess(store: Store, id: string, retain?: Retain) {
+  await enqueueWork(store, id);
+  if (store.env.BACKGROUND_PROCESSING === "true") {
+    if (retain) retain(drainWorkQueue(store, 1).catch(() => {}));
+    return;
+  }
   const promise = processOrder(store, id);
   retain?.(promise);
   await promise;
@@ -383,6 +393,10 @@ export async function handleApi(
         });
       }
     }
+    if (url.pathname === "/api/internal/maintenance" && method === "POST") {
+      await authorizeMaintenance(store, request);
+      return response(await runMaintenance(store));
+    }
     if (authMode(env) === "email") requireSameOrigin(request);
     const user = await identityUser(
       store,
@@ -415,17 +429,15 @@ export async function handleApi(
       }
     }
     if (path[0] === "bootstrap" && method === "GET") {
-      const orders = user
-        ? await store.all<{ id: string }>(
-            "SELECT id FROM orders WHERE user_id=? ORDER BY rowid DESC LIMIT 100",
-            user.id,
-          )
-        : [];
+      const history = user
+        ? await store.orderHistory(user.id)
+        : { orders: [], nextCursor: null };
       return response({
         user,
         programmes: await store.list<Programme>("programmes"),
         settings: await store.publicSettings(request),
-        orders: await Promise.all(orders.map((o) => store.order(o.id))),
+        orders: history.orders,
+        nextCursor: history.nextCursor,
       });
     }
     if (path[0] === "programmes" && path[1] && method === "GET")
@@ -498,6 +510,8 @@ export async function handleApi(
     }
     if (path[0] === "orders") {
       const u = requireUser(user);
+      if (path.length === 1 && method === "GET")
+        return response(await store.orderHistory(u.id, url.searchParams));
       if (path.length === 1 && method === "POST") {
         const b = await body(request),
           p = await resolveOrderProgramme(store, b);
@@ -521,7 +535,10 @@ export async function handleApi(
         await store.createOrder(o);
         return response({ order: o });
       }
-      const adminExport = u.isAdmin && path[2] === "export" && method === "GET";
+      const adminExport =
+        u.isAdmin &&
+        ["export", "export.docx"].includes(path[2]) &&
+        method === "GET";
       const o = await store.order(path[1], adminExport ? undefined : u.id);
       if (adminExport) {
         requirePaid(o);
@@ -718,6 +735,7 @@ export async function handleApi(
               "UPDATE orders SET payment_status='test_paid',status='paid' WHERE id=? AND payment_status='unpaid' AND status='draft' AND EXISTS(SELECT 1 FROM payment_events WHERE order_id=orders.id AND idempotency_key=?)",
             )
             .bind(o.id, key),
+          enqueueStatement(store, o.id),
         ]);
         await runProcess(store, o.id, retain);
         return response({ order: await store.order(o.id) });
@@ -736,7 +754,13 @@ export async function handleApi(
           throw new ApiError(404, "REPORT_NOT_READY", "报告尚未交付");
         return response({ report });
       }
-      if (path[2] === "export" && method === "GET") {
+      if (
+        ["export", "export.docx"].includes(path[2]) &&
+        path.length === 3 &&
+        method === "GET"
+      ) {
+        requirePaid(o);
+        if (!adminExport) await store.audit(u.id, "export_paid_report", o.id);
         const v = url.searchParams.get("version");
         const report = v
           ? o.reports?.find((r) => r.version === Number(v))
@@ -747,6 +771,20 @@ export async function handleApi(
             "REPORT_NOT_READY",
             "报告尚未交付或该版本不存在",
           );
+        if (path[2] === "export.docx")
+          return new Response(reportDocx(report) as BodyInit, {
+            headers: {
+              "Content-Type":
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "Content-Disposition":
+                "attachment; filename*=UTF-8''" +
+                encodeURIComponent(
+                  report.title + "-v" + report.version + ".docx",
+                ),
+              "Cache-Control": "private, no-store",
+              "X-Content-Type-Options": "nosniff",
+            },
+          });
         return new Response(printReport(report), {
           headers: {
             "Content-Type": "text/html; charset=utf-8",
@@ -849,6 +887,11 @@ async function adminApi(
   retain?: Retain,
 ): Promise<Response> {
   const method = request.method;
+  if (path.length === 1 && path[0] === "readiness" && method === "GET")
+    return response({
+      readiness: await operationsReadiness(store),
+      cacheMetrics: await cacheMetrics(store),
+    });
   if (path.length === 0 && method === "GET") {
     const programmes = await store.list<Programme>("programmes"),
       ids = await store.all<{ id: string }>(
@@ -877,6 +920,8 @@ async function adminApi(
       jobs,
       feedbacks,
       refunds,
+      readiness: await operationsReadiness(store),
+      cacheMetrics: await cacheMetrics(store),
       paymentExceptions: await paymentExceptions(store),
       audits,
       settings: await store.publicSettings(request),
@@ -1056,6 +1101,25 @@ async function adminApi(
   }
   if (path[0] === "orders" && path[1]) {
     const o = await store.order(path[1]);
+    if (
+      path[2] === "payment-reconcile" &&
+      path.length === 3 &&
+      method === "POST"
+    ) {
+      const configured = alipayConfigured(store.env);
+      const payment = await paymentForOrder(store, o.id);
+      if (configured && payment?.status === "pending")
+        await syncAlipayPayment(store, o.id);
+      const current = await store.order(o.id);
+      await store.audit(user.id, "reconcile_order_payment", o.id);
+      return response({
+        configured,
+        attempted: configured && payment?.status === "pending",
+        order: current,
+        payment: await paymentForOrder(store, o.id),
+        refunds: current.refunds,
+      });
+    }
     if (path[2] === "regenerate" && method === "POST") {
       requirePaid(o);
       if (o.job?.status === "running")

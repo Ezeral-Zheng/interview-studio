@@ -39,6 +39,7 @@ export type Material = {
   size: number;
   type: string;
   parsed: boolean;
+  expiredAt?: string;
   createdAt: string;
   text?: string;
 };
@@ -180,8 +181,11 @@ export type Bootstrap = {
   programmes: Programme[];
   settings: PublicSettings;
   orders: Order[];
+  nextCursor?: string | null;
 };
 export type AdminData = {
+  readiness?: OperationsReadiness;
+  cacheMetrics?: CacheMetrics;
   programmes: Programme[];
   orders: Order[];
   jobs: Job[];
@@ -206,3 +210,55 @@ export type AdminData = {
     collections: number;
   };
 };
+export type ReadinessCheck = {
+  configured: boolean;
+  healthy: boolean | null;
+  detail: string;
+};
+export type OperationsReadiness = {
+  checks: Record<
+    | "email"
+    | "alipay"
+    | "model"
+    | "tikhub"
+    | "parser"
+    | "admin"
+    | "publicHttps"
+    | "encryption"
+    | "storage"
+    | "maintenance",
+    ReadinessCheck
+  >;
+  testMode: boolean;
+  backgroundProcessing: boolean;
+  materialRetentionDays: number;
+  orderTokenBudget: number;
+  queue: { pending: number; running: number; blocked: number };
+  maintenance: {
+    fresh: boolean;
+    startedAt: string | null;
+    completedAt: string | null;
+    lastFailure: string | null;
+    counts: Record<string, unknown> | null;
+  };
+};
+export type CacheMetrics = {
+  uses: number;
+  hits: number;
+  firstCollections: number;
+  requests: number;
+  byProgrammeVersion: {
+    programmeId: string;
+    knowledgeVersion: number;
+    uses: number;
+    hits: number;
+    firstCollectionUses: number;
+  }[];
+  collections: {
+    programmeId: string;
+    status: string;
+    requests: number;
+    knowledgeVersion: number | null;
+  }[];
+};
+export type OrderHistory = { orders: Order[]; nextCursor: string | null };

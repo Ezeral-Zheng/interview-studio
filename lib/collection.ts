@@ -80,6 +80,7 @@ export async function collectProgramme(
   p: Programme,
   actor: string,
   fetcher: typeof fetch = fetch,
+  origin?: { orderId: string; version: number; fence: () => Promise<unknown> },
 ) {
   if (p.sources?.length || p.status === "ready")
     throw new ApiError(
@@ -97,7 +98,13 @@ export async function collectProgramme(
     "INSERT OR IGNORE INTO collections(programme_id,status,data) VALUES(?,?,?)",
     p.id,
     "running",
-    JSON.stringify({ startedAt: now(), requests: 0, maxRequests: 6 }),
+    JSON.stringify({
+      startedAt: now(),
+      requests: 0,
+      maxRequests: 6,
+      orderId: origin?.orderId,
+      inputVersion: origin?.version,
+    }),
   );
   if (!claim.meta.changes)
     throw new ApiError(
@@ -147,6 +154,17 @@ export async function collectProgramme(
         "COLLECTION_BUDGET",
         "首次采集已达到六次请求预算",
       );
+    if (origin) await origin.fence();
+    const counted = await store.run(
+      "UPDATE collections SET data=json_set(data,'$.requests',COALESCE(json_extract(data,'$.requests'),0)+1) WHERE programme_id=? AND status='running' AND COALESCE(json_extract(data,'$.requests'),0)<6",
+      p.id,
+    );
+    if (!counted.meta.changes)
+      throw new ApiError(
+        409,
+        "COLLECTION_LEASE_LOST",
+        "首次采集已终止，请运营者核查已有请求",
+      );
     requests++;
     const url = new URL(
       "https://api.tikhub.io/api/v1/xiaohongshu/app_v2/" + endpoint,
@@ -172,8 +190,12 @@ export async function collectProgramme(
     return data;
   }
   try {
+    const shortKey = p.shortName.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const queryName = /^(msc|ma|mba|meng|ms|phd|mres|mphil)$/.test(shortKey)
+      ? p.name
+      : p.shortName || p.name;
     const search = await call("search_notes", {
-      keyword: p.school + " " + p.name + " 面试 面经",
+      keyword: p.school + " " + queryName + " 面试 面经",
       page: "1",
     });
     const cards = [
@@ -245,23 +267,50 @@ export async function collectProgramme(
     p.summary = `首次限额采集于${now().slice(0, 10)}，${requests}次请求；${p.sources.length}条不同来源短摘要、${quality.themeCount}个支持主题。不同来源不代表独立面试人数；问题为标准化归纳而非逐字真题。${quality.ready ? "学校与专业归属、至少三条不同来源及三个支持主题的自动检查已通过，后续订单复用。" : "自动归属或覆盖检查不足，需要运营者核查、补充或协商退款。"}历史资料不代表本次面试安排，不设自动复爬。`;
     p.version++;
     p.updatedAt = now();
-    await store.programmeSave(p);
-    await store.run(
-      "UPDATE collections SET status=?,data=? WHERE programme_id=?",
-      "completed",
-      JSON.stringify({
-        completedAt: now(),
-        requests,
-        maxRequests: 6,
-        sourceCount: sources.length,
-      }),
-      p.id,
-    );
+    const published = await store.db.batch([
+      store.db
+        .prepare(
+          "UPDATE programmes SET data=? WHERE id=? AND EXISTS(SELECT 1 FROM collections WHERE programme_id=programmes.id AND status='running')",
+        )
+        .bind(JSON.stringify(p), p.id),
+      store.db
+        .prepare(
+          "INSERT OR IGNORE INTO knowledge_versions(id,programme_id,version,data) SELECT ?,id,?,data FROM programmes WHERE id=? AND data=?",
+        )
+        .bind(p.id + "-" + p.version, p.version, p.id, JSON.stringify(p)),
+      store.db
+        .prepare(
+          "UPDATE collections SET status='completed',data=json_patch(data,?) WHERE programme_id=? AND status='running' AND EXISTS(SELECT 1 FROM programmes WHERE id=? AND data=?)",
+        )
+        .bind(
+          JSON.stringify({
+            completedAt: now(),
+            requests,
+            maxRequests: 6,
+            sourceCount: p.sources.length,
+            knowledgeVersion: p.version,
+          }),
+          p.id,
+          p.id,
+          JSON.stringify(p),
+        ),
+    ]);
+    if (!published[0].meta.changes || !published[2].meta.changes)
+      throw new ApiError(
+        409,
+        "COLLECTION_LEASE_LOST",
+        "首次采集已终止，请核查已有结果",
+      );
     await store.audit(actor, "collect_programme_once", p.id);
     const { resumeWaitingProgramme } = await import("./process");
     await resumeWaitingProgramme(store, p.id);
     return p;
   } catch (error) {
+    const live = await store.first<{ status: string }>(
+      "SELECT status FROM collections WHERE programme_id=?",
+      p.id,
+    );
+    if (live?.status !== "running") throw error;
     p.version++;
     p.status = "insufficient";
     p.sources = sources;
@@ -269,18 +318,34 @@ export async function collectProgramme(
     p.summary =
       "首次采集未完成，已保留可用短摘要。请检查本次记录并手动完善，避免重复收费。";
     p.updatedAt = now();
-    await store.programmeSave(p);
-    await store.run(
-      "UPDATE collections SET status=?,data=? WHERE programme_id=?",
-      "failed",
-      JSON.stringify({
-        failedAt: now(),
-        requests,
-        maxRequests: 6,
-        code: error instanceof ApiError ? error.code : "COLLECTION_FAILED",
-      }),
-      p.id,
-    );
+    await store.db.batch([
+      store.db
+        .prepare(
+          "UPDATE programmes SET data=? WHERE id=? AND EXISTS(SELECT 1 FROM collections WHERE programme_id=programmes.id AND status='running')",
+        )
+        .bind(JSON.stringify(p), p.id),
+      store.db
+        .prepare(
+          "INSERT OR IGNORE INTO knowledge_versions(id,programme_id,version,data) SELECT ?,id,?,data FROM programmes WHERE id=? AND data=?",
+        )
+        .bind(p.id + "-" + p.version, p.version, p.id, JSON.stringify(p)),
+      store.db
+        .prepare(
+          "UPDATE collections SET status='failed',data=json_patch(data,?) WHERE programme_id=? AND status='running' AND EXISTS(SELECT 1 FROM programmes WHERE id=? AND data=?)",
+        )
+        .bind(
+          JSON.stringify({
+            failedAt: now(),
+            requests,
+            maxRequests: 6,
+            code: error instanceof ApiError ? error.code : "COLLECTION_FAILED",
+            knowledgeVersion: p.version,
+          }),
+          p.id,
+          p.id,
+          JSON.stringify(p),
+        ),
+    ]);
     await store.audit(actor, "collect_programme_failed", p.id);
     throw error instanceof ApiError
       ? error

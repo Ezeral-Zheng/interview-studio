@@ -7,11 +7,13 @@ import { makeSampleReport } from "./sample";
 import { refundUnavailableKnowledge } from "./knowledge-refund";
 import type { Job, Material, Report } from "./types";
 import {
+  orderTokenBudget,
   usageJobDataSql,
   reserveUsage,
   reconcileUsage,
   usageTotals,
 } from "./usage";
+import { assertWorkLease, enqueueWork, type WorkLease } from "./work-queue";
 type RuntimeJob = Job & { leaseToken?: string; leaseExpiresAt?: number };
 export async function ensureJob(store: Store, id: string) {
   const o = await store.order(id);
@@ -44,6 +46,10 @@ export async function resumeWaitingProgramme(
     "SELECT orders.id FROM orders JOIN jobs ON jobs.order_id=orders.id AND jobs.version=orders.material_version WHERE json_extract(orders.data,'$.programmeId')=? AND orders.payment_status IN ('paid','test_paid') AND orders.status IN ('needs_input','failed','paid') AND jobs.status IN ('needs_input','failed','pending') AND json_extract(jobs.data,'$.stage')='knowledge'",
     programmeId,
   );
+  if (store.env.BACKGROUND_PROCESSING === "true") {
+    for (const row of waiting) await enqueueWork(store, row.id);
+    return;
+  }
   const attempted = new Set<string>();
   for (let offset = 0; offset < waiting.length; offset += 3) {
     const batch = waiting
@@ -57,6 +63,7 @@ async function ensureKnowledge(
   store: Store,
   programmeId: string,
   actor: string,
+  origin: { orderId: string; version: number; fence: () => Promise<unknown> },
 ) {
   let programme = await store.programme(programmeId);
   if (programme.status === "ready") return programme;
@@ -67,7 +74,7 @@ async function ensureKnowledge(
   if (!run && programme.status === "accepted") {
     const { collectProgramme } = await import("./collection");
     try {
-      await collectProgramme(store, programme, actor);
+      await collectProgramme(store, programme, actor, fetch, origin);
     } catch (error) {
       if (
         !(error instanceof ApiError) ||
@@ -76,7 +83,11 @@ async function ensureKnowledge(
         throw error;
     }
   }
-  for (let attempt = 0; attempt < 20; attempt++) {
+  for (
+    let attempt = 0;
+    attempt < (store.env.BACKGROUND_PROCESSING === "true" ? 1 : 20);
+    attempt++
+  ) {
     programme = await store.programme(programmeId);
     if (programme.status === "ready") return programme;
     run = await store.first<{ status: string }>(
@@ -95,7 +106,8 @@ async function ensureKnowledge(
         "KNOWLEDGE_NOT_READY",
         "首次专业资料的归属或覆盖仍不足，等待运营者补充资料或协商退款；不会重复自动采集或伪造历史题",
       );
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    if (store.env.BACKGROUND_PROCESSING !== "true")
+      await new Promise((resolve) => setTimeout(resolve, 200));
   }
   programme = await store.programme(programmeId);
   if (programme.status === "ready") return programme;
@@ -105,7 +117,11 @@ async function ensureKnowledge(
     "项目首次资料仍在准备，已保留材料解析；资料完成后会自动恢复有限批次的等待订单，也可联系运营者查看进度",
   );
 }
-export async function processOrder(store: Store, id: string) {
+export async function processOrder(
+  store: Store,
+  id: string,
+  workLease?: WorkLease,
+) {
   const initial = await store.order(id);
   assertProcessable(initial);
   const version = initial.materialVersion;
@@ -128,7 +144,7 @@ export async function processOrder(store: Store, id: string) {
     leaseExpiresAt: Date.now() + 10 * 60 * 1000,
   };
   const claim = await store.run(
-    `UPDATE jobs SET status='running',data=${usageJobDataSql} WHERE id=? AND (status IN ('pending','failed','needs_input') OR (status='running' AND COALESCE(json_extract(data,'$.leaseExpiresAt'),0)<?)) AND COALESCE(json_extract(data,'$.nextRunAt'),0)<=?`,
+    `UPDATE jobs SET status='running',data=${usageJobDataSql} WHERE id=? AND (status IN ('pending','failed','needs_input') OR (status='running' AND COALESCE(json_extract(data,'$.leaseExpiresAt'),0)<?)) AND COALESCE(json_extract(data,'$.nextRunAt'),0)<=? AND EXISTS(SELECT 1 FROM orders WHERE orders.id=jobs.order_id AND material_version=jobs.version AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled'))`,
     JSON.stringify(job),
     job.id,
     Date.now(),
@@ -151,6 +167,9 @@ export async function processOrder(store: Store, id: string) {
       );
   }
   async function fence() {
+    if (workLease) await assertWorkLease(store, workLease);
+    if ((job.leaseExpiresAt || 0) <= Date.now())
+      throw new ApiError(409, "LEASE_LOST", "任务租约已过期");
     const order = await store.order(id);
     assertProcessable(order);
     if (
@@ -215,6 +234,12 @@ export async function processOrder(store: Store, id: string) {
     for (const row of materialRows) {
       await fence();
       const m: StoredMaterial = JSON.parse(row.data);
+      if (m.expiredAt)
+        throw new ApiError(
+          422,
+          "MATERIAL_EXPIRED",
+          "原材料已按保留期限清理，请删除已过期材料并重新上传后恢复处理",
+        );
       let text = row.parsed_text;
       if (!text) {
         if (!store.env.BUCKET)
@@ -230,6 +255,15 @@ export async function processOrder(store: Store, id: string) {
         const minimumLength =
           m.kind === "invitation" || m.kind === "extra" ? 1 : 30;
         if (!initial.fictional && usesBaidu(m.name, store.env)) {
+          if (
+            m.documentParse?.status === "pending" &&
+            Date.now() - m.documentParse.submittedAt > 86400000
+          )
+            throw new ApiError(
+              422,
+              "DOCUMENT_PARSE_TIMEOUT",
+              "文档解析已等待超过24小时，已暂停自动轮询，请运营者核查原任务或重新上传可读材料",
+            );
           const result = await parseWithBaidu({
             env: store.env,
             bytes,
@@ -288,6 +322,7 @@ export async function processOrder(store: Store, id: string) {
       store,
       initial.programmeId,
       initial.userId,
+      { orderId: id, version, fence },
     );
     if (
       programme.status !== "ready" ||
@@ -299,6 +334,23 @@ export async function processOrder(store: Store, id: string) {
         "KNOWLEDGE_NOT_READY",
         "该专业资料尚未达到交付条件，请联系运营者完善或申请退款",
       );
+    await fence();
+    const collection = await store.first<{ data: string }>(
+      "SELECT data FROM collections WHERE programme_id=?",
+      programme.id,
+    );
+    const origin = collection ? JSON.parse(collection.data) : {};
+    const cacheHit =
+      origin.orderId === id && origin.inputVersion === version ? 0 : 1;
+    await store.run(
+      "INSERT OR IGNORE INTO knowledge_usage(order_id,input_version,programme_id,knowledge_version,cache_hit,created_at) VALUES(?,?,?,?,?,?)",
+      id,
+      version,
+      programme.id,
+      programme.version,
+      cacheHit,
+      now(),
+    );
     await stage(
       "generate",
       initial.fictional
@@ -406,8 +458,23 @@ export async function processOrder(store: Store, id: string) {
     if (!canPublish(current, version, true))
       throw new ApiError(409, "PUBLICATION_BLOCKED", "当前订单状态不允许发布");
     // D1 batch is transactional. The publication predicate is rechecked by SQL, after all provider work.
+    const workPredicate = workLease
+      ? " AND EXISTS(SELECT 1 FROM work_queue WHERE order_id=orders.id AND input_version=orders.material_version AND status='running' AND lease_token=? AND lease_until>CAST((julianday('now')-2440587.5)*86400000 AS INTEGER))"
+      : "";
+    const workParams = workLease ? [workLease.token] : [];
     const predicate =
-      "id=? AND material_version=? AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled') AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND jobs.status='running' AND json_extract(jobs.data,'$.leaseToken')=?) AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id AND version=orders.material_version)<=60000";
+      "id=? AND material_version=? AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled') AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND jobs.status='running' AND json_extract(jobs.data,'$.leaseToken')=?) AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id AND version=orders.material_version)<=60000 AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id)<=? AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND COALESCE(json_extract(jobs.data,'$.leaseExpiresAt'),0)>CAST((julianday('now')-2440587.5)*86400000 AS INTEGER))" +
+      workPredicate;
+    const completedJob = {
+      ...job,
+      status: "done",
+      stage: "done",
+      updatedAt: now(),
+      events: [
+        ...job.events,
+        { stage: "done", at: now(), detail: "系统检查通过，已自动交付" },
+      ],
+    };
     const results = await store.db.batch([
       store.db
         .prepare(
@@ -422,38 +489,59 @@ export async function processOrder(store: Store, id: string) {
           version,
           job.id,
           job.leaseToken,
+          orderTokenBudget(store),
+          job.id,
+          ...workParams,
         ),
       store.db
         .prepare(
           `UPDATE orders SET status='delivered' WHERE ${predicate} AND EXISTS(SELECT 1 FROM reports WHERE order_id=? AND version=?)`,
         )
-        .bind(id, version, job.id, job.leaseToken, id, version),
+        .bind(
+          id,
+          version,
+          job.id,
+          job.leaseToken,
+          orderTokenBudget(store),
+          job.id,
+          ...workParams,
+          id,
+          version,
+        ),
+      store.db
+        .prepare(
+          `UPDATE jobs SET status='done',data=${usageJobDataSql} WHERE id=? AND status='running' AND json_extract(data,'$.leaseToken')=? AND EXISTS(SELECT 1 FROM orders WHERE id=? AND material_version=? AND status='delivered' AND EXISTS(SELECT 1 FROM reports WHERE order_id=orders.id AND version=orders.material_version))`,
+        )
+        .bind(
+          JSON.stringify(completedJob),
+          job.id,
+          job.leaseToken,
+          id,
+          version,
+        ),
     ]);
-    if (!results[1].meta.changes)
+    if (!results[1].meta.changes || !results[2].meta.changes)
       throw new ApiError(
         409,
         "PUBLICATION_BLOCKED",
         "退款、取消或材料更新阻止了过期报告发布",
       );
-    job.status = "done";
-    job.stage = "done";
-    job.events.push({
-      stage: "done",
-      at: now(),
-      detail: "系统检查通过，已自动交付",
-    });
-    await saveOwned();
   } catch (error) {
     const e =
       error instanceof ApiError
         ? error
         : new ApiError(500, "PROCESS_FAILED", "处理失败，请重试或联系运营者");
-    if (e.code === "DOCUMENT_PARSE_WAITING") {
+    if (
+      e.code === "DOCUMENT_PARSE_WAITING" ||
+      (store.env.BACKGROUND_PROCESSING === "true" &&
+        e.code === "KNOWLEDGE_WAITING")
+    ) {
       job.status = "pending";
       job.attempts = Math.max(0, job.attempts - 1);
       job.error = undefined;
       job.errorCode = e.code;
-      job.nextRunAt = Date.now() + 7000;
+      job.nextRunAt =
+        Date.now() + (e.code === "KNOWLEDGE_WAITING" ? 15000 : 7000);
       try {
         await fence();
         await saveOwned();
@@ -494,6 +582,7 @@ export async function processOrder(store: Store, id: string) {
       version,
     );
     if (
+      store.env.BACKGROUND_PROCESSING !== "true" &&
       e.code === "KNOWLEDGE_WAITING" &&
       (await store.programme(initial.programmeId)).status === "ready"
     )
