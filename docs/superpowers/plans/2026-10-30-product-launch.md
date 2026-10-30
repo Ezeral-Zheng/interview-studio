@@ -94,9 +94,11 @@ Task 4 implementation: `05e0621`; checkout polling `64683d8`; private-request in
 
 ## Final verification
 
-- [ ] Original baseline tag still resolves to the same commit/tree; current changes are on the new branch.
-- [ ] Complete student test order is accessible only to its owner; test and real payment signals stay distinct.
-- [ ] Cached programme reuse makes zero additional TikHub requests.
-- [ ] Duplicate callbacks/retries and two concurrent workers cannot double-charge, recrawl or overwrite reports.
-- [ ] Readiness is honest about unconfigured live providers and worker scheduling.
-- [ ] No secrets, student materials, runtime databases or generated files are committed; no deployment occurs in this local-only task.
+- [x] Original baseline tag still resolves to the same commit/tree; current changes are on the new branch.
+- [x] Complete student test order is accessible only to its owner; test and real payment signals stay distinct.
+- [x] Cached programme reuse makes zero additional TikHub requests.
+- [x] Duplicate callbacks/retries and two concurrent workers cannot double-charge, recrawl or overwrite reports.
+- [x] Readiness is honest about unconfigured live providers and worker scheduling.
+- [x] No secrets, student materials, runtime databases or generated files are committed; no deployment occurs in this local-only task.
+
+Final integration fixes: `4afb52e` blocks expired materials and paused programmes at checkout, including races. Final independent review approved. Root checks passed 233 tests, typecheck, 44-file ESLint and build; configured-secret scan was clean. Final checkpoint recovery proof is in ignored outputs and the local version history.

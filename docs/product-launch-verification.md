@@ -1,6 +1,6 @@
 # Local consumer-product verification
 
-Verified locally on 2026-10-30, before any deployment. Source at the verified UI milestone is `f725114` on `codex/product-launch-20261030`. The original rollback tag remains `snapshot-2026-10-30`.
+Verified locally on 2026-10-30, before any deployment. The first verified UI milestone is `f725114` on `codex/product-launch-20261030`. The original rollback tag remains `snapshot-2026-10-30`.
 
 ## Scope of the evidence
 
@@ -30,3 +30,9 @@ Final validation commands, resulting Git checkpoint and restore proof are record
 ## Remaining external activation
 
 Local code/configuration checks do not establish personal Alipay eligibility, product signing, domain/site approval or actual payment/refund settlement. Those require the operator's approved account/app/domain/keys and a deliberate live acceptance test. Live email also requires a configured sender/provider and delivery verification. Public operation requires HTTPS, non-preview email mode, test payment disabled, and an independently supervised scheduler capable of keeping maintenance requests alive. Keep secrets in runtime configuration; do not put private keys or raw student materials in Git.
+
+## Final reviewed checkpoint
+
+Final code: `4afb52e9fe8b52919d32116c0fc9d082e54fd5fc`. A final integration review passed after blocking expired attachments and paused programmes in both real and test payment preflight/atomic writes. Accepted uncollected projects remain eligible for their first collection after payment. Fresh root verification passed **233/233 tests**, TypeScript, ESLint for all **44 changed source files**, and the production build. A scan of 251 source files and 21 browser assets found no configured secret values and no tracked raw documents/databases/private env files.
+
+The local checkpoint is `product-local-mvp-2026-10-30`; the Git bundle/archive and fresh-clone recovery proof are stored only in ignored `outputs/checkpoints/`. See `local-version-history.md` for source recovery and runtime-backup boundaries.
