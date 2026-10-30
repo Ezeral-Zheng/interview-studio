@@ -20,8 +20,8 @@
 
 **Files:** Create `lib/auth.ts`, `lib/email.ts`, `drizzle/0002_email_auth.sql`, `tests/auth.test.ts`; modify `lib/store.ts`, `lib/api.ts`, `app/api/[...path]/route.ts`, `.env.example`. Student login UI wiring belongs to Task 4.
 
-- [ ] Define server session identity `{userId,email,displayName}`. `AUTH_MODE=email` ignores Sites/mock identity and resolves only an opaque cookie token whose SHA-256 hash is stored in D1; `AUTH_MODE=site` retains the existing hosted identity contract.
-- [ ] Test account creation, normalized email, expiry, single-use code consumption, five-guess lockout, resend cooldown, sign-out revocation, CSRF rejection and denial of forged identity headers. Real mail unavailable must return 503, not report successful delivery.
+- [x] Define server session identity `{userId,email,displayName}`. `AUTH_MODE=email` ignores Sites/mock identity and resolves only an opaque cookie token whose SHA-256 hash is stored in D1; `AUTH_MODE=site` retains the existing hosted identity contract.
+- [x] Test account creation, normalized email, expiry, single-use code consumption, five-guess lockout, resend cooldown, sign-out revocation, CSRF rejection and denial of forged identity headers. Real mail unavailable must return 503, not report successful delivery.
 
 ```ts
 const denied = await call(env, '/orders', 'POST', {programmeId:'afa'}, null);
@@ -29,9 +29,11 @@ assert.equal(denied.status, 401);
 // Session tests pass the actual Set-Cookie token back as Cookie, never a claimed user ID.
 ```
 
-- [ ] Implement `/auth/code`, `/auth/verify`, `/auth/logout` and `/auth/session`. Codes expire after 10 minutes, resend after 60 seconds, at most five guesses, bounded send rates. Hash codes with a server secret; use an atomic SQL claim to consume a code once. Cookies are HttpOnly, SameSite=Lax, Secure on HTTPS, path `/`, bounded lifetime; rotate/revoke existing sessions on successful verification.
-- [ ] Mail adapter uses the configured provider via server-only credentials. Local code preview is possible only with explicit local flags and a loopback request hostname; never expose codes for a public hostname.
-- [ ] Run new auth tests, all existing tests and typecheck; commit only owned task files. Review spec compliance, then code quality, and resolve findings before Task 2.
+- [x] Implement `/auth/code`, `/auth/verify`, `/auth/logout` and `/auth/session`. Codes expire after 10 minutes, resend after 60 seconds, at most five guesses, bounded send rates. Hash codes with a server secret; use an atomic SQL claim to consume a code once. Cookies are HttpOnly, SameSite=Lax, Secure on HTTPS, path `/`, bounded lifetime; rotate/revoke existing sessions on successful verification.
+- [x] Mail adapter uses the configured provider via server-only credentials. Local code preview is possible only with explicit local flags and a loopback request hostname; never expose codes for a public hostname.
+- [x] Run new auth tests, all existing tests and typecheck; commit only owned task files. Review spec compliance, then code quality, and resolve findings before Task 2.
+
+Task 1 implementation: `ca01eb5`; atomic recovery/resend fixes: `e50959c`. Independent spec and quality reviews passed; 128 tests/typecheck passed.
 
 ## Task 2: Alipay orders, confirmation and refunds
 

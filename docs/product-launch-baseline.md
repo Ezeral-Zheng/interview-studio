@@ -9,3 +9,5 @@ A full-history local Git bundle was verified and cloned into a fresh temporary d
 New implementation proceeds on `codex/product-launch-20261030`. The original tag is retained. Runtime secrets, private files and databases require their own operational backup and are not included in a source-code rollback.
 
 User decisions: continue TikHub XHS knowledge collection; email verification-code sign-in; evaluate personal Alipay access first because there is no business licence. Preserve the current student school/programme/material entry flow and keep operation local.
+
+Before applying new migrations, a separate private runtime backup captured 11 state files, including 5 SQLite databases using consistent SQLite backups and successful quick checks, plus the ignored local environment configuration. It is stored at `outputs/checkpoints/runtime-before-product-20261030/` with mode 0700 and private files mode 0600. These are local-only backups and are not committed.
