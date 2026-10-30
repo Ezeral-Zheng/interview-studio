@@ -1079,3 +1079,157 @@ test("signed provider amounts with fractional cents and non-CNY transaction curr
     }
   }
 });
+
+function deferred() {
+  let resolve!: () => void;
+  const promise = new Promise<void>((done) => {
+    resolve = done;
+  });
+  return { promise, resolve };
+}
+test("refund rejection winning before a stale approval claim prevents all provider requests", async () => {
+  const { h, c, r } = await refundFixture();
+  const approvalRead = deferred(),
+    resumeApproval = deferred();
+  const originalPrepare = h.env.DB.prepare;
+  let paused = false;
+  h.env.DB.prepare = (query: string) => {
+    const statement = originalPrepare(query);
+    if (query === "SELECT * FROM payment_intents WHERE order_id=?" && !paused) {
+      const first = statement.first.bind(statement);
+      statement.first = async () => {
+        const snapshot = await first();
+        paused = true;
+        approvalRead.resolve();
+        await resumeApproval.promise;
+        return snapshot;
+      };
+    }
+    return statement;
+  };
+  let providerCalls = 0;
+  const restore = fakeProvider(h, async (method) => {
+    providerCalls++;
+    return providerResponse(method, {
+      code: "10000",
+      out_trade_no: c.payment.id,
+      refund_fee: "99.00",
+      fund_change: "Y",
+    });
+  });
+  try {
+    const approving = call(
+      h.env,
+      `/admin/refunds/${r.id}`,
+      "POST",
+      { action: "approve", note: "approve stale snapshot" },
+      admin,
+    );
+    await approvalRead.promise;
+    const rejecting = await call(
+      h.env,
+      `/admin/refunds/${r.id}`,
+      "POST",
+      { action: "reject", note: "reject first" },
+      admin,
+    );
+    assert.equal(rejecting.status, 200);
+    resumeApproval.resolve();
+    const approved = await approving;
+    assert.equal(approved.status, 409);
+    assert.equal(approved.body.code, "REFUND_STATE_CONFLICT");
+    assert.equal(providerCalls, 0);
+    assert.equal(row(h, c.payment.id).refund_id, null);
+    const order = await new Store(h.env).order(c.order.id);
+    assert.equal(order.status, "paid");
+    assert.equal(order.refunds![0].status, "rejected");
+  } finally {
+    resumeApproval.resolve();
+    restore();
+  }
+});
+test("refund approval winning before stale rejection denies rejection and leaves cancelled generation stopped", async () => {
+  const { h, c, r } = await refundFixture();
+  const store = new Store(h.env),
+    at = new Date().toISOString();
+  const job = {
+    id: "refund-race-job",
+    orderId: c.order.id,
+    stage: "parse",
+    status: "cancelled",
+    attempts: 0,
+    createdAt: at,
+    updatedAt: at,
+    events: [],
+  };
+  await store.run(
+    "INSERT INTO jobs(id,order_id,version,status,data) VALUES(?,?,?,?,?)",
+    job.id,
+    c.order.id,
+    c.order.materialVersion,
+    "cancelled",
+    JSON.stringify(job),
+  );
+  const rejectionReady = deferred(),
+    resumeRejection = deferred(),
+    providerEntered = deferred(),
+    finishProvider = deferred();
+  const originalBatch = h.env.DB.batch;
+  h.env.DB.batch = async (statements: any[]) => {
+    if (
+      statements[0]?.query.startsWith("UPDATE refunds SET status=") &&
+      statements[0]?.args[0] === "rejected"
+    ) {
+      rejectionReady.resolve();
+      await resumeRejection.promise;
+    }
+    return originalBatch(statements);
+  };
+  let providerCalls = 0;
+  const restore = fakeProvider(h, async (method) => {
+    providerCalls++;
+    providerEntered.resolve();
+    await finishProvider.promise;
+    return providerResponse(method, {
+      code: "10000",
+      out_trade_no: c.payment.id,
+      refund_fee: "99.00",
+      fund_change: "Y",
+    });
+  });
+  try {
+    const rejecting = call(
+      h.env,
+      `/admin/refunds/${r.id}`,
+      "POST",
+      { action: "reject", note: "stale rejection" },
+      admin,
+    );
+    await rejectionReady.promise;
+    const approving = call(
+      h.env,
+      `/admin/refunds/${r.id}`,
+      "POST",
+      { action: "approve", note: "approve first" },
+      admin,
+    );
+    await providerEntered.promise;
+    resumeRejection.resolve();
+    const rejected = await rejecting;
+    assert.equal(rejected.status, 409);
+    assert.equal(rejected.body.code, "REFUND_STATE_CONFLICT");
+    const processing = await store.order(c.order.id);
+    assert.equal(processing.status, "refunding");
+    assert.equal(processing.refunds![0].status, "processing");
+    assert.equal(processing.job!.status, "cancelled");
+    assert.equal(processing.job!.attempts, 0);
+    finishProvider.resolve();
+    assert.equal((await approving).status, 200);
+    assert.equal(providerCalls, 1);
+    assert.equal((await store.order(c.order.id)).paymentStatus, "refunded");
+  } finally {
+    resumeRejection.resolve();
+    finishProvider.resolve();
+    restore();
+  }
+});

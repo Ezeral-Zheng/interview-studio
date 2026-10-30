@@ -1160,6 +1160,15 @@ async function adminApi(
     const b = await body(request),
       o = await store.order(r.orderId);
     r.note = required(b.note, "处理说明", 2000);
+    if (
+      (b.action === "reject" && r.status !== "requested") ||
+      (b.action === "approve" && r.status === "rejected")
+    )
+      throw new ApiError(
+        409,
+        "REFUND_STATE_CONFLICT",
+        "退款申请已被其他操作处理，请刷新后核对",
+      );
     if (!o.testMode && b.action === "approve") {
       if (!["requested", "processing", "failed"].includes(r.status))
         return response({ ok: true });
@@ -1211,7 +1220,7 @@ async function adminApi(
       const statements = [
         store.db
           .prepare(
-            "UPDATE refunds SET status=?,data=? WHERE id=? AND status='requested'",
+            "UPDATE refunds SET status=?,data=? WHERE id=? AND status='requested' AND NOT EXISTS(SELECT 1 FROM payment_intents WHERE refund_id=refunds.id)",
           )
           .bind(r.status, JSON.stringify(r), r.id),
         store.db
@@ -1243,7 +1252,13 @@ async function adminApi(
               o.id,
             ),
         );
-      await store.db.batch(statements);
+      const rejected = await store.db.batch(statements);
+      if (!rejected[0].meta.changes)
+        throw new ApiError(
+          409,
+          "REFUND_STATE_CONFLICT",
+          "退款已进入处理，不能拒绝或恢复生成",
+        );
       if (restored?.status === "pending") await runProcess(store, o.id, retain);
     } else throw new ApiError(400, "INVALID_ACTION", "请选择批准或拒绝");
     await store.audit(user.id, "refund_" + r.status, r.id);

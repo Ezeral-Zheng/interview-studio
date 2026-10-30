@@ -403,7 +403,7 @@ async function executeRefund(store: Store, p: PaymentIntent) {
     at = Date.now(),
     previous = p.refund_status;
   const claimed = await store.run(
-    "UPDATE payment_intents SET refund_request_no=COALESCE(refund_request_no,?),refund_status='processing',refund_lease_token=?,refund_lease_until=?,updated_at=? WHERE id=? AND status IN ('paid','needs_review') AND refund_id IS NOT NULL AND refund_lease_until<=? AND (refund_status IS NULL OR refund_status IN ('failed','processing'))",
+    "UPDATE payment_intents SET refund_request_no=COALESCE(refund_request_no,?),refund_status='processing',refund_lease_token=?,refund_lease_until=?,updated_at=? WHERE id=? AND status IN ('paid','needs_review') AND refund_id IS NOT NULL AND refund_lease_until<=? AND (refund_status IS NULL OR refund_status IN ('failed','processing')) AND NOT EXISTS(SELECT 1 FROM refunds WHERE id=payment_intents.refund_id AND status NOT IN ('requested','processing','failed'))",
     "refund-" + p.id,
     token,
     at + 30000,
@@ -492,12 +492,26 @@ export async function approveAlipayRefund(store: Store, refund: Refund) {
       "REFUND_ALREADY_CLAIMED",
       "该订单已锁定另一退款申请",
     );
-  await store.run(
-    "UPDATE payment_intents SET refund_id=COALESCE(refund_id,?),refund_request_no=COALESCE(refund_request_no,?),refund_status=COALESCE(refund_status,'failed') WHERE id=?",
-    refund.id,
-    "refund-" + p.id,
-    p.id,
-  );
+  // Approval and rejection compete on the current refund row inside one D1
+  // transaction. A caller's earlier requested snapshot grants no authority.
+  const claim = await store.db.batch([
+    store.db
+      .prepare(
+        "UPDATE payment_intents SET refund_id=COALESCE(refund_id,?),refund_request_no=COALESCE(refund_request_no,?),refund_status=COALESCE(refund_status,'failed') WHERE id=? AND status IN ('paid','needs_review') AND (refund_id IS NULL OR refund_id=?) AND EXISTS(SELECT 1 FROM refunds WHERE id=? AND order_id=payment_intents.order_id AND (status='requested' OR (status IN ('processing','failed') AND payment_intents.refund_id=refunds.id)))",
+      )
+      .bind(refund.id, "refund-" + p.id, p.id, refund.id, refund.id),
+    store.db
+      .prepare(
+        "UPDATE refunds SET status='processing',data=json_set(data,'$.status','processing') WHERE id=? AND status IN ('requested','processing','failed') AND EXISTS(SELECT 1 FROM payment_intents WHERE id=? AND refund_id=refunds.id AND status IN ('paid','needs_review') AND refund_status IN ('failed','processing'))",
+      )
+      .bind(refund.id, p.id),
+  ]);
+  if (!claim[0].meta.changes || !claim[1].meta.changes)
+    throw new ApiError(
+      409,
+      "REFUND_STATE_CONFLICT",
+      "退款申请已被其他操作处理，请刷新后核对",
+    );
   await executeRefund(store, { ...p, refund_id: refund.id });
   return {
     payment: await paymentForOrder(store, refund.orderId),
