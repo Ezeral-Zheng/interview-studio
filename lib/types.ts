@@ -150,6 +150,11 @@ export type Payment = {
   expiresAt: string;
   refundStatus?: string;
 };
+export type PaymentException = Payment & {
+  orderId: string;
+  refundRequestNo: string | null;
+  updatedAt: string;
+};
 export type PublicSettings = {
   paymentMethods?: ("test" | "alipay")[];
   alipayConfigured?: boolean;
@@ -190,7 +195,7 @@ export type AdminData = {
     createdAt: string;
   }[];
   settings: PublicSettings;
-  paymentExceptions?: Payment[];
+  paymentExceptions?: PaymentException[];
   stats: {
     paid: number;
     delivered: number;
