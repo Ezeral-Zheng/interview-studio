@@ -504,9 +504,10 @@ export async function processOrder(
         ),
       store.db
         .prepare(
-          `UPDATE orders SET status='delivered' WHERE ${predicate} AND EXISTS(SELECT 1 FROM reports WHERE order_id=? AND version=?)`,
+          `UPDATE orders SET status='delivered',data=json_set(data,'$.updatedAt',?) WHERE ${predicate} AND EXISTS(SELECT 1 FROM reports WHERE order_id=? AND version=?)`,
         )
         .bind(
+          now(),
           id,
           version,
           job.id,

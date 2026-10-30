@@ -745,9 +745,9 @@ export async function handleApi(
             .bind(uid(), key, o.amount, now(), o.id),
           store.db
             .prepare(
-              "UPDATE orders SET payment_status='test_paid',status='paid' WHERE id=? AND payment_status='unpaid' AND status='draft' AND EXISTS(SELECT 1 FROM payment_events WHERE order_id=orders.id AND idempotency_key=?)",
+              "UPDATE orders SET payment_status='test_paid',status='paid',data=json_set(data,'$.updatedAt',?) WHERE id=? AND payment_status='unpaid' AND status='draft' AND EXISTS(SELECT 1 FROM payment_events WHERE order_id=orders.id AND idempotency_key=?)",
             )
-            .bind(o.id, key),
+            .bind(now(), o.id, key),
           enqueueStatement(store, o.id),
         ]);
         await runProcess(store, o.id, retain);

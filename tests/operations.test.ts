@@ -1077,3 +1077,183 @@ test("explicit material submission durably restores a held cancelled outbox befo
   await drainWorkQueue(store);
   assert.equal((await store.order(id)).status, "delivered");
 });
+
+for (const scenario of [
+  {
+    status: "failed",
+    attempts: 3,
+    errorCode: "PROCESS_FAILED",
+    code: "RETRY_BUDGET",
+  },
+  {
+    status: "cancelled",
+    attempts: 1,
+    errorCode: "PROCESS_FAILED",
+    code: "JOB_CANCELLED",
+  },
+  {
+    status: "failed",
+    attempts: 1,
+    errorCode: "TOKEN_BUDGET",
+    code: "TOKEN_BUDGET",
+  },
+  {
+    status: "failed",
+    attempts: 1,
+    errorCode: "ORDER_TOKEN_BUDGET",
+    code: "ORDER_TOKEN_BUDGET",
+  },
+] as const)
+  test(`stale multi-tab completion preserves nonresumable ${scenario.errorCode}/${scenario.attempts} job`, async () => {
+    const { env, store, id, sql } = await paidFixture();
+    const job = await ensureJob(store, id);
+    await store.jobSave({ ...job, ...scenario });
+    await store.run("UPDATE orders SET status='failed' WHERE id=?", id);
+    await store.run(
+      "UPDATE work_queue SET status='blocked' WHERE order_id=?",
+      id,
+    );
+    const results = await Promise.all([
+      call(env, `/orders/${id}/process`, "POST", {}),
+      call(env, `/orders/${id}/process`, "POST", {}),
+    ]);
+    assert.ok(
+      results.every((r) => r.status === 409 && r.body.code === scenario.code),
+    );
+    const { recoverWork } = await import("../lib/work-queue");
+    await recoverWork(store);
+    await drainWorkQueue(store);
+    const current = await store.order(id);
+    assert.equal(current.status, "failed");
+    assert.equal(current.job!.attempts, scenario.attempts);
+    assert.equal(current.report, undefined);
+    assert.equal(
+      sql.prepare("SELECT status FROM work_queue WHERE order_id=?").get(id)!
+        .status,
+      "blocked",
+    );
+  });
+
+test("completion cannot promote failed work when another tab exhausts its attempts before the batch", async () => {
+  const { env, store, id, sql } = await paidFixture();
+  const job = await ensureJob(store, id);
+  await store.jobSave({
+    ...job,
+    status: "failed",
+    attempts: 2,
+    errorCode: "PROCESS_FAILED",
+  });
+  await store.run("UPDATE orders SET status='failed' WHERE id=?", id);
+  await store.run(
+    "UPDATE work_queue SET status='blocked' WHERE order_id=?",
+    id,
+  );
+  const originalBatch = env.DB.batch;
+  let intercepted = false;
+  env.DB.batch = async (statements: { query: string }[]) => {
+    if (
+      !intercepted &&
+      statements[0]?.query.startsWith("UPDATE orders SET status=CASE")
+    ) {
+      intercepted = true;
+      await store.jobSave({
+        ...job,
+        status: "failed",
+        attempts: 3,
+        errorCode: "PROCESS_FAILED",
+      });
+    }
+    return originalBatch(statements);
+  };
+  const result = await call(env, `/orders/${id}/process`, "POST", {});
+  assert.equal(intercepted, true);
+  assert.equal(result.status, 409);
+  assert.equal((await store.order(id)).status, "failed");
+  assert.equal((await store.order(id)).job!.attempts, 3);
+  assert.equal(
+    sql.prepare("SELECT status FROM work_queue WHERE order_id=?").get(id)!
+      .status,
+    "blocked",
+  );
+});
+
+test("a genuinely new paid material version may submit after the previous version exhausted attempts", async () => {
+  const { env, store, id } = await paidFixture();
+  const job = await ensureJob(store, id);
+  const previousVersion = (await store.order(id)).materialVersion;
+  await store.run(
+    "INSERT INTO usage_calls(id,job_id,order_id,version,kind,reserved_tokens,status,created_at) VALUES(?,?,?,?,?,30000,'reserved',?)",
+    "prior-version-usage",
+    job.id,
+    id,
+    previousVersion,
+    "generate",
+    new Date().toISOString(),
+  );
+  await store.jobSave({
+    ...job,
+    status: "failed",
+    attempts: 3,
+    errorCode: "PROCESS_FAILED",
+  });
+  await store.run("UPDATE orders SET status='failed' WHERE id=?", id);
+  await store.run(
+    "UPDATE work_queue SET status='blocked' WHERE order_id=?",
+    id,
+  );
+  const upload = await call(env, `/orders/${id}/materials`, "POST", {
+    kind: "ps",
+    name: "ps.txt",
+    text: "I led a statistics project and compared regression outputs for a collaborative research report.",
+  });
+  assert.equal(upload.status, 200);
+  await call(env, `/orders/${id}/materials`, "POST", {
+    kind: "cv",
+    name: "cv.txt",
+    text: "Education: BSc Statistics. Research assistant working on university data analysis and regression documentation.",
+  });
+  const submitted = await call(env, `/orders/${id}/process`, "POST", {});
+  assert.equal(submitted.status, 200);
+  assert.equal(submitted.body.order.awaitingMaterials, false);
+  assert.ok(submitted.body.order.materialVersion > previousVersion);
+  assert.equal(
+    (await store.first<{ n: number }>(
+      "SELECT SUM(COALESCE(actual_tokens,reserved_tokens)) n FROM usage_calls WHERE order_id=?",
+      id,
+    ))!.n,
+    30000,
+  );
+});
+
+test("test payment and report publication stamp the same atomic order update used by history", async () => {
+  const { env, sql } = setup();
+  env.BACKGROUND_PROCESSING = "true";
+  const id = (await call(env, "/orders", "POST", { programmeId: "afa" })).body
+    .order.id;
+  await call(env, `/orders/${id}/sample-materials`, "POST", {});
+  const store = new Store(env);
+  const old = "2000-01-01T00:00:00.000Z";
+  await store.run(
+    "UPDATE orders SET data=json_set(data,'$.updatedAt',?) WHERE id=?",
+    old,
+    id,
+  );
+  const paid = await call(env, `/orders/${id}/pay`, "POST", {
+    provider: "test",
+    idempotencyKey: id,
+  });
+  assert.ok(Date.parse(paid.body.order.updatedAt) > Date.parse(old));
+  await store.run(
+    "UPDATE orders SET data=json_set(data,'$.updatedAt',?) WHERE id=?",
+    old,
+    id,
+  );
+  await drainWorkQueue(store);
+  assert.equal((await store.order(id)).status, "delivered");
+  const history = (await call(env, "/orders")).body.orders[0];
+  assert.ok(Date.parse(history.updatedAt) > Date.parse(old));
+  assert.equal(
+    sql.prepare("SELECT COUNT(*) n FROM reports WHERE order_id=?").get(id)!.n,
+    1,
+  );
+});

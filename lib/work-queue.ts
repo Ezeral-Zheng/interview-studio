@@ -3,6 +3,43 @@ import { now, uid, type Store } from "./store";
 import { processOrder } from "./process";
 import type { Order } from "./types";
 export type WorkLease = { orderId: string; version: number; token: string };
+const blockedCurrentJob =
+  "EXISTS(SELECT 1 FROM jobs WHERE jobs.order_id=orders.id AND jobs.version=orders.material_version AND (status NOT IN ('pending','running','failed','needs_input') OR COALESCE(json_extract(data,'$.attempts'),0)>=3 OR COALESCE(json_extract(data,'$.errorCode'),'') IN ('TOKEN_BUDGET','ORDER_TOKEN_BUDGET','RETRY_BUDGET')))";
+async function assertCurrentJobResumable(store: Store, order: Order) {
+  const row = await store.first<{ status: string; data: string }>(
+    "SELECT status,data FROM jobs WHERE order_id=? AND version=?",
+    order.id,
+    order.materialVersion,
+  );
+  if (!row) return;
+  const job = JSON.parse(row.data) as { attempts?: number; errorCode?: string };
+  if (row.status === "cancelled")
+    throw new ApiError(409, "JOB_CANCELLED", "本次准备已停止，请联系运营者");
+  if (row.status === "done")
+    throw new ApiError(
+      409,
+      "JOB_COMPLETED",
+      "本版本已经完成，请查看报告或创建修订",
+    );
+  if ((job.attempts || 0) >= 3)
+    throw new ApiError(
+      409,
+      "RETRY_BUDGET",
+      "本版本已达到处理次数上限，请联系运营者",
+    );
+  if (
+    ["TOKEN_BUDGET", "ORDER_TOKEN_BUDGET", "RETRY_BUDGET"].includes(
+      job.errorCode || "",
+    )
+  )
+    throw new ApiError(
+      409,
+      job.errorCode!,
+      "本次准备已达到处理限额，请联系运营者",
+    );
+  if (!["pending", "running", "failed", "needs_input"].includes(row.status))
+    throw new ApiError(409, "JOB_STATE_CONFLICT", "本次准备状态需要运营者核对");
+}
 // Include this statement in the same D1 batch that confirms payment.
 export function enqueueStatement(
   store: Store,
@@ -11,13 +48,14 @@ export function enqueueStatement(
 ) {
   return store.db
     .prepare(
-      "INSERT INTO work_queue(order_id,input_version,updated_at) SELECT id,material_version,? FROM orders WHERE id=? AND payment_status IN ('paid','test_paid') AND status NOT IN ('cancelled','refunding','refunded') AND COALESCE(json_extract(data,'$.awaitingMaterials'),0)=0 AND (? IS NULL OR (material_version=? AND EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.kind')='ps' AND json_extract(data,'$.expiredAt') IS NULL) AND EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.kind')='cv' AND json_extract(data,'$.expiredAt') IS NULL) AND NOT EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.expiredAt') IS NOT NULL))) ON CONFLICT(order_id,input_version) DO UPDATE SET status='pending',next_run_at=0,lease_token=NULL,lease_until=0,error_code=NULL,updated_at=excluded.updated_at WHERE ? IS NOT NULL AND work_queue.status IN ('blocked','cancelled') AND NOT EXISTS(SELECT 1 FROM jobs WHERE order_id=work_queue.order_id AND version=work_queue.input_version AND (status NOT IN ('pending','failed','needs_input') OR COALESCE(json_extract(data,'$.attempts'),0)>=3))",
+      `INSERT INTO work_queue(order_id,input_version,updated_at) SELECT id,material_version,? FROM orders WHERE id=? AND payment_status IN ('paid','test_paid') AND status NOT IN ('cancelled','refunding','refunded') AND COALESCE(json_extract(data,'$.awaitingMaterials'),0)=0 AND (? IS NULL OR (material_version=? AND EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.kind')='ps' AND json_extract(data,'$.expiredAt') IS NULL) AND EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.kind')='cv' AND json_extract(data,'$.expiredAt') IS NULL) AND NOT EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.expiredAt') IS NOT NULL) AND NOT ${blockedCurrentJob})) ON CONFLICT(order_id,input_version) DO UPDATE SET status='pending',next_run_at=0,lease_token=NULL,lease_until=0,error_code=NULL,updated_at=excluded.updated_at WHERE ? IS NOT NULL AND work_queue.status IN ('blocked','cancelled') AND NOT EXISTS(SELECT 1 FROM jobs WHERE order_id=work_queue.order_id AND version=work_queue.input_version AND (status NOT IN ('pending','failed','needs_input') OR COALESCE(json_extract(data,'$.attempts'),0)>=3))`,
     )
     .bind(now(), orderId, version ?? null, version ?? null, version ?? null);
 }
 // Version/material/payment guards are shared by the release and queue insertion batch.
 // Upload/delete increments material_version, so a concurrent edit cannot be submitted by a stale click.
 export async function submitMaterials(store: Store, order: Order) {
+  await assertCurrentJobResumable(store, order);
   if (order.materials.some((m) => m.expiredAt))
     throw new ApiError(
       409,
@@ -37,17 +75,19 @@ export async function submitMaterials(store: Store, order: Order) {
   const submitted = await store.db.batch([
     store.db
       .prepare(
-        "UPDATE orders SET status=CASE WHEN status IN ('delivered','processing') THEN status ELSE 'paid' END,data=json_set(data,'$.awaitingMaterials',json('false'),'$.updatedAt',?) WHERE id=? AND material_version=? AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled') AND EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.kind')='ps' AND json_extract(data,'$.expiredAt') IS NULL) AND EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.kind')='cv' AND json_extract(data,'$.expiredAt') IS NULL) AND NOT EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.expiredAt') IS NOT NULL)",
+        `UPDATE orders SET status=CASE WHEN status IN ('delivered','processing') THEN status ELSE 'paid' END,data=json_set(data,'$.awaitingMaterials',json('false'),'$.updatedAt',?) WHERE id=? AND material_version=? AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled') AND EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.kind')='ps' AND json_extract(data,'$.expiredAt') IS NULL) AND EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.kind')='cv' AND json_extract(data,'$.expiredAt') IS NULL) AND NOT EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.expiredAt') IS NOT NULL) AND NOT ${blockedCurrentJob}`,
       )
       .bind(now(), order.id, order.materialVersion),
     enqueueStatement(store, order.id, order.materialVersion),
   ]);
-  if (!submitted[0].meta.changes)
+  if (!submitted[0].meta.changes) {
+    await assertCurrentJobResumable(store, order);
     throw new ApiError(
       409,
       "ORDER_CHANGED",
       "订单或材料已变化，请刷新后重新确认提交",
     );
+  }
 }
 // Commit explicit refund rejection and its restored work together, even before a job exists.
 export function resumeRejectedRefundStatement(
