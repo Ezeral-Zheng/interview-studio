@@ -534,3 +534,50 @@ test("maintenance companion rejects public HTTP, argv credentials and redirects 
   );
   assert.equal(options.url.pathname, "/api/internal/maintenance");
 });
+
+test("legacy synchronous shared-knowledge waits preserve the attempt budget through three retries", async () => {
+  const { env } = setup();
+  assert.equal(env.BACKGROUND_PROCESSING, undefined);
+  const store = new Store(env);
+  await store.init();
+  const ready = await store.programme("afa");
+  await store.programmeSave({ ...ready, status: "collecting" });
+  await store.run(
+    "INSERT INTO collections(programme_id,status,data) VALUES(?,'running',?)",
+    ready.id,
+    JSON.stringify({ startedAt: new Date().toISOString(), requests: 1 }),
+  );
+  const id = (await call(env, "/orders", "POST", { programmeId: ready.id }))
+    .body.order.id;
+  await call(env, `/orders/${id}/sample-materials`, "POST", {});
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => {
+    throw new Error(
+      "waiting for an existing shared collection must not call providers",
+    );
+  };
+  try {
+    const first = await call(env, `/orders/${id}/pay`, "POST", {
+      provider: "test",
+      idempotencyKey: "legacy-knowledge-wait",
+    });
+    assert.equal(first.body.order.job.errorCode, "KNOWLEDGE_WAITING");
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const result = await call(env, `/orders/${id}/process`, "POST", {});
+      assert.equal(result.body.order.status, "needs_input");
+      assert.equal(result.body.order.job.errorCode, "KNOWLEDGE_WAITING");
+    }
+    const waitingAttempts = (await store.order(id)).job!.attempts;
+    await store.programmeSave(ready);
+    await store.run(
+      "UPDATE collections SET status='completed' WHERE programme_id=?",
+      ready.id,
+    );
+    const resumed = await call(env, `/orders/${id}/process`, "POST", {});
+    assert.equal(resumed.body.order.status, "delivered");
+    assert.equal(waitingAttempts, 0);
+    assert.equal(resumed.body.order.job.attempts, 1);
+  } finally {
+    globalThis.fetch = original;
+  }
+});

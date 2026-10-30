@@ -550,6 +550,9 @@ export async function processOrder(
       }
       return;
     }
+    // Legacy synchronous waiting keeps its existing presentation, but no generation was attempted.
+    if (e.code === "KNOWLEDGE_WAITING")
+      job.attempts = Math.max(0, job.attempts - 1);
     job.error = e.message;
     job.errorCode = e.code;
     job.status = e.status === 422 ? "needs_input" : "failed";

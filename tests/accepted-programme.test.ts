@@ -231,6 +231,7 @@ test("first collection completion drains five paid orders after all bounded wait
     for (const result of waiting) {
       assert.equal(result.body.order.status, "needs_input");
       assert.match(result.body.order.job.error, /仍在准备/);
+      assert.equal(result.body.order.job.attempts, 0);
     }
     release();
     assert.equal((await first).body.order.status, "delivered");
@@ -239,7 +240,7 @@ test("first collection completion drains five paid orders after all bounded wait
         await call(env, `/orders/${ids[i]}`, "GET", undefined, identities[i])
       ).body.order;
       assert.equal(resumed.status, "delivered");
-      assert.equal(resumed.job.attempts, 2);
+      assert.equal(resumed.job.attempts, 1);
     }
     assert.deepEqual(mock.calls, { searches: 1, details: 5, generations: 5 });
   } finally {
