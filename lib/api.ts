@@ -1,4 +1,5 @@
 import { alipayConfigured } from "./alipay";
+import { assertCheckoutEligibility, checkoutEligibilitySql } from "./checkout";
 import { operationsReadiness, cacheMetrics } from "./readiness";
 import { reportDocx } from "./report-docx";
 import { authorizeMaintenance, runMaintenance } from "./maintenance";
@@ -717,15 +718,13 @@ export async function handleApi(
           requirePaid(o);
           return response({ order: o });
         }
-        if (
-          !o.materials.some((m) => m.kind === "ps") ||
-          !o.materials.some((m) => m.kind === "cv")
-        )
+        if (o.status !== "draft")
           throw new ApiError(
             409,
-            "CORE_MATERIALS_REQUIRED",
-            "付款前请先上传PS和CV；确无材料请联系运营者",
+            "PAYMENT_STATE_CONFLICT",
+            "当前订单不可发起付款",
           );
+        await assertCheckoutEligibility(store, o);
         const key = required(b.idempotencyKey, "支付幂等键", 160);
         const existing = await store.first<{ order_id: string }>(
           "SELECT order_id FROM payment_events WHERE idempotency_key=?",
@@ -740,16 +739,25 @@ export async function handleApi(
         await store.db.batch([
           store.db
             .prepare(
-              "INSERT OR IGNORE INTO payment_events(id,order_id,idempotency_key,amount,status,created_at) SELECT ?,id,?,?,'test_paid',? FROM orders WHERE id=? AND payment_status='unpaid' AND status='draft' AND NOT EXISTS(SELECT 1 FROM payment_intents WHERE order_id=orders.id)",
+              `INSERT OR IGNORE INTO payment_events(id,order_id,idempotency_key,amount,status,created_at) SELECT ?,id,?,?,'test_paid',? FROM orders WHERE id=? AND payment_status='unpaid' AND status='draft' AND material_version=? AND ${checkoutEligibilitySql} AND NOT EXISTS(SELECT 1 FROM payment_intents WHERE order_id=orders.id)`,
             )
-            .bind(uid(), key, o.amount, now(), o.id),
+            .bind(uid(), key, o.amount, now(), o.id, o.materialVersion),
           store.db
             .prepare(
-              "UPDATE orders SET payment_status='test_paid',status='paid',data=json_set(data,'$.updatedAt',?) WHERE id=? AND payment_status='unpaid' AND status='draft' AND EXISTS(SELECT 1 FROM payment_events WHERE order_id=orders.id AND idempotency_key=?)",
+              `UPDATE orders SET payment_status='test_paid',status='paid',data=json_set(data,'$.updatedAt',?) WHERE id=? AND payment_status='unpaid' AND status='draft' AND EXISTS(SELECT 1 FROM payment_events WHERE order_id=orders.id AND idempotency_key=?) AND material_version=? AND ${checkoutEligibilitySql}`,
             )
-            .bind(now(), o.id, key),
+            .bind(now(), o.id, key, o.materialVersion),
           enqueueStatement(store, o.id),
         ]);
+        const paid = await store.order(o.id);
+        if (paid.paymentStatus === "unpaid") {
+          await assertCheckoutEligibility(store, paid);
+          throw new ApiError(
+            409,
+            "PAYMENT_STATE_CONFLICT",
+            "订单或材料状态已变化，请刷新后重试",
+          );
+        }
         await runProcess(store, o.id, retain);
         return response({ order: await store.order(o.id) });
       }

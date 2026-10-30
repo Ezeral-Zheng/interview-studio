@@ -1242,3 +1242,155 @@ test("refund approval winning before stale rejection denies rejection and leaves
     restore();
   }
 });
+
+async function unpaidCheckoutFixture() {
+  const h = configured();
+  h.env.BACKGROUND_PROCESSING = "true";
+  h.env.TIKHUB_API_KEY = "fake-never-called";
+  const o = (await call(h.env, "/orders", "POST", { programmeId: "afa" })).body
+    .order;
+  for (const kind of ["ps", "cv", "extra", "invitation"])
+    await call(h.env, `/orders/${o.id}/materials`, "POST", {
+      kind,
+      name: `${kind}.txt`,
+      text: "Student material with enough verifiable education and work history for this preparation.",
+    });
+  return { h, order: (await call(h.env, `/orders/${o.id}`)).body.order };
+}
+for (const provider of ["alipay", "test"] as const) {
+  for (const kind of ["extra", "invitation", "ps", "cv"])
+    test(`${provider} refuses expired ${kind} before acknowledging any payment`, async () => {
+      const { h, order } = await unpaidCheckoutFixture();
+      h.sql
+        .prepare(
+          "UPDATE materials SET data=json_set(data,'$.expiredAt','2020-01-01') WHERE order_id=? AND json_extract(data,'$.kind')=?",
+        )
+        .run(order.id, kind);
+      const r = await call(h.env, `/orders/${order.id}/pay`, "POST", {
+        provider,
+        device: "desktop",
+        idempotencyKey: "expired-" + order.id,
+      });
+      assert.equal(r.status, 409);
+      assert.equal(r.body.code, "MATERIAL_EXPIRED");
+      assert.match(r.body.error, /删除|重新上传/);
+      assert.equal(
+        h.sql.prepare("SELECT COUNT(*) n FROM payment_intents").get()!.n,
+        0,
+      );
+      assert.equal(
+        h.sql.prepare("SELECT COUNT(*) n FROM payment_events").get()!.n,
+        0,
+      );
+      assert.equal(
+        (await call(h.env, `/orders/${order.id}`)).body.order.paymentStatus,
+        "unpaid",
+      );
+    });
+  for (const change of ["optional-expiry", "core-expiry", "pause"] as const)
+    test(`${provider} atomically fences concurrent ${change} after checkout preflight`, async () => {
+      const { h, order } = await unpaidCheckoutFixture();
+      const originalBatch = h.env.DB.batch;
+      let intercepted = false;
+      h.env.DB.batch = async (statements: any[]) => {
+        if (
+          !intercepted &&
+          statements[0]?.query.startsWith(
+            provider === "alipay"
+              ? "INSERT OR IGNORE INTO payment_intents"
+              : "INSERT OR IGNORE INTO payment_events",
+          )
+        ) {
+          intercepted = true;
+          if (change === "pause")
+            h.sql
+              .prepare(
+                "UPDATE programmes SET data=json_set(data,'$.status','paused') WHERE id=?",
+              )
+              .run(order.programmeId);
+          else
+            h.sql
+              .prepare(
+                "UPDATE materials SET data=json_set(data,'$.expiredAt','2020-01-01') WHERE order_id=? AND json_extract(data,'$.kind')=?",
+              )
+              .run(order.id, change === "core-expiry" ? "ps" : "extra");
+        }
+        return originalBatch(statements);
+      };
+      const r = await call(h.env, `/orders/${order.id}/pay`, "POST", {
+        provider,
+        device: "desktop",
+        idempotencyKey: "raced-" + order.id,
+      });
+      assert.equal(intercepted, true);
+      assert.equal(r.status, 409);
+      assert.equal(
+        r.body.code,
+        change === "pause" ? "PROGRAMME_NOT_READY" : "MATERIAL_EXPIRED",
+      );
+      assert.equal(
+        h.sql.prepare("SELECT COUNT(*) n FROM payment_intents").get()!.n,
+        0,
+      );
+      assert.equal(
+        h.sql.prepare("SELECT COUNT(*) n FROM payment_events").get()!.n,
+        0,
+      );
+      assert.equal(
+        (await call(h.env, `/orders/${order.id}`)).body.order.paymentStatus,
+        "unpaid",
+      );
+      assert.equal(
+        h.sql.prepare("SELECT COUNT(*) n FROM work_queue").get()!.n,
+        0,
+      );
+    });
+  test(`${provider} refuses an existing draft after its programme is paused even with collection configured`, async () => {
+    const { h, order } = await unpaidCheckoutFixture();
+    h.sql
+      .prepare(
+        "UPDATE programmes SET data=json_set(data,'$.status','paused') WHERE id=?",
+      )
+      .run(order.programmeId);
+    const r = await call(h.env, `/orders/${order.id}/pay`, "POST", {
+      provider,
+      device: "desktop",
+      idempotencyKey: "paused-" + order.id,
+    });
+    assert.equal(r.status, 409);
+    assert.equal(r.body.code, "PROGRAMME_NOT_READY");
+    assert.equal(
+      h.sql.prepare("SELECT COUNT(*) n FROM payment_intents").get()!.n,
+      0,
+    );
+    assert.equal(
+      h.sql.prepare("SELECT COUNT(*) n FROM payment_events").get()!.n,
+      0,
+    );
+  });
+  test(`${provider} still permits accepted uncollected programmes without collecting before payment`, async () => {
+    const { h, order } = await unpaidCheckoutFixture();
+    h.sql
+      .prepare(
+        "UPDATE programmes SET data=json_set(data,'$.status','accepted','$.sources',json('[]'),'$.questions',json('[]')) WHERE id=?",
+      )
+      .run(order.programmeId);
+    const r = await call(h.env, `/orders/${order.id}/pay`, "POST", {
+      provider,
+      device: "desktop",
+      idempotencyKey: "accepted-" + order.id,
+    });
+    assert.equal(r.status, 200);
+    assert.equal(
+      h.sql.prepare("SELECT COUNT(*) n FROM collections").get()!.n,
+      0,
+    );
+    assert.equal(h.sql.prepare("SELECT COUNT(*) n FROM jobs").get()!.n, 0);
+    assert.equal(
+      provider === "alipay"
+        ? r.body.payment.status
+        : r.body.order.paymentStatus,
+      provider === "alipay" ? "pending" : "test_paid",
+    );
+  });
+}

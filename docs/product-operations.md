@@ -38,3 +38,6 @@ Only authenticated owner `POST /api/orders/:id/process` submits the edited mater
 
 
 Explicit `/process` submission also checks the job for the **current material version** before promotion and in both SQL statements of the release batch. Exhausted attempts, cancelled/completed jobs, and terminal token/retry budgets return 409 without changing failed orders to paid or reviving their blocked outbox. A concurrent attempt-budget change is rejected by the same SQL guard. A newly edited material version with no job can be submitted even when a prior version exhausted retries; the cumulative usage ledger remains unchanged.
+
+
+Payment preconditions are rechecked for both Alipay and explicit test payment: nonexpired PS/CV are required, any expired attachment (including invitation/extra material) must be removed/reuploaded, and the programme must still accept orders. The same checks fence the atomic intent/test-ledger insertion against retention or operator pause after the initial read. `MATERIAL_EXPIRED` and `PROGRAMME_NOT_READY` return actionable 409 errors without acknowledging payment. Accepted, uncollected programmes remain eligible; this does not collect or validate source coverage before payment. Existing signed callback/refund state guards remain authoritative for funds already in flight.

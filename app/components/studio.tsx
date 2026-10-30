@@ -1164,6 +1164,11 @@ export function Studio() {
                           key={order.id}
                           order={order}
                           settings={data.settings}
+                          programmeStatus={
+                            data.programmes.find(
+                              (p) => p.id === order.programmeId,
+                            )?.status
+                          }
                           onUpdate={(next) => {
                             if (renderedRequest.isCurrent()) setOrder(next);
                           }}

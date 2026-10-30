@@ -2,16 +2,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Order, Payment, PublicSettings } from "@/lib/types";
 import { shouldPollPayment } from "@/lib/presentation";
+import { checkoutIssue } from "@/lib/checkout-policy";
 import { api, Button, Notice, post, RequestError, Status, fmt } from "./ui";
 export function PaymentCheckout({
   order,
   settings,
+  programmeStatus,
   onUpdate,
   onContact,
   onNew,
 }: {
   order: Order;
   settings: PublicSettings;
+  programmeStatus?: string;
   onUpdate: (order: Order) => void;
   onContact: () => void;
   onNew: () => void;
@@ -20,6 +23,10 @@ export function PaymentCheckout({
     [consent, setConsent] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
+    [unavailable, setUnavailable] = useState(false),
+    [blockedMaterialVersion, setBlockedMaterialVersion] = useState<
+      number | null
+    >(null),
     [readError, setReadError] = useState(""),
     [loaded, setLoaded] = useState(false),
     [readAttempt, setReadAttempt] = useState(0),
@@ -102,6 +109,15 @@ export function PaymentCheckout({
       await fn();
     } catch (e) {
       setError((e as Error).message);
+      if (e instanceof RequestError && e.code === "PROGRAMME_NOT_READY")
+        setUnavailable(true);
+      if (
+        e instanceof RequestError &&
+        ["MATERIAL_EXPIRED", "CORE_MATERIALS_REQUIRED"].includes(e.code || "")
+      ) {
+        setBlockedMaterialVersion(order.materialVersion);
+        setReadAttempt((attempt) => attempt + 1);
+      }
       if (e instanceof RequestError && e.code === "PAYMENT_EXPIRED")
         setExpired(true);
     } finally {
@@ -137,9 +153,9 @@ export function PaymentCheckout({
   const isExpired = expired;
   const blocked =
     payment && ["closed", "needs_review", "refunded"].includes(payment.status);
-  const ready = ["ps", "cv"].every((k) =>
-    order.materials.some((m) => m.kind === k && !m.expiredAt),
-  );
+  const issue = checkoutIssue(order.materials, programmeStatus);
+  const ready =
+    !issue && !unavailable && blockedMaterialVersion !== order.materialVersion;
   return (
     <>
       <span className="eyebrow">YOUR PERSONAL PLAYBOOK</span>
@@ -210,7 +226,12 @@ export function PaymentCheckout({
               ，确认目标项目和材料。
             </span>
           </label>
-          {!ready && <p className="small-copy">请先补齐有效的 PS 和 CV。</p>}
+          {issue && <Notice error>{issue.message}</Notice>}
+          {!issue && unavailable && (
+            <Notice error>
+              该项目暂时无法接单，请联系运营者或选择其他项目。
+            </Notice>
+          )}
           {methods.includes("alipay") &&
             settings.alipayConfigured &&
             !order.fictional && (

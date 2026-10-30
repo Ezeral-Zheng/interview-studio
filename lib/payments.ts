@@ -1,4 +1,5 @@
 import { enqueueStatement } from "./work-queue";
+import { assertCheckoutEligibility, checkoutEligibilitySql } from "./checkout";
 import { ApiError } from "./core";
 import { Store, uid, now } from "./store";
 import type { Order, Payment, Refund } from "./types";
@@ -127,6 +128,8 @@ export async function createAlipayPayment(
         "PAYMENT_EXPIRED",
         "收银台已过期，请先同步支付状态并联系运营者核对",
       );
+    if (existing.status === "pending")
+      await assertCheckoutEligibility(store, order);
     return {
       order: await store.order(order.id),
       payment: publicPayment(existing),
@@ -140,18 +143,13 @@ export async function createAlipayPayment(
     );
   if (order.paymentStatus !== "unpaid" || order.status !== "draft")
     throw new ApiError(409, "PAYMENT_STATE_CONFLICT", "当前订单不可发起付款");
-  if (
-    !order.materials.some((m) => m.kind === "ps") ||
-    !order.materials.some((m) => m.kind === "cv")
-  )
-    throw new ApiError(409, "CORE_MATERIALS_REQUIRED", "付款前请先上传PS和CV");
+  const programme = await assertCheckoutEligibility(store, order);
   if (!(await store.settings()).providerConfigured)
     throw new ApiError(
       503,
       "SERVICE_UNCONFIGURED",
       "报告生成服务尚未配置，暂不能收款",
     );
-  const programme = await store.programme(order.programmeId);
   if (programme.status !== "ready" && !store.env.TIKHUB_API_KEY)
     throw new ApiError(
       503,
@@ -176,7 +174,7 @@ export async function createAlipayPayment(
   await store.db.batch([
     store.db
       .prepare(
-        "INSERT OR IGNORE INTO payment_intents(id,order_id,user_id,provider,trade_no,idempotency_key,amount_cents,currency,app_id,seller_id,status,redirect_url,expires_at,created_at,updated_at) SELECT ?,id,user_id,'alipay',?,?,?,'CNY',?,?,'pending',?,?,?,? FROM orders WHERE id=? AND payment_status='unpaid' AND status='draft' AND material_version=? AND json_extract(data,'$.fictional')=0 AND EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.kind')='ps') AND EXISTS(SELECT 1 FROM materials WHERE order_id=orders.id AND json_extract(data,'$.kind')='cv') AND NOT EXISTS(SELECT 1 FROM payment_events WHERE order_id=orders.id)",
+        `INSERT OR IGNORE INTO payment_intents(id,order_id,user_id,provider,trade_no,idempotency_key,amount_cents,currency,app_id,seller_id,status,redirect_url,expires_at,created_at,updated_at) SELECT ?,id,user_id,'alipay',?,?,?,'CNY',?,?,'pending',?,?,?,? FROM orders WHERE id=? AND payment_status='unpaid' AND status='draft' AND material_version=? AND json_extract(data,'$.fictional')=0 AND ${checkoutEligibilitySql} AND NOT EXISTS(SELECT 1 FROM payment_events WHERE order_id=orders.id)`,
       )
       .bind(
         id,
@@ -202,12 +200,14 @@ export async function createAlipayPayment(
     "SELECT * FROM payment_intents WHERE order_id=?",
     order.id,
   );
-  if (!saved)
+  if (!saved) {
+    await assertCheckoutEligibility(store, await store.order(order.id));
     throw new ApiError(
       409,
       "PAYMENT_STATE_CONFLICT",
       "订单状态已变化，请刷新后重试",
     );
+  }
   return { order: await store.order(order.id), payment: publicPayment(saved) };
 }
 function matchMerchant(
