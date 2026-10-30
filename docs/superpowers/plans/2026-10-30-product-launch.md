@@ -63,18 +63,20 @@ Task 2 implementation: `c11601a`, types `966e122`; atomic refund arbitration fix
 
 **Files:** Create `lib/work-queue.ts`, `lib/maintenance.ts`, `lib/report-docx.ts`, `lib/readiness.ts`, `drizzle/0004_product_operations.sql`, `scripts/run-maintenance.mjs`, relevant tests; modify `lib/api.ts`, `lib/store.ts`, `lib/order-programme.ts`, `lib/collection.ts`, `lib/process.ts`, `lib/types.ts`, `.env.example` and `package.json` scripts.
 
-- [ ] Add a persistent D1 outbox for paid generation and retry/recovery; one pending work item per order/input version and atomic leases. Register bounded immediate execution but retain durable recovery independent of student GET polling. A private maintenance endpoint authenticates a strong server token and drains a bounded batch; a local worker and documented hosted scheduler invoke it.
+- [x] Add a persistent D1 outbox for paid generation and retry/recovery; one pending work item per order/input version and atomic leases. Register bounded immediate execution but retain durable recovery independent of student GET polling. A private maintenance endpoint authenticates a strong server token and drains a bounded batch; a local worker and documented hosted scheduler invoke it.
 
 ```sql
 CREATE UNIQUE INDEX work_order_version ON work_items(order_id,input_version);
 ```
 
-- [ ] Match catalogue choices and confirmed official aliases to a canonical school/programme key before collection; map equivalent choices to existing knowledge. Reuse ready knowledge across students and simultaneous orders. One unique first-collection claim remains authoritative; failures retain the prior paid request record and never silently recrawl. Expose cache hit/reuse and collection request counts only in operator views.
-- [ ] Tests: two equivalent programme submissions and multiple students share one TikHub collection; ready knowledge makes zero collection calls; restart recovers a paid job with an expired worker lease; cancelled/refunded jobs cannot publish; empty evidence triggers original-route refund.
-- [ ] Export the published report as an actual DOCX zip using existing fflate: `[Content_Types].xml`, root relations, document/styles and hyperlink relationships. Preserve all five sections, both script languages and clickable source links; authorize ownership and report version like print export.
-- [ ] Implement raw-material retention and a privacy policy grounded in actual cleanup. Expired raw objects and parsed text are erased; stored reports remain until the user deletes their order. Retrying an expired source requires re-upload rather than claiming it remains available.
-- [ ] Operator readiness reports booleans only: email, Alipay, model, TikHub, parser, admin access, HTTPS public URL, maintenance heartbeat and test mode. Add the last worker run/failure and instructions without returning secrets.
-- [ ] Run focused and full tests/typecheck, commit task files, then spec and quality reviews.
+- [x] Match catalogue choices and confirmed official aliases to a canonical school/programme key before collection; map equivalent choices to existing knowledge. Reuse ready knowledge across students and simultaneous orders. One unique first-collection claim remains authoritative; failures retain the prior paid request record and never silently recrawl. Expose cache hit/reuse and collection request counts only in operator views.
+- [x] Tests: two equivalent programme submissions and multiple students share one TikHub collection; ready knowledge makes zero collection calls; restart recovers a paid job with an expired worker lease; cancelled/refunded jobs cannot publish; empty evidence triggers original-route refund.
+- [x] Export the published report as an actual DOCX zip using existing fflate: `[Content_Types].xml`, root relations, document/styles and hyperlink relationships. Preserve all five sections, both script languages and clickable source links; authorize ownership and report version like print export.
+- [x] Implement raw-material retention and a privacy policy grounded in actual cleanup. Expired raw objects and parsed text are erased; stored reports remain until the user deletes their order. Retrying an expired source requires re-upload rather than claiming it remains available.
+- [x] Operator readiness reports booleans only: email, Alipay, model, TikHub, parser, admin access, HTTPS public URL, maintenance heartbeat and test mode. Add the last worker run/failure and instructions without returning secrets.
+- [x] Run focused and full tests/typecheck, commit task files, then spec and quality reviews.
+
+Task 3 implementation: `99137ea`; wait-budget fix `c5f61f2`; refund recovery and canonical-name fixes `024133a`; stale refund-decision fences `6591073`. Independent spec and quality reviews passed; 185 tests/typecheck passed. Isolated local HTTP smoke verified OTP roles, fictional test-payment delivery, maintenance, owner history and a valid bilingual sourced DOCX.
 
 ## Task 4: Simple student flow and focused operator console
 
