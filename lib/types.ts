@@ -17,6 +17,8 @@ export type KnowledgeQuestion = {
 };
 export type Programme = {
   id: string;
+  schoolId?: string;
+  schoolAliases?: string[];
   school: string;
   name: string;
   shortName: string;
@@ -89,6 +91,7 @@ export type Job = {
   stage: string;
   status: string;
   attempts: number;
+  nextRunAt?: number;
   error?: string;
   errorCode?: string;
   createdAt: string;

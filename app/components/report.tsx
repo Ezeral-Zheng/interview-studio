@@ -67,7 +67,6 @@ export function ReportView({
           <p>{report.summary}</p>
           <div className="tag-row">
             <Tag tone="green">V{report.version} · 准备报告</Tag>
-            <Tag>历史面经库 V{report.knowledgeVersion}</Tag>
             {report.fictional && (
               <Tag tone="orange">虚构学生，仅用于产品演示</Tag>
             )}

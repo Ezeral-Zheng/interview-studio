@@ -1,8 +1,10 @@
 import { assertProcessable, canPublish, checkReport, ApiError } from "./core";
 import { Store, uid, now } from "./store";
-import { parseMaterial } from "./parser";
+import { parseMaterial, validateMaterialText } from "./parser";
+import { parseWithBaidu, usesBaidu, type StoredMaterial } from "./baidu-parser";
 import { generateReport, auditReport } from "./model";
 import { makeSampleReport } from "./sample";
+import { refundUnavailableKnowledge } from "./knowledge-refund";
 import type { Job, Material, Report } from "./types";
 import {
   usageJobDataSql,
@@ -81,6 +83,12 @@ async function ensureKnowledge(
       "SELECT status FROM collections WHERE programme_id=?",
       programmeId,
     );
+    if (run?.status === "completed" && programme.status !== "ready")
+      throw new ApiError(
+        422,
+        "KNOWLEDGE_UNAVAILABLE",
+        "未找到足以生成该学校及专业面试报告的相关面经，将自动退款。",
+      );
     if (!run || run.status !== "running")
       throw new ApiError(
         422,
@@ -102,7 +110,12 @@ export async function processOrder(store: Store, id: string) {
   assertProcessable(initial);
   const version = initial.materialVersion;
   let job: RuntimeJob = await ensureJob(store, id);
-  if (job.status === "done" || job.status === "cancelled" || job.attempts >= 3)
+  if (
+    job.status === "done" ||
+    job.status === "cancelled" ||
+    job.attempts >= 3 ||
+    (job.nextRunAt && job.nextRunAt > Date.now())
+  )
     return;
   job = {
     ...job,
@@ -110,13 +123,15 @@ export async function processOrder(store: Store, id: string) {
     attempts: job.attempts + 1,
     error: undefined,
     errorCode: undefined,
+    nextRunAt: undefined,
     leaseToken: uid(),
     leaseExpiresAt: Date.now() + 10 * 60 * 1000,
   };
   const claim = await store.run(
-    `UPDATE jobs SET status='running',data=${usageJobDataSql} WHERE id=? AND (status IN ('pending','failed','needs_input') OR (status='running' AND COALESCE(json_extract(data,'$.leaseExpiresAt'),0)<?))`,
+    `UPDATE jobs SET status='running',data=${usageJobDataSql} WHERE id=? AND (status IN ('pending','failed','needs_input') OR (status='running' AND COALESCE(json_extract(data,'$.leaseExpiresAt'),0)<?)) AND COALESCE(json_extract(data,'$.nextRunAt'),0)<=?`,
     JSON.stringify(job),
     job.id,
+    Date.now(),
     Date.now(),
   );
   if (!claim.meta.changes) return;
@@ -199,7 +214,7 @@ export async function processOrder(store: Store, id: string) {
     const materials: Material[] = [];
     for (const row of materialRows) {
       await fence();
-      const m: Material = JSON.parse(row.data);
+      const m: StoredMaterial = JSON.parse(row.data);
       let text = row.parsed_text;
       if (!text) {
         if (!store.env.BUCKET)
@@ -212,7 +227,41 @@ export async function processOrder(store: Store, id: string) {
             "原材料已丢失，请重新上传",
           );
         const bytes = new Uint8Array(await object.arrayBuffer());
-        text = await parseMaterial(bytes, m.name, m.type);
+        const minimumLength =
+          m.kind === "invitation" || m.kind === "extra" ? 1 : 30;
+        if (!initial.fictional && usesBaidu(m.name, store.env)) {
+          const result = await parseWithBaidu({
+            env: store.env,
+            bytes,
+            name: m.name,
+            sourceKey: row.object_key,
+            state: m.documentParse,
+            fence,
+            saveState: async (state) => {
+              await fence();
+              m.documentParse = state;
+              const saved = await store.run(
+                "UPDATE materials SET data=? WHERE id=? AND EXISTS(SELECT 1 FROM orders WHERE id=? AND material_version=? AND status='processing') AND EXISTS(SELECT 1 FROM jobs WHERE id=? AND status='running' AND json_extract(data,'$.leaseToken')=?)",
+                JSON.stringify(m),
+                m.id,
+                id,
+                version,
+                job.id,
+                job.leaseToken,
+              );
+              if (!saved.meta.changes)
+                throw new ApiError(
+                  409,
+                  "STALE_INPUT",
+                  "材料已更新，本次解析结果不会使用",
+                );
+            },
+          });
+          text = validateMaterialText(result.text, minimumLength);
+        } else {
+          text = await parseMaterial(bytes, m.name, m.type, minimumLength);
+        }
+        await fence();
         m.parsed = true;
         await store.run(
           "UPDATE materials SET parsed_text=?,data=? WHERE id=?",
@@ -221,7 +270,9 @@ export async function processOrder(store: Store, id: string) {
           m.id,
         );
       }
-      materials.push({ ...m, text });
+      const modelMaterial = { ...m, text };
+      delete modelMaterial.documentParse;
+      materials.push(modelMaterial);
     }
     if (
       !materials.some((m) => m.kind === "ps") ||
@@ -397,6 +448,20 @@ export async function processOrder(store: Store, id: string) {
       error instanceof ApiError
         ? error
         : new ApiError(500, "PROCESS_FAILED", "处理失败，请重试或联系运营者");
+    if (e.code === "DOCUMENT_PARSE_WAITING") {
+      job.status = "pending";
+      job.attempts = Math.max(0, job.attempts - 1);
+      job.error = undefined;
+      job.errorCode = e.code;
+      job.nextRunAt = Date.now() + 7000;
+      try {
+        await fence();
+        await saveOwned();
+      } catch {
+        return;
+      }
+      return;
+    }
     job.error = e.message;
     job.errorCode = e.code;
     job.status = e.status === 422 ? "needs_input" : "failed";
@@ -409,6 +474,9 @@ export async function processOrder(store: Store, id: string) {
       live.job?.status === "cancelled"
     ) {
       job.status = "cancelled";
+    }
+    if (e.code === "KNOWLEDGE_UNAVAILABLE" && job.status !== "cancelled") {
+      if (await refundUnavailableKnowledge(store, live, job, version)) return;
     }
     try {
       await saveOwned();

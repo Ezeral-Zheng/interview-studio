@@ -19,6 +19,8 @@ export type RuntimeEnv = {
   APP_ENCRYPTION_KEY?: string;
   DEEPSEEK_API_KEY?: string;
   TIKHUB_API_KEY?: string;
+  BAIDU_OCR_API_KEY?: string;
+  BAIDU_OCR_SECRET_KEY?: string;
   TEST_PAYMENTS_ENABLED?: string;
 };
 export type Settings = PublicSettings & { encryptedApiKey?: string };
@@ -184,11 +186,14 @@ export class Store {
       paymentStatus: row.payment_status,
       materialVersion: row.material_version,
     };
-    o.materials = await this.list<Material>(
-      "materials",
-      "WHERE order_id=?",
-      id,
-    );
+    const materialRows = await this.list<
+      Material & { documentParse?: unknown }
+    >("materials", "WHERE order_id=?", id);
+    o.materials = materialRows.map((stored) => {
+      const material = { ...stored };
+      delete material.documentParse;
+      return material;
+    });
     const jobs = await this.all<{ data: string; status: string }>(
       "SELECT data,status FROM jobs WHERE order_id=? ORDER BY version DESC",
       id,

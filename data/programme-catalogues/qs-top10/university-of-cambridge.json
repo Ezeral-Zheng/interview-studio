@@ -1,0 +1,1643 @@
+{
+  "school": {
+    "id": "university-of-cambridge",
+    "name": "University of Cambridge",
+    "nameZh": "剑桥大学",
+    "qsRank": 6
+  },
+  "entries": [
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "(flexible) Genomic Medicine MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstgmx",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "(flexible, intensive) Genomic Medicine MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstgmf",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Advanced Chemical Engineering MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcempace",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Advanced Computer Science MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cscsmpacs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Advanced Materials for the Energy Transition MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcmmmpame",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "African Studies MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/poafmpafs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "AI Ethics and Society MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstaie",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "American History MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpamh",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Anglo-Saxon, Norse and Celtic MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elasmpanc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Anthropocene Studies MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaggmpans",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Applied Criminology and Police Management MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwcrstacp",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Applied Criminology, Penology and Management MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwcrstcpm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Archaeological Research MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmparr",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Archaeological Science MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmpars",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Archaeology MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmpmar",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Architecture and Urban Studies MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aharmpaus",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies (Chinese Studies) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpchs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies (Classical Islamic History and Culture) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpcih",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies (East Asian Popular Culture Across Time) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpapc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies (Hebrew and Pre-Modern Jewish History and Culture) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammphhc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies (Hebrew and Semitic Studies) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpahs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies (Japanese Studies) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpjps",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies (Korean Studies) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpkrs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies (Modern Middle Eastern Studies) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpmms",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies (Muslim-Jewish Relations) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpmjr",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies by Research (Chinese Studies) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpchr",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies by Research (Japanese Studies) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpjpr",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies by Research (Korean Studies) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpkrr",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Asian and Middle Eastern Studies by Research (Middle Eastern Studies) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpmer",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Assyriology MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmpass",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Astronomy MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcasmpmay",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Astrophysics MASt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcasasast",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Anthropological Science MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmpbas",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Science (Biochemistry) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blbcmpbsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Science (Genetics) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blgempmbs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Science (MRC Laboratory of Molecular Biology) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bllmmpbsm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Science (Pathology) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpampbsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Science (Pharmacology) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blphmpbsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Science (Physiology, Development and Neuroscience) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpdmpbsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Science (Plant Sciences) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpsmpbsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Science (Psychology) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpympbsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Science (Sanger Institute) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blsimpbsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Science (Stem Cell Biology) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blscmpdsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Science (Veterinary Medicine) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvvtmpbsv",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Science (Zoology) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blzompbsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Sciences (Basic & Translational Neuroscience) by advanced study MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpdmpbtn",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Sciences (Biomolecular Science) by advanced study MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmpbms",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Sciences (Cell Science) by advanced study MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmpces",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Sciences (Crop Science) by advanced study MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmpcsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Sciences (Developmental Biology) by advanced study MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmpdby",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Sciences (Infection Biology and Molecular Immunology) by advanced study MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmpimi",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biological Sciences (Reproduction and Embryogenesis) by advanced study MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmprae",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Bioscience Enterprise MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcempbse",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Biotechnology MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcempbit",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Brain Health & Disease: Clinical Neurosciences MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcnmpbhd",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Building History MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aharstbhy",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Business Administration MBA",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmbmba",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Business Administration, Executive EMBA",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbebemb",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Cancer Biology and Medicine MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvocmpcbm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Chemical Engineering and Biotechnology MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcempceb",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Chemistry MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcchmpmch",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Classics MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/clclmpmcl",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Climate, Environmental and Urban Policy MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelestceu",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Coaching MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstcng",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Cognitive Neurosciences MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcmmpcns",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Computational Biology MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/maammpcbi",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Conservation Leadership MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaggmpmcl",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Construction Engineering MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegstceg",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Corporate Law MCL",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwlwclcl",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Creative Writing MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elelstcrw",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Criminology MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwcrmpmcr",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Data Intensive Science MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphmpdis",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Development Studies MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/podvmpmdv",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Digital Humanities MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elelmpdgh",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Digital Policy MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/leppmpmdp",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Early Modern History MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpemh",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Earth Sciences MASt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaesasase",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Earth Sciences MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaesmpmea",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Economic and Social History MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpesh",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Economic Research MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ececmpmer",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Economics MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ececmpmec",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Economics and Data Science MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ececmpeds",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Arts, Creativity & Education) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpeac",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Critical Approaches to Children's Literature) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpecl",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Critical Approaches to Children's Literature) PGCE entry only MEd",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmepcl",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "PGCE entry only"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Education, Globalisation and International Development) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpegd",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Educational Policy, Leadership and Improvement) full-time MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpels",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Educational Policy, Leadership and Improvement) part-time MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmplsi",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Knowledge, Power and Politics) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpkpp",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Mathematics Education) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpemm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Mathematics Education) PGCE entry only MEd",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmepmm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "PGCE entry only"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Primary Education) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpepe",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Closed this cycle"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Primary Education) PGCE entry only MEd",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmeppe",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "PGCE entry only; Closed this cycle"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Psychology and Education) full time MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpepy",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Research in Second Language Education) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpesl",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Research in Second Language Education) PGCE entry only MEd",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmepsl",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "PGCE entry only"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Transforming Practice) PACES entry only MEd",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmetpa",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "PACES entry only"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Education (Transforming Practice) PGCE entry only MEd",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmetpp",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "PGCE entry only"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Electrical and Electronic Engineering MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpeee",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Energy Technologies MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpmet",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Engineering MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpmeg",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Engineering for Sustainable Development MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpesd",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "English Studies MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elelmpes",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Environmental Policy MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelempepl",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Ethics of AI, Data and Algorithms MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/phphmpead",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Executive MBA (Global) EMBA",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmbmebemg",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Film and Screen Studies by Advanced Study MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmmmmpsmc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Film and Screen Studies by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmmmmpfsd",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Finance MFin",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmffin",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Finance MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpfin",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Finance and Economics MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ececmpmfe",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Foundations of Clinical Psychology MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvpcmpcps",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Genomic Medicine MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmgmpgnm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Genomic Medicine MRes",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmgmrgmd",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Genomic Medicine MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmgstgnm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Geography MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaggmpgeo",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Global History of Art and Architecture MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ahahmphaa",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Global Risk and Resilience MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/iethmpgrr",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Health, Medicine and Society MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hphpmphms",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Healthcare Data Science MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmgstiic",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Healthcare Data Science (edX) MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicsthdx",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Heritage Studies MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmphst",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "History MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihisthst",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "History and Philosophy of Science and Medicine MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hphpmpstm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "History of Art and Visual Culture MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ahahstavc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Human Evolutionary Studies MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmphes",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Human-Inspired Artificial Intelligence MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/iethmphia",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Industrial Systems, Manufacture, and Management MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpimm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Innovation, Strategy and Organisation MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpiso",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "International Relations MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/popistirn",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Land Economy MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelemplec",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Land Economy Research MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelempler",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Latin American Studies MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/polamplas",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Latin American Studies (by thesis only) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/polamplad",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Law LLM",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwlwllll",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Law MLitt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwlwmllaw",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Linguistics and Language Sciences (Research) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmalmptld",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Linguistics and Language Sciences (Taught) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmalmptal",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Literature, Culture and Thought (Research) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmmmmpeld",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Literature, Culture and Thought (Taught) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmmmmpelc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Machine Learning and Machine Intelligence MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpmsl",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Management MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpmgt",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Master of Accounting MAcc",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmcmac",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Master of Education (Mathematics Education) PACES entry only MEd",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmepme",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "PACES entry only"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Master of Education (Primary Education) PACES entry only MEd",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmepmp",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "PACES entry only; Closed this cycle"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Materials Science and Metallurgy MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcmmmpmsm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Mathematics MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/maammpmpm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Mathematics (Applied Mathematics) MASt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/maamasapm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Mathematics (Mathematical Statistics) MASt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mapmasmst",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Mathematics (Pure Mathematics) MASt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mapmaspmm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Mathematics (Theoretical Physics) MASt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/maamastph",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Education MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstmme",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (Cambridge Mind and Brain Institute) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvbsmpbsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (CIMR) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvimmpmsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (Clinical Biochemistry) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcbmpmds",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (Clinical Neurosciences) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcnmpmds",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (CRUK CI) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcrmpmsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (Genomic Medicine) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmgmpmsg",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (Haematology) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvhampmsh",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (Medicine) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmdmpmsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (Obstetrics and Gynaecology) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvogmpmsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (Oncology) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvocmpmsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (Paediatrics) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvpdmpmsp",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (Psychiatry) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvpcmpmsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (Radiology) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvrdmpmsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medical Science (Surgery) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvsgmpmsc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Medieval History MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpmmh",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Micro and Nanotechnology Enterprise MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcmmmpmne",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Modern British History MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpmbh",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Modern European History MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpmeh",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Modern South Asian Studies MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/poasmpmsa",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Molecular Mechanisms of Human Disease MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvimmpmhd",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "MSt Healthcare Innovation",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegsthci",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "MSt Architecture",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstarc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "MSt in Dental Education",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstmde",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "MSt in Entrepreneurship",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbstmse",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Multi-disciplinary Gender Studies MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pogsmpmgs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Music MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mumumpmst",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "NeuroAI and Intelligent Systems MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvbsmpnis",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Nuclear Energy MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpmne",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Obesity, Endocrinology and Metabolism MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcmmpocm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Past and Future Climates MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaggmphcm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Philosophy MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/phphmpphi",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Photonic and Electronic Systems MRes",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmrpho",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Physics MASt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphasphy",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Physics MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphmpphy",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Planetary Science and Life in the Universe MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcasmppsl",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Planning, Growth and Regeneration MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelemppgr",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Polar Studies (Scott Polar Research Institute) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/easpmpmps",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Political Thought and Intellectual History MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimppth",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Politics and International Studies MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/popimpirp",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Population Health Sciences MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvphmpphs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Precision Medical Imaging and AI MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvrdmppmi",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Public Policy MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/popimppup",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Quantitative Climate and Environmental Science MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/maammpqce",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Real Estate MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelestres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Real Estate Finance MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelempref",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Scientific Computing MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphmpscm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Sensor Technologies and Applications MRes",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcemrmsa",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Social Anthropological Research MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aasampsar",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Social Anthropology MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aasampsap",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Social Innovation MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbstsil",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Sociology (Political and Economic Sociology) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aasomppes",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Sociology (The Sociology of Marginality and Exclusion) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aasompsgt",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Sociology (The Sociology of Media and Culture) MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aasompsmc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Stem Cell Medicine MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blscmpscm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Strategy, Marketing, Operations and Organisational Behaviour MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpsmo",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Surgery MCHIR",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvsgmssur",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Sustainability Leadership MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmslstslp",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Sustainability Leadership Flexible MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmslstslf",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Sustainability Leadership for the Built Environment MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ahahstdbe",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Technology Policy MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmptpl",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Theology, Religion and Philosophy of Religion MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/dvdvmpmtr",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Therapeutic Sciences MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmptss",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Translating Medical Device & Advanced Therapy Research MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcnmpatr",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Translational Medical Research MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcmmptmr",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Veterinary Science MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvvtmpvet",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Veterinary Science (Physiology, Development and Neuroscience) by thesis MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpdmpvet",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "World History MPhil",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpwhs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Writing for Performance MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elelstwfp",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-cambridge",
+      "name": "Writing for Performance (EdX) MSt",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elelstwpx",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    }
+  ],
+  "coverage": [
+    {
+      "schoolId": "university-of-cambridge",
+      "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses",
+      "count": 221,
+      "completeness": "directory",
+      "note": "All 24 pages of the 2027/28 official Course Directory: 359 rows, exactly 221 officially classified Master's. Includes MASt, MCL, EMBA and restricted MEd routes; explicit route/closed-cycle restrictions retained in admissionsNote."
+    }
+  ],
+  "audit": {
+    "pages": 24,
+    "officialMasterCount": 221,
+    "allLevels": {
+      "Master's": 221,
+      "Diploma": 11,
+      "Doctoral": 117,
+      "Certificate/Award": 10
+    },
+    "restrictedRoutes": [
+      {
+        "name": "Education (Critical Approaches to Children's Literature) PGCE entry only MEd",
+        "notes": [
+          "PGCE entry only"
+        ]
+      },
+      {
+        "name": "Education (Mathematics Education) PGCE entry only MEd",
+        "notes": [
+          "PGCE entry only"
+        ]
+      },
+      {
+        "name": "Education (Primary Education) - Closed this cycle MPhil",
+        "notes": [
+          "Closed this cycle"
+        ]
+      },
+      {
+        "name": "Education (Primary Education) PGCE entry only - Closed this cycle MEd",
+        "notes": [
+          "PGCE entry only",
+          "Closed this cycle"
+        ]
+      },
+      {
+        "name": "Education (Research in Second Language Education) PGCE entry only MEd",
+        "notes": [
+          "PGCE entry only"
+        ]
+      },
+      {
+        "name": "Education (Transforming Practice) PACES entry only MEd",
+        "notes": [
+          "PACES entry only"
+        ]
+      },
+      {
+        "name": "Education (Transforming Practice) PGCE entry only MEd",
+        "notes": [
+          "PGCE entry only"
+        ]
+      },
+      {
+        "name": "Master of Education (Mathematics Education) PACES entry only MEd",
+        "notes": [
+          "PACES entry only"
+        ]
+      },
+      {
+        "name": "Master of Education (Primary Education) PACES entry only - Closed this cycle MEd",
+        "notes": [
+          "PACES entry only",
+          "Closed this cycle"
+        ]
+      }
+    ]
+  }
+}

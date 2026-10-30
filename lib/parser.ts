@@ -5,6 +5,7 @@ export async function parseMaterial(
   bytes: Uint8Array,
   name: string,
   type: string,
+  minimumLength = 30,
 ) {
   const ext = name.split(".").pop()?.toLowerCase();
   let text = "";
@@ -91,8 +92,11 @@ export async function parseMaterial(
         .join("\n\n");
     }
   }
+  return validateMaterialText(text, minimumLength);
+}
+export function validateMaterialText(text: string, minimumLength = 30) {
   text = text.replace(/\u0000/g, "").trim();
-  if (text.length < 30)
+  if (text.length < minimumLength)
     throw new ApiError(
       422,
       "TEXT_INSUFFICIENT",

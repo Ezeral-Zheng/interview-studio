@@ -1,0 +1,545 @@
+{
+  "school": {
+    "id": "eth-zurich",
+    "name": "ETH Zurich",
+    "nameZh": "苏黎世联邦理工学院",
+    "qsRank": 8
+  },
+  "entries": [
+    {
+      "schoolId": "eth-zurich",
+      "name": "Architecture MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/architecture-and-civil-engineering/architecture.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Integrated Building Systems MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/architecture-and-civil-engineering/integrated-building-systems.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Landscape Architecture MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/architecture-and-civil-engineering/landscape-architecture.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Civil Engineering MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/architecture-and-civil-engineering/civil-engineering.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Geomatics MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/architecture-and-civil-engineering/geomatics.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Spatial Development and Infrastructure Systems MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/architecture-and-civil-engineering/spatial-development-and-infrastructure-systems.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Environmental Engineering MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/architecture-and-civil-engineering/environmental-engineering.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Earth Sciences MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/system-oriented-natural-sciences/earth-sciences.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Environmental Sciences MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/system-oriented-natural-sciences/environmental-sciences.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Agricultural Sciences MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/system-oriented-natural-sciences/agricultural-sciences.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Health Sciences and Technology MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/system-oriented-natural-sciences/health-sciences-and-technology.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Food Science and Nutrition MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/system-oriented-natural-sciences/food-science.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Atmospheric and Climate Science MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/system-oriented-natural-sciences/atmosphaere-und-klima.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Applied Geophysics MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/system-oriented-natural-sciences/angewandte-geophysik.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Interdisciplinary Brain Sciences MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/system-oriented-natural-sciences/interdisciplinary-brain-sciences.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Space Systems MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/system-oriented-natural-sciences/space-systems.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Biology MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/biology.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Biochemistry - Chemical Biology MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/biochemistry.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Chemistry MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/chemistry.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Chemical and Bioengineering MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/chemical-and-bioengineering.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "High Energy Physics MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/high-energy-physics.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Interdisciplinary Sciences MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/interdisciplinary-sciences.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Mathematics MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/mathematics-applied-mathematics.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Applied Mathematics MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/mathematics-applied-mathematics.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Pharmacy MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/pharmacy.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Pharmaceutical Sciences MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/pharmaceutical-sciences.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Physics MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/physics.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Quantitative Finance MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/quantitative-finance.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Quantum Engineering MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/quantum-engineering.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Computational Science and Engineering MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/computational-science-and-engineering.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Statistics MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/statistics.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Management, Technology, and Economics MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/management-technology-and-economics.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Comparative and International Studies MA",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/comparative-and-international-studies.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Science Didactics MA",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/science-didactics.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "History and Philosophy of Knowledge MA",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/history-and-philosophy-of-knowledge.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Science, Technology and Policy MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/science-technology-and-policy.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Mathematics Didactics MA",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/management-and-social-sciences/fachdidaktik-mathematik.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "德语授课；PH Zurich 与 ETH 的联合硕士。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Data Science MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/data-science.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Energy Science and Technology MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/energy-science-and-technology.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Biomedical Engineering MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/biomedical-engineering.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Biotechnology MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/biotechnologie.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Computational Biology and Bioinformatics MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/computational-biology-and-bioinformatics.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Computer Science MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/computer-science.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Cyber Security MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/cyber-security.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Electrical Engineering and Information Technology MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/electrical-engineering-and-information-technology.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Mechanical Engineering MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/mechanical-engineering.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Materials Science and Engineering MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/materials-science.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Neural Systems and Computation MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/neural-systems-and-computation.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Nuclear Engineering MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/nuclear-engineering.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Process Engineering MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/process-engineering.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Robotics, Systems and Control MSc",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/robotics-systems-and-control.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Regenerative Systems",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/mas-eth-drrs.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求认可的硕士或同等资格、职业经历与个人设计项目方案，并应先开始相关 MOOC。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in digital Clinical Research",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/mas-eth-dicr.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求生命科学相关硕士或同等资格，以及至少两年相关毕业后工作经验。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS UPM/ETH in Collective Housing",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/mas-upm-eth-collective-housing.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。面向持有建筑学硕士或同等资格的建筑师；两年专业经验为有利条件。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Architecture and Digital Fabrication",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/mas-eth-dfab.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求建筑学或工程学硕士，或同等资格。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Management, Technology, and Economics",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/mas-eth-mtec.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求科学或技术学科硕士或同等资格，以及至少两年职业经验。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "Executive MBA – ETH Zurich and University of St.Gallen",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/EMBA-ETH-HSG.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求认可的本科或硕士，至少十年工作经验及五年领导经验。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Medical Physics",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/mas-eth-mp.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求自然科学、技术科学或与医学物理相关医学学科的硕士或同等资格。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Technology and Public Policy",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/mas-eth-tpp.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求硕士或同等资格及至少三年职业经验；优先自然科学或工程背景。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in AI and Digital Technology",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/mas-eth-aid.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求硕士或同等资格，以及毕业后的相关管理经验。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Global Cooperation and Sustainable Development",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/mas-eth-gcsd.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求硕士或同等资格；采取考察学历、实践经历与职业适配的两阶段遴选。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Applied Technology",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/mas-eth-at.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求硕士或同等资格，以及毕业后的相关项目、产品或团队管理经验。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Cyber Security",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/mas-eth-cybersecurity.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求计算机或相关学科本科，以及与项目主题相关的工作经验。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH EPFL in Urban and Territorial Design",
+      "sourceUrl": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/mas/mas-eth-epfl-utd.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求建筑、城市规划、景观、相关工程或城市管理等领域的硕士或同等资格。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Denkmalpflege und Konstruktionsgeschichte",
+      "sourceUrl": "https://sce.ethz.ch/programme-und-kurse/suche-angebote/mas/mas-eth-in-denkmalpflege-und-konstruktionsgeschichte.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求建筑或相关学科硕士；有职业经验为佳；要求德语 C1。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Geschichte und Theorie der Architektur",
+      "sourceUrl": "https://sce.ethz.ch/programme-und-kurse/suche-angebote/mas/mas-eth-gta.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求硕士或同等资格，并具备很好的德语和英语能力。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Raumentwicklung",
+      "sourceUrl": "https://sce.ethz.ch/programme-und-kurse/suche-angebote/mas/mas-eth-raumentwicklung.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求硕士或同等资格，以及毕业后至少两年与空间规划相关的职业经验。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Fire Safety Engineering",
+      "sourceUrl": "https://sce.ethz.ch/programme-und-kurse/suche-angebote/mas/mas-eth-fse.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求自然科学或工程学科硕士或同等资格；德语和英语均要求 C1。"
+    },
+    {
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Built Heritage and Repair",
+      "sourceUrl": "https://sce.ethz.ch/programme-und-kurse/suche-angebote/mas/mas-eth-in-built-heritage-repair.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "继续教育 MAS/EMBA 项目。要求建筑或相关学科硕士；有职业经验为佳；要求德语 C1。"
+    }
+  ],
+  "coverage": [
+    {
+      "schoolId": "eth-zurich",
+      "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes.html",
+      "count": 69,
+      "completeness": "directory",
+      "note": "All 50 unique official applicant-directory programme pages, with Mathematics and Applied Mathematics split into their two distinct MSc awards (51 regular MSc/MA choices), plus all 18 MAS/EMBA records in the official continuing-education API (69 total). All 68 programme detail pages fetched. Micro and Nanosystems is discontinued and excluded despite remaining on the student portal inventory."
+    }
+  ],
+  "audit": {
+    "officialRegularProgrammePages": 50,
+    "regularMasterDegreeChoices": 51,
+    "continuingEducationMasEmba": 18,
+    "continuingEducationDirectory": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses.html",
+    "continuingEducationApi": "https://sce.ethz.ch/en/programmes-and-courses/search-current-courses/_jcr_content/par/searchbox.polycourse.json",
+    "excluded": [
+      {
+        "name": "Micro and Nanosystems MSc",
+        "sourceUrl": "https://master-micronano.ethz.ch/",
+        "reason": "Official programme homepage states discontinued and no longer accepting new applications."
+      }
+    ],
+    "degreeVariants": [
+      {
+        "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes/natural-sciences-and-mathematics/mathematics-applied-mathematics.html",
+        "titles": [
+          "Master of Science ETH in Mathematics",
+          "Master of Science ETH in Applied Mathematics"
+        ]
+      }
+    ],
+    "note": "Current programme h1 titles used, correcting stale navigation labels Food Science and Materials Science to Food Science and Nutrition and Materials Science and Engineering. MAS/EMBA entrance restrictions are explicitly carried in admissionsNote; they are not ordinary first-master programmes."
+  }
+}

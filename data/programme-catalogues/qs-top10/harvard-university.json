@@ -1,0 +1,744 @@
+{
+  "school": {
+    "id": "harvard-university",
+    "name": "Harvard University",
+    "nameZh": "哈佛大学",
+    "qsRank": 5
+  },
+  "entries": [
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Business Administration (M.B.A.)",
+      "sourceUrl": "https://www.harvard.edu/programs/business-administration/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Design Engineering (M.D.E.)",
+      "sourceUrl": "https://www.harvard.edu/programs/master-in-design-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Design Studies (M.Des.)",
+      "sourceUrl": "https://www.harvard.edu/programs/design-studies/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Education (Ed.M.) — Education Leadership (online)",
+      "sourceUrl": "https://www.harvard.edu/programs/education-leadership-online/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "非全日制线上 Ed.M.，面向有经验的职业人士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Education (Ed.M.) — Education Leadership, Organizations, and Entrepreneurship",
+      "sourceUrl": "https://www.harvard.edu/programs/education-leadership-organizations-and-entrepreneurship/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Education (Ed.M.) — Education Policy and Analysis",
+      "sourceUrl": "https://www.harvard.edu/programs/education-policy-and-analysis/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Education (Ed.M.) — Human Development and Education",
+      "sourceUrl": "https://www.harvard.edu/programs/human-development-and-education/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Education (Ed.M.) — Learning Design, Innovation, and Technology",
+      "sourceUrl": "https://www.harvard.edu/programs/learning-design-innovation-and-technology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Education (Ed.M.) — Teaching and Teacher Leadership",
+      "sourceUrl": "https://www.harvard.edu/programs/teaching-and-teacher-leadership/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Health Care Management (M.H.C.M.)",
+      "sourceUrl": "https://www.harvard.edu/programs/health-care-management/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Landscape Architecture I",
+      "sourceUrl": "https://www.harvard.edu/programs/landscape-architecture/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Landscape Architecture II (M.L.A.)",
+      "sourceUrl": "https://www.harvard.edu/programs/landscape-architecture/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Public Administration (M.P.A.)",
+      "sourceUrl": "https://www.harvard.edu/programs/public-administration/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Public Administration in International Development (M.P.A./I.D.)",
+      "sourceUrl": "https://www.harvard.edu/programs/public-administration-in-international-development/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Public Health in Epidemiology (M.P.H.-Epi)",
+      "sourceUrl": "https://www.harvard.edu/programs/public-health-in-epidemiology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Public Policy (M.P.P.)",
+      "sourceUrl": "https://www.harvard.edu/programs/public-policy/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Real Estate (M.R.E.)",
+      "sourceUrl": "https://www.harvard.edu/programs/real-estate/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master in Urban Planning (M.U.P.)",
+      "sourceUrl": "https://www.harvard.edu/programs/urban-planning-and-design/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Architecture I (M.Arch. )",
+      "sourceUrl": "https://www.harvard.edu/programs/master-in-architecture-i/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Architecture II (M.Arch.)",
+      "sourceUrl": "https://www.harvard.edu/programs/master-in-architecture-i/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Architecture in Urban Design (M.A.U.D.)",
+      "sourceUrl": "https://www.harvard.edu/programs/urban-planning-and-design/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Arts (AM) — Near Eastern Languages and Civilizations",
+      "sourceUrl": "https://gsas.harvard.edu/program/near-eastern-languages-and-civilizations",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "须具备相应近东语言基础，并具有法语或德语高级阅读能力。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Arts (M.A.) — History of Science",
+      "sourceUrl": "https://www.harvard.edu/programs/history-of-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "独立 AM 仅极少数名额；外部申请者按个案审理，并须全日制驻校。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Arts (M.A.) — Middle Eastern Studies",
+      "sourceUrl": "https://www.harvard.edu/programs/middle-eastern-studies/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Arts (M.A.) — Regional Studies—East Asia",
+      "sourceUrl": "https://www.harvard.edu/programs/regional-studies-east-asia/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Arts (M.A.) — Regional Studies—Russia, Eastern Europe, and Central Asia",
+      "sourceUrl": "https://www.harvard.edu/programs/regional-studies-russia-eastern-europe-and-central-asia/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Arts (M.A.) — South Asian Studies",
+      "sourceUrl": "https://www.harvard.edu/programs/south-asian-studies/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Divinity (M.Div.)",
+      "sourceUrl": "https://www.harvard.edu/programs/divinity/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Engineering (M.E.) — Computational Science and Engineering",
+      "sourceUrl": "https://www.harvard.edu/programs/computational-science-and-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Landscape Architecture in Urban Design (M.L.A.U.D.)",
+      "sourceUrl": "https://www.harvard.edu/programs/landscape-architecture/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Laws (LL.M.)",
+      "sourceUrl": "https://www.harvard.edu/programs/law/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Anthropology (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/anthropology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Biology (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/biology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Biotechnology (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/biotechnology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Computer Science (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/computer-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Creative Writing and Literature (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/creative-writing-and-literature/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Cybersecurity (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/cybersecurity/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Data Science and Artificial Intelligence (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/data-science-and-artificial-intelligence/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Digital Media Design and Creative AI (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/digital-media-design/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — English (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/english/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Finance (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/finance/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Global Development Practice (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/global-development-practice/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Government (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/government/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — History (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/history/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Industrial-Organizational Psychology (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/industrial-organizational-psychology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — International Relations (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/international-relations/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Journalism (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/journalism/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Management (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/management/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Mathematics for Teaching (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/mathematics-for-teaching/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Museum Studies (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/museum-studies/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Psychology (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/psychology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Religion (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/religion/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Sustainability (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/sustainability/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Liberal Arts (A.L.M.) — Systems Engineering (Harvard Extension School)",
+      "sourceUrl": "https://www.harvard.edu/programs/systems-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Harvard Extension School 的 ALM in Extension Studies 学位路径；采用先完成指定课程的 performance-based admissions，不是 GSAS 硕士。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Biomedical Informatics",
+      "sourceUrl": "https://www.harvard.edu/programs/biomedical-informatics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Clinical Investigation",
+      "sourceUrl": "https://www.harvard.edu/programs/clinical-investigation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Dental Education",
+      "sourceUrl": "https://www.harvard.edu/programs/dental-education/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "牙科高级研究生教育硕士路径；须核对牙科/专业学历与临床培训等资格要求。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Dental Public Health",
+      "sourceUrl": "https://www.harvard.edu/programs/dental-public-health/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "牙科高级研究生教育硕士路径；须核对牙科/专业学历与临床培训等资格要求。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Endodontics",
+      "sourceUrl": "https://www.harvard.edu/programs/endodontics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "牙科高级研究生教育硕士路径；须核对牙科/专业学历与临床培训等资格要求。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Global Health Delivery",
+      "sourceUrl": "https://www.harvard.edu/programs/global-health-delivery/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Immunology",
+      "sourceUrl": "https://www.harvard.edu/programs/immunology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Medical Education",
+      "sourceUrl": "https://www.harvard.edu/programs/medical-education/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Oral Medicine",
+      "sourceUrl": "https://www.harvard.edu/programs/oral-medicine/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "牙科高级研究生教育硕士路径；须核对牙科/专业学历与临床培训等资格要求。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Orthodontics",
+      "sourceUrl": "https://www.harvard.edu/programs/orthodontics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "牙科高级研究生教育硕士路径；须核对牙科/专业学历与临床培训等资格要求。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Periodontology",
+      "sourceUrl": "https://www.harvard.edu/programs/periodontology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "牙科高级研究生教育硕士路径；须核对牙科/专业学历与临床培训等资格要求。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Prosthodontics",
+      "sourceUrl": "https://www.harvard.edu/programs/prosthodontics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "牙科高级研究生教育硕士路径；须核对牙科/专业学历与临床培训等资格要求。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Medical Sciences (M.M.Sc.) — Therapeutic Sciences",
+      "sourceUrl": "https://www.harvard.edu/programs/therapeutic-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Public Health (M.P.H.)",
+      "sourceUrl": "https://www.harvard.edu/programs/public-health/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Public Health (M.P.H.) (Summer-only Clinical Effectiveness)",
+      "sourceUrl": "https://www.harvard.edu/programs/public-health/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "summer-only 临床效果路径，面向有相应临床背景的申请者。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Public Health Generalist (M.P.H.-GEN)",
+      "sourceUrl": "https://www.harvard.edu/programs/public-health/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "线上 Generalist 路径，需核对专业经验与资格要求。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Religion and Public Life (M.R.P.L.)",
+      "sourceUrl": "https://www.harvard.edu/programs/religion/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Bioethics",
+      "sourceUrl": "https://www.harvard.edu/programs/bioethics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Biostatistics",
+      "sourceUrl": "https://www.harvard.edu/programs/biostatistics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Clinical Research",
+      "sourceUrl": "https://www.harvard.edu/programs/clinical-research/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Clinical Service Operations",
+      "sourceUrl": "https://www.harvard.edu/programs/clinical-service-operations/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Computational Biology and Quantitative Genetics",
+      "sourceUrl": "https://www.harvard.edu/programs/computational-biology-and-quantitative-genetics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Computational Science and Engineering",
+      "sourceUrl": "https://www.harvard.edu/programs/computational-science-and-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Data Science",
+      "sourceUrl": "https://www.harvard.edu/programs/data-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Environmental Health",
+      "sourceUrl": "https://www.harvard.edu/programs/environmental-health/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Global Health and Population",
+      "sourceUrl": "https://www.harvard.edu/programs/global-health-and-population/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Health Data Science",
+      "sourceUrl": "https://www.harvard.edu/programs/health-data-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Health Policy and Management",
+      "sourceUrl": "https://www.harvard.edu/programs/health-care-management/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Healthcare Quality and Safety",
+      "sourceUrl": "https://www.harvard.edu/programs/healthcare-quality-and-safety/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Media, Medicine, and Health",
+      "sourceUrl": "https://www.harvard.edu/programs/science-in-media-medicine-and-health/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science (S.M.) — Social and Behavioral Sciences",
+      "sourceUrl": "https://www.harvard.edu/programs/social-and-behavioral-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Science in Epidemiology (M.S.-Epi.)",
+      "sourceUrl": "https://www.harvard.edu/programs/public-health-in-epidemiology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "summer-only 路径；要求医生或相关领域硕士层次专业背景。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Theological Studies (M.T.S.)",
+      "sourceUrl": "https://www.harvard.edu/programs/theology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Master of Theology (Th.M.)",
+      "sourceUrl": "https://www.harvard.edu/programs/theology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "Mid-Career Master in Public Administration (M.C./M.P.A.)",
+      "sourceUrl": "https://www.harvard.edu/programs/public-administration/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "MS/MBA Biotechnology: Life Sciences",
+      "sourceUrl": "https://www.harvard.edu/programs/biotechnology-life-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "仅通过 HBS 与 GSAS 的 MS/MBA 联合项目授予该 SM，不是独立硕士申请。"
+    },
+    {
+      "schoolId": "harvard-university",
+      "name": "MS/MBA: Engineering Sciences",
+      "sourceUrl": "https://gsas.harvard.edu/program/msmba",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "通过 Harvard Business School 申请的联合 MBA/SM；非独立 Engineering Sciences SM。"
+    }
+  ],
+  "coverage": [
+    {
+      "schoolId": "harvard-university",
+      "sourceUrl": "https://www.harvard.edu/programs/?degree_levels=graduate",
+      "count": 91,
+      "completeness": "directory",
+      "note": "全量抓取学校 program-browser 公开 API 9 页共 134 个 graduate topics，逐页读取 80 个含硕士 topics 的全部 95 个 master blocks，并与 GSAS AM/SM/ME 全筛选目录交叉核对。区分 Extension School ALM 与 GSAS，按实际学位去重；排除暂停的 Medical Anthropology、MD 联合路径；不将研究领域或学位内部 concentrations 当独立硕士。"
+    }
+  ],
+  "audit": {
+    "excluded": [
+      {
+        "schoolId": "harvard-university",
+        "name": "Doctor of Medicine/Master of Academic Discipline (M.D./M.A.D.)",
+        "sourceUrl": "https://www.harvard.edu/programs/md-program/",
+        "reason": "包含医学博士的联合路径，非独立硕士招生。"
+      },
+      {
+        "schoolId": "harvard-university",
+        "name": "Doctor of Medicine/Master of Medical Science (M.D./M.M.Sc.)",
+        "sourceUrl": "https://www.harvard.edu/programs/md-program/",
+        "reason": "包含医学博士的联合路径，非独立硕士招生。"
+      },
+      {
+        "schoolId": "harvard-university",
+        "name": "Medical Anthropology (AM)",
+        "sourceUrl": "https://gsas.harvard.edu/policy/anthropology",
+        "reason": "政策页明确 MA Medical Anthropology 暂停且不接受申请；其他 anthropology AM 为 PhD 在读途中奖励。"
+      }
+    ],
+    "sources": [
+      {
+        "schoolId": "harvard-university",
+        "url": "https://www.harvard.edu/wp-json/tribe-core/v1/program-browser/?degree_levels=graduate&page=1",
+        "supports": "全校 graduate topics 公开 API，共 9 页；抓取至第 10 页确认空结果"
+      },
+      {
+        "schoolId": "harvard-university",
+        "url": "https://gsas.harvard.edu/programs?f%5B0%5D=degrees_offered%3A158",
+        "supports": "GSAS AM 全筛选列表，补充主目录漏掉的 Near Eastern Languages and Civilizations"
+      },
+      {
+        "schoolId": "harvard-university",
+        "url": "https://gsas.harvard.edu/programs?f%5B0%5D=degrees_offered%3A159",
+        "supports": "GSAS SM 全筛选列表，补充 MS/MBA: Engineering Sciences"
+      },
+      {
+        "schoolId": "harvard-university",
+        "url": "https://gsas.harvard.edu/programs?f%5B0%5D=degrees_offered%3A160",
+        "supports": "GSAS ME 全筛选列表；Engineering and Applied Sciences 为 CSE 招生上级类别，不重复算新专业"
+      },
+      {
+        "schoolId": "harvard-university",
+        "url": "https://gsas.harvard.edu/program/history-science",
+        "supports": "独立 History of Science AM 仅极少数外部申请者个案审理"
+      }
+    ],
+    "counts": 91
+  }
+}

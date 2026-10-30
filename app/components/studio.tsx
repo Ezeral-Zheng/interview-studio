@@ -1,41 +1,25 @@
 "use client";
-import { useEffect, useState, useRef, type ReactNode } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
   Check,
-  CheckCheck,
-  ChevronRight,
-  CircleHelp,
   FileText,
   FolderOpen,
-  GraduationCap,
-  LayoutDashboard,
-  Leaf,
   LoaderCircle,
   LogOut,
-  Mail,
   Plus,
   ShieldCheck,
   Sparkles,
   Upload,
   X,
-  Clock3,
   RefreshCw,
-  MessageCircle,
   Trash2,
   CreditCard,
-  ReceiptText,
   ChevronDown,
 } from "lucide-react";
-import type {
-  Bootstrap,
-  Programme,
-  Order,
-  Material,
-  Report,
-} from "@/lib/types";
+import type { Bootstrap, Order, Material, Report } from "@/lib/types";
 import {
   api,
   post,
@@ -46,29 +30,51 @@ import {
   Notice,
   Modal,
   Status,
-  SectionTitle,
   Empty,
   fmt,
   stageText,
 } from "./ui";
 import { ReportView } from "./report";
 import { isKnowledgeWaiting, shouldPollOrder } from "@/lib/presentation";
-type View = "home" | "workspace";
-export function Studio({ initialView }: { initialView: View }) {
+import { SchoolPicker } from "./school-picker";
+import { ProgrammePicker } from "./programme-picker";
+import { FounderProfile } from "./founder-profile";
+import {
+  programmeOptionsForSchool,
+  findCatalogueEntry,
+} from "@/lib/programme-catalogue";
+import { InvitationInput, SavedInvitationInput } from "./invitation-input";
+import {
+  makeMaterialDraft,
+  submissionDrafts,
+  appendExtraFiles,
+  validateExtraFiles,
+  type DraftMaterial,
+} from "@/lib/material-drafts";
+import {
+  schoolCatalogue,
+  matchesProgrammeSchool,
+  resolveProgramme,
+} from "@/lib/schools";
+export function Studio() {
   const [data, setData] = useState<Bootstrap | null>(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [order, setOrder] = useState<Order | null>(null),
-    [page, setPage] = useState<"list" | "new" | "order">("list"),
+    [page, setPage] = useState<"list" | "new" | "order" | "about">("new"),
     [selected, setSelected] = useState(""),
+    [schoolId, setSchoolId] = useState(""),
+    [customProgramme, setCustomProgramme] = useState(""),
     [sample, setSample] = useState<Report | null>(null),
     [modal, setModal] = useState<
       "feedback" | "refund" | "delete" | "help" | null
     >(null),
     [formText, setFormText] = useState(""),
     [message, setMessage] = useState(""),
-    [optionalOpen, setOptionalOpen] = useState(false),
-    [programmeSearch, setProgrammeSearch] = useState(""),
+    [drafts, setDrafts] = useState<DraftMaterial[]>([]),
+    [invitationText, setInvitationText] = useState(""),
+    [confirmOpen, setConfirmOpen] = useState(false),
+    [submitting, setSubmitting] = useState(false),
     [processingRequest, setProcessingRequest] = useState(false);
   const alive = useRef(true);
   const reload = async () => {
@@ -86,9 +92,20 @@ export function Studio({ initialView }: { initialView: View }) {
           const result = await api<{ order: Order }>("/orders/" + id);
           setOrder(result.order);
           setPage("order");
-        } else if (params.get("programme")) {
-          setSelected(params.get("programme") || "");
-          setPage("new");
+        } else if (params.get("view") === "reports") {
+          setPage("list");
+        } else {
+          const programmeId = params.get("programme") || "";
+          const p = v.programmes.find((p) => p.id === programmeId);
+          const entry = findCatalogueEntry(programmeId);
+          const school = p
+            ? schoolCatalogue.find((s) => matchesProgrammeSchool(p, s))
+            : schoolCatalogue.find(
+                (s) => s.id === (entry?.schoolId || params.get("school")),
+              );
+          setSchoolId(school?.id || "");
+          setSelected(programmeId);
+          setCustomProgramme(params.get("name") || "");
         }
       })
       .catch((e) => setError(e.message));
@@ -153,28 +170,113 @@ export function Studio({ initialView }: { initialView: View }) {
       history.replaceState(null, "", "/studio?order=" + o.id);
     });
   const start = (id?: string) => {
-    if (!data?.user) {
-      location.href =
-        "/signin-with-chatgpt?return_to=" +
-        encodeURIComponent("/studio" + (id ? "?programme=" + id : ""));
-      return;
-    }
-    setSelected(id || data.programmes[0]?.id || "");
+    if (id) setSelected(id);
     setPage("new");
     setOrder(null);
     setError("");
     history.replaceState(null, "", "/studio" + (id ? "?programme=" + id : ""));
   };
+  const addDraft = (
+    kind: Material["kind"],
+    file?: File,
+    text?: string,
+    name?: string,
+  ) => {
+    const size = file?.size ?? new TextEncoder().encode(text || "").length;
+    if (!size || size > 10 * 1024 * 1024) {
+      setError("文件需介于1字节和10MB之间");
+      return;
+    }
+    if (file && !/\.(txt|md|docx|pdf|eml|png|jpe?g|webp)$/i.test(file.name)) {
+      setError("请上传 PDF、DOCX、文本或面试邀请文件");
+      return;
+    }
+    const kept =
+      kind === "extra"
+        ? drafts
+        : drafts.filter((d) => d.material.kind !== kind);
+    const next = [...kept, makeMaterialDraft(kind, file, text, name)];
+    const combined = submissionDrafts(next, invitationText);
+    if (
+      combined.length > 10 ||
+      combined.reduce((sum, d) => sum + d.material.size, 0) > 30 * 1024 * 1024
+    ) {
+      setError("每单最多10份材料，总计不超过30MB");
+      return;
+    }
+    setDrafts(next);
+    setError("");
+  };
+  const addExtraDraftFiles = (files: File[]) => {
+    try {
+      setDrafts(appendExtraFiles(drafts, files, invitationText));
+      setError("");
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
   const create = () =>
     act(async () => {
-      if (!selected) throw new Error("请先选择学校和具体专业");
-      const r = await post<{ order: Order }>("/orders", {
-        programmeId: selected,
-      });
-      setOrder(r.order);
-      setPage("order");
-      history.replaceState(null, "", "/studio?order=" + r.order.id);
-      await reload();
+      if (
+        !targetValid ||
+        !["ps", "cv"].every((kind) =>
+          drafts.some((d) => d.material.kind === kind),
+        )
+      )
+        throw new Error("请选择目标项目，并提交 PS 和 CV");
+      setConfirmOpen(false);
+      setSubmitting(true);
+      try {
+        let current = (
+          await post<{ order: Order }>(
+            "/orders",
+            activeProgramme
+              ? { schoolId, programmeId: activeProgramme.id }
+              : activeOption?.catalogueId
+                ? { schoolId, catalogueId: activeOption.catalogueId }
+                : { schoolId, programmeName: customProgramme.trim() },
+          )
+        ).order;
+        setOrder(current);
+        setPage("order");
+        history.replaceState(null, "", "/studio?order=" + current.id);
+        const materials = submissionDrafts(drafts, invitationText);
+        validateExtraFiles(
+          materials.map((d) => d.material),
+          [],
+        );
+        for (const draft of materials) {
+          if (draft.file) {
+            const form = new FormData();
+            form.set("kind", draft.material.kind);
+            form.set("file", draft.file);
+            current = (
+              await api<{ order: Order }>(`/orders/${current.id}/materials`, {
+                method: "POST",
+                body: form,
+              })
+            ).order;
+          } else {
+            current = (
+              await post<{ order: Order }>(`/orders/${current.id}/materials`, {
+                kind: draft.material.kind,
+                name: draft.material.name,
+                text: draft.text,
+              })
+            ).order;
+          }
+          setOrder(current);
+        }
+        setDrafts([]);
+        setInvitationText("");
+        setSubmitting(false);
+        await runOrder(`/orders/${current.id}/pay`, {
+          provider: "test",
+          idempotencyKey: "test-" + current.id,
+        });
+      } finally {
+        setSubmitting(false);
+      }
     });
   const update = async (result: Promise<{ order: Order }>) => {
     const r = await result;
@@ -193,1075 +295,825 @@ export function Studio({ initialView }: { initialView: View }) {
     setPage("list");
     setOrder(null);
     setError("");
-    history.replaceState(null, "", "/studio");
+    history.replaceState(null, "", "/studio?view=reports");
     reload().catch((e) => setError(e.message));
   };
-  const activeProgramme = data?.programmes.find((p) => p.id === selected);
+  const activeSchool = schoolCatalogue.find((s) => s.id === schoolId);
+  const schoolProgrammes = programmeOptionsForSchool(
+    data?.programmes ?? [],
+    activeSchool,
+  );
+  const activeOption = schoolProgrammes.find((p) => p.id === selected);
+  const activeProgramme = resolveProgramme(
+    data?.programmes ?? [],
+    activeSchool,
+    selected,
+    customProgramme,
+  );
+  const targetName =
+    activeProgramme?.name ||
+    activeOption?.name ||
+    (selected === "other" ? customProgramme.trim() : "");
+  const targetValid = Boolean(
+    activeSchool && targetName && targetName.length <= 200,
+  );
+  const returnParams = new URLSearchParams();
+  if (schoolId) returnParams.set("school", schoolId);
+  if (selected) returnParams.set("programme", selected);
+  if (selected === "other" && customProgramme.trim())
+    returnParams.set("name", customProgramme.trim());
+  const loginHref =
+    "/signin-with-chatgpt?return_to=" +
+    encodeURIComponent(
+      "/studio" + (returnParams.size ? "?" + returnParams.toString() : ""),
+    );
   return (
-    <div className={initialView === "home" ? "site-page" : "workspace-page"}>
-      <header className="site-header">
+    <div className="prepare-app">
+      <header className="site-header prepare-header">
         <Brand />
-        <nav>
-          <a href="/#how">如何准备</a>
-          <button onClick={() => showSample()}>
-            报告示例
-            <ArrowUpRight size={13} />
-          </button>
-          {data?.user?.isAdmin && <a href="/admin">管理后台</a>}
-        </nav>
         <div className="header-actions">
           {data?.user ? (
             <>
-              <a className="user-chip" href="/studio">
-                <span>{data.user.name?.slice(0, 1) || "同"}</span>
-                {data.user.name || "我的准备室"}
-              </a>
+              <span className="prepare-user">{data.user.name}</span>
               <a
                 className="signout"
                 aria-label="退出登录"
-                href="/signout-with-chatgpt?return_to=/"
+                href="/signout-with-chatgpt?return_to=/studio"
                 target="_top"
               >
                 <LogOut size={16} />
               </a>
             </>
           ) : (
-            <a
-              className="btn btn-primary btn-small"
-              href="/signin-with-chatgpt?return_to=/studio"
-              target="_top"
-            >
-              登录准备室
-              <ArrowRight size={14} />
+            <a className="text-link" href={loginHref} target="_top">
+              登录
             </a>
           )}
         </div>
       </header>
-      {initialView === "home" ? (
-        <>
-          <main>
-            <section className="hero">
-              <div className="hero-copy">
-                <div className="hero-kicker">
-                  <i /> FOR YOUR NEXT CHAPTER
-                </div>
-                <h1>
-                  让每一段经历，
-                  <br />
-                  都有一个<span>好回答。</span>
-                  <svg viewBox="0 0 340 24" aria-hidden="true">
-                    <path d="M5 17 Q150 0 334 10" />
-                  </svg>
-                </h1>
-                <p>
-                  从项目的历史面经，到你自己的 PS 和简历。
-                  <br />
-                  把零散的信息，整理成一份真正属于你的面试准备。
-                </p>
-                <div className="hero-actions">
-                  <a href="/studio" className="btn btn-primary btn-large">
-                    开始我的准备
-                    <ArrowRight size={18} />
-                  </a>
-                  <Button
-                    variant="secondary"
-                    className="btn-large"
-                    onClick={() => showSample()}
-                  >
-                    <BookOpen size={18} />
-                    先看看报告
-                  </Button>
-                </div>
-                <div className="hero-notes">
-                  <span>
-                    <ShieldCheck size={16} />
-                    个人材料私密保存
-                  </span>
-                  <span>
-                    <CheckCheck size={16} />
-                    历史问题可追溯
-                  </span>
-                </div>
-              </div>
-              <div className="hero-art" aria-label="虚构学生报告示意">
-                <span className="orbit orbit-one" />
-                <span className="orbit orbit-two" />
-                <div className="floating-note note-top">
-                  <span className="note-icon">
-                    <FileText size={19} />
-                  </span>
-                  <span>
-                    你的 PS + CV<small>真实经历，是好回答的起点</small>
-                  </span>
-                  <Check size={15} />
-                </div>
-                <div className="preview-sheet">
-                  <div className="preview-sheet-header">
-                    <span>INTERVIEW PREPARATION</span>
-                    <span>01 / 08</span>
-                  </div>
-                  <div className="sheet-badge">
-                    <Leaf size={16} />
-                    为你的下一步做好准备
-                  </div>
-                  <h2>
-                    为什么选择
-                    <br />
-                    这个项目？
-                  </h2>
-                  <p className="sheet-en">Why this programme?</p>
-                  <div className="sheet-rule" />
-                  <span className="eyebrow">把回答落在你的经历上</span>
-                  <div className="mini-steps">
-                    <span>
-                      <i>1</i>从一段真实经历开始
-                    </span>
-                    <span>
-                      <i>2</i>说清希望补足的能力
-                    </span>
-                    <span>
-                      <i>3</i>连接项目与下一步计划
-                    </span>
-                  </div>
-                  <div className="sheet-bottom">
-                    <span className="dot" /> 虚构学生 · 示例题卡
-                    <ArrowUpRight size={16} />
-                  </div>
-                </div>
-                <div className="floating-note note-bottom">
-                  <span className="note-icon orange">
-                    <Sparkles size={20} />
-                  </span>
-                  <span>
-                    不止准备问题<small>也准备好问题之后的追问</small>
-                  </span>
-                </div>
-                <span className="art-star">✳</span>
-              </div>
-            </section>
-            <section className="proof-strip">
-              <span>从「查过面经」到「准备好开口」</span>
-              <div>
-                <b>项目有依据</b>
-                <small>整理历史面试记录</small>
-              </div>
-              <div>
-                <b>回答有自己</b>
-                <small>连接你的真实材料</small>
-              </div>
-              <div>
-                <b>练习有顺序</b>
-                <small>先练最值得准备的题</small>
-              </div>
-            </section>
-            <section className="landing-section" id="programmes">
-              <SectionTitle
-                eyebrow="START WITH YOUR PROGRAMME"
-                title="从你的目标项目开始"
-                description="先了解资料范围，再开始个人准备。历史面经不代表本次必问。"
-                action={
-                  <a href="/studio" className="text-link">
-                    进入准备室
-                    <ArrowRight size={16} />
-                  </a>
-                }
-              />
-              {data ? (
-                <div className="programme-grid">
-                  {data.programmes.map((p) => (
-                    <ProgrammeCard
-                      key={p.id}
-                      programme={p}
-                      onStart={() => {
-                        location.href = "/studio?programme=" + p.id;
-                      }}
-                      onPreview={() => showSample(p.id)}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <Busy />
-              )}
-            </section>
-            <section className="landing-section how-section" id="how">
-              <SectionTitle
-                eyebrow="A CLEAR PATH TO PREPARE"
-                title="把准备，变成三件具体的事。"
-              />
-              <div className="how-grid">
-                <article>
-                  <span className="how-num">01</span>
-                  <FolderOpen size={27} />
-                  <h3>带上你的真实经历</h3>
-                  <p>
-                    选择学校和专业，登录后提交脱敏的
-                    PS、CV，补充你想重点讲述的项目或实习。
-                  </p>
-                </article>
-                <article>
-                  <span className="how-num">02</span>
-                  <Sparkles size={27} />
-                  <h3>得到自己的准备报告</h3>
-                  <p>
-                    付款后整理材料，结合已入库的项目面经，生成双语核心问答、追问和练习建议。
-                  </p>
-                </article>
-                <article>
-                  <span className="how-num">03</span>
-                  <MessageCircle size={27} />
-                  <h3>从理解，到说出口</h3>
-                  <p>
-                    先练重点题，再练经历细节。查看回答依据，用自己的语言讲清楚，也能随时反馈纠错。
-                  </p>
-                </article>
-              </div>
-            </section>
-            <section className="landing-cta">
-              <span className="eyebrow">YOUR STORY, WELL PREPARED.</span>
-              <h2>
-                准备下一场面试，
-                <br />
-                从讲清自己的故事开始。
-              </h2>
-              <a href="/studio" className="btn btn-primary btn-large">
-                创建我的准备报告
-                <ArrowRight size={18} />
-              </a>
-            </section>
-          </main>
-          <footer className="site-footer">
-            <Brand />
-            <p>面经帮助确定方向，真实经历支撑你的回答。</p>
-            <a href="/admin">
-              管理后台
-              <ArrowUpRight size={14} />
-            </a>
-          </footer>
-        </>
-      ) : (
-        <div className="workspace-layout">
-          <aside className="workspace-sidebar">
-            <span className="sidebar-label">我的准备空间</span>
+      {(page === "new" || page === "about") && <FounderProfile />}
+      <main
+        className={`prepare-main ${page === "order" && order?.report ? "prepare-report-main" : ""}`}
+      >
+        <nav className="prepare-nav" aria-label="准备导航">
+          <div className="prepare-tabs" role="tablist" aria-label="面试准备">
             <button
-              className={page === "list" ? "active" : ""}
-              onClick={goList}
-            >
-              <LayoutDashboard size={18} />
-              准备概览
-            </button>
-            <button
-              className={page === "new" ? "active" : ""}
+              role="tab"
+              aria-selected={page === "new" || page === "order"}
               onClick={() => start()}
             >
-              <Plus size={18} />
-              创建准备报告
+              开始准备
             </button>
-            <button onClick={() => showSample()}>
-              <BookOpen size={18} />
-              查看虚构样例
+            <button
+              role="tab"
+              aria-selected={page === "about"}
+              onClick={() => {
+                setPage("about");
+                setError("");
+              }}
+            >
+              你会得到什么
             </button>
-            <div className="sidebar-bottom">
-              <div className="sidebar-tip">
-                <Leaf size={22} />
-                <p>先讲清楚，再讲出彩。</p>
-                <small>一次只练好一个回答。</small>
-              </div>
-              <button onClick={() => setModal("help")}>
-                <CircleHelp size={17} />
-                帮助与联系
-              </button>
-              {data?.user?.isAdmin && (
-                <a href="/admin">
-                  <GraduationCap size={17} />
-                  进入管理后台
-                  <ArrowUpRight size={13} />
-                </a>
-              )}
-            </div>
-          </aside>
-          <main className="workspace-content">
-            <div className="workspace-topline">
-              <span>
-                我的准备室 <ChevronRight size={13} />{" "}
-                {page === "list"
-                  ? "准备概览"
-                  : page === "new"
-                    ? "选择目标项目"
-                    : order?.programmeName || "准备报告"}
-              </span>
-              <span className="live-dot">一步一步，准备充分</span>
-            </div>
-            {error && (
-              <Notice error>
-                {error}
-                <button
-                  className="inline-close"
-                  onClick={() => setError("")}
-                  aria-label="关闭错误"
-                >
-                  <X size={14} />
-                </button>
-              </Notice>
-            )}
-            {message && <Notice>{message}</Notice>}
-            {!data ? (
-              <Busy text="正在打开你的准备室…" />
-            ) : !data.user ? (
-              <Empty
-                title="为你留一间安静的准备室"
-                description="登录后提交个人材料，创建并保存属于你的面试准备。"
-                action={
-                  <a
-                    className="btn btn-primary"
-                    href="/signin-with-chatgpt?return_to=/studio"
-                    target="_top"
-                  >
-                    登录后开始
-                    <ArrowRight size={16} />
-                  </a>
-                }
-              />
-            ) : page === "list" ? (
-              <>
-                <div className="welcome-row">
-                  <div>
-                    <span className="eyebrow">MAKE YOUR NEXT STEP COUNT</span>
-                    <h1>
-                      下一场面试，<span>从容准备。</span>
-                    </h1>
-                    <p>把你的经历，整理成考官听得懂、你也讲得清的回答。</p>
-                  </div>
-                  <Button onClick={() => start()}>
-                    <Plus size={17} />
-                    新建准备报告
-                  </Button>
-                </div>
-                <div className="workspace-banner">
-                  <div>
-                    <Tag tone="green">你的准备路径</Tag>
-                    <h3>好回答，从来都有依据。</h3>
-                    <p>
-                      历史面经确定方向，个人经历支撑内容，练习让表达更自然。
-                    </p>
-                  </div>
-                  <div className="banner-path">
-                    <span>
-                      <GraduationCap />
-                      选项目
-                    </span>
-                    <i />
-                    <span>
-                      <FileText />
-                      交材料
-                    </span>
-                    <i />
-                    <span>
-                      <BookOpen />
-                      练回答
-                    </span>
-                  </div>
-                </div>
-                <SectionTitle
-                  title="我的准备报告"
-                  description={
-                    data.orders.length
-                      ? `共 ${data.orders.length} 份准备记录，点击继续上次的进度。`
-                      : "第一份准备报告，从一个明确的目标开始。"
-                  }
-                />
-                {data.orders.length ? (
-                  <div className="order-grid">
-                    {data.orders.map((o) => (
-                      <button
-                        className="order-card"
-                        key={o.id}
-                        onClick={() => openOrder(o)}
-                      >
-                        <div className="order-card-top">
-                          <span className="school-monogram">
-                            {o.school.includes("理工")
-                              ? "P"
-                              : o.school.includes("科技")
-                                ? "U"
-                                : "S"}
-                          </span>
-                          <Status value={o.status} />
-                        </div>
-                        <span className="muted">{o.school}</span>
-                        <h3>{o.programmeName}</h3>
-                        <div className="order-card-foot">
-                          <span>
-                            {fmt(o.createdAt)}
-                            {o.fictional ? " · 虚构样例" : ""}
-                          </span>
-                          <ArrowRight size={18} />
-                        </div>
-                      </button>
-                    ))}
-                    <button
-                      className="order-card add-order"
-                      onClick={() => start()}
-                    >
-                      <Plus size={25} />
-                      <strong>准备另一个项目</strong>
-                      <span>为不同项目建立不同的表达重点</span>
-                    </button>
-                  </div>
-                ) : (
-                  <Empty
-                    title="你的第一份准备报告"
-                    description="选择目标学校与专业，带上PS和CV，开始整理自己的故事。"
-                    action={
-                      <Button onClick={() => start()}>
-                        创建准备报告
-                        <ArrowRight size={16} />
-                      </Button>
-                    }
-                  />
-                )}
-                <SectionTitle
-                  title="已收录的项目"
-                  description="同一个项目的历史面经统一整理入库，供准备时参考。"
-                />
-                <div className="programme-grid">
-                  {data.programmes.map((p) => (
-                    <ProgrammeCard
-                      key={p.id}
-                      programme={p}
-                      onStart={() => start(p.id)}
-                      onPreview={() => showSample(p.id)}
-                      compact
-                    />
-                  ))}
-                </div>
-              </>
-            ) : page === "new" ? (
-              <>
-                <SectionTitle
-                  eyebrow="A NEW CHAPTER"
-                  title="这一次，你想准备哪个项目？"
-                  description="只需要学校和具体专业，不需要选择申请季。"
-                />
-                <div className="step-bar">
-                  {["选择目标项目", "提交个人材料", "付款并生成"].map(
-                    (x, i) => (
-                      <div key={x} className={i === 0 ? "active" : ""}>
-                        <span>{i + 1}</span>
-                        {x}
-                      </div>
-                    ),
-                  )}
-                </div>
-                <div className="new-order-grid">
-                  <section className="paper">
-                    <h3>学校与专业</h3>
-                    <label className="field">
-                      按名称或简称查找
-                      <input
-                        value={programmeSearch}
-                        onChange={(e) => setProgrammeSearch(e.target.value)}
-                        placeholder="例如：AFA、TLE、港理工、科技领导"
-                      />
-                    </label>
-                    {programmeSearch.trim() && (
-                      <div className="programme-search-results">
-                        {data.programmes
-                          .filter((p) =>
-                            (
-                              p.school +
-                              " " +
-                              p.name +
-                              " " +
-                              p.shortName +
-                              " " +
-                              p.aliases.join(" ")
-                            )
-                              .toLowerCase()
-                              .includes(programmeSearch.toLowerCase()),
-                          )
-                          .map((p) => (
-                            <button
-                              key={p.id}
-                              onClick={() => {
-                                setSelected(p.id);
-                                setProgrammeSearch("");
-                              }}
-                            >
-                              <span>{p.school}</span>
-                              <strong>{p.name}</strong>
-                              <ArrowRight size={14} />
-                            </button>
-                          ))}
-                        {!data.programmes.some((p) =>
-                          (
-                            p.school +
-                            " " +
-                            p.name +
-                            " " +
-                            p.shortName +
-                            " " +
-                            p.aliases.join(" ")
-                          )
-                            .toLowerCase()
-                            .includes(programmeSearch.toLowerCase()),
-                        ) && <p>暂未收录，可以通过下方入口登记项目。</p>}
-                      </div>
-                    )}
-                    <label className="field">
-                      学校名称
-                      <select
-                        value={activeProgramme?.school || ""}
-                        onChange={(e) =>
-                          setSelected(
-                            data.programmes.find(
-                              (p) => p.school === e.target.value,
-                            )?.id || "",
-                          )
-                        }
-                      >
-                        <option value="" disabled>
-                          选择目标学校
-                        </option>
-                        {Array.from(
-                          new Set(data.programmes.map((p) => p.school)),
-                        ).map((s) => (
-                          <option key={s}>{s}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="field">
-                      具体专业
-                      <select
-                        value={selected}
-                        onChange={(e) => setSelected(e.target.value)}
-                      >
-                        <option value="" disabled>
-                          选择具体项目
-                        </option>
-                        {data.programmes
-                          .filter(
-                            (p) =>
-                              !activeProgramme ||
-                              p.school === activeProgramme.school,
-                          )
-                          .map((p) => (
-                            <option key={p.id} value={p.id}>
-                              {p.name}
-                            </option>
-                          ))}
-                      </select>
-                    </label>
-                    {activeProgramme && (
-                      <div className="coverage-box">
-                        <div className="tag-row">
-                          <Tag
-                            tone={
-                              activeProgramme.status === "accepted"
-                                ? "orange"
-                                : "green"
-                            }
-                          >
-                            {activeProgramme.status === "accepted"
-                              ? "已接单，付款后准备项目资料"
-                              : "已收录历史资料"}
-                          </Tag>
-                          <span>
-                            {activeProgramme.sourceCount} 条来源 ·{" "}
-                            {activeProgramme.questionCount} 个题目
-                          </span>
-                        </div>
-                        <p>{activeProgramme.summary}</p>
-                        <small>
-                          整理于 {activeProgramme.updatedAt.slice(0, 10)} ·
-                          历史记录不代表本次必问
-                        </small>
-                      </div>
-                    )}
-                    <Button
-                      onClick={create}
-                      disabled={busy || !selected}
-                      className="full-width"
-                    >
-                      {busy ? (
-                        <LoaderCircle size={16} className="spin" />
-                      ) : null}
-                      下一步，提交材料
-                      <ArrowRight size={16} />
-                    </Button>
-                    <button
-                      className="text-link unlisted"
-                      onClick={() => {
-                        setFormText("");
-                        setModal("help");
-                      }}
-                    >
-                      没有找到目标项目？联系登记
-                      <ArrowUpRight size={14} />
-                    </button>
-                  </section>
-                  <aside className="paper soft-paper">
-                    <Mail size={25} />
-                    <h3>已经收到面试邀请？</h3>
-                    <p>
-                      下一步可以选填上传原邮件的脱敏副本，帮助整理本次面试的形式、语言和要求。
-                    </p>
-                    <div className="privacy-mini">
-                      <ShieldCheck size={18} />
-                      <p>
-                        隐藏申请编号、联系方式和会议密码，保留学校、专业及准备要求。
-                      </p>
-                    </div>
-                    <Button
-                      className="mt"
-                      variant="secondary"
-                      disabled={busy || !selected}
-                      onClick={() => create().then(() => setOptionalOpen(true))}
-                    >
-                      <Upload size={16} />
-                      上传脱敏邀请（选填）
-                    </Button>
-                    <hr />
-                    <h3>先看清楚，再开始。</h3>
-                    <p>
-                      用虚构学生制作的样例，展示报告结构、双语题卡和练习方式。
-                    </p>
-                    <Button
-                      variant="secondary"
-                      onClick={() => showSample(selected)}
-                    >
-                      <BookOpen size={16} />
-                      查看虚构样例
-                    </Button>
-                  </aside>
-                </div>
-              </>
-            ) : order ? (
-              <>
-                {order.status === "delivered" && order.report ? (
-                  <>
-                    <div className="order-meta-row">
-                      <button className="text-link" onClick={goList}>
-                        返回准备概览
-                      </button>
-                      <div className="flex-actions">
-                        <Tag>{order.testMode ? "测试订单" : "准备订单"}</Tag>
-                        <button
-                          className="text-link"
-                          onClick={() => {
-                            setFormText("");
-                            setModal("refund");
-                          }}
-                        >
-                          联系 / 申请退款
-                        </button>
-                        <details className="version-menu">
-                          <summary>
-                            报告 V{order.report.version}
-                            <ChevronDown size={13} />
-                          </summary>
-                          {(order.reports || [order.report]).map((r) => (
-                            <button
-                              key={r.id}
-                              onClick={() =>
-                                act(async () => {
-                                  const result = await api<{ report: Report }>(
-                                    `/orders/${order.id}/report?version=${r.version}`,
-                                  );
-                                  setOrder({ ...order, report: result.report });
-                                })
-                              }
-                            >
-                              查看 V{r.version}
-                            </button>
-                          ))}
-                        </details>
-                      </div>
-                    </div>
-                    <ReportView
-                      report={order.report}
-                      orderId={order.id}
-                      onFeedback={() => {
-                        setFormText("");
-                        setModal("feedback");
-                      }}
-                    />
-                    <div className="report-bottom-actions">
-                      <Button
-                        variant="secondary"
-                        onClick={() =>
-                          act(() => update(post(`/orders/${order.id}/revise`)))
-                        }
-                        disabled={busy}
-                      >
-                        <RefreshCw size={15} />
-                        补充材料并修订
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        onClick={() => setModal("delete")}
-                      >
-                        <Trash2 size={15} />
-                        删除个人资料与报告
-                      </Button>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="order-page-heading">
-                      <div>
-                        <span className="eyebrow">YOUR PREPARATION</span>
-                        <h1>{order.programmeName}</h1>
-                        <p>
-                          {order.school} <span>·</span> 订单{" "}
-                          {order.id.slice(-8).toUpperCase()}
-                        </p>
-                      </div>
-                      <Status value={order.status} />
-                    </div>
-                    {(!isKnowledgeWaiting(order) &&
-                      ["draft", "unpaid", "needs_input", "failed"].includes(
-                        order.status,
-                      )) ||
-                    (order.status === "paid" &&
-                      order.job?.status !== "running") ? (
-                      <div className="materials-layout">
-                        <div>
-                          <section className="paper">
-                            <div className="paper-title">
-                              <div>
-                                <h2>把你的真实经历带进来。</h2>
-                                <p>PS 和 CV 是核心材料，其余素材按需补充。</p>
-                              </div>
-                              <ShieldCheck size={24} />
-                            </div>
-                            <div className="privacy-notice">
-                              <ShieldCheck size={18} />
-                              <p>
-                                建议先脱敏：隐藏姓名、联系方式、证件号和无关第三方信息，保留背景、职责、方法与成果。付款后才读取和分析内容。
-                              </p>
-                            </div>
-                            <div className="material-upload-grid">
-                              {(["ps", "cv"] as const).map((kind) => (
-                                <MaterialUpload
-                                  key={kind}
-                                  kind={kind}
-                                  order={order}
-                                  disabled={busy}
-                                  onUpload={(form) =>
-                                    act(() =>
-                                      update(
-                                        api(`/orders/${order.id}/materials`, {
-                                          method: "POST",
-                                          body: form,
-                                        }),
-                                      ),
-                                    )
-                                  }
-                                  onText={(text, name) =>
-                                    act(() =>
-                                      update(
-                                        post(`/orders/${order.id}/materials`, {
-                                          kind,
-                                          name,
-                                          text,
-                                        }),
-                                      ),
-                                    )
-                                  }
-                                  onDelete={(mid) =>
-                                    act(() =>
-                                      update(
-                                        api(
-                                          `/orders/${order.id}/materials/${mid}`,
-                                          { method: "DELETE" },
-                                        ),
-                                      ),
-                                    )
-                                  }
-                                />
-                              ))}
-                            </div>
-                            <details
-                              className="optional-materials"
-                              open={
-                                optionalOpen ||
-                                order.materials.some((m) =>
-                                  ["invitation", "extra"].includes(m.kind),
-                                )
-                              }
-                            >
-                              <summary>
-                                面试邀请与额外经历 <Tag>选填</Tag>
-                                <ChevronDown size={16} />
-                              </summary>
-                              <p className="small-copy">
-                                邀请请隐藏会议密码、二维码和申请编号。项目、科研与实习补充材料可以帮助准备更具体的追问。
-                              </p>
-                              <div className="material-upload-grid">
-                                {(["invitation", "extra"] as const).map(
-                                  (kind) => (
-                                    <MaterialUpload
-                                      key={kind}
-                                      kind={kind}
-                                      order={order}
-                                      disabled={busy}
-                                      onUpload={(form) =>
-                                        act(() =>
-                                          update(
-                                            api(
-                                              `/orders/${order.id}/materials`,
-                                              { method: "POST", body: form },
-                                            ),
-                                          ),
-                                        )
-                                      }
-                                      onText={(text, name) =>
-                                        act(() =>
-                                          update(
-                                            post(
-                                              `/orders/${order.id}/materials`,
-                                              { kind, name, text },
-                                            ),
-                                          ),
-                                        )
-                                      }
-                                      onDelete={(mid) =>
-                                        act(() =>
-                                          update(
-                                            api(
-                                              `/orders/${order.id}/materials/${mid}`,
-                                              { method: "DELETE" },
-                                            ),
-                                          ),
-                                        )
-                                      }
-                                    />
-                                  ),
-                                )}
-                              </div>
-                            </details>
-                          </section>
-                          <div className="sample-fill">
-                            <Sparkles size={18} />
-                            <div>
-                              <strong>想先跑一遍完整流程？</strong>
-                              <p>
-                                使用虚构学生的 PS 和 CV
-                                体验测试支付与自动交付。不会产生真实付款。
-                              </p>
-                            </div>
-                            <Button
-                              variant="secondary"
-                              disabled={
-                                busy ||
-                                ["paid", "test_paid"].includes(
-                                  order.paymentStatus,
-                                )
-                              }
-                              onClick={() =>
-                                act(() =>
-                                  update(
-                                    post(
-                                      `/orders/${order.id}/sample-materials`,
-                                    ),
-                                  ),
-                                )
-                              }
-                            >
-                              填入虚构资料
-                              <ArrowRight size={15} />
-                            </Button>
-                          </div>
-                          {order.job?.error && (
-                            <Notice error>{order.job.error}</Notice>
-                          )}
-                        </div>
-                        <aside className="checkout-card paper">
-                          <span className="eyebrow">
-                            YOUR PERSONAL PLAYBOOK
-                          </span>
-                          <h3>单项目面试准备包</h3>
-                          <div className="price">
-                            <small>¥</small>
-                            {order.amount.toFixed(2)}
-                            <span>/ 项目</span>
-                          </div>
-                          <ul className="check-list">
-                            <li>
-                              <Check size={16} />
-                              历史面经与准备重点
-                            </li>
-                            <li>
-                              <Check size={16} />
-                              核心问题的双语回答
-                            </li>
-                            <li>
-                              <Check size={16} />
-                              个人经历与深入追问
-                            </li>
-                            <li>
-                              <Check size={16} />
-                              优先练习安排与来源
-                            </li>
-                            <li>
-                              <Check size={16} />
-                              网页版报告与打印导出
-                            </li>
-                          </ul>
-                          <div className="checkout-divider" />
-                          <p className="small-copy">
-                            {data.settings.serviceDescription}
-                          </p>
-                          {["paid", "test_paid"].includes(
-                            order.paymentStatus,
-                          ) ? (
-                            <>
-                              <Tag tone="green">已付款，无需重复支付</Tag>
-                              <Button
-                                className="full-width"
-                                disabled={busy}
-                                onClick={() =>
-                                  act(() =>
-                                    runOrder(`/orders/${order.id}/process`),
-                                  )
-                                }
-                              >
-                                {busy ? (
-                                  <LoaderCircle className="spin" size={15} />
-                                ) : (
-                                  <RefreshCw size={15} />
-                                )}
-                                继续处理
-                              </Button>
-                            </>
-                          ) : (
-                            <>
-                              <div className="test-payment-note">
-                                <CreditCard size={17} />
-                                <span>
-                                  当前为测试支付
-                                  <br />
-                                  <small>不会扣款，正式收款尚未开启</small>
-                                </span>
-                              </div>
-                              <Button
-                                className="full-width"
-                                disabled={
-                                  busy ||
-                                  !["ps", "cv"].every((k) =>
-                                    order.materials.some((m) => m.kind === k),
-                                  ) ||
-                                  !data.settings.testPayments
-                                }
-                                onClick={() =>
-                                  act(() =>
-                                    runOrder(`/orders/${order.id}/pay`, {
-                                      provider: "test",
-                                      idempotencyKey: "test-" + order.id,
-                                    }),
-                                  )
-                                }
-                              >
-                                {busy ? (
-                                  <LoaderCircle size={16} className="spin" />
-                                ) : null}
-                                确认测试支付并生成
-                                <ArrowRight size={16} />
-                              </Button>
-                            </>
-                          )}
-                          <p className="checkout-hint">
-                            材料仅用于当前准备服务。若有问题，可从订单联系运营者或申请退款。
-                          </p>
-                          <button
-                            className="text-link"
-                            onClick={() => {
-                              setFormText("");
-                              setModal(
-                                ["paid", "test_paid"].includes(
-                                  order.paymentStatus,
-                                )
-                                  ? "refund"
-                                  : "help",
-                              );
-                            }}
-                          >
-                            联系与退款说明
-                            <ArrowUpRight size={14} />
-                          </button>
-                        </aside>
-                      </div>
-                    ) : (
-                      <Processing
-                        order={order}
-                        busy={busy}
-                        onRefresh={() =>
-                          act(async () => {
-                            const r = await api<{ order: Order }>(
-                              "/orders/" + order.id,
-                            );
-                            setOrder(r.order);
-                          })
-                        }
-                        onContact={() => {
-                          setFormText("");
-                          setModal("refund");
-                        }}
-                      />
-                    )}
-                  </>
-                )}
-                {(order.feedbacks?.length || 0) > 0 && (
-                  <section className="paper feedback-history">
-                    <h3>反馈与处理记录</h3>
-                    {order.feedbacks?.map((f) => (
-                      <div key={f.id}>
-                        <Status value={f.status} />
-                        <p>{f.message}</p>
-                        {f.reply && (
-                          <blockquote>运营回复：{f.reply}</blockquote>
-                        )}
-                        <small>{fmt(f.createdAt)}</small>
-                      </div>
-                    ))}
-                  </section>
-                )}
-                {(order.refunds?.length || 0) > 0 && (
-                  <section className="paper feedback-history">
-                    <h3>退款记录</h3>
-                    {order.refunds?.map((r) => (
-                      <div key={r.id}>
-                        <Status value={r.status} />
-                        <p>{r.reason}</p>
-                        {r.note && <p>{r.note}</p>}
-                        <small>
-                          {fmt(r.createdAt)}
-                          {order.testMode
-                            ? " · 测试订单，未发生真实资金收退"
-                            : ""}
-                        </small>
-                      </div>
-                    ))}
-                  </section>
-                )}
-              </>
-            ) : null}
-          </main>
-        </div>
-      )}
-      {initialView === "home" && error && (
-        <div className="floating-error">
+          </div>
+          {data?.user && (
+            <button
+              className={`text-link ${page === "list" ? "active" : ""}`}
+              onClick={goList}
+            >
+              <FolderOpen size={15} />
+              我的报告{data.orders.length ? ` (${data.orders.length})` : ""}
+            </button>
+          )}
+        </nav>
+        {error && (
           <Notice error>
             {error}
             <button
               className="inline-close"
               onClick={() => setError("")}
-              aria-label="关闭"
+              aria-label="关闭错误"
             >
               <X size={14} />
             </button>
           </Notice>
-        </div>
+        )}
+        {message && <Notice>{message}</Notice>}
+        {!data ? (
+          <Busy text="正在加载…" />
+        ) : page === "about" ? (
+          <section className="report-intro">
+            <div className="prepare-heading">
+              <h1>一份可以直接拿来练习的报告。</h1>
+              <p>
+                结合目标项目的历史面经和你的申请材料，梳理重点、回答与追问。
+              </p>
+            </div>
+            <div className="paper report-contents">
+              {[
+                [
+                  "面试会考察什么",
+                  "总结历史面经中的常见题型、流程与准备重点。",
+                ],
+                [
+                  "问题背后在考什么",
+                  "拆解问题的考察意图，明确回答需要提供哪些证据。",
+                ],
+                [
+                  "你应该怎样介绍自己",
+                  "提炼个人优势，把经历、申请动机和职业目标连成主线。",
+                ],
+                [
+                  "核心问答，中英文逐字稿",
+                  "给出可口述的双语回答、作答逻辑与练习提示。",
+                ],
+                [
+                  "更多追问与回答思路",
+                  "提供扩展题、准备方向和练习安排，相关历史题附小红书帖子链接。",
+                ],
+              ].map(([title, text], i) => (
+                <div key={title}>
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h2>{title}</h2>
+                    <p>{text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="intro-actions">
+              <Button
+                variant="secondary"
+                disabled={busy}
+                onClick={() => showSample(selected)}
+              >
+                <BookOpen size={16} />
+                查看完整报告示例
+              </Button>
+              <Button onClick={() => start()}>
+                填写我的信息
+                <ArrowRight size={16} />
+              </Button>
+            </div>
+            <p className="prepare-footnote">
+              示例使用虚构学生资料。历史面经用于确定准备方向，不代表本次必问。
+            </p>
+          </section>
+        ) : page === "list" ? (
+          <section>
+            <div className="prepare-heading history-heading">
+              <div>
+                <h1>我的报告</h1>
+                <p>继续准备，或查看之前的报告。</p>
+              </div>
+              <Button onClick={() => start()}>
+                <Plus size={16} />
+                新建报告
+              </Button>
+            </div>
+            {data.orders.length ? (
+              <div className="prepare-history">
+                {data.orders.map((o) => (
+                  <button key={o.id} onClick={() => openOrder(o)}>
+                    <div>
+                      <span>
+                        {o.school} · {fmt(o.createdAt)}
+                      </span>
+                      <h3>{o.programmeName}</h3>
+                    </div>
+                    <Status value={o.status} />
+                    <ArrowRight size={17} />
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <Empty
+                title="还没有准备报告"
+                description="选择目标项目，上传材料，即可开始。"
+                action={
+                  <Button onClick={() => start()}>
+                    开始准备
+                    <ArrowRight size={16} />
+                  </Button>
+                }
+              />
+            )}
+          </section>
+        ) : page === "new" ? (
+          <section>
+            <div className="prepare-heading">
+              <h1>准备你的下一场面试。</h1>
+              <p>选好项目，带上 PS 和 CV，生成你的专属面试准备报告。</p>
+            </div>
+            <div className="paper preparation-form">
+              <SchoolPicker
+                school={activeSchool}
+                disabled={busy}
+                onChange={(school) => {
+                  if (school?.id !== schoolId) {
+                    setSchoolId(school?.id || "");
+                    setSelected("");
+                    setCustomProgramme("");
+                  }
+                }}
+              />
+              <ProgrammePicker
+                key={schoolId}
+                options={schoolProgrammes}
+                value={selected}
+                onChange={setSelected}
+                disabled={busy}
+                hasSchool={Boolean(activeSchool)}
+              />
+              {selected === "other" && (
+                <label className="field custom-programme-field">
+                  专业完整名称
+                  <input
+                    value={customProgramme}
+                    maxLength={200}
+                    disabled={busy}
+                    onChange={(e) => setCustomProgramme(e.target.value)}
+                    placeholder="例如：MSc in Business Analytics，以申请项目全称为准"
+                  />
+                </label>
+              )}
+              <div className="form-material-title">
+                <h2>申请材料</h2>
+                <span>PDF、DOCX 或文本 · 每份不超过10 MB</span>
+              </div>
+              {!data.user && (
+                <p className="form-signin-note">
+                  <a href={loginHref} target="_top">
+                    登录后添加材料
+                    <ArrowRight size={13} />
+                  </a>
+                  <span>登录后可保存和找回报告。</span>
+                </p>
+              )}
+              <div className="material-upload-grid">
+                {(["ps", "cv"] as const).map((kind) => (
+                  <MaterialUpload
+                    key={kind}
+                    kind={kind}
+                    order={{ materials: drafts.map((d) => d.material) }}
+                    pending
+                    disabled={busy || !data.user}
+                    onUpload={(form) =>
+                      addDraft(kind, form.get("file") as File)
+                    }
+                    onText={(text, name) =>
+                      addDraft(kind, undefined, text, name)
+                    }
+                    onDelete={(id) =>
+                      setDrafts(drafts.filter((d) => d.material.id !== id))
+                    }
+                  />
+                ))}
+              </div>
+              <InvitationInput
+                value={invitationText}
+                onChange={setInvitationText}
+                disabled={busy || !data.user}
+              />
+              <details className="optional-materials extra-materials-section">
+                <summary>
+                  <span>
+                    额外经历材料（选填）
+                    <small className="optional-material-prompt">
+                      补充更多经历细节，帮助我们进一步挖掘你的优势，以及与目标项目的契合点。
+                    </small>
+                  </span>
+                  <ChevronDown size={15} />
+                </summary>
+                <p className="optional-material-hint">
+                  主要补充实习、竞赛、科研、课程项目等信息，可上传多份
+                  PDF、Word（.docx）文件，也可粘贴文本。
+                </p>
+                <MaterialUpload
+                  kind="extra"
+                  order={{ materials: drafts.map((d) => d.material) }}
+                  pending
+                  hideLabel
+                  disabled={busy || !data.user}
+                  onFiles={addExtraDraftFiles}
+                  onUpload={(form) =>
+                    addDraft("extra", form.get("file") as File)
+                  }
+                  onText={(text, name) =>
+                    addDraft("extra", undefined, text, name)
+                  }
+                  onDelete={(id) =>
+                    setDrafts(drafts.filter((d) => d.material.id !== id))
+                  }
+                />
+              </details>
+              <div className="prepare-submit">
+                <div>
+                  <strong>
+                    ¥{data.settings.price.toFixed(2)} <span>/ 项目</span>
+                  </strong>
+                  {data.settings.testPayments && (
+                    <small>当前为测试体验，不会扣款</small>
+                  )}
+                </div>
+                {data.user ? (
+                  <Button
+                    disabled={
+                      busy ||
+                      !targetValid ||
+                      !["ps", "cv"].every((kind) =>
+                        drafts.some((d) => d.material.kind === kind),
+                      )
+                    }
+                    onClick={() => {
+                      try {
+                        validateExtraFiles(
+                          submissionDrafts(drafts, invitationText).map(
+                            (d) => d.material,
+                          ),
+                          [],
+                        );
+                        setConfirmOpen(true);
+                      } catch (e) {
+                        setError((e as Error).message);
+                      }
+                    }}
+                  >
+                    开始生成报告
+                    <ArrowRight size={17} />
+                  </Button>
+                ) : (
+                  <a className="btn btn-primary" href={loginHref} target="_top">
+                    登录并继续
+                    <ArrowRight size={17} />
+                  </a>
+                )}
+              </div>
+              <p className="prepare-footnote">
+                请先移除联系方式、证件号等敏感信息。确认付款后才读取和分析材料。
+              </p>
+            </div>
+          </section>
+        ) : submitting ||
+          (processingRequest && order?.paymentStatus === "unpaid") ? (
+          <Busy
+            text={
+              submitting ? "正在提交你的申请材料…" : "正在确认付款并启动生成…"
+            }
+          />
+        ) : order ? (
+          <>
+            {order.status === "delivered" && order.report ? (
+              <>
+                <div className="order-meta-row">
+                  <button className="text-link" onClick={goList}>
+                    返回我的报告
+                  </button>
+                  <div className="flex-actions">
+                    <Tag>{order.testMode ? "测试订单" : "准备订单"}</Tag>
+                    <button
+                      className="text-link"
+                      onClick={() => {
+                        setFormText("");
+                        setModal("refund");
+                      }}
+                    >
+                      联系 / 申请退款
+                    </button>
+                    <details className="version-menu">
+                      <summary>
+                        报告 V{order.report.version}
+                        <ChevronDown size={13} />
+                      </summary>
+                      {(order.reports || [order.report]).map((r) => (
+                        <button
+                          key={r.id}
+                          onClick={() =>
+                            act(async () => {
+                              const result = await api<{ report: Report }>(
+                                `/orders/${order.id}/report?version=${r.version}`,
+                              );
+                              setOrder({ ...order, report: result.report });
+                            })
+                          }
+                        >
+                          查看 V{r.version}
+                        </button>
+                      ))}
+                    </details>
+                  </div>
+                </div>
+                <ReportView
+                  report={order.report}
+                  orderId={order.id}
+                  onFeedback={() => {
+                    setFormText("");
+                    setModal("feedback");
+                  }}
+                />
+                <div className="report-bottom-actions">
+                  <Button
+                    variant="secondary"
+                    onClick={() =>
+                      act(() => update(post(`/orders/${order.id}/revise`)))
+                    }
+                    disabled={busy}
+                  >
+                    <RefreshCw size={15} />
+                    补充材料并修订
+                  </Button>
+                  <Button variant="ghost" onClick={() => setModal("delete")}>
+                    <Trash2 size={15} />
+                    删除个人资料与报告
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="order-page-heading">
+                  <div>
+                    <span className="eyebrow">YOUR PREPARATION</span>
+                    <h1>{order.programmeName}</h1>
+                    <p>
+                      {order.school} <span>·</span> 订单{" "}
+                      {order.id.slice(-8).toUpperCase()}
+                    </p>
+                  </div>
+                  <Status value={order.status} />
+                </div>
+                {(!isKnowledgeWaiting(order) &&
+                  ["draft", "unpaid", "needs_input", "failed"].includes(
+                    order.status,
+                  )) ||
+                (order.status === "paid" && order.job?.status !== "running") ? (
+                  <div className="materials-layout">
+                    <div>
+                      <section className="paper">
+                        <div className="paper-title">
+                          <div>
+                            <h2>确认申请材料</h2>
+                            <p>补齐或更新 PS 和 CV 后，继续生成报告。</p>
+                          </div>
+                          <ShieldCheck size={24} />
+                        </div>
+                        <div className="privacy-notice">
+                          <ShieldCheck size={18} />
+                          <p>
+                            建议先脱敏：隐藏姓名、联系方式、证件号和无关第三方信息，保留背景、职责、方法与成果。付款后才读取和分析内容。
+                          </p>
+                        </div>
+                        <div className="material-upload-grid">
+                          {(["ps", "cv"] as const).map((kind) => (
+                            <MaterialUpload
+                              key={kind}
+                              kind={kind}
+                              order={order}
+                              disabled={busy}
+                              onUpload={(form) =>
+                                act(() =>
+                                  update(
+                                    api(`/orders/${order.id}/materials`, {
+                                      method: "POST",
+                                      body: form,
+                                    }),
+                                  ),
+                                )
+                              }
+                              onText={(text, name) =>
+                                act(() =>
+                                  update(
+                                    post(`/orders/${order.id}/materials`, {
+                                      kind,
+                                      name,
+                                      text,
+                                    }),
+                                  ),
+                                )
+                              }
+                              onDelete={(mid) =>
+                                act(() =>
+                                  update(
+                                    api(
+                                      `/orders/${order.id}/materials/${mid}`,
+                                      { method: "DELETE" },
+                                    ),
+                                  ),
+                                )
+                              }
+                            />
+                          ))}
+                        </div>
+                        <SavedInvitationInput
+                          key={order.id}
+                          materials={order.materials.filter(
+                            (m) => m.kind === "invitation",
+                          )}
+                          disabled={busy}
+                          onSave={(text) =>
+                            act(() =>
+                              update(
+                                post(`/orders/${order.id}/materials`, {
+                                  kind: "invitation",
+                                  name: "面试邀请.txt",
+                                  text,
+                                }),
+                              ),
+                            )
+                          }
+                          onDelete={(id) =>
+                            act(() =>
+                              update(
+                                api(`/orders/${order.id}/materials/${id}`, {
+                                  method: "DELETE",
+                                }),
+                              ),
+                            )
+                          }
+                        />
+                        <details
+                          className="optional-materials extra-materials-section"
+                          open={
+                            order.materials.some((m) => m.kind === "extra")
+                              ? true
+                              : undefined
+                          }
+                        >
+                          <summary>
+                            <span>
+                              额外经历材料（选填）
+                              <small className="optional-material-prompt">
+                                补充更多经历细节，帮助我们进一步挖掘你的优势，以及与目标项目的契合点。
+                              </small>
+                            </span>
+                            <ChevronDown size={15} />
+                          </summary>
+                          <p className="optional-material-hint">
+                            主要补充实习、竞赛、科研、课程项目等信息，可上传多份
+                            PDF、Word（.docx）文件，也可粘贴文本。
+                          </p>
+                          <MaterialUpload
+                            kind="extra"
+                            order={order}
+                            hideLabel
+                            disabled={busy}
+                            onFiles={(files) =>
+                              act(async () => {
+                                validateExtraFiles(order.materials, files);
+                                for (const file of files) {
+                                  const form = new FormData();
+                                  form.set("kind", "extra");
+                                  form.set("file", file);
+                                  await update(
+                                    api(`/orders/${order.id}/materials`, {
+                                      method: "POST",
+                                      body: form,
+                                    }),
+                                  );
+                                }
+                              })
+                            }
+                            onUpload={(form) =>
+                              act(() =>
+                                update(
+                                  api(`/orders/${order.id}/materials`, {
+                                    method: "POST",
+                                    body: form,
+                                  }),
+                                ),
+                              )
+                            }
+                            onText={(text, name) =>
+                              act(() =>
+                                update(
+                                  post(`/orders/${order.id}/materials`, {
+                                    kind: "extra",
+                                    name,
+                                    text,
+                                  }),
+                                ),
+                              )
+                            }
+                            onDelete={(id) =>
+                              act(() =>
+                                update(
+                                  api(`/orders/${order.id}/materials/${id}`, {
+                                    method: "DELETE",
+                                  }),
+                                ),
+                              )
+                            }
+                          />
+                        </details>
+                      </section>
+                      {data.settings.testPayments && (
+                        <details className="prepare-test-tools">
+                          <summary>使用虚构资料测试流程</summary>
+                          <p className="small-copy">
+                            仅供演示，不会产生真实付款。
+                          </p>
+                          <Button
+                            variant="secondary"
+                            disabled={
+                              busy ||
+                              ["paid", "test_paid"].includes(
+                                order.paymentStatus,
+                              )
+                            }
+                            onClick={() =>
+                              act(() =>
+                                update(
+                                  post(`/orders/${order.id}/sample-materials`),
+                                ),
+                              )
+                            }
+                          >
+                            填入虚构资料
+                          </Button>
+                        </details>
+                      )}
+                      {order.job?.error && (
+                        <Notice error>{order.job.error}</Notice>
+                      )}
+                    </div>
+                    <aside className="checkout-card paper">
+                      <span className="eyebrow">YOUR PERSONAL PLAYBOOK</span>
+                      <h3>单项目面试准备包</h3>
+                      <div className="price">
+                        <small>¥</small>
+                        {order.amount.toFixed(2)}
+                        <span>/ 项目</span>
+                      </div>
+                      <p className="small-copy">材料齐备后即可生成报告。</p>
+                      {["paid", "test_paid"].includes(order.paymentStatus) ? (
+                        <>
+                          <Tag tone="green">已付款，无需重复支付</Tag>
+                          <Button
+                            className="full-width"
+                            disabled={busy}
+                            onClick={() =>
+                              act(() => runOrder(`/orders/${order.id}/process`))
+                            }
+                          >
+                            {busy ? (
+                              <LoaderCircle className="spin" size={15} />
+                            ) : (
+                              <RefreshCw size={15} />
+                            )}
+                            继续处理
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <div className="test-payment-note">
+                            <CreditCard size={17} />
+                            <span>
+                              当前为测试支付
+                              <br />
+                              <small>不会扣款，正式收款尚未开启</small>
+                            </span>
+                          </div>
+                          <Button
+                            className="full-width"
+                            disabled={
+                              busy ||
+                              !["ps", "cv"].every((k) =>
+                                order.materials.some((m) => m.kind === k),
+                              ) ||
+                              !data.settings.testPayments
+                            }
+                            onClick={() =>
+                              act(() =>
+                                runOrder(`/orders/${order.id}/pay`, {
+                                  provider: "test",
+                                  idempotencyKey: "test-" + order.id,
+                                }),
+                              )
+                            }
+                          >
+                            {busy ? (
+                              <LoaderCircle size={16} className="spin" />
+                            ) : null}
+                            确认测试支付并生成
+                            <ArrowRight size={16} />
+                          </Button>
+                        </>
+                      )}
+                      <p className="checkout-hint">
+                        材料仅用于当前准备服务。若有问题，可从订单联系运营者或申请退款。
+                      </p>
+                      <button
+                        className="text-link"
+                        onClick={() => {
+                          setFormText("");
+                          setModal(
+                            ["paid", "test_paid"].includes(order.paymentStatus)
+                              ? "refund"
+                              : "help",
+                          );
+                        }}
+                      >
+                        联系与退款说明
+                        <ArrowUpRight size={14} />
+                      </button>
+                    </aside>
+                  </div>
+                ) : (
+                  <Processing
+                    order={order}
+                    busy={busy}
+                    onRefresh={() =>
+                      act(async () => {
+                        const r = await api<{ order: Order }>(
+                          "/orders/" + order.id,
+                        );
+                        setOrder(r.order);
+                      })
+                    }
+                    onContact={() => {
+                      setFormText("");
+                      setModal("refund");
+                    }}
+                  />
+                )}
+              </>
+            )}
+            {(order.feedbacks?.length || 0) > 0 && (
+              <section className="paper feedback-history">
+                <h3>反馈与处理记录</h3>
+                {order.feedbacks?.map((f) => (
+                  <div key={f.id}>
+                    <Status value={f.status} />
+                    <p>{f.message}</p>
+                    {f.reply && <blockquote>运营回复：{f.reply}</blockquote>}
+                    <small>{fmt(f.createdAt)}</small>
+                  </div>
+                ))}
+              </section>
+            )}
+            {(order.refunds?.length || 0) > 0 && (
+              <section className="paper feedback-history">
+                <h3>退款记录</h3>
+                {order.refunds?.map((r) => (
+                  <div key={r.id}>
+                    <Status value={r.status} />
+                    <p>{r.reason}</p>
+                    {r.note && <p>{r.note}</p>}
+                    <small>
+                      {fmt(r.createdAt)}
+                      {order.testMode ? " · 测试订单，未发生真实资金收退" : ""}
+                    </small>
+                  </div>
+                ))}
+              </section>
+            )}
+          </>
+        ) : null}
+      </main>
+      <footer className="prepare-footer">
+        <button
+          onClick={() => {
+            setFormText("");
+            setModal("help");
+          }}
+        >
+          帮助与联系
+        </button>
+        {data?.user?.isAdmin && <a href="/admin">管理后台</a>}
+      </footer>
+      {confirmOpen && data && (
+        <Modal
+          title="确认生成报告"
+          error={error}
+          onClose={() => setConfirmOpen(false)}
+        >
+          <div className="confirm-programme">
+            <span>{activeSchool?.nameZh}</span>
+            <h3>{targetName}</h3>
+            <p>
+              {drafts.length + (invitationText.trim() ? 1 : 0)} 份材料 · ¥
+              {data.settings.price.toFixed(2)} / 项目
+            </p>
+          </div>
+          <p className="body-copy">
+            确认后将根据你的申请材料生成面试准备报告，完成后可在「我的报告」中查看。
+          </p>
+          <p className="prepare-footnote">
+            {data.settings.testPayments
+              ? "当前为测试支付，不会产生真实扣款。"
+              : "正式支付尚未开启，请联系运营者。"}
+          </p>
+          <div className="modal-actions">
+            <Button variant="secondary" onClick={() => setConfirmOpen(false)}>
+              返回修改
+            </Button>
+            <Button
+              disabled={busy || !data.settings.testPayments}
+              onClick={create}
+            >
+              确认测试支付并生成
+              <ArrowRight size={16} />
+            </Button>
+          </div>
+        </Modal>
       )}
       {sample && (
         <Modal
@@ -1414,66 +1266,6 @@ export function Studio({ initialView }: { initialView: View }) {
     </div>
   );
 }
-function ProgrammeCard({
-  programme: p,
-  onStart,
-  onPreview,
-  compact = false,
-}: {
-  programme: Programme;
-  onStart: () => void;
-  onPreview: () => void;
-  compact?: boolean;
-}) {
-  return (
-    <article className={`programme-card ${compact ? "compact" : ""}`}>
-      <div className="programme-card-top">
-        <span className="school-monogram">
-          {p.school.includes("理工")
-            ? "P"
-            : p.school.includes("科技")
-              ? "U"
-              : "S"}
-          <i>HK</i>
-        </span>
-        <Tag
-          tone={["ready", "active"].includes(p.status) ? "green" : "neutral"}
-        >
-          {["ready", "active"].includes(p.status)
-            ? "历史资料已收录"
-            : p.status === "accepted"
-              ? "已接单 · 付款后建库"
-              : "待完善资料"}
-        </Tag>
-      </div>
-      <span className="programme-school">{p.school}</span>
-      <h3>{p.name}</h3>
-      <p>{p.summary}</p>
-      <div className="programme-data">
-        <span>
-          <b>{p.sourceCount}</b>条来源记录
-        </span>
-        <span>
-          <b>{p.questionCount}</b>个整理题目
-        </span>
-        <span>按专业共享入库</span>
-      </div>
-      <div className="programme-card-footer">
-        <button className="text-link" onClick={onPreview}>
-          查看报告样例
-          <ArrowUpRight size={14} />
-        </button>
-        <button
-          className="round-arrow"
-          onClick={onStart}
-          aria-label={"准备" + p.name}
-        >
-          <ArrowRight size={19} />
-        </button>
-      </div>
-    </article>
-  );
-}
 const kindLabels = {
   ps: ["PS · 个人陈述", "必需材料"],
   cv: ["CV · 简历", "必需材料"],
@@ -1483,28 +1275,37 @@ const kindLabels = {
 function MaterialUpload({
   kind,
   order,
+  pending = false,
+  hideLabel = false,
   disabled,
   onUpload,
+  onFiles,
   onText,
   onDelete,
 }: {
   kind: Material["kind"];
-  order: Order;
+  order: Pick<Order, "materials">;
+  pending?: boolean;
+  hideLabel?: boolean;
   disabled: boolean;
+  onFiles?: (files: File[]) => void;
   onUpload: (f: FormData) => void;
   onText: (text: string, name: string) => void;
   onDelete: (id: string) => void;
 }) {
   const [textOpen, setTextOpen] = useState(false),
-    [text, setText] = useState("");
+    [text, setText] = useState(""),
+    [textError, setTextError] = useState("");
   const files = order.materials.filter((m) => m.kind === kind);
   const input = useRef<HTMLInputElement>(null);
   return (
     <div className="upload-card">
-      <div className="upload-label">
-        <span>{kindLabels[kind][0]}</span>
-        <Tag>{kindLabels[kind][1]}</Tag>
-      </div>
+      {!hideLabel && (
+        <div className="upload-label">
+          <span>{kindLabels[kind][0]}</span>
+          <Tag>{kindLabels[kind][1]}</Tag>
+        </div>
+      )}
       {files.length > 0 ? (
         <div className="uploaded-list">
           {files.map((m) => (
@@ -1514,7 +1315,11 @@ function MaterialUpload({
                 <strong>{m.name}</strong>
                 <small>
                   {Math.max(1, Math.ceil(m.size / 1024))} KB ·{" "}
-                  {m.parsed ? "已整理" : "已上传，付款后读取"}
+                  {pending
+                    ? "已选择"
+                    : m.parsed
+                      ? "已整理"
+                      : "已上传，付款后读取"}
                 </small>
               </span>
               <button
@@ -1535,11 +1340,13 @@ function MaterialUpload({
           onClick={() => input.current?.click()}
         >
           <Upload size={23} strokeWidth={1.4} />
-          <strong>选择文件上传</strong>
+          <strong>
+            {kind === "extra" ? "选择文件（可多选）" : "选择文件上传"}
+          </strong>
           <span>
             {kind === "invitation"
               ? "PDF、截图、EML 或文本"
-              : "PDF、DOCX 或文本，最大 10 MB"}
+              : "也可粘贴材料正文"}
           </span>
         </button>
       )}
@@ -1548,7 +1355,10 @@ function MaterialUpload({
           <button
             className="text-link"
             disabled={disabled}
-            onClick={() => setTextOpen(true)}
+            onClick={() => {
+              setTextError("");
+              setTextOpen(true);
+            }}
           >
             也可以粘贴文本
             <ArrowUpRight size={13} />
@@ -1570,14 +1380,20 @@ function MaterialUpload({
         type="file"
         hidden
         aria-label={"上传" + kindLabels[kind][0]}
-        accept=".pdf,.docx,.txt,.md,.eml,.png,.jpg,.jpeg"
+        accept={
+          kind === "extra"
+            ? ".pdf,.docx"
+            : ".pdf,.docx,.txt,.md,.eml,.png,.jpg,.jpeg"
+        }
+        multiple={kind === "extra" && Boolean(onFiles)}
         disabled={disabled}
         onChange={(e) => {
-          const f = e.target.files?.[0];
-          if (f) {
+          const files = Array.from(e.target.files || []);
+          if (files.length && kind === "extra" && onFiles) onFiles(files);
+          else if (files[0]) {
             const form = new FormData();
             form.set("kind", kind);
-            form.set("file", f);
+            form.set("file", files[0]);
             onUpload(form);
           }
           e.target.value = "";
@@ -1589,21 +1405,48 @@ function MaterialUpload({
           onClose={() => setTextOpen(false)}
         >
           <p className="small-copy">
-            请先移除联系方式等无关敏感信息。内容仅保存，付款后才解析。
+            {pending
+              ? "请先移除联系方式等无关敏感信息，材料将在确认生成时提交。"
+              : "请先移除联系方式等无关敏感信息。内容仅保存，付款后才解析。"}
           </p>
           <label className="field">
             材料正文
             <textarea
               className="large-textarea"
               value={text}
-              onChange={(e) => setText(e.target.value)}
+              onChange={(e) => {
+                setText(e.target.value);
+                setTextError("");
+              }}
+              aria-invalid={Boolean(textError)}
+              aria-describedby={
+                textError ? `material-text-error-${kind}` : undefined
+              }
               placeholder="在这里粘贴材料内容…"
             />
           </label>
+          {textError && (
+            <p
+              id={`material-text-error-${kind}`}
+              role="alert"
+              className="material-text-error"
+            >
+              {textError}
+            </p>
+          )}
           <Button
-            disabled={text.trim().length < 20 || disabled}
+            disabled={disabled}
             onClick={() => {
-              onText(text, kindLabels[kind][0] + ".txt");
+              const content = text.trim();
+              if (!content) {
+                setTextError("请先输入或粘贴材料内容。");
+                return;
+              }
+              if (content.length > 24000) {
+                setTextError("材料内容过长，请精简到 24,000 字以内。");
+                return;
+              }
+              onText(content, kindLabels[kind][0] + ".txt");
               setTextOpen(false);
             }}
           >
@@ -1654,10 +1497,13 @@ function Processing({
       </h2>
       <p className="muted">
         {isKnowledgeWaiting(order)
-          ? "多个订单共用一次项目建库，完成后会自动继续生成。"
+          ? "正在整理该项目的面试资料，完成后会继续生成你的报告。"
           : order.status === "refunding"
             ? "运营者会查看申请并处理，结果会显示在订单记录中。"
-            : "你可以离开页面，稍后从准备室继续查看。无需等待人工审核。"}
+            : order.status === "refunded" &&
+                order.job?.errorCode === "KNOWLEDGE_UNAVAILABLE"
+              ? "未找到足够的相关面经，本次准备已自动退款。测试订单未发生真实资金收退。"
+              : "你可以离开页面，稍后从「我的报告」继续查看。"}
       </p>
       {(["paid", "processing"].includes(order.status) ||
         isKnowledgeWaiting(order)) && (
@@ -1677,16 +1523,6 @@ function Processing({
                 )}
               </span>
               {stageText[s]}
-            </div>
-          ))}
-        </div>
-      )}
-      {(order.job?.events?.length || 0) > 0 && (
-        <div className="job-events">
-          {order.job?.events.slice(-5).map((e, i) => (
-            <div key={i}>
-              <span>{fmt(e.at)}</span>
-              <p>{e.detail}</p>
             </div>
           ))}
         </div>

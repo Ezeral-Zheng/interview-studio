@@ -1,0 +1,2226 @@
+[
+  {
+    "schoolId": "massachusetts-institute-of-technology-mit",
+    "sourceUrl": "https://oge.mit.edu/graduate-admissions/programs/masters-degrees/",
+    "count": 47,
+    "completeness": "directory",
+    "note": "逐行抓取官方 OGE 硕士招生目录的 30 个项目/院系列表及其学位详情；展开实际硕士学位，保留在职/双学位及限定资格；未将其他大学联盟学位、证书、PhD、Engineer 学位和单纯研究方向算为独立硕士。"
+  },
+  {
+    "schoolId": "imperial-college-london",
+    "sourceUrl": "https://www.imperial.ac.uk/study/courses/?courseType=postgraduate+taught",
+    "count": 165,
+    "completeness": "directory",
+    "note": "All 14 pages of the 2027 official postgraduate taught search: 166 course cards, 165 master's after excluding one PG Dip. MRes is included. The doctoral search offers PhD/professional doctorates/integrated PhD opportunities, not a separate master course catalogue."
+  },
+  {
+    "schoolId": "stanford-university",
+    "sourceUrl": "https://gradadmissions.stanford.edu/explore-programs",
+    "count": 60,
+    "completeness": "directory",
+    "note": "官方公开 Slate grad-program-list 抓取 46 个非专业学院硕士条目；Education 的 MA/MS 总类展开为 5 个实际招生项目；补齐 GSB、Law、MLA、PA 和 E-IPER 联合 MS。非终结博士途中奖励、仅校内 coterminal 项目和暂停招生 CTE 不计为一般外部硕士。"
+  },
+  {
+    "schoolId": "university-of-oxford",
+    "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/departments",
+    "count": 248,
+    "completeness": "directory",
+    "note": "All 55 official department directory pages inspected, with Saïd's separate degree links included. Deduplicated identical programme URLs across departments and study modes. Includes master's research awards, BCL/MJur and the two explicitly listed 1+1 master's pathways; excludes joint MPhil+DPhil doctoral route and certificate/diploma-only courses. The History of Art department currently lists no course cards, but its MSt in History of Art and Visual Culture is present in the History department list. Directory coverage does not assert that every programme currently accepts applications."
+  },
+  {
+    "schoolId": "harvard-university",
+    "sourceUrl": "https://www.harvard.edu/programs/?degree_levels=graduate",
+    "count": 91,
+    "completeness": "directory",
+    "note": "全量抓取学校 program-browser 公开 API 9 页共 134 个 graduate topics，逐页读取 80 个含硕士 topics 的全部 95 个 master blocks，并与 GSAS AM/SM/ME 全筛选目录交叉核对。区分 Extension School ALM 与 GSAS，按实际学位去重；排除暂停的 Medical Anthropology、MD 联合路径；不将研究领域或学位内部 concentrations 当独立硕士。"
+  },
+  {
+    "schoolId": "university-of-cambridge",
+    "sourceUrl": "https://www.postgraduate.study.cam.ac.uk/courses",
+    "count": 221,
+    "completeness": "directory",
+    "note": "All 24 pages of the 2027/28 official Course Directory: 359 rows, exactly 221 officially classified Master's. Includes MASt, MCL, EMBA and restricted MEd routes; explicit route/closed-cycle restrictions retained in admissionsNote."
+  },
+  {
+    "schoolId": "california-institute-of-technology-caltech",
+    "sourceUrl": "https://gradoffice.caltech.edu/admissions/faq-applicants",
+    "count": 3,
+    "completeness": "directory",
+    "note": "招生办公室 FAQ 明确只有 Aeronautics、Electrical Engineering、Space Engineering 可直接申请 terminal MS。其他院系仅招 PhD；途中的 MS 不伪装成独立招生项目。"
+  },
+  {
+    "schoolId": "eth-zurich",
+    "sourceUrl": "https://ethz.ch/en/studies/master/degree-programmes.html",
+    "count": 69,
+    "completeness": "directory",
+    "note": "All 50 unique official applicant-directory programme pages, with Mathematics and Applied Mathematics split into their two distinct MSc awards (51 regular MSc/MA choices), plus all 18 MAS/EMBA records in the official continuing-education API (69 total). All 68 programme detail pages fetched. Micro and Nanosystems is discontinued and excluded despite remaining on the student portal inventory."
+  },
+  {
+    "schoolId": "ucl",
+    "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses",
+    "count": 554,
+    "completeness": "directory",
+    "note": "All 35 pages and 698 published 2027/28 course cards inspected. Extracted 501 master's cards plus 53 distinct named study options. Doctoral MPhil/PhD routes excluded based on official degree-level metadata; two standalone MPhil master's retained. Twelve master's detail pages are marked coming soon; those entries link the corresponding official 2026/27 details with an explicit admissionsNote. Individual course admission availability is not inferred from catalogue inclusion."
+  },
+  {
+    "schoolId": "national-university-of-singapore-nus",
+    "sourceUrl": "https://study.nus.edu.sg/programme",
+    "count": 171,
+    "completeness": "directory",
+    "note": "Full public listing response: 247 postgraduate records; kept 136 masters by coursework and 35 masters by research. All 171 have distinct official titles and programme-page links. Doctoral records excluded. Listing coverage does not imply applications currently open."
+  },
+  {
+    "schoolId": "the-university-of-hong-kong",
+    "count": 310,
+    "sourceUrl": "https://portal.hku.hk/tpg-admissions/programme-listing",
+    "completeness": "partial",
+    "note": "Existing catalogue plus current official listing API, both study modes and open/closed/upcoming titles; degree offered does not imply applications currently open. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 365,
+      "addedChoices": 149,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "nanyang-technological-university-singapore-ntu-singapore",
+    "count": 158,
+    "sourceUrl": "https://www.ntu.edu.sg/graduate-college/admissions/programme/graduate-programmes",
+    "completeness": "partial",
+    "note": "Existing central list plus all 16 official public listing API pages; only full master degrees, excluding FlexiMasters, PhDs and diplomas. Admissions availability separate. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 228,
+      "addedChoices": 25,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "peking-university",
+    "sourceUrl": "https://www.isd.pku.edu.cn/en/detail.php?id=504",
+    "count": 209,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 348,
+      "addedChoices": 200,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "tsinghua-university",
+    "sourceUrl": "https://www.tsinghua.edu.cn/en/Admissions/Graduate1/Programs_in_English.htm",
+    "count": 441,
+    "completeness": "partial",
+    "note": "Partial extraction of explicitly named masters; not all university programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 437,
+      "addedChoices": 413,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-pennsylvania",
+    "sourceUrl": "https://catalog.upenn.edu/graduate/programs/",
+    "count": 117,
+    "completeness": "partial",
+    "note": "Selected master programmes verified against official university or faculty sources; not a complete inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 201,
+      "addedChoices": 112,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "cornell-university",
+    "sourceUrl": "https://gradschool.cornell.edu/academics/fields-of-study/fields/",
+    "count": 119,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 155,
+      "addedChoices": 67,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "yale-university",
+    "sourceUrl": "https://som.yale.edu/programs",
+    "count": 99,
+    "completeness": "partial",
+    "note": "Selected master programmes verified against official university or faculty sources; not a complete inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 112,
+      "addedChoices": 70,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-chinese-university-of-hong-kong-cuhk",
+    "count": 219,
+    "sourceUrl": "https://www.gs.cuhk.edu.hk/admissions/application-deadline",
+    "completeness": "partial",
+    "note": "Existing catalogue supplemented with current official taught/research masters deadline cards; doctorate combinations and provisionally approved titles omitted. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 304,
+      "addedChoices": 62,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-university-of-new-south-wales-unsw-sydney",
+    "sourceUrl": "https://www.unsw.edu.au/study/postgraduate/master-of-",
+    "count": 290,
+    "completeness": "partial",
+    "note": "Verified titles from official course pages or directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 383,
+      "addedChoices": 279,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "johns-hopkins-university",
+    "sourceUrl": "https://e-catalogue.jhu.edu/medicine/graduate-programs/anatomy-education-ms/",
+    "count": 245,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 296,
+      "addedChoices": 35,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-california-berkeley-ucb",
+    "sourceUrl": "https://grad.berkeley.edu/admissions/our-programs/",
+    "count": 163,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 173,
+      "addedChoices": 95,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "epfl-ecole-polytechnique-federale-de-lausanne",
+    "sourceUrl": "https://www.epfl.ch/education/master/programs/",
+    "count": 38,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 38,
+      "addedChoices": 9,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-university-of-melbourne",
+    "sourceUrl": "https://study.unimelb.edu.au/find/courses/graduate/master-of-management-finance",
+    "count": 223,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 367,
+      "addedChoices": 205,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-chicago",
+    "sourceUrl": "https://capp.cs.uchicago.edu/about/",
+    "count": 57,
+    "completeness": "partial",
+    "note": "Selected master programmes verified against official university or faculty sources; not a complete inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 73,
+      "addedChoices": 54,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "technical-university-of-munich",
+    "sourceUrl": "https://www.tum.de/en/studies/degree-programs",
+    "count": 130,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 169,
+      "addedChoices": 123,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "fudan-university",
+    "sourceUrl": "https://iso.fudan.edu.cn/isoenglish/wnglishwtaughtwwrograms/list2.htm",
+    "count": 262,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 1139,
+      "addedChoices": 249,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "princeton-university",
+    "sourceUrl": "https://gradschool.princeton.edu/academics/degrees-requirements/fields-study",
+    "count": 83,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 78,
+      "addedChoices": 70,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-university-of-sydney",
+    "sourceUrl": "https://www.sydney.edu.au/courses/courses/pc/master-of-computer-science.html",
+    "count": 208,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 317,
+      "addedChoices": 200,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "australian-national-university-anu",
+    "sourceUrl": "https://programsandcourses.anu.edu.au/data/ProgramSearch/GetProgramsPostGraduate?Year=2027&PageSize=1000",
+    "count": 168,
+    "completeness": "partial",
+    "note": "2027 postgraduate API: all 191 items returned; filtered named masters, excludes research directory and non-master degrees. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 283,
+      "addedChoices": 45,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "mcgill-university",
+    "sourceUrl": "https://www.mcgill.ca/desautels/programs",
+    "count": 282,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 288,
+      "addedChoices": 275,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "monash-university",
+    "sourceUrl": "https://www.monash.edu/arts/graduate-coursework",
+    "count": 220,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 306,
+      "addedChoices": 207,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-toronto",
+    "sourceUrl": "https://www.sgs.utoronto.ca/programs/",
+    "count": 274,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 386,
+      "addedChoices": 147,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-hong-kong-university-of-science-and-technology",
+    "count": 137,
+    "sourceUrl": "https://prog-crs.hkust.edu.hk/pgprog/2027-28",
+    "completeness": "partial",
+    "note": "Existing central list supplemented with the official 2027/28 programme directory; MPhil part of combined MPhil/PhD cards retained as master degree only. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 132,
+      "addedChoices": 12,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "universite-psl",
+    "sourceUrl": "https://psl.eu/en/education/admissions/graduate-admissions/masters-degrees-admissions-procedures",
+    "count": 164,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 152,
+      "addedChoices": 147,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-university-of-edinburgh",
+    "sourceUrl": "https://study.ed.ac.uk/programmes/postgraduate-taught/1126-accounting-and-financial-management",
+    "count": 300,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 564,
+      "addedChoices": 292,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "shanghai-jiao-tong-university",
+    "sourceUrl": "https://isc.sjtu.edu.cn/kindeditor/Upload/file/20241127/20241127175810_4081.pdf",
+    "count": 297,
+    "completeness": "partial",
+    "note": "Verified master majors from 2025 English-taught official admissions directory; partial, intake availability to be reconfirmed. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 284,
+      "addedChoices": 273,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "king-s-college-london",
+    "sourceUrl": "https://www.kcl.ac.uk/study/postgraduate-taught/courses/accounting-accountability-and-financial-management-msc",
+    "count": 295,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 441,
+      "addedChoices": 280,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "seoul-national-university",
+    "sourceUrl": "https://gsis.snu.ac.kr/masters-program/",
+    "count": 175,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 158,
+      "addedChoices": 158,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-university-of-tokyo",
+    "sourceUrl": "https://www.pp.u-tokyo.ac.jp/en/mppip/",
+    "count": 27,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 86,
+      "addedChoices": 12,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-university-of-manchester",
+    "sourceUrl": "https://www.manchester.ac.uk/study/masters/",
+    "count": 465,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 641,
+      "addedChoices": 191,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-university-of-queensland",
+    "sourceUrl": "https://study.uq.edu.au/study-options/programs?level%5BPostgraduate%5D=Postgraduate&type=program",
+    "count": 170,
+    "completeness": "partial",
+    "note": "Verified titles from official course pages or directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 216,
+      "addedChoices": 82,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "yonsei-university",
+    "sourceUrl": "https://gsis.yonsei.ac.kr/sswy/english/programs.do",
+    "count": 109,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 136,
+      "addedChoices": 104,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "columbia-university",
+    "sourceUrl": "https://www.gsas.columbia.edu/content/ma-programs",
+    "count": 348,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 407,
+      "addedChoices": 302,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "institut-polytechnique-de-paris",
+    "sourceUrl": "https://www.ip-paris.fr/en/education/masters/computer-science-program/master-year-1-computer-science-networks",
+    "count": 88,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 87,
+      "addedChoices": 87,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "northwestern-university",
+    "sourceUrl": "https://www.tgs.northwestern.edu/admission/academic-programs/explore-programs/acting.html",
+    "count": 135,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 147,
+      "addedChoices": 89,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-british-columbia",
+    "sourceUrl": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs",
+    "count": 237,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 254,
+      "addedChoices": 172,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "zhejiang-university",
+    "sourceUrl": "https://iczu.zju.edu.cn/_upload/article/files/32/c1/d48dfe1349279755c872b98ce7e1/41d95e69-3780-40a7-96c8-3a645c90dc1f.pdf",
+    "count": 505,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 501,
+      "addedChoices": 500,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "delft-university-of-technology",
+    "sourceUrl": "https://www.tudelft.nl/onderwijs/opleidingen/masters/",
+    "count": 82,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 102,
+      "addedChoices": 44,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-california-los-angeles-ucla",
+    "sourceUrl": "https://grad.ucla.edu/programs/physical-sciences/physics-and-astronomy-department/astronomy-and-astrophysics-mat/",
+    "count": 158,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 181,
+      "addedChoices": 122,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-hong-kong-polytechnic-university",
+    "sourceUrl": "https://www.polyu.edu.hk/study/pg/taught-postgraduate/find-your-programmes-tpg",
+    "count": 149,
+    "completeness": "partial",
+    "note": "Visible 2027 taught directory, master-level entries; research degrees and non-masters omitted. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 252,
+      "addedChoices": 37,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-michigan-ann-arbor",
+    "sourceUrl": "https://rackham.umich.edu/programs-of-study/",
+    "count": 59,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 44,
+      "addedChoices": 41,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "city-university-of-hong-kong-cityuhk",
+    "sourceUrl": "https://www.cb.cityu.edu.hk/en/pg/taught-postgraduate-programmes/list",
+    "count": 69,
+    "completeness": "partial",
+    "note": "Visible 2027 taught master directory, excludes research degrees. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 64,
+      "addedChoices": 8,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "korea-university",
+    "sourceUrl": "https://int.korea.edu/kuis/grad/master.do",
+    "count": 6,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "national-taiwan-university-ntu",
+    "sourceUrl": "https://intl.ntu.edu.tw/programs/graduate",
+    "count": 62,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "carnegie-mellon-university",
+    "sourceUrl": "https://www.cs.cmu.edu/education/masters/",
+    "count": 64,
+    "completeness": "partial",
+    "note": "Selected master programmes verified against official university or faculty sources; not a complete inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 64,
+      "addedChoices": 60,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "universiti-malaya-um",
+    "sourceUrl": "https://study.um.edu.my/doc/brochures/brochure-postgraduate-2026.pdf",
+    "count": 94,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 93,
+      "addedChoices": 72,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-bristol",
+    "sourceUrl": "https://www.bristol.ac.uk/business-school/international/",
+    "count": 152,
+    "completeness": "partial",
+    "note": "Selected master programmes verified against official university or faculty sources; not a complete inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 175,
+      "addedChoices": 144,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "new-york-university-nyu",
+    "sourceUrl": "https://bulletins.nyu.edu/graduate/business/programs/accounting-ms/",
+    "count": 243,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 77,
+      "addedChoices": 21,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "ku-leuven",
+    "sourceUrl": "https://feb.kuleuven.be/eng/prospective-students/masters-programmes-in-english",
+    "count": 82,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 67,
+      "addedChoices": 49,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-amsterdam",
+    "sourceUrl": "https://www.uva.nl/en/education/master-s/master-s-programmes/masters-programmes.html",
+    "count": 263,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 101,
+      "addedChoices": 53,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "ludwig-maximilians-universitat-munchen",
+    "sourceUrl": "https://www.lmu.de/en/study/all-degrees-and-programs/international-degree-programs/",
+    "count": 66,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 30,
+      "addedChoices": 28,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-london-school-of-economics-and-political-science-lse",
+    "sourceUrl": "https://www.lse.ac.uk/study-at-lse/graduate/msc-accounting-and-data-analytics",
+    "count": 180,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 163,
+      "addedChoices": 35,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "kfupm",
+    "sourceUrl": "https://www.kfupm.edu.sa/study/graduate-programs-ms",
+    "count": 48,
+    "completeness": "partial",
+    "note": "Partial extraction of named master programmes from official directory pages."
+  },
+  {
+    "schoolId": "kyoto-university",
+    "sourceUrl": "https://www.t.kyoto-u.ac.jp/en/education/graduate/dosj69/dosj69-en",
+    "count": 14,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 5,
+      "addedChoices": 3,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "kaist",
+    "sourceUrl": "https://admission.kaist.ac.kr/intl-graduate/Discover/ExplorePrograms",
+    "count": 29,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "brown-university",
+    "sourceUrl": "https://bulletin.brown.edu/graduate/concentrations/",
+    "count": 21,
+    "completeness": "partial",
+    "note": "Selected master programmes verified against official university or faculty sources; not a complete inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 17,
+      "addedChoices": 15,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-university-of-auckland",
+    "sourceUrl": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/postgraduate-study/programmes.html",
+    "count": 20,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 10,
+      "addedChoices": 10,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-warwick",
+    "sourceUrl": "https://warwick.ac.uk/study/postgraduate/courses/msc-management/",
+    "count": 175,
+    "completeness": "partial",
+    "note": "Selected master programmes verified against official university or faculty sources; not a complete inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 291,
+      "addedChoices": 172,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-birmingham",
+    "sourceUrl": "https://www.birmingham.ac.uk/postgraduate/courses/taught/sport-exercise/physio-pre-reg.aspx",
+    "count": 187,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 186,
+      "addedChoices": 184,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "duke-university",
+    "sourceUrl": "https://gradschool.duke.edu/academics/programs-degrees/analytical-political-economy/",
+    "count": 49,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 38,
+      "addedChoices": 21,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "lund-university",
+    "sourceUrl": "https://www.lunduniversity.lu.se/study/courses-programmes",
+    "count": 20,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory."
+  },
+  {
+    "schoolId": "university-of-texas-at-austin",
+    "sourceUrl": "https://catalog.utexas.edu/law/law-school-programs-study/master-laws/",
+    "count": 189,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 115,
+      "addedChoices": 87,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "sorbonne-university",
+    "sourceUrl": "https://www.sorbonne-universite.fr/en/programs-english",
+    "count": 9,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory."
+  },
+  {
+    "schoolId": "university-of-illinois-urbana-champaign",
+    "sourceUrl": "https://catalog.illinois.edu/graduate/bus/accountancy-mas/",
+    "count": 180,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 69,
+      "addedChoices": 27,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "trinity-college-dublin-the-university-of-dublin",
+    "sourceUrl": "https://www.tcd.ie/business/programmes/masters-programmes/",
+    "count": 13,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory."
+  },
+  {
+    "schoolId": "universite-paris-saclay",
+    "sourceUrl": "https://www.universite-paris-saclay.fr/en/education/masters-programmes-taught-english",
+    "count": 74,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory."
+  },
+  {
+    "schoolId": "the-university-of-western-australia",
+    "sourceUrl": "https://www.handbooks.uwa.edu.au/postgraduate",
+    "count": 96,
+    "completeness": "partial",
+    "note": "Fetched directory links, partial extraction; excludes non-master qualifications. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 73,
+      "addedChoices": 14,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-leeds",
+    "sourceUrl": "https://courses.leeds.ac.uk/f921/accounting-and-finance-msc",
+    "count": 197,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 193,
+      "addedChoices": 183,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "adelaide-university",
+    "sourceUrl": "https://adelaideuni.edu.au/study/degrees/master-of-",
+    "count": 79,
+    "completeness": "partial",
+    "note": "Verified titles from official course pages or directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 81,
+      "addedChoices": 72,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-glasgow",
+    "sourceUrl": "https://www.gla.ac.uk/postgraduate/taught/academicpractice/",
+    "count": 417,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 344,
+      "addedChoices": 167,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-california-san-diego-ucsd",
+    "sourceUrl": "https://catalog.ucsd.edu/graduate/degrees-offered/index.html",
+    "count": 103,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 19,
+      "addedChoices": 9,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "kth-royal-institute-of-technology",
+    "sourceUrl": "https://www.kth.se/en/studies/master/programmes",
+    "count": 76,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 74,
+      "addedChoices": 44,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-university-of-sheffield",
+    "sourceUrl": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/advanced-clinical-practice-gp-mmedsci",
+    "count": 148,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 256,
+      "addedChoices": 36,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "universidad-de-buenos-aires-uba",
+    "sourceUrl": "https://posgrado.filo.uba.ar/maestrias",
+    "count": 31,
+    "completeness": "partial",
+    "note": "Partial extraction of named master programmes from official directory pages."
+  },
+  {
+    "schoolId": "durham-university",
+    "sourceUrl": "https://www.durham.ac.uk/business/media/durham-university-business-school/study/masters-programmes/pdfs/2910_DU_Bus-Sch-Masters-Guide_080425_DIGITAL.pdf",
+    "count": 116,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 116,
+      "addedChoices": 113,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "universitat-heidelberg",
+    "sourceUrl": "https://www.uni-heidelberg.de/en/study/all-subjects",
+    "count": 209,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 137,
+      "addedChoices": 127,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "politecnico-di-milano",
+    "sourceUrl": "https://www.polimi.it/en/education/laurea-magistrale-programmes",
+    "count": 108,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 66,
+      "addedChoices": 63,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-university-of-technology-sydney-uts",
+    "sourceUrl": "https://www.uts.edu.au/courses/master-of-",
+    "count": 66,
+    "completeness": "partial",
+    "note": "Verified titles from official course pages or directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 69,
+      "addedChoices": 56,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "uppsala-university",
+    "sourceUrl": "https://www.uu.se/en/students/department/information-technology/programmes-and-courses?lang=en",
+    "count": 20,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 13,
+      "addedChoices": 13,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "nanjing-university",
+    "sourceUrl": "https://njunju.nju.edu.cn/EN/overview/list.htm",
+    "count": 21,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "university-of-copenhagen",
+    "sourceUrl": "https://www.ku.dk/studies/masters",
+    "count": 51,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 42,
+      "addedChoices": 39,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "pennsylvania-state-university",
+    "sourceUrl": "https://bulletins.psu.edu/graduate/programs/majors/business-analytics/",
+    "count": 179,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 224,
+      "addedChoices": 176,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-washington",
+    "sourceUrl": "https://www.washington.edu/datasciencemasters/",
+    "count": 34,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 33,
+      "addedChoices": 31,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "boston-university",
+    "sourceUrl": "https://www.bu.edu/academics/met/programs/actuarial-science/ms/",
+    "count": 337,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 143,
+      "addedChoices": 63,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "the-university-of-osaka",
+    "sourceUrl": "https://www.osipp.osaka-u.ac.jp/en/admissions/masters-program/",
+    "count": 2,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "university-of-alberta",
+    "sourceUrl": "https://www.ualberta.ca/en/graduate-programs/computing-science.html",
+    "count": 3,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory."
+  },
+  {
+    "schoolId": "institute-of-science-tokyo",
+    "sourceUrl": "https://admissions.isct.ac.jp/en/013/graduate/programs/science-and-engineering",
+    "count": 21,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 9,
+      "addedChoices": 5,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-nottingham",
+    "sourceUrl": "https://www.nottingham.ac.uk/business/study-with-us/masters/index.aspx",
+    "count": 132,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 132,
+      "addedChoices": 129,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "freie-universitaet-berlin",
+    "sourceUrl": "https://www.fu-berlin.de/en/studium/studienangebot/master/index.html",
+    "count": 201,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 116,
+      "addedChoices": 113,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-zurich",
+    "sourceUrl": "https://www.degrees.uzh.ch/en/master",
+    "count": 105,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 76,
+      "addedChoices": 73,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "purdue-university",
+    "sourceUrl": "https://www.purdue.edu/academics/ogsps/program-search/",
+    "count": 106,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 25,
+      "addedChoices": 13,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-college-dublin",
+    "sourceUrl": "https://www.smurfitschool.ie/programmes/masters/",
+    "count": 1,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory."
+  },
+  {
+    "schoolId": "tohoku-university",
+    "sourceUrl": "https://www.bme.tohoku.ac.jp/english/edu/curriculum.html",
+    "count": 20,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "queen-mary-university-of-london",
+    "sourceUrl": "https://www.qmul.ac.uk/postgraduate/taught/coursefinder/courses/business-analytics-msc/",
+    "count": 28,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 22,
+      "addedChoices": 22,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "rwth-aachen-university",
+    "sourceUrl": "https://www.rwth-aachen.de/cms/root/studium/vor-dem-studium/studiengaenge/~yev/studiengaenge/?lidx=1",
+    "count": 28,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory."
+  },
+  {
+    "schoolId": "technical-university-of-denmark",
+    "sourceUrl": "https://www.dtu.dk/english/education/graduate/msc-programmes",
+    "count": 43,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 42,
+      "addedChoices": 11,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "pohang-university-of-science-and-technology-postech",
+    "sourceUrl": "https://www.postech.ac.kr/app/board/regulations/pdf/reg_2758.do",
+    "count": 12,
+    "completeness": "partial",
+    "note": "Master degree and departments explicitly confirmed by official degree regulations; partial; regulations publication is older. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 2,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "king-saud-university",
+    "sourceUrl": "https://graduatestudies.ksu.edu.sa/en/node/1148",
+    "count": 11,
+    "completeness": "partial",
+    "note": "Official masters directory for 1442 AH, partial; historical offerings require current intake confirmation."
+  },
+  {
+    "schoolId": "sungkyunkwan-university-skku",
+    "sourceUrl": "https://ice.skku.edu/eng_ice/departments.do",
+    "count": 7,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 1,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "qatar-university",
+    "sourceUrl": "https://cisco.qu.edu.qa/en-us/Colleges/engineering/research/graduatestudies/Pages/default.aspx",
+    "count": 8,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "kit-karlsruhe-institute-of-technology",
+    "sourceUrl": "https://www.sle.kit.edu/english/vorstudium/study-programs.php",
+    "count": 67,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory."
+  },
+  {
+    "schoolId": "sapienza-university-of-rome",
+    "sourceUrl": "https://www.diag.uniroma1.it/en/study-programs",
+    "count": 11,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 12,
+      "addedChoices": 9,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-southampton",
+    "sourceUrl": "https://www.southampton.ac.uk/courses/business-analytics-finance-masters-msc",
+    "count": 39,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 34,
+      "addedChoices": 33,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-waterloo",
+    "sourceUrl": "https://uwaterloo.ca/future-graduate-students/programs",
+    "count": 146,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 4,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "utrecht-university",
+    "sourceUrl": "https://www.uu.nl/organisatie/departement-informatica/onderwijs/master-programmas",
+    "count": 5,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 5,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "lomonosov-moscow-state-university",
+    "sourceUrl": "https://www.econ.msu.ru/students/mag/curricula/",
+    "count": 12,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory."
+  },
+  {
+    "schoolId": "university-of-st-andrews",
+    "sourceUrl": "https://www.st-andrews.ac.uk/subjects/finance/finance-management-msc/",
+    "count": 8,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 3,
+      "addedChoices": 3,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "indian-institute-of-technology-delhi-iitd",
+    "sourceUrl": "https://academics.iitd.ac.in/m-tech/",
+    "count": 1,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "leiden-university",
+    "sourceUrl": "https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science/pdf",
+    "count": 1,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory."
+  },
+  {
+    "schoolId": "pontificia-universidad-catolica-de-chile-uc",
+    "sourceUrl": "https://admision.uc.cl/postgrado/magister/",
+    "count": 105,
+    "completeness": "partial",
+    "note": "Partial extraction of named master programmes from official directory pages."
+  },
+  {
+    "schoolId": "rmit-university",
+    "sourceUrl": "https://www.rmit.edu.au/study-with-us/levels-of-study/postgraduate-study/masters-by-coursework/",
+    "count": 10,
+    "completeness": "partial",
+    "note": "Verified titles from official course pages or directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 5,
+      "addedChoices": 3,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "rice-university",
+    "sourceUrl": "https://ga.rice.edu/programs-study/departments-programs/business/accounting/accounting-macc/",
+    "count": 93,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 8,
+      "addedChoices": 7,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "alma-mater-studiorum-universita-di-bologna",
+    "sourceUrl": "https://corsi.unibo.it/2cycle/artificial-intelligence",
+    "count": 7,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 10,
+      "addedChoices": 6,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-helsinki",
+    "sourceUrl": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-international-masters-programmes/explore-our-international-masters-programmes",
+    "count": 39,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 2,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-bath",
+    "sourceUrl": "https://www.bath.ac.uk/courses/postgraduate-2026/taught-postgraduate-courses/",
+    "count": 81,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 1,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "aalto-university",
+    "sourceUrl": "https://www.aalto.fi/en/admission-services/masters-programmes-and-requirements",
+    "count": 83,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 5,
+      "addedChoices": 5,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "macquarie-university-sydney-australia",
+    "sourceUrl": "https://www.mq.edu.au/__data/assets/pdf_file/0010/1351189/International-Student-Guide-2026.pdf",
+    "count": 21,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "aarhus-university",
+    "sourceUrl": "https://masters.au.dk/economics",
+    "count": 3,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 1,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "universiti-sains-malaysia-usm",
+    "sourceUrl": "https://ips.usm.my/index.php/download/admission",
+    "count": 80,
+    "completeness": "partial",
+    "note": "Partial extraction of explicitly named masters; not all university programmes."
+  },
+  {
+    "schoolId": "universiti-kebangsaan-malaysia-ukm",
+    "sourceUrl": "https://ftsm.ukm.my/v6/master-program",
+    "count": 11,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 2,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-oslo",
+    "sourceUrl": "https://www.uio.no/english/studies/programmes/",
+    "count": 66,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory."
+  },
+  {
+    "schoolId": "university-of-wisconsin-madison",
+    "sourceUrl": "https://guide.wisc.edu/graduate/african-american-studies/african-american-studies-ma/",
+    "count": 172,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 5,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "universidade-de-sao-paulo",
+    "sourceUrl": "https://fea.usp.br/administracao/pos-graduacao-academica/informacoes-gerais-sobre-o-programa",
+    "count": 1,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "indian-institute-of-technology-bombay-iitb",
+    "sourceUrl": "https://www.cse.iitb.ac.in/academics/programme",
+    "count": 3,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 1,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-science-and-technology-of-china",
+    "sourceUrl": "https://ic.ustc.edu.cn/v7info.php?Nav_x=54",
+    "count": 6,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "university-of-exeter",
+    "sourceUrl": "https://www.exeter.ac.uk/masters-degrees/llm-law-and-business-finance-and-accounting/",
+    "count": 177,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 172,
+      "addedChoices": 18,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-california-davis",
+    "sourceUrl": "https://grad.ucdavis.edu/graduate-programs",
+    "count": 9,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 4,
+      "addedChoices": 4,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "universiti-putra-malaysia-upm",
+    "sourceUrl": "https://sgs.upm.edu.my/admissions-2964?L=bm",
+    "count": 6,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 2,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-liverpool",
+    "sourceUrl": "https://www.liverpool.ac.uk/courses/ai-for-digital-business-msc",
+    "count": 204,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 1,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "humboldt-universitat-zu-berlin",
+    "sourceUrl": "https://www.wiwi.hu-berlin.de/de/studium/rund-um-das-studium/pa/studiengaenge/dokumems.pdf",
+    "count": 1,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory."
+  },
+  {
+    "schoolId": "university-of-vienna",
+    "sourceUrl": "https://studieren.univie.ac.at/en/degree-programmes/master-programmes/",
+    "count": 114,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory."
+  },
+  {
+    "schoolId": "georgia-institute-of-technology",
+    "sourceUrl": "https://catalog.gatech.edu/programs/analytics-ms/",
+    "count": 55,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 3,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "national-tsing-hua-university-nthu",
+    "sourceUrl": "https://ims.site.nthu.edu.tw/p/412-1227-11904.php?Lang=en",
+    "count": 9,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 2,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "western-university",
+    "sourceUrl": "https://grad.uwo.ca/admissions/explore-our-programs.cfm",
+    "count": 91,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 3,
+      "addedChoices": 3,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "universidad-nacional-autonoma-de-mexico-unam",
+    "sourceUrl": "https://posgrado.unam.mx/letras/maestria/",
+    "count": 1,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "tongji-university",
+    "sourceUrl": "https://mba.tongji.edu.cn/en/MBA_Program/Program_list.htm",
+    "count": 5,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "khalifa-university",
+    "sourceUrl": "https://www.ku.ac.ae/academics/graduate-programs",
+    "count": 16,
+    "completeness": "partial",
+    "note": "Fetched directory links, partial extraction; excludes non-master qualifications. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 9,
+      "addedChoices": 7,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "erasmus-university-rotterdam",
+    "sourceUrl": "https://www.eur.nl/en/education/master/overview",
+    "count": 10,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory."
+  },
+  {
+    "schoolId": "newcastle-university",
+    "sourceUrl": "https://www.ncl.ac.uk/postgraduate/degrees/4050f/",
+    "count": 204,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes."
+  },
+  {
+    "schoolId": "ghent-university",
+    "sourceUrl": "https://www.ugent.be/ea/en/for-degree-students/fea_programs",
+    "count": 4,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory."
+  },
+  {
+    "schoolId": "university-of-basel",
+    "sourceUrl": "https://www.unibas.ch/en/Studies/Before-My-Studies/Degree-Programs.html?degree=master&view=list",
+    "count": 89,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 5,
+      "addedChoices": 4,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "eindhoven-university-of-technology",
+    "sourceUrl": "https://www.tue.nl/en/education/graduate-school/master-programs",
+    "count": 16,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 14,
+      "addedChoices": 4,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-southern-california",
+    "sourceUrl": "https://online.usc.edu/programs/",
+    "count": 93,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 7,
+      "addedChoices": 4,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "wageningen-university-research",
+    "sourceUrl": "https://www.wur.nl/en/education/master/programmes",
+    "count": 27,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 3,
+      "addedChoices": 3,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "hanyang-university",
+    "sourceUrl": "https://gsis.hanyang.ac.kr/en/master-s-degrees",
+    "count": 8,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 3,
+      "addedChoices": 3,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "nagoya-university",
+    "sourceUrl": "https://www.ps.nagoya-u.ac.jp/en/students/degree/",
+    "count": 15,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "university-of-groningen",
+    "sourceUrl": "https://www.rug.nl/masters/alphabetical",
+    "count": 220,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 2,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "technische-universitat-berlin-tu-berlin",
+    "sourceUrl": "https://www.tu.berlin/eecs/studium-lehre/studienorganisation/waehrend-des-studiums/master",
+    "count": 4,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory."
+  },
+  {
+    "schoolId": "universiti-teknologi-malaysia-utm",
+    "sourceUrl": "https://admission.utm.my/wp-content/uploads/sites/461/2025/11/LATEST-PG-PROGRAMME-FEB-2026-INTAKE.pdf",
+    "count": 12,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "university-of-north-carolina-at-chapel-hill",
+    "sourceUrl": "https://www.kenan-flagler.unc.edu/programs/master-of-accounting/",
+    "count": 13,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 8,
+      "addedChoices": 7,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-york",
+    "sourceUrl": "https://www.york.ac.uk/study/postgraduate-taught/courses/msc-accounting-finance/",
+    "count": 232,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 44,
+      "addedChoices": 24,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "universite-de-montreal",
+    "sourceUrl": "https://admission.umontreal.ca/programmes/maitrise-en-informatique/",
+    "count": 3,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 5,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "washington-university-in-st-louis",
+    "sourceUrl": "https://bulletin.wustl.edu/grad/art/mdes-design/",
+    "count": 11,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 3,
+      "addedChoices": 3,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "lancaster-university",
+    "sourceUrl": "https://www.lancaster.ac.uk/study/postgraduate/postgraduate-courses/finance-msc/2026/",
+    "count": 9,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 4,
+      "addedChoices": 3,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "universitat-de-barcelona",
+    "sourceUrl": "https://web.ub.edu/en/web/estudis/w/masterdegree-m0s07?referer=masters-postgraduate-dregrees-finder",
+    "count": 1,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory."
+  },
+  {
+    "schoolId": "wuhan-university",
+    "sourceUrl": "https://en.whu.edu.cn/jzbf/yl/Postgraduate_Education/Master_s_Degree_Programs.htm",
+    "count": 10,
+    "completeness": "partial",
+    "note": "Official masters directory, partial; university does not date individual offerings on this page."
+  },
+  {
+    "schoolId": "stockholm-university",
+    "sourceUrl": "https://utbildning.su.se/coursecatalogue/sneko?open-collapse-boxes=",
+    "count": 1,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory."
+  },
+  {
+    "schoolId": "university-of-geneva",
+    "sourceUrl": "https://www.unige.ch/gsem/en/programs/masters/",
+    "count": 9,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 2,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "texas-a-m-university",
+    "sourceUrl": "https://catalog.tamu.edu/graduate/degrees-programs/",
+    "count": 177,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 1,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "indian-institute-of-technology-madras-iitm",
+    "sourceUrl": "https://mtechadm.iitm.ac.in/pdfs/Table1-2025.pdf",
+    "count": 10,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 8,
+      "addedChoices": 7,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "kyushu-university",
+    "sourceUrl": "https://www.econ.kyushu-u.ac.jp/english/pa_index/pa_index2/pa_21/",
+    "count": 12,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "arizona-state-university",
+    "sourceUrl": "https://degrees.asu.edu/masters-phd/major/ASU00/ESCOMSCMS/computer-science-ms/",
+    "count": 5,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 3,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-california-santa-barbara-ucsb",
+    "sourceUrl": "https://catalog.ucsb.edu/programs/MSCMPSC",
+    "count": 3,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes."
+  },
+  {
+    "schoolId": "chalmers-university-of-technology",
+    "sourceUrl": "https://www.chalmers.se/en/education/find-masters-programme/?i=0",
+    "count": 18,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 2,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "mcmaster-university",
+    "sourceUrl": "https://gs.mcmaster.ca/programs/",
+    "count": 73,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 1,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "queen-s-university-belfast",
+    "sourceUrl": "https://www.qub.ac.uk/courses/postgraduate-taught/financial-analytics-msc/",
+    "count": 5,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes."
+  },
+  {
+    "schoolId": "farabi-university-former-al-farabi-kazakh-national-university",
+    "sourceUrl": "https://welcome.kaznu.kz/en/education_programs/foreign/speciality/1730",
+    "count": 1,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "national-yang-ming-chiao-tung-university-nycu-taiwan",
+    "sourceUrl": "https://www.nycu.edu.tw/oia/en/app/artwebsite/view?id=786&module=artwebsite&serno=aa792259-32d5-422d-b382-3171b79f64f3",
+    "count": 5,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "cardiff-university",
+    "sourceUrl": "https://www.cardiff.ac.uk/study/postgraduate/taught/courses/course/business-analytics-msc",
+    "count": 6,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes."
+  },
+  {
+    "schoolId": "hokkaido-university",
+    "sourceUrl": "https://www.med.hokudai.ac.jp/en/graduate/",
+    "count": 6,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "queen-s-university-at-kingston",
+    "sourceUrl": "https://www.queensu.ca/grad-postdoc/grad-studies/programs-degrees",
+    "count": 67,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 2,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "michigan-state-university",
+    "sourceUrl": "https://reg.msu.edu/AcademicPrograms/Programs.aspx?PType=GRADLAWM&Sort=College",
+    "count": 149,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes."
+  },
+  {
+    "schoolId": "emory-university",
+    "sourceUrl": "https://computerscience.emory.edu/graduate-ms/index.html",
+    "count": 6,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 2,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-cape-town",
+    "sourceUrl": "https://commerce.uct.ac.za/postgraduate-curriculum-lists",
+    "count": 21,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "technische-universitat-dresden",
+    "sourceUrl": "https://tu-dresden.de/studium/vor-dem-studium/studienangebot/sins/sins_start?b_start%3Aint=0&studientyp=2&vlsprache=2",
+    "count": 2,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory."
+  },
+  {
+    "schoolId": "universidad-de-chile",
+    "sourceUrl": "https://uchile.cl/postgrados/magisteres",
+    "count": 123,
+    "completeness": "partial",
+    "note": "Partial extraction of named master programmes from official directory pages."
+  },
+  {
+    "schoolId": "vrije-universiteit-amsterdam",
+    "sourceUrl": "https://vu.nl/en/education/master/computer-security",
+    "count": 4,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 2,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "tecnologico-de-monterrey",
+    "sourceUrl": "https://egobiernoytp.tec.mx/es/programas",
+    "count": 41,
+    "completeness": "partial",
+    "note": "Partial extraction of named master programmes from official directory pages. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 5,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "curtin-university",
+    "sourceUrl": "https://www.curtin.edu.au/study/offering/course-pg-",
+    "count": 15,
+    "completeness": "partial",
+    "note": "Verified titles from official course pages or directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 12,
+      "addedChoices": 11,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "harbin-institute-of-technology",
+    "sourceUrl": "https://studyathit.hit.edu.cn/18359/list.htm",
+    "count": 30,
+    "completeness": "directory",
+    "note": "Full Chinese-taught and English-taught major-list XLSX files linked by official international master admissions page; deduplicated majors across teaching languages."
+  },
+  {
+    "schoolId": "national-cheng-kung-university-ncku",
+    "sourceUrl": "https://oia.ncku.edu.tw/p/404-1032-230753.php?Lang=en",
+    "count": 7,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 1,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "technische-universitat-wien",
+    "sourceUrl": "https://www.tuwien.at/en/studies/studies/master-programmes",
+    "count": 46,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 5,
+      "addedChoices": 5,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "universitas-indonesia",
+    "sourceUrl": "https://vokasi.ui.ac.id/web/en/applied-masters-program-admissions/",
+    "count": 1,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "university-of-bern",
+    "sourceUrl": "https://www.unibe.ch/studies/programs/masters/programs/index_eng.html",
+    "count": 75,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 1,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-wollongong",
+    "sourceUrl": "https://www.uow.edu.au/study/courses/",
+    "count": 8,
+    "completeness": "partial",
+    "note": "Verified titles from official course pages or directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 2,
+      "addedChoices": 2,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "universite-catholique-de-louvain-uclouvain",
+    "sourceUrl": "https://uclouvain.be/en-prog-2026-sinf2m1-structure",
+    "count": 16,
+    "completeness": "partial",
+    "note": "Verified official university choices; faculty/programme pages used where central directory is inaccessible. Not a complete university inventory. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 15,
+      "addedChoices": 15,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-reading",
+    "sourceUrl": "https://www.reading.ac.uk/ready-to-study/study/subject-area/postgraduate",
+    "count": 109,
+    "completeness": "partial",
+    "note": "Verified extracted entries; directory may include additional programmes. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 1,
+      "addedChoices": 1,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-otago",
+    "sourceUrl": "https://www.otago.ac.nz/accountancyfinance/study/postgraduate",
+    "count": 2,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage."
+  },
+  {
+    "schoolId": "complutense-university-of-madrid",
+    "sourceUrl": "https://www.ucm.es/estudios/master",
+    "count": 187,
+    "completeness": "partial",
+    "note": "Verified choices from official university directory; not a complete master inventory."
+  },
+  {
+    "schoolId": "king-abdulaziz-university-kau",
+    "sourceUrl": "https://fcitweb.kau.edu.sa/files/FCIT_Graduate_handbookg.pdf",
+    "count": 7,
+    "completeness": "partial",
+    "note": "Verified named masters from official directory; partial coverage. Supplemented with named masters from user-provided package; package rows have no official source links and are not independently reverified.",
+    "providedPackage": {
+      "file": "QS前200学校专业课程资料包_精简版_2026-10-17.zip",
+      "recordCount": 4,
+      "addedChoices": 4,
+      "sourceLinksPresent": false
+    }
+  },
+  {
+    "schoolId": "university-of-macau",
+    "sourceUrl": "https://grs.um.edu.mo/index.php/current-students/postgraduate-programmes/",
+    "count": 62,
+    "completeness": "directory",
+    "note": "Visible master degree directory; admissions availability must be checked separately."
+  },
+  {
+    "schoolId": "macau-university-of-science-and-technology",
+    "sourceUrl": "https://www.must.edu.mo/en/sgs/admission/master",
+    "count": 39,
+    "completeness": "directory",
+    "note": "Visible master degree directory; admissions availability must be checked separately."
+  }
+]

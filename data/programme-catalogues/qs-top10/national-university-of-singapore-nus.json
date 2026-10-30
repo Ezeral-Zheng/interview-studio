@@ -1,0 +1,1230 @@
+{
+  "school": {
+    "id": "national-university-of-singapore-nus",
+    "name": "National University of Singapore (NUS)",
+    "nameZh": "新加坡国立大学",
+    "qsRank": 10
+  },
+  "entries": [
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Duke-NUS Master of International Translational Medicine",
+      "sourceUrl": "https://www.duke-nus.edu.sg/admissions/masters/mitm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Executive Master in AI and Digital Transformation",
+      "sourceUrl": "https://www.aidf.nus.edu.sg/executive-master-in-ai-and-digital-transformation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Executive Master in Healthcare Leadership and Management",
+      "sourceUrl": "https://www.duke-nus.edu.sg/sdghi/asianheal/executive-master",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Executive MSc in Management",
+      "sourceUrl": "https://emim.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "LLM (Asian Legal Studies)",
+      "sourceUrl": "https://law1a.nus.edu.sg/admissions/llm.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "LLM (Corporate and Financial Services Law)",
+      "sourceUrl": "https://law1a.nus.edu.sg/admissions/llm.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "LLM (Intellectual Property and Technology Law)",
+      "sourceUrl": "https://law1a.nus.edu.sg/admissions/llm.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "LLM (International and Comparative Law)",
+      "sourceUrl": "https://law1a.nus.edu.sg/admissions/llm.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "LLM (International Arbitration and Dispute Resolution)",
+      "sourceUrl": "https://law1a.nus.edu.sg/admissions/llm.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "LLM (International Business Law)",
+      "sourceUrl": "https://law1a.nus.edu.sg/admissions/llm.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "LLM (Maritime Law)",
+      "sourceUrl": "https://law1a.nus.edu.sg/admissions/llm.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (Applied and Public History)",
+      "sourceUrl": "https://fass.nus.edu.sg/hist/maph/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (Architectural Conservation)",
+      "sourceUrl": "https://cde.nus.edu.sg/arch/programmes/master-of-arts-in-architectural-conservation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (Arts and Cultural Entrepreneurship)",
+      "sourceUrl": "https://fass.nus.edu.sg/cnm/ace-master",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (Asian and Global History)",
+      "sourceUrl": "https://fass.nus.edu.sg/hist/magh/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (Chinese Culture and Language)",
+      "sourceUrl": "https://fass.nus.edu.sg/cs/masters-coursework/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (Contemporary Southeast Asia)",
+      "sourceUrl": "https://fass.nus.edu.sg/sea/masters-by-coursework/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (English Communication Teaching)",
+      "sourceUrl": "https://www.nus.edu.sg/celc/ma-in-ect/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (English Language and Linguistics)",
+      "sourceUrl": "https://fass.nus.edu.sg/elts/ma-by-coursework-el/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (Global Sociology and Anthropology)",
+      "sourceUrl": "https://fass.nus.edu.sg/socanth/graduate-coursework-programme-master-of-arts-global-sociology-and-anthropology/#:~:text=The%20Master%20of%20Arts%20(Global,and%20Anthropological%20theories%20and%20methods.",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (History) NUS-LSE Double Degree Programme",
+      "sourceUrl": "https://fass.nus.edu.sg/hist/ma-ddp-lse/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (Japanese Visual Cultures)",
+      "sourceUrl": "https://fass.nus.edu.sg/jps/majvc/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (Literary Studies)",
+      "sourceUrl": "https://fass.nus.edu.sg/elts/ma-by-coursework-en/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (Theatre and Performance Studies)",
+      "sourceUrl": "https://fass.nus.edu.sg/elts/ma-by-coursework-tps/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA (Urban Design)",
+      "sourceUrl": "https://cde.nus.edu.sg/arch/programmes/master-of-arts-in-urban-design/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (Architecture)",
+      "sourceUrl": "https://cde.nus.edu.sg/arch/programmes/maarchbyresearch-phdbyresearch/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (Chinese Studies)",
+      "sourceUrl": "https://fass.nus.edu.sg/cs/masters-research",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (Communications and New Media)",
+      "sourceUrl": "https://fass.nus.edu.sg/cnm/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (English Language and Linguistics)",
+      "sourceUrl": "https://fass.nus.edu.sg/elts/ma-by-research-el/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (English Literature)",
+      "sourceUrl": "https://fass.nus.edu.sg/elts/ma-by-research-en/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (History)",
+      "sourceUrl": "https://fass.nus.edu.sg/hist/masters-by-research/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (Industrial Design)",
+      "sourceUrl": "https://cde.nus.edu.sg/did/postgraduate/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (Japanese Studies)",
+      "sourceUrl": "https://fass.nus.edu.sg/jps/masters-phd",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (Malay Studies)",
+      "sourceUrl": "https://fass.nus.edu.sg/mls/masters/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (Philosophy)",
+      "sourceUrl": "https://fass.nus.edu.sg/philo/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (South Asian Studies)",
+      "sourceUrl": "https://fass.nus.edu.sg/sas/masters-by-research/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (Southeast Asian Studies)",
+      "sourceUrl": "https://fass.nus.edu.sg/sea/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MA by Research (Theatre and Performance Studies)",
+      "sourceUrl": "https://fass.nus.edu.sg/elts/ma-by-research-ts/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master in International Affairs",
+      "sourceUrl": "https://lkyspp.nus.edu.sg/graduate-programmes/master-in-international-affairs-mia",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master in Patient Safety and Healthcare Quality",
+      "sourceUrl": "https://www.duke-nus.edu.sg/cll/allcourses/master-s-in-patient-safety-and-healthcare-quality",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master in Public Administration",
+      "sourceUrl": "https://lkyspp.nus.edu.sg/graduate-programmes/master-in-public-administration-mpa",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master in Public Administration and Management (Chinese)",
+      "sourceUrl": "https://lkyspp.nus.edu.sg/graduate-programmes/mpam",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master in Public Policy",
+      "sourceUrl": "https://lkyspp.nus.edu.sg/graduate-programmes/master-in-public-policy-mpp",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Architecture",
+      "sourceUrl": "https://cde.nus.edu.sg/arch/programmes/master-of-architecture/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Audio Arts and Sciences",
+      "sourceUrl": "https://www.ystmusic.nus.edu.sg/programmes-master-of-audio-arts-and-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Cities",
+      "sourceUrl": "https://cde.nus.edu.sg/nuscities/master-of-cities/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Clinical Investigation",
+      "sourceUrl": "https://medicine.nus.edu.sg/graduatestudies/education/master-of-clinical-investigation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Clinical Mental Health and Psychotherapy",
+      "sourceUrl": "https://medicine.nus.edu.sg/nmsc/mcmhp/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Communication",
+      "sourceUrl": "https://fass.nus.edu.sg/cnm/master-of-communication/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Community Health",
+      "sourceUrl": "https://medicine.nus.edu.sg/nursing/education-admissions/postgraduate/masters/master-of-community-health/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Computing",
+      "sourceUrl": "https://www.comp.nus.edu.sg/programmes/#graduate",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Computing (Artificial Intelligence)",
+      "sourceUrl": "https://www.comp.nus.edu.sg/programmes/#graduate",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Dental Surgery",
+      "sourceUrl": "https://www.dentistry.nus.edu.sg/gs/prospective-graduate-students/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Design in Integrated Design",
+      "sourceUrl": "https://cde.nus.edu.sg/did/mdes/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Economics",
+      "sourceUrl": "https://fass.nus.edu.sg/ecs/master-of-economics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Landscape Architecture",
+      "sourceUrl": "https://cde.nus.edu.sg/arch/programmes/master-of-landscape-architecture/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Laws (LLM)",
+      "sourceUrl": "https://law1a.nus.edu.sg/admissions/llm.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Music",
+      "sourceUrl": "https://www.ystmusic.nus.edu.sg/programmes-master-of-music/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Music Leadership",
+      "sourceUrl": "https://www.ystmusic.nus.edu.sg/musicleaders/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Nursing",
+      "sourceUrl": "https://medicine.nus.edu.sg/nursing/education-admissions/postgraduate/masters/master-of-nursing/how-to-apply/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Pharmacy (Clinical Pharmacy)",
+      "sourceUrl": "https://pharmacy.nus.edu.sg/study/postgraduate-programmes/master-of-pharmacy-clinical-pharmacy-programme/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Psychology (Clinical)",
+      "sourceUrl": "https://fass.nus.edu.sg/psy/master-of-psychology-clinical/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Public Health",
+      "sourceUrl": "https://sph.nus.edu.sg/education/mph/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Social Work",
+      "sourceUrl": "https://fass.nus.edu.sg/swk/master-of-social-work-coursework/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "Master of Urban Planning",
+      "sourceUrl": "https://cde.nus.edu.sg/arch/programmes/master-of-urban-planning/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MEng by Research (Biomedical Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/bme/graduate-research-programmes/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MEng by Research (Chemical and Biomolecular Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/chbe/research-degrees-meng-phd-engd/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MEng by Research (Civil and Environmental Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/cee/graduate/research-based-programmes/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MEng by Research (Electrical and Computer Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/ece/graduate/research-based-programmes/phd-m-eng/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MEng by Research (Industrial Systems Engineering and Management)",
+      "sourceUrl": "https://cde.nus.edu.sg/isem/graduate/research-degrees/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MEng by Research (Materials Science and Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/mse/graduates/master-of-engineering-meng-doctor-of-philosophy-phd/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MEng by Research (Mechanical Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/me/graduate/research-degrees/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Accounting and Financial Analytics)",
+      "sourceUrl": "https://mscacc.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (AI for Science)",
+      "sourceUrl": "https://www.physics.nus.edu.sg/student/msc-ai-for-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Applied Biomedicine)",
+      "sourceUrl": "https://medicine.nus.edu.sg/graduatestudies/education/msc-in-applied-biomedicine/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Applied Geographic Information Systems)",
+      "sourceUrl": "https://fass.nus.edu.sg/geog/msc-in-applied-gis/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Artificial Intelligence and Innovation)",
+      "sourceUrl": "https://scale.nus.edu.sg/programmes/graduate/msc-(artificial-intelligence-innovation)",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Audiology)",
+      "sourceUrl": "https://blog.nus.edu.sg/audiology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Behavioural and Implementation Sciences in Health)",
+      "sourceUrl": "https://medicine.nus.edu.sg/bisi/master-of-science-in-behavioural-and-implementation-sciences-in-health/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Biodiversity Conservation and Sustainability)",
+      "sourceUrl": "https://www.dbs.nus.edu.sg/education/graduates/masters-by-coursework/biodiversity-conservation-sustainability/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Biomedical Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/bme/master-of-science-msc-in-biomedical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Biomedical Informatics)",
+      "sourceUrl": "https://medicine.nus.edu.sg/dbmi/msc-in-biomedical-informatics-coursework/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Biotechnology)",
+      "sourceUrl": "https://www.dbs.nus.edu.sg/education/graduates/masters-by-coursework/biotechnology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Building Performance and Sustainability)",
+      "sourceUrl": "https://cde.nus.edu.sg/dbe/graduate/msc-building-performance-and-sustainability/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Business Analytics)",
+      "sourceUrl": "https://msba.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Chemical Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/chbe/masters-of-science-chemical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Chemical Sciences)",
+      "sourceUrl": "https://chemistry.nus.edu.sg/education/graduate/msc-in-chemical-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Civil Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/cee/graduate/coursework-based-programmes/msc-ce/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Climate Change and Sustainability)",
+      "sourceUrl": "https://fass.nus.edu.sg/geog/graduate-programme-in-climate-change-and-sustainability/msc-in-climate-change-and-sustainability/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Computer Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/ece/graduate/msc-computer-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Critical Care Nursing)",
+      "sourceUrl": "https://medicine.nus.edu.sg/nursing/education-programmes/postgraduate/masters/master-of-science-critical-care-nursing/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Data Science and Machine Learning)",
+      "sourceUrl": "https://www.math.nus.edu.sg/cdsml/ms-dsml/dsml-prospective-students/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Data Science for Sustainability)",
+      "sourceUrl": "https://www.stat.nus.edu.sg/prospective-students/graduate-programme/msc-in-data-science-for-sustainability/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Digital Financial Technology)",
+      "sourceUrl": "https://www.comp.nus.edu.sg/programmes/pg/mdft/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Electrical Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/ece/graduate/msc-electrical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Energy Systems)",
+      "sourceUrl": "https://cde.nus.edu.sg/chbe/masters-of-science-energy-systems/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Engineering Design and Innovation)",
+      "sourceUrl": "https://cde.nus.edu.sg/edic/msc/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Environmental Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/cee/graduate/coursework-based-programmes/msc-eve/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Environmental Management)",
+      "sourceUrl": "https://scale.nus.edu.sg/programmes/graduate/msc-(environmental-management)",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Finance)",
+      "sourceUrl": "https://mscfin.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Financial Engineering)",
+      "sourceUrl": "https://rmi.nus.edu.sg/mfe-program/introduction/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Food Science and Human Nutrition)",
+      "sourceUrl": "https://www.fst.nus.edu.sg/education/postgraduate-programme/admission-information/msc-in-food-science-human-nutrition/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Forensic Science)",
+      "sourceUrl": "https://www.dbs.nus.edu.sg/education/master-of-science-in-forensic-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Health Economics and Outcomes Research)",
+      "sourceUrl": "https://sph.nus.edu.sg/education/mscheor/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Human Capital Management and Analytics)",
+      "sourceUrl": "https://mschcma.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Human Potential and Performance)",
+      "sourceUrl": "https://medicine.nus.edu.sg/graduatestudies/education/msc-in-human-potential-and-performance/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Industrial and Systems Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/isem/graduate/coursework/masters-of-science-industrial-and-systems-engineering-programme/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Infection Prevention and Control)",
+      "sourceUrl": "https://medicine.nus.edu.sg/nursing/education-programmes/postgraduate/masters/master-of-science-infection-prevention-and-control/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Infectious Disease Emergencies)",
+      "sourceUrl": "https://medicine.nus.edu.sg/cider/education/msc-infectious-disease-emergencies/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Integrated Sustainable Design)",
+      "sourceUrl": "https://cde.nus.edu.sg/arch/programmes/master-of-science-integrated-sustainable-design/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Management + CEMS MIM)",
+      "sourceUrl": "https://mim.nus.edu.sg/cems-mim/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Management of Technology and Innovation)",
+      "sourceUrl": "https://cde.nus.edu.sg/isem/masters-of-science-management-of-technology-and-innovation-programme/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Management)",
+      "sourceUrl": "https://mim.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Maritime Technology and Management)",
+      "sourceUrl": "https://cde.nus.edu.sg/isem/graduate/coursework/masters-of-science-maritime-technology-management-programme/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Marketing Analytics and Insights + CEMS MIM)",
+      "sourceUrl": "https://mscmarketing.nus.edu.sg/cems-mim/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Marketing Analytics and Insights)",
+      "sourceUrl": "https://mscmarketing.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Materials for Energy Innovation and Sustainability)",
+      "sourceUrl": "https://cde.nus.edu.sg/mse/graduates/master-of-science-msc-energy-and-sustainability/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Materials Science and Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/mse/graduates/master-of-science-msc/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Mathematics)",
+      "sourceUrl": "https://www.math.nus.edu.sg/pg/msc-cwk/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Mechanical Engineering)",
+      "sourceUrl": "https://cde.nus.edu.sg/me/graduate/msc-me/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Medical Pharmacology)",
+      "sourceUrl": "https://medicine.nus.edu.sg/graduatestudies/education/msc-in-medical-pharmacology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Nutrition and Lifestyle Medicine)",
+      "sourceUrl": "https://medicine.nus.edu.sg/graduatestudies/education/msc-in-nutrition-and-lifestyle-medicine/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Pharmaceutical Science and Technology)",
+      "sourceUrl": "https://pharmacy.nus.edu.sg/study/postgraduate-programmes/msc-pharmaceutical-science-technology-programme/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Physics for Technology)",
+      "sourceUrl": "https://www.physics.nus.edu.sg/student/master-in-physics-technology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Physics)",
+      "sourceUrl": "https://www.physics.nus.edu.sg/student/master-of-science-by-coursework/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Precision Health and Medicine)",
+      "sourceUrl": "https://medicine.nus.edu.sg/bch/msc-phm/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Project Management)",
+      "sourceUrl": "https://cde.nus.edu.sg/dbe/graduate/msc-project-management/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Quantitative Finance)",
+      "sourceUrl": "https://www.math.nus.edu.sg/graduates/mqf/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Real Estate)",
+      "sourceUrl": "https://mscre.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Robotics)",
+      "sourceUrl": "https://cde.nus.edu.sg/me/graduate/msc-robotics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Safety, Health and Environmental Technology)",
+      "sourceUrl": "https://cde.nus.edu.sg/chbe/masters-of-science-safety-health-environmental-technology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Semiconductor Technology and Operations)",
+      "sourceUrl": "https://cde.nus.edu.sg/ece/graduate/msc_sto/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Smart Industries and Digital Transformation)",
+      "sourceUrl": "https://scale.nus.edu.sg/programmes/graduate/msc-(smart-industries-and-digital-transformation)",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Social Analytics and AI)",
+      "sourceUrl": "https://scale.nus.edu.sg/programmes/graduate/msc-(social-analytics-and-ai)",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Social Impact & Nonprofit Leadership)",
+      "sourceUrl": "https://scale.nus.edu.sg/programmes/graduate/msc-(social-impact---nonprofit-leadership)",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Speech and Language Pathology)",
+      "sourceUrl": "https://medicine.nus.edu.sg/dgms/SLP/home.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Statistics)",
+      "sourceUrl": "https://www.stat.nus.edu.sg/prospective-students/graduate-programme/msc_in_statistics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Strategic Analysis and Innovation)",
+      "sourceUrl": "https://mscstrategy.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Supply Chain Management)",
+      "sourceUrl": "https://cde.nus.edu.sg/isem/graduate/coursework/masters-of-science-supply-chain-management-programme/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Sustainable and Green Finance)",
+      "sourceUrl": "https://msgfin.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Sustainable Chemistry for Energy and Environment)",
+      "sourceUrl": "https://chemistry.nus.edu.sg/education/graduate/msc-sce/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Sustainable Healthcare)",
+      "sourceUrl": "https://medicine.nus.edu.sg/cosm/education/msc/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc (Venture Creation)",
+      "sourceUrl": "https://scale.nus.edu.sg/programmes/graduate/msc-in-venture-creation",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc by Research (Built Environment)",
+      "sourceUrl": "https://cde.nus.edu.sg/dbe/graduate/phd-msc-building/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc by Research (Chemistry)",
+      "sourceUrl": "https://chemistry.nus.edu.sg/education/graduate/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc by Research (Dentistry)",
+      "sourceUrl": "https://www.dentistry.nus.edu.sg/research/gdr/#msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc by Research (Geography)",
+      "sourceUrl": "https://fass.nus.edu.sg/geog/application/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc by Research (Medicine)",
+      "sourceUrl": "https://medicine.nus.edu.sg/graduatestudies/education/master-of-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc by Research (Nursing)",
+      "sourceUrl": "https://medicine.nus.edu.sg/nursing/education-programmes/postgraduate/masters/master-of-science-nursing/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc by Research (Pharmacy and Pharmaceutical Sciences)",
+      "sourceUrl": "https://pharmacy.nus.edu.sg/study/postgraduate-programmes/phd-and-msc-programmes/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc by Research (Physics)",
+      "sourceUrl": "https://www.physics.nus.edu.sg/student/prospective-master-of-science-by-research/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSc by Research (Public Health)",
+      "sourceUrl": "https://sph.nus.edu.sg/education/grp/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSocSc (Geopolitics of South Asia)",
+      "sourceUrl": "https://fass.nus.edu.sg/sas/masters-by-coursework/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSocSc by Research (Economics)",
+      "sourceUrl": "https://fass.nus.edu.sg/ecs/master-of-social-sciences-research/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSocSc by Research (Geography)",
+      "sourceUrl": "https://fass.nus.edu.sg/geog/graduate-introduction/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSocSc by Research (Political Science)",
+      "sourceUrl": "https://fass.nus.edu.sg/pol/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSocSc by Research (Psychology)",
+      "sourceUrl": "http://www.fas.nus.edu.sg/psy/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSocSc by Research (Social Work)",
+      "sourceUrl": "https://fass.nus.edu.sg/swk/master-of-social-sciences-research",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MSocSc by Research (Sociology)",
+      "sourceUrl": "https://fass.nus.edu.sg/socanth/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MTech (Artificial Intelligence Systems)",
+      "sourceUrl": "https://www.iss.nus.edu.sg/graduate-programmes/programme/detail/master-of-technology-in-artificial-intelligence-systems",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MTech (Digital Leadership)",
+      "sourceUrl": "https://www.iss.nus.edu.sg/graduate-programmes/programme/detail/master-of-technology-in-digital-leadership",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MTech (Enterprise Business Analytics)",
+      "sourceUrl": "https://www.iss.nus.edu.sg/graduate-programmes/programme/detail/master-of-technology-in-enterprise-business-analytics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "MTech (Software Engineering)",
+      "sourceUrl": "https://www.iss.nus.edu.sg/graduate-programmes/programme/detail/master-of-technology-in-software-engineering",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "NUS Executive MBA (Chinese)",
+      "sourceUrl": "https://embac.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "NUS Executive MBA (English)",
+      "sourceUrl": "https://emba.nus.edu.sg",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "NUS MBA",
+      "sourceUrl": "https://mba.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "NUS-HEC MBA",
+      "sourceUrl": "https://mba.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "NUS-Peking University MBA",
+      "sourceUrl": "https://mba.nus.edu.sg/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "NUS-SJTU MSc (Quantitative Finance)",
+      "sourceUrl": "https://www.math.nus.edu.sg/pg/nus-sjtu-mqf/prospective-students/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "TUM-NUS MSc (Industrial Chemistry)",
+      "sourceUrl": "https://tum-asia.edu.sg/graduate-studies/master-industrial-chemistry/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "name": "UCLA-NUS Executive MBA",
+      "sourceUrl": "https://ucla.nus.edu.sg",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    }
+  ],
+  "coverage": [
+    {
+      "schoolId": "national-university-of-singapore-nus",
+      "sourceUrl": "https://study.nus.edu.sg/programme",
+      "count": 171,
+      "completeness": "directory",
+      "note": "Full public listing response: 247 postgraduate records; kept 136 masters by coursework and 35 masters by research. All 171 have distinct official titles and programme-page links. Doctoral records excluded. Listing coverage does not imply applications currently open."
+    }
+  ],
+  "audit": {
+    "schoolId": "national-university-of-singapore-nus",
+    "directoryCount": 247,
+    "masterCount": 171,
+    "types": {
+      "Doctorate by Research/ PhD": 70,
+      "Doctorate by Coursework": 6,
+      "Master's by Coursework": 136,
+      "Master's by Research": 35
+    },
+    "method": "Official public programme listing Apex response used by website; no filters; one response supplies all rows; UI total independently confirmed 247.",
+    "endpoint": "https://study.nus.edu.sg/webruntime/api/apex/execute?language=en-US&asGuest=true&htmlEncode=false",
+    "methodName": "searchProgrammesWithActionOrder"
+  }
+}

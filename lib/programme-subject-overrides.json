@@ -1,0 +1,1326 @@
+{
+  "catalogue-1fbe01c2da65a70d8cb9": [
+    "language",
+    "literature-culture"
+  ],
+  "catalogue-de5199406e898f7c2eaa": [
+    "accounting",
+    "finance",
+    "computing",
+    "data-science",
+    "medicine",
+    "psychology",
+    "biology",
+    "sociology",
+    "entrepreneurship",
+    "philosophy"
+  ],
+  "catalogue-a8ffa76d655e9bf5363c": [
+    "sociology",
+    "arts"
+  ],
+  "catalogue-b9ed933178a9bfd72698": [
+    "mathematics"
+  ],
+  "catalogue-ce67966260cc82a237b6": [
+    "arts",
+    "philosophy"
+  ],
+  "catalogue-9660b9e6e05fd441b791": [
+    "language",
+    "literature-culture",
+    "arts",
+    "psychology",
+    "sociology"
+  ],
+  "catalogue-aabeab9a9477a102129d": [
+    "computing",
+    "education",
+    "public-policy",
+    "sociology",
+    "literature-culture",
+    "arts"
+  ],
+  "catalogue-3d1a0c5368679e60d51a": [
+    "mathematics",
+    "psychology",
+    "biology",
+    "physics",
+    "chemistry",
+    "architecture",
+    "entrepreneurship",
+    "earth",
+    "sociology",
+    "philosophy"
+  ],
+  "catalogue-eb5d77746f02273c2f96": [
+    "computing",
+    "chemistry"
+  ],
+  "catalogue-3665b4fefe8bbea862e9": [
+    "literature-culture",
+    "arts",
+    "education"
+  ],
+  "catalogue-d52cdafb4be7e3143472": [
+    "literature-culture",
+    "arts",
+    "education"
+  ],
+  "catalogue-52d2597cce8b903d4656": [
+    "literature-culture",
+    "arts",
+    "education"
+  ],
+  "catalogue-25048a10aa7d5e99f0c8": [
+    "literature-culture",
+    "arts",
+    "education"
+  ],
+  "catalogue-365b995d8f3b296d10e9": [
+    "journalism"
+  ],
+  "catalogue-fa2d82c341bb6669d635": [
+    "journalism"
+  ],
+  "catalogue-3aad99409184d0b8efc3": [
+    "journalism"
+  ],
+  "catalogue-c91a958a3d87592dccca": [
+    "journalism"
+  ],
+  "catalogue-0f36858d4b3f480cff10": [
+    "public-health"
+  ],
+  "catalogue-97ec124f17fad12baffb": [
+    "medicine",
+    "psychology",
+    "education"
+  ],
+  "catalogue-11715352f454d8c05899": [
+    "medicine",
+    "psychology",
+    "education"
+  ],
+  "catalogue-13322aef75851d854284": [
+    "medicine",
+    "psychology",
+    "education"
+  ],
+  "catalogue-fffba1c2c98ef237ee81": [
+    "public-health"
+  ],
+  "catalogue-f3e959b280f721ec3e11": [
+    "earth",
+    "medicine",
+    "architecture",
+    "arts",
+    "sociology"
+  ],
+  "catalogue-46262fc325b751732fc5": [
+    "medicine",
+    "arts",
+    "psychology",
+    "sociology",
+    "philosophy"
+  ],
+  "catalogue-3dfa52b813a22fd8d5c7": [
+    "education",
+    "entrepreneurship"
+  ],
+  "catalogue-4695519ccacac3ce1016": [
+    "education",
+    "law",
+    "literature-culture",
+    "arts",
+    "history",
+    "sociology"
+  ],
+  "catalogue-eb85452d6db5a1cf4188": [
+    "arts",
+    "law"
+  ],
+  "catalogue-a0707122a03b631f3e70": [
+    "pharmacy",
+    "language"
+  ],
+  "catalogue-fa6546a608c90c578cc4": [
+    "education",
+    "literature-culture",
+    "history"
+  ],
+  "catalogue-bd095885bf7e75857390": [
+    "education",
+    "language",
+    "literature-culture",
+    "philosophy"
+  ],
+  "catalogue-b689c7dd3895997d0037": [
+    "computing",
+    "psychology",
+    "sociology"
+  ],
+  "catalogue-2f55436d7d6a1c4058ce": [
+    "chemical-engineering",
+    "energy",
+    "psychology"
+  ],
+  "catalogue-83c378f91410b90b527d": [
+    "arts"
+  ],
+  "catalogue-664556f169a5113420cf": [
+    "economics",
+    "public-policy",
+    "sociology",
+    "literature-culture",
+    "philosophy"
+  ],
+  "catalogue-b61d04c2c2bf8bf5a5d9": [
+    "computing"
+  ],
+  "catalogue-af08e25d0e2b781467a0": [
+    "computing"
+  ],
+  "catalogue-42f4962f28e00463dcd4": [
+    "physics"
+  ],
+  "catalogue-7fcd4d1aa40ad0225883": [
+    "materials",
+    "earth",
+    "biology",
+    "language",
+    "computing"
+  ],
+  "catalogue-4a461cb2c4e88b9290c7": [
+    "education",
+    "language",
+    "literature-culture"
+  ],
+  "catalogue-ab768f6114f2113e641e": [
+    "medicine",
+    "arts"
+  ],
+  "catalogue-f5a1efa36a80d984d405": [
+    "education",
+    "psychology"
+  ],
+  "catalogue-acdd6a9146760ad5b637": [
+    "arts"
+  ],
+  "catalogue-9d6a97f0210a8ac07285": [
+    "pharmacy",
+    "biology"
+  ],
+  "catalogue-bd244465c76cf6526d07": [
+    "international-relations",
+    "public-policy",
+    "sociology"
+  ],
+  "catalogue-f85c21199ac4b66144e8": [
+    "public-policy",
+    "sociology"
+  ],
+  "catalogue-a16282cb11bc6c71f176": [
+    "food",
+    "public-health",
+    "pharmacy",
+    "biology"
+  ],
+  "catalogue-b4ecc1c198ed6c2a2440": [
+    "psychology"
+  ],
+  "catalogue-b014278349ddbe62f7ec": [
+    "psychology"
+  ],
+  "catalogue-e96b69a6f679c4db7851": [
+    "arts",
+    "sport"
+  ],
+  "catalogue-e18b5cdad88f4798a506": [
+    "biology",
+    "literature-culture",
+    "earth"
+  ],
+  "catalogue-ff2561117c6c9e99b911": [
+    "aerospace",
+    "industrial",
+    "energy",
+    "earth",
+    "medicine",
+    "biology",
+    "chemistry",
+    "architecture"
+  ],
+  "catalogue-c3dbeed7f986b2d35f75": [
+    "medicine",
+    "biology",
+    "education",
+    "sociology"
+  ],
+  "catalogue-cecf66a5aac7e9b773c3": [
+    "energy",
+    "earth",
+    "public-health",
+    "biology",
+    "language",
+    "literature-culture",
+    "psychology",
+    "arts"
+  ],
+  "catalogue-f12c5703fb1e9cca7273": [
+    "language",
+    "literature-culture",
+    "arts"
+  ],
+  "catalogue-6aede1f98ae6ef287dc4": [
+    "economics",
+    "mechanical",
+    "data-science",
+    "public-health"
+  ],
+  "catalogue-e07776b0ed3f9fd5b583": [
+    "arts"
+  ],
+  "catalogue-3c0f95e4ebc5087a1b15": [
+    "medicine"
+  ],
+  "catalogue-17f2c38567b31acc131e": [
+    "economics",
+    "computing",
+    "pharmacy"
+  ],
+  "catalogue-be1303650dbf4b10238e": [
+    "law"
+  ],
+  "catalogue-91a240e2c4072b52f42f": [
+    "economics"
+  ],
+  "catalogue-afcaf32410a6ec5edcf0": [
+    "business-other"
+  ],
+  "catalogue-a2b7be4646d49c63693c": [
+    "business-other"
+  ],
+  "catalogue-10c48e870d40f3f0fa3a": [
+    "medicine"
+  ],
+  "catalogue-c21ee3fa55e22414e25e": [
+    "medicine"
+  ],
+  "catalogue-3c762d87fd1e46cda8f3": [
+    "entrepreneurship",
+    "sociology"
+  ],
+  "catalogue-f1a3a864cb99b0bc2820": [
+    "medicine"
+  ],
+  "catalogue-46f35aa80e7242dad477": [
+    "accounting",
+    "medicine",
+    "law",
+    "arts"
+  ],
+  "catalogue-c2b32c2a3bc6b70c44f7": [
+    "materials",
+    "computing",
+    "medicine",
+    "chemistry",
+    "law",
+    "entrepreneurship",
+    "psychology",
+    "sociology",
+    "literature-culture",
+    "language"
+  ],
+  "catalogue-eb595f64f96d1c912a01": [
+    "education"
+  ],
+  "catalogue-8b8d83f2b7585657dd2d": [
+    "earth",
+    "literature-culture",
+    "history",
+    "entrepreneurship"
+  ],
+  "catalogue-b59cde0a6eec4e5b464e": [
+    "education",
+    "architecture",
+    "arts",
+    "earth",
+    "psychology"
+  ],
+  "catalogue-2068005db0aa144fa11f": [
+    "education",
+    "architecture",
+    "arts",
+    "sociology"
+  ],
+  "catalogue-d014fd9e216b2ea3ac8d": [
+    "finance",
+    "sociology"
+  ],
+  "catalogue-48291d8034714675d0db": [
+    "architecture"
+  ],
+  "catalogue-7fd5e131c8df6723ebcc": [
+    "marketing",
+    "finance",
+    "strategic-communication",
+    "new-media",
+    "public-policy",
+    "architecture",
+    "sociology"
+  ],
+  "catalogue-026813b04faf774b3404": [
+    "economics",
+    "data-science",
+    "public-health",
+    "biology",
+    "law",
+    "public-policy",
+    "arts",
+    "pharmacy",
+    "philosophy",
+    "physics"
+  ],
+  "catalogue-8850b1ea4806f5ad68ab": [
+    "biology",
+    "public-policy",
+    "sociology",
+    "finance",
+    "computing",
+    "philosophy"
+  ],
+  "catalogue-7eb6b8fdb92ebcbcaaae": [
+    "earth",
+    "biology"
+  ],
+  "catalogue-fe1266b652d1e6f32cdc": [
+    "finance",
+    "sociology",
+    "accounting"
+  ],
+  "catalogue-e311b157b5b6ad5391a1": [
+    "sociology"
+  ],
+  "catalogue-e8cc21d4f92333298340": [
+    "finance"
+  ],
+  "catalogue-0e244154d1515c59f462": [
+    "education",
+    "finance",
+    "sociology"
+  ],
+  "catalogue-905c51e45c1ac9098a73": [
+    "finance",
+    "physics",
+    "sociology"
+  ],
+  "catalogue-ee33ee51aaad5e423f18": [
+    "sociology",
+    "literature-culture"
+  ],
+  "catalogue-cd59076358bf4cb062e9": [
+    "engineering-other"
+  ],
+  "catalogue-295255ee2c04daf321d3": [
+    "social-other"
+  ],
+  "catalogue-723074cea405d7c53fb2": [
+    "arts"
+  ],
+  "catalogue-ba5516f7e30edfc5b273": [
+    "sociology",
+    "literature-culture"
+  ],
+  "catalogue-b03d84034a84a090bed2": [
+    "arts"
+  ],
+  "catalogue-08e543c3cadce9003f19": [
+    "arts"
+  ],
+  "catalogue-6cfe857a37c0b0d1809e": [
+    "arts"
+  ],
+  "catalogue-9a49d24b42983aa6935e": [
+    "education",
+    "language"
+  ],
+  "catalogue-75420207b4d33a5ba12c": [
+    "entrepreneurship",
+    "business-administration",
+    "bioengineering",
+    "food",
+    "materials",
+    "earth",
+    "pharmacy",
+    "chemistry",
+    "education",
+    "arts",
+    "sociology"
+  ],
+  "catalogue-c94f0fd298b474ef9c4a": [
+    "sociology"
+  ],
+  "catalogue-63154b62ffc87928a362": [
+    "arts"
+  ],
+  "catalogue-4a7c4a654e12f01de1b7": [
+    "arts"
+  ],
+  "catalogue-f826d01dcc9e3a539484": [
+    "medicine",
+    "biology",
+    "literature-culture",
+    "arts",
+    "entrepreneurship"
+  ],
+  "catalogue-08fd0a77ddc9f4d2cf29": [
+    "education",
+    "arts",
+    "sociology"
+  ],
+  "catalogue-2bd934f0a5fa9569699b": [
+    "finance",
+    "data-science",
+    "medicine",
+    "biology",
+    "chemistry",
+    "education",
+    "architecture",
+    "arts"
+  ],
+  "catalogue-3038bbe3254617e848ab": [
+    "entrepreneurship",
+    "medicine"
+  ],
+  "catalogue-9093e2173fab72af6459": [
+    "language",
+    "literature-culture"
+  ],
+  "catalogue-9bfda4552c96f0f0ec6e": [
+    "sociology",
+    "literature-culture",
+    "arts",
+    "philosophy"
+  ],
+  "catalogue-7fc2ecd5de8e0c3db6fd": [
+    "law",
+    "sociology",
+    "literature-culture",
+    "arts"
+  ],
+  "catalogue-4a3648d2ffc2214192a9": [
+    "sociology",
+    "literature-culture",
+    "arts"
+  ],
+  "catalogue-81ce04bf71e09f9a95a2": [
+    "sociology",
+    "literature-culture",
+    "arts",
+    "sport"
+  ],
+  "catalogue-2a96d57696f7e683f68f": [
+    "medicine",
+    "biology"
+  ],
+  "catalogue-74ffc86ce54c8ac192c7": [
+    "medicine",
+    "biology"
+  ],
+  "catalogue-4e54b67eb12457e501ce": [
+    "medicine",
+    "biology"
+  ],
+  "catalogue-08ddbef93c870da57a9d": [
+    "medicine",
+    "biology"
+  ],
+  "catalogue-c00a42187d4ade698bb3": [
+    "medicine",
+    "biology"
+  ],
+  "catalogue-6c9c5944453b125da3a8": [
+    "medicine",
+    "biology"
+  ],
+  "catalogue-7a0f36c719ea1c47d39f": [
+    "arts"
+  ],
+  "catalogue-50cb8b4bbc3a932cabbf": [
+    "arts"
+  ],
+  "catalogue-990c9c6a5e8b3a7fccfc": [
+    "education"
+  ],
+  "catalogue-d9102a9b1b2edd723c5f": [
+    "law"
+  ],
+  "catalogue-b9af474f84c37b1051aa": [
+    "law"
+  ],
+  "catalogue-756a9044a3e5dfd47785": [
+    "engineering-other"
+  ],
+  "catalogue-c3f956718e54eaf9cbc3": [
+    "engineering-other"
+  ],
+  "catalogue-3149da7c0b86e3b938cf": [
+    "sociology",
+    "literature-culture"
+  ],
+  "catalogue-6537503aa02f66560206": [
+    "sociology",
+    "literature-culture"
+  ],
+  "catalogue-48c288b7be53eb5071df": [
+    "materials"
+  ],
+  "catalogue-5f559e994e509105ccf6": [
+    "medicine",
+    "biology"
+  ],
+  "catalogue-dfbbef0a33383fac3c24": [
+    "finance",
+    "education",
+    "arts",
+    "sociology"
+  ],
+  "catalogue-a75b29099011caa9068e": [
+    "language",
+    "literature-culture"
+  ],
+  "catalogue-6feb08a6af01600bd8ae": [
+    "bioengineering",
+    "materials",
+    "pharmacy",
+    "chemistry",
+    "arts",
+    "philosophy"
+  ],
+  "catalogue-59dbe47e2e7cf0af9e9f": [
+    "social-other"
+  ],
+  "catalogue-b24d8f929ce3864c47ae": [
+    "sociology",
+    "arts"
+  ],
+  "catalogue-cda8f13006d64a6e373b": [
+    "medicine"
+  ],
+  "catalogue-ef46fd5dfa210c710312": [
+    "engineering-other"
+  ],
+  "catalogue-96bb71709aad9bb06630": [
+    "computing",
+    "physics",
+    "education",
+    "psychology"
+  ],
+  "catalogue-b02aac4898dccd4220e8": [
+    "marketing",
+    "education",
+    "public-policy"
+  ],
+  "catalogue-1ecf131d568b31edeb34": [
+    "language",
+    "literature-culture",
+    "arts",
+    "public-policy"
+  ],
+  "catalogue-75709532962f84c1b4b3": [
+    "medicine",
+    "language",
+    "literature-culture"
+  ],
+  "catalogue-4d1c5b5dc6f4fbafafdd": [
+    "electronics",
+    "medicine",
+    "finance"
+  ],
+  "catalogue-5c58cdc1052d59a09142": [
+    "education"
+  ],
+  "catalogue-436fdfe532d1ed0e687f": [
+    "finance"
+  ],
+  "catalogue-4042c8c016ca793ca095": [
+    "public-policy"
+  ],
+  "catalogue-f6ee8b812d7d199d398b": [
+    "marketing"
+  ],
+  "catalogue-e36afef6d304db391fcc": [
+    "management"
+  ],
+  "catalogue-70765cf519566fabb882": [
+    "finance"
+  ],
+  "catalogue-4ed9d9e5d1b212b0622f": [
+    "marketing"
+  ],
+  "catalogue-27b964938f42d696e8dc": [
+    "finance"
+  ],
+  "catalogue-eea0de3a7badc2f4ef0c": [
+    "finance",
+    "economics"
+  ],
+  "catalogue-c6b4d17482e6f2347bc7": [
+    "sport"
+  ],
+  "catalogue-f95b313650abe6078e44": [
+    "economics",
+    "earth",
+    "computing",
+    "medicine",
+    "biology",
+    "education",
+    "architecture",
+    "language",
+    "literature-culture",
+    "arts"
+  ],
+  "catalogue-3d833f2266f68024f05f": [
+    "sociology"
+  ],
+  "catalogue-4ee96816fa12c32a5b7f": [
+    "sociology"
+  ],
+  "catalogue-275551b6e874bd6c72ce": [
+    "education"
+  ],
+  "catalogue-4770a67fbb64de049174": [
+    "public-policy",
+    "sociology"
+  ],
+  "catalogue-127e094d4697d7ab09cb": [
+    "food"
+  ],
+  "catalogue-b8adb364583dfd3e263b": [
+    "social-other"
+  ],
+  "catalogue-33bfadf21fdf2bb4cf1a": [
+    "literature-culture"
+  ],
+  "catalogue-b62371d3a12d69c3c4d6": [
+    "economics",
+    "transport",
+    "medicine",
+    "psychology",
+    "film",
+    "public-policy",
+    "sociology",
+    "architecture",
+    "literature-culture",
+    "history",
+    "sport",
+    "earth"
+  ],
+  "catalogue-f7872d65a698545f19e3": [
+    "medicine",
+    "biology",
+    "law",
+    "sociology",
+    "literature-culture",
+    "arts",
+    "philosophy"
+  ],
+  "catalogue-fcc186697aad5b16b95c": [
+    "medicine",
+    "education",
+    "law",
+    "sociology",
+    "literature-culture",
+    "philosophy"
+  ],
+  "catalogue-e56cfa2f7fea766bf10d": [
+    "language"
+  ],
+  "catalogue-d3a84623310741122fba": [
+    "economics",
+    "food",
+    "medicine",
+    "biology",
+    "architecture",
+    "literature-culture",
+    "history",
+    "earth"
+  ],
+  "catalogue-dede0aed6ecedea2ab5d": [
+    "medicine",
+    "education",
+    "law",
+    "sociology",
+    "literature-culture"
+  ],
+  "catalogue-da6ff4586505e50c20fa": [
+    "finance",
+    "transport",
+    "literature-culture",
+    "arts",
+    "sport"
+  ],
+  "catalogue-762abfccd2a630d74469": [
+    "pharmacy",
+    "biology",
+    "chemistry",
+    "sport",
+    "earth",
+    "arts",
+    "philosophy"
+  ],
+  "catalogue-b6b9ba4cc6b7d9117a70": [
+    "education",
+    "law",
+    "literature-culture",
+    "philosophy",
+    "earth",
+    "architecture"
+  ],
+  "catalogue-309384fe52bb4d7576ed": [
+    "medicine",
+    "psychology",
+    "law",
+    "sociology",
+    "literature-culture",
+    "philosophy",
+    "entrepreneurship"
+  ],
+  "catalogue-cab422f6ea17c52e13ba": [
+    "medicine",
+    "law",
+    "sociology",
+    "literature-culture",
+    "philosophy"
+  ],
+  "catalogue-9c0c34ab13dc10d10929": [
+    "medicine"
+  ],
+  "catalogue-8a8070bc749207204acd": [
+    "education",
+    "architecture"
+  ],
+  "catalogue-80371008ab85316b5c24": [
+    "public-policy"
+  ],
+  "catalogue-6c5ffa330830059109c9": [
+    "education",
+    "public-policy",
+    "psychology",
+    "mathematics"
+  ],
+  "catalogue-281b973e5991faa0f43f": [
+    "accounting",
+    "finance",
+    "bioengineering",
+    "earth",
+    "physics",
+    "chemistry",
+    "language",
+    "history",
+    "public-policy",
+    "computing"
+  ],
+  "catalogue-06c31600cc30a20bbeb1": [
+    "finance",
+    "public-policy",
+    "sociology",
+    "literature-culture"
+  ],
+  "catalogue-0f0fe81fb211c21fdc3f": [
+    "finance",
+    "education"
+  ],
+  "catalogue-6b83fe310247c5e8ac72": [
+    "finance",
+    "education",
+    "architecture"
+  ],
+  "catalogue-a39d3ccf6d66ba92b9bc": [
+    "earth",
+    "data-science",
+    "international-relations",
+    "architecture",
+    "language",
+    "psychology",
+    "public-policy",
+    "sociology"
+  ],
+  "catalogue-1a4574e1f76b0f2bf9a7": [
+    "education",
+    "architecture",
+    "history"
+  ],
+  "catalogue-6a665c37f5acf457952a": [
+    "architecture",
+    "psychology",
+    "arts"
+  ],
+  "catalogue-fd98a3fd818c912e15de": [
+    "finance",
+    "education",
+    "architecture"
+  ],
+  "catalogue-b0b50f79d292de9fa3e4": [
+    "architecture"
+  ],
+  "catalogue-164831b7120db1f797e5": [
+    "education",
+    "architecture",
+    "entrepreneurship",
+    "sociology"
+  ],
+  "catalogue-837ca3b3e081ca9a5e55": [
+    "social-other"
+  ],
+  "catalogue-ae60e7cfe634fc81b4bd": [
+    "architecture",
+    "sociology"
+  ],
+  "catalogue-54c28eb06d0707b2e44d": [
+    "accounting",
+    "education"
+  ],
+  "catalogue-074f2dbe925574df04ee": [
+    "finance",
+    "food",
+    "earth",
+    "biology",
+    "literature-culture",
+    "psychology",
+    "sociology"
+  ],
+  "catalogue-696531017f1050c866cd": [
+    "finance"
+  ],
+  "catalogue-80c6f20813d474f2f279": [
+    "aerospace",
+    "electronics",
+    "computing",
+    "medicine",
+    "biology",
+    "education",
+    "literature-culture",
+    "arts"
+  ],
+  "catalogue-548b448fec249b2b9c82": [
+    "finance",
+    "earth",
+    "biology",
+    "education",
+    "literature-culture",
+    "psychology"
+  ],
+  "catalogue-6ba8b09515732ae15a0d": [
+    "architecture",
+    "literature-culture"
+  ],
+  "catalogue-8cfb8768d1abc06ac3e8": [
+    "literature-culture"
+  ],
+  "catalogue-2c7fb80c8dfbba687da5": [
+    "medicine"
+  ],
+  "catalogue-4fc52c27719eb6bb089e": [
+    "education"
+  ],
+  "catalogue-5eece7c9e694f04cba5b": [
+    "literature-culture"
+  ],
+  "catalogue-eed96dec50ddaa0accfc": [
+    "education",
+    "earth",
+    "sociology"
+  ],
+  "catalogue-ef356c67ee74bfa13126": [
+    "computing",
+    "data-science",
+    "education",
+    "international-relations",
+    "literature-culture",
+    "arts",
+    "history",
+    "public-policy"
+  ],
+  "catalogue-29565e6555c281253ebc": [
+    "education",
+    "entrepreneurship"
+  ],
+  "catalogue-841246de7383de7346d4": [
+    "public-policy",
+    "language",
+    "literature-culture",
+    "arts"
+  ],
+  "catalogue-133df14b3fcc45aa5dfe": [
+    "literature-culture"
+  ],
+  "catalogue-989ea6a3fed44014ddbc": [
+    "medicine",
+    "education"
+  ],
+  "catalogue-cf71585d9a08fae1aabc": [
+    "architecture",
+    "arts",
+    "history"
+  ],
+  "catalogue-ce0ed6ea6f8207ae3a5a": [
+    "computing",
+    "language",
+    "entrepreneurship",
+    "earth",
+    "sociology",
+    "architecture"
+  ],
+  "catalogue-fc7bf5c7030d952d72b6": [
+    "information-systems"
+  ],
+  "catalogue-bfb75557a0ef8ed95843": [
+    "education"
+  ],
+  "catalogue-c6b4ff617f07b6815399": [
+    "computing",
+    "education",
+    "law",
+    "public-policy",
+    "sociology",
+    "international-relations"
+  ],
+  "catalogue-7b5415e9cc73ef583eb5": [
+    "arts"
+  ],
+  "catalogue-5ae1860c2e41dd05825d": [
+    "medicine",
+    "literature-culture",
+    "arts",
+    "sociology"
+  ],
+  "catalogue-04a16d1d52dca15fdb15": [
+    "computing",
+    "sociology",
+    "language",
+    "arts",
+    "philosophy"
+  ],
+  "catalogue-03be9bff73b76df6f9f5": [
+    "language",
+    "literature-culture",
+    "arts",
+    "history"
+  ],
+  "catalogue-7ef2939ebf5ce253473d": [
+    "arts"
+  ],
+  "catalogue-3b2a05ec67072d2798c8": [
+    "economics",
+    "data-science",
+    "education",
+    "arts"
+  ],
+  "catalogue-2238ee644783a40b327b": [
+    "business-analytics",
+    "computing",
+    "mathematics"
+  ],
+  "catalogue-946601eaf7e4e4493734": [
+    "marketing",
+    "data-science",
+    "education"
+  ],
+  "catalogue-2be5206014a67fffdaca": [
+    "journalism",
+    "public-policy",
+    "arts",
+    "literature-culture"
+  ],
+  "catalogue-1bed4a46f0057e67c818": [
+    "journalism",
+    "arts",
+    "philosophy"
+  ],
+  "catalogue-af13d63d90b7bba5381f": [
+    "energy",
+    "earth",
+    "medicine",
+    "biology",
+    "new-media",
+    "architecture",
+    "literature-culture",
+    "arts",
+    "history",
+    "sociology"
+  ],
+  "catalogue-83b1fa2b1a7c0186b229": [
+    "architecture",
+    "arts"
+  ],
+  "catalogue-a72ce7f189172bb86f43": [
+    "materials",
+    "earth",
+    "architecture",
+    "arts",
+    "history",
+    "psychology"
+  ],
+  "catalogue-f5ebcd7cba3e709e4ccc": [
+    "education",
+    "literature-culture",
+    "arts"
+  ],
+  "catalogue-92302161eaccddd01fc8": [
+    "data-science",
+    "psychology",
+    "education",
+    "sociology",
+    "arts",
+    "philosophy"
+  ],
+  "catalogue-3071e61920e066eef143": [
+    "psychology",
+    "education",
+    "arts",
+    "public-policy"
+  ],
+  "catalogue-d58b9e9e00ed4224919f": [
+    "arts"
+  ],
+  "catalogue-5450db69155ace249166": [
+    "computing",
+    "education",
+    "arts",
+    "earth",
+    "literature-culture"
+  ],
+  "catalogue-aad338926990ba811fb4": [
+    "education"
+  ],
+  "catalogue-3086229edf52dae82a64": [
+    "marine",
+    "law",
+    "literature-culture",
+    "arts",
+    "language",
+    "earth"
+  ],
+  "catalogue-fe6d9713184a79d207d5": [
+    "business-administration",
+    "education",
+    "arts",
+    "philosophy",
+    "entrepreneurship"
+  ],
+  "catalogue-dd17f398d9fa1cef6538": [
+    "mechanical",
+    "psychology"
+  ],
+  "catalogue-117361bb1aca2b7a9eca": [
+    "medicine"
+  ],
+  "catalogue-6e4c7dcf490b6ca50699": [
+    "accounting",
+    "marketing",
+    "economics",
+    "finance",
+    "earth",
+    "computing",
+    "data-science",
+    "mathematics",
+    "medicine",
+    "psychology",
+    "biology",
+    "physics",
+    "chemistry",
+    "film",
+    "cultural-industries",
+    "education",
+    "law",
+    "international-relations",
+    "public-policy",
+    "sociology",
+    "language",
+    "history",
+    "philosophy",
+    "entrepreneurship"
+  ],
+  "catalogue-24346308d53279114a86": [
+    "accounting",
+    "marketing",
+    "economics",
+    "finance",
+    "earth",
+    "computing",
+    "data-science",
+    "mathematics",
+    "medicine",
+    "psychology",
+    "biology",
+    "physics",
+    "chemistry",
+    "education",
+    "law",
+    "international-relations",
+    "public-policy",
+    "sociology",
+    "language",
+    "literature-culture",
+    "arts",
+    "history",
+    "philosophy"
+  ],
+  "catalogue-89c2a0aa60ed876b20a3": [
+    "literature-culture",
+    "arts"
+  ],
+  "catalogue-5200e85d4900385260ed": [
+    "economics",
+    "earth",
+    "computing",
+    "data-science",
+    "mathematics",
+    "psychology",
+    "biology",
+    "physics",
+    "chemistry",
+    "new-media",
+    "film",
+    "education",
+    "law",
+    "international-relations",
+    "public-policy",
+    "sociology",
+    "language",
+    "literature-culture",
+    "arts",
+    "history",
+    "philosophy",
+    "medicine"
+  ],
+  "catalogue-c906188deb9c43d9b5e2": [
+    "computing",
+    "public-health",
+    "architecture",
+    "arts"
+  ],
+  "catalogue-8103bc24cba21557823b": [
+    "business-analytics",
+    "bioengineering",
+    "chemistry",
+    "film"
+  ],
+  "catalogue-061938e18a624ed926c0": [
+    "economics",
+    "electronics",
+    "biology",
+    "education"
+  ],
+  "catalogue-40c7d6f0bf27930e3b49": [
+    "energy",
+    "medicine",
+    "arts",
+    "earth"
+  ],
+  "catalogue-fb1a7de32e05e94859c6": [
+    "business-administration",
+    "computing",
+    "public-policy",
+    "sociology"
+  ],
+  "catalogue-b8c547e2110b9e3ad05f": [
+    "finance",
+    "earth",
+    "education",
+    "architecture",
+    "transport",
+    "sociology"
+  ],
+  "catalogue-145222cee8628229c5b9": [
+    "economics",
+    "computing",
+    "medicine",
+    "literature-culture",
+    "philosophy"
+  ],
+  "catalogue-84424e8404b8ea218eb9": [
+    "earth",
+    "computing",
+    "data-science",
+    "mathematics",
+    "medicine",
+    "psychology",
+    "biology",
+    "physics",
+    "chemistry",
+    "sociology",
+    "philosophy",
+    "history"
+  ],
+  "catalogue-f1938de2c0e1e3753061": [
+    "earth",
+    "computing",
+    "data-science",
+    "mathematics",
+    "medicine",
+    "psychology",
+    "biology",
+    "physics",
+    "chemistry",
+    "sociology",
+    "history"
+  ],
+  "catalogue-e8656749b49580b21bee": [
+    "literature-culture",
+    "computing"
+  ],
+  "catalogue-1bf21f1c8909262f2470": [
+    "economics",
+    "law",
+    "public-policy",
+    "literature-culture",
+    "arts",
+    "philosophy",
+    "sociology"
+  ],
+  "catalogue-be5614818f7855707e3a": [
+    "law",
+    "arts",
+    "philosophy",
+    "language",
+    "literature-culture",
+    "history"
+  ],
+  "catalogue-5e7eac7104e634bb3d69": [
+    "education",
+    "sociology",
+    "language",
+    "literature-culture",
+    "arts",
+    "philosophy"
+  ],
+  "catalogue-62da6cbaafbb8b7a1bb1": [
+    "electrical",
+    "mechanical",
+    "transport",
+    "arts",
+    "sport"
+  ],
+  "catalogue-ac548344dddacbefece3": [
+    "history"
+  ],
+  "catalogue-0f1f54eddc9fd1224c34": [
+    "architecture",
+    "entrepreneurship",
+    "education"
+  ],
+  "catalogue-232def03da9291fd02ce": [
+    "medicine",
+    "education",
+    "law",
+    "sociology",
+    "literature-culture",
+    "arts"
+  ],
+  "catalogue-2ac38c2e8caee3579776": [
+    "earth"
+  ]
+}

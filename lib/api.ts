@@ -5,8 +5,10 @@ import { sampleMaterials, makeSampleReport } from "./sample";
 import { encryptSecret } from "./crypto";
 import { testProvider } from "./model";
 import { processOrder } from "./process";
+import { deleteMaterialObjects } from "./baidu-parser";
 import { usageJobDataSql } from "./usage";
 import { withQuestionPostLinks, referencedSources } from "./post-links";
+import { resolveOrderProgramme } from "./order-programme";
 import type {
   User,
   Order,
@@ -25,6 +27,34 @@ async function runProcess(store: Store, id: string, retain?: Retain) {
   const promise = processOrder(store, id);
   retain?.(promise);
   await promise;
+  if (retain) {
+    const current = await store.order(id);
+    if (
+      current.job?.status === "pending" &&
+      current.job.errorCode === "DOCUMENT_PARSE_WAITING"
+    ) {
+      // Bounded best-effort continuation. Persistent task IDs and order reads recover after runtime shutdown.
+      retain(
+        (async () => {
+          const deadline = Date.now() + 20000;
+          while (Date.now() < deadline) {
+            const order = await store.order(id).catch(() => null);
+            if (
+              !order ||
+              order.status !== "processing" ||
+              order.job?.status !== "pending" ||
+              order.job.errorCode !== "DOCUMENT_PARSE_WAITING"
+            )
+              return;
+            const delay = Math.max(0, (order.job.nextRunAt || 0) - Date.now());
+            if (Date.now() + delay > deadline) return;
+            await new Promise((resolve) => setTimeout(resolve, delay));
+            await processOrder(store, id);
+          }
+        })().catch(() => {}),
+      );
+    }
+  }
 }
 const response = (body: unknown, status = 200) =>
   Response.json(body, {
@@ -199,9 +229,14 @@ async function upload(store: Store, o: Order, req: Request) {
     );
   if (bytes.byteLength === 0 || bytes.byteLength > 10 * 1024 * 1024)
     throw new ApiError(400, "FILE_SIZE", "文件需介于1字节和10MB之间");
+  const retained = o.fictional
+    ? []
+    : kind === "invitation"
+      ? o.materials.filter((m) => m.kind !== "invitation")
+      : o.materials;
   if (
-    o.materials.length >= 10 ||
-    o.materials.reduce((sum, m) => sum + m.size, 0) + bytes.length >
+    retained.length >= 10 ||
+    retained.reduce((sum, m) => sum + m.size, 0) + bytes.length >
       30 * 1024 * 1024
   )
     throw new ApiError(400, "UPLOAD_BUDGET", "每单最多10份材料、总计30MB");
@@ -213,7 +248,12 @@ async function upload(store: Store, o: Order, req: Request) {
         "SELECT object_key FROM materials WHERE order_id=?",
         o.id,
       )
-    : [];
+    : kind === "invitation"
+      ? await store.all<{ object_key: string }>(
+          "SELECT object_key FROM materials WHERE order_id=? AND json_extract(data,'$.kind')='invitation'",
+          o.id,
+        )
+      : [];
   const m: Material = {
       id: uid(),
       kind: kind as Material["kind"],
@@ -234,6 +274,14 @@ async function upload(store: Store, o: Order, req: Request) {
         )
         .bind(o.id, ...guard.params),
     );
+  else if (kind === "invitation")
+    mutations.push(
+      store.db
+        .prepare(
+          `DELETE FROM materials WHERE order_id=? AND json_extract(data,'$.kind')='invitation' AND EXISTS(SELECT 1 FROM orders WHERE ${guard.sql})`,
+        )
+        .bind(o.id, ...guard.params),
+    );
   mutations.push(
     store.db
       .prepare(
@@ -250,7 +298,8 @@ async function upload(store: Store, o: Order, req: Request) {
     await store.env.BUCKET!.delete(key);
     throw error;
   }
-  for (const row of oldRows) await store.env.BUCKET!.delete(row.object_key);
+  for (const row of oldRows)
+    await deleteMaterialObjects(store.env, row.object_key);
   return store.order(o.id);
 }
 
@@ -372,13 +421,7 @@ export async function handleApi(
       const u = requireUser(user);
       if (path.length === 1 && method === "POST") {
         const b = await body(request),
-          p = await store.programme(required(b.programmeId, "项目ID", 100));
-        if (!["ready", "accepted"].includes(p.status))
-          throw new ApiError(
-            409,
-            "PROGRAMME_NOT_READY",
-            "该项目尚未开放购买，请联系运营者评估",
-          );
+          p = await resolveOrderProgramme(store, b);
         const s = await store.settings();
         const o: Order = {
           id: uid(),
@@ -405,7 +448,25 @@ export async function handleApi(
         requirePaid(o);
         await store.audit(u.id, "export_paid_report", o.id);
       }
-      if (path.length === 2 && method === "GET") return response({ order: o });
+      if (path.length === 2 && method === "GET") {
+        if (
+          o.status === "processing" &&
+          ((o.job?.status === "pending" &&
+            o.job.errorCode === "DOCUMENT_PARSE_WAITING" &&
+            (!o.job.nextRunAt || o.job.nextRunAt <= Date.now())) ||
+            (o.job?.status === "running" &&
+              o.job.stage === "parse" &&
+              Number(
+                (o.job as Job & { leaseExpiresAt?: number }).leaseExpiresAt ||
+                  0,
+              ) <= Date.now()))
+        ) {
+          requirePaid(o);
+          await runProcess(store, o.id, retain);
+          return response({ order: await store.order(o.id) });
+        }
+        return response({ order: o });
+      }
       if (path.length === 2 && method === "DELETE") {
         await store.run(
           "UPDATE orders SET status='cancelled' WHERE id=?",
@@ -419,7 +480,7 @@ export async function handleApi(
           "SELECT object_key FROM materials WHERE order_id=?",
           o.id,
         ))
-          await env.BUCKET?.delete(row.object_key);
+          await deleteMaterialObjects(env, row.object_key);
         await store.db.batch(
           ["materials", "reports", "jobs", "feedbacks", "refunds"].map(
             (table) =>
@@ -455,7 +516,7 @@ export async function handleApi(
             )
             .bind(path[3], o.id, ...guard.params),
         ]);
-        await env.BUCKET!.delete(row.object_key);
+        await deleteMaterialObjects(env, row.object_key);
         return response({ order: await store.order(o.id) });
       }
       if (path[2] === "sample-materials" && method === "POST") {
@@ -510,7 +571,8 @@ export async function handleApi(
           for (const key of newKeys) await env.BUCKET!.delete(key);
           throw error;
         }
-        for (const row of oldRows) await env.BUCKET!.delete(row.object_key);
+        for (const row of oldRows)
+          await deleteMaterialObjects(env, row.object_key);
         return response({ order: await store.order(o.id) });
       }
       if (path[2] === "pay" && method === "POST") {

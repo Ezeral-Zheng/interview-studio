@@ -1,0 +1,1868 @@
+{
+  "school": {
+    "id": "university-of-oxford",
+    "name": "University of Oxford",
+    "nameZh": "牛津大学",
+    "qsRank": 4
+  },
+  "entries": [
+    {
+      "schoolId": "university-of-oxford",
+      "name": "Bachelor of Civil Law",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/bachelor-civil-law",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "BCL is explicitly described by Oxford as an advanced master's-level graduate law degree despite its historical title."
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "BPhil in Philosophy",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/bphil-philosophy",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "Executive Master of Business Administration (EMBA)",
+      "sourceUrl": "https://www.sbs.ox.ac.uk/programmes/mbas/oxford-executive-mba",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "Magister Juris",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/magister-juris",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "Master of Business Administration (MBA)",
+      "sourceUrl": "https://www.sbs.ox.ac.uk/programmes/mbas/oxford-mba",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "Master of Fine Art (MFA)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mfa-fine-art",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "Master of Public Policy (MPP)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/master-public-policy",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPH in Public Health Research",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mph-public-health-research",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Ancient History",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-ancient-history",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Buddhist Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-buddhist-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Celtic Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-celtic-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Classical Archaeology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-classical-archaeology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Classical Indian Religion",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-classical-indian-religion",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Comparative Social Policy",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-comparative-social-policy",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Cuneiform Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-cuneiform-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Development Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-development-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Eastern Christian Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-eastern-christian-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Economic and Social History",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-economic-and-social-history",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Economics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-economics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Egyptology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-egyptology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in English Studies (Medieval Period)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-english-studies-medieval-period",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Evidence-Based Social Intervention and Policy Evaluation",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-social-intervention-and-policy-evaluation",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Global and Area Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-global-and-area-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Greek and/or Latin Languages and Literature",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-greek-andor-latin-languages-and-literature",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in History (British and European History 1700-1850)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-history-british-and-european",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in History (Early Modern History 1500-1700)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-history-early-modern",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in History (History of War)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-history-war",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in History (Intellectual History)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-history-intellectual",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in History (Medieval History)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-history-medieval",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in History (Modern British History 1850-present)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-history-modern-british",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in History (Modern European History 1850-present)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-history-modern-european",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in History (US History)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-history-united-states",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in History (Women's, Gender and Queer History)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-history-womens-gender-queer",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in History of Science, Medicine and Technology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-history-science-medicine-and-technology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in International Relations",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-international-relations",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Islamic Art and Architecture",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-islamic-art-and-architecture",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Islamic Studies and History",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-islamic-studies-and-history",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Japanese Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-japanese-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Jewish Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-jewish-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Jewish Studies in the Graeco-Roman Period",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-jewish-studies-graeco-roman-period",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Judaism and Christianity in the Graeco-Roman World",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-judaism-and-christianity-graeco-roman-world",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Late Antique and Byzantine Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-late-antique-and-byzantine-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Latin American Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-latin-american-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Law",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-law",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Linguistics, Philology and Phonetics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-linguistics-philology-phonetics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Medical Anthropology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-medical-anthropology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Modern Chinese Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-modern-chinese-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Modern Languages",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-modern-languages",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Modern Middle Eastern Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-modern-middle-eastern-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Music (Composition)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-music-composition",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Music (Musicology)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-music-musicology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Music (Performance)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-music-performance",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Philosophical Theology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-philosophical-theology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Politics (Comparative Government)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-politics-comparative-government",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Politics (European Politics and Society)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-politics-european-politics-and-society",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Politics (Political Theory)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-politics-political-theory",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Russian and East European Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-russian-and-east-european-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Slavonic Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-slavonic-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Social Anthropology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-social-anthropology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Socio-Legal Research",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-socio-legal-research",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Sociology and Demography",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-sociology-and-demography",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Theology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-theology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Tibetan and Himalayan Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-tibetan-and-himalayan-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Traditional East Asia",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-traditional-east-asia",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Visual, Material and Museum Anthropology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mphil-visual-material-and-museum-anthropology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Biochemistry",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-biochemistry",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Biology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-biology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Chemistry",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-chemistry",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Clinical Neurosciences",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-clinical-neurosciences",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Earth Sciences",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-earth-sciences",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Engineering Science",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-engineering-science",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Experimental Psychology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-experimental-psychology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Materials",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-materials",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Mathematics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-mathematics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Medical Sciences",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-medical-sciences",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Molecular and Cellular Medicine",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-molecular-and-cellular-medicine",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Musculoskeletal Sciences",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-musculoskeletal-sciences",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Oncology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-oncology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Paediatrics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-paediatrics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Pharmacology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-pharmacology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Physiology, Anatomy and Genetics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-physiology-anatomy-and-genetics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Psychiatry",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-psychiatry",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Statistics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-statistics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Surgical Sciences",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-surgical-sciences",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Women's and Reproductive Health",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-research-womens-and-reproductive-health",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Advanced Computer Science",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-advanced-computer-science",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in African Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-african-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Applied Cancer Science",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-applied-cancer-science",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Applied Digital Health",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-applied-digital-health",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Applied Financial Economics",
+      "sourceUrl": "https://www.sbs.ox.ac.uk/programmes/degrees/msc-applied-financial-economics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Applied Landscape Archaeology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-applied-landscape-archaeology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Applied Linguistics and Second Language Acquisition",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-applied-linguistics-second-language-acquisition",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Applied Linguistics for Language Teaching",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-applied-linguistics-for-language-teaching",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Archaeological Science",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-archaeological-science",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Archaeology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-archaeology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Artificial Intelligence for Business",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-artificial-intelligence-for-business",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Artificial Intelligence for Engineering Biology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-artificial-intelligence-for-engineering-biology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Autonomous Robotics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-autonomous-robotics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Biodiversity, Conservation and Nature Recovery",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-biodiversity-conservation-and-nature-recovery",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Clinical and Therapeutic Neuroscience",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-clinical-and-therapeutic-neuroscience",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Clinical Embryology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-clinical-embryology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Clinical Trials",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-clinical-trials",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Cognitive Behavioural Therapy (Clinical)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-cognitive-behavioural-therapy-clinical",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Cognitive Behavioural Therapy (Research)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-cognitive-behavioural-therapy-research",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Comparative Social Policy",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-comparative-social-policy",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Contemporary Chinese Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-contemporary-chinese-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Criminology and Criminal Justice",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-criminology-and-criminal-justice",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Digital Scholarship",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-digital-scholarship",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Economic and Social History",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-economic-and-social-history",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Economics for Development",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-economics-development",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Education (Child Development and Education)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-education-child-development-and-education",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Education (Comparative and International Education)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-education-comparative-international-education",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Education (Digital and Social Change)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-education-digital-and-social-change",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Education (Higher Education)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-education-higher-education",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Education (Research Design and Methodology)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-education-research-design-and-methodology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Educational Assessment",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-educational-assessment",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Energy Systems",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-energy-systems",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in English Local History",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-english-local-history",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Environmental Change and Policy",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-environmental-change-and-policy",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Evidence-Based Health Care",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-evidence-based-health-care",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Evidence-Based Health Care (Medical Statistics)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-evidence-based-health-care-medical-statistics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Evidence-Based Social Intervention and Policy Evaluation",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-social-intervention-and-policy-evaluation",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Experimental and Translational Therapeutics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-experimental-and-translational-therapeutics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Financial Economics",
+      "sourceUrl": "https://www.sbs.ox.ac.uk/programmes/degrees/msc-financial-economics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Genomic Medicine",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-genomic-medicine",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Global Governance and Diplomacy",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-global-governance-and-diplomacy",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Global Health Science and Epidemiology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-global-health-science-and-epidemiology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Global Healthcare Leadership",
+      "sourceUrl": "https://www.sbs.ox.ac.uk/programmes/degrees/msc-global-healthcare-leadership",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Health Service Improvement and Evaluation",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-health-service-improvement-and-evaluation",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in History of Science, Medicine and Technology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-history-science-medicine-and-technology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Integrated Immunology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-integrated-immunology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Intellectual Property",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-intellectual-property",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in International Health and Tropical Medicine",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-international-health-and-tropical-medicine",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in International Human Rights Law",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-international-human-rights-law",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Japanese Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-japanese-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Latin American Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-latin-american-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Law and Finance",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-law-and-finance",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Law, Governance and Artificial Intelligence",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-law-governance-and-artificial-intelligence",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Learning and Teaching",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-learning-and-teaching",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Major Programme Management",
+      "sourceUrl": "https://www.sbs.ox.ac.uk/programmes/degrees/msc-major-programme-management",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Mathematical and Computational Finance",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-mathematical-and-computational-finance",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Mathematical and Theoretical Physics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-mathematical-and-theoretical-physics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Mathematical Modelling and Scientific Computing",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-mathematical-modelling-and-scientific-computing",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Mathematical Sciences",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-mathematical-sciences",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Mathematics and Foundations of Computer Science",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-mathematics-and-foundations-of-computer-science",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Medical Anthropology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-medical-anthropology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Medical Education",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-medical-education",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Medical Physics with Radiobiology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-medical-physics-with-radiobiology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Migration Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-migration-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Modelling for Global Health",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-modelling-for-global-health",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Modern Middle Eastern Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-modern-middle-eastern-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Modern South Asian Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-modern-south-asian-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Musculoskeletal Sciences",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-musculoskeletal-sciences",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Nanotechnology for Medicine and Health Care",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-nanotechnology-for-medicine-and-health-care",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Nature, Society and Environmental Governance",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-nature-society-and-environmental-governance",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Neuroscience",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-neuroscience",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Paediatric Infectious Diseases",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-paediatric-infectious-diseases",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Pain Neurosciences",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-pain-neurosciences",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Pharmacology: Science with Innovation",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-pharmacology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Politics of Global Challenges",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-politics-of-global-challenges",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Precision Cancer Medicine",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-precision-cancer-medicine",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Public Policy Research",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-public-policy-research",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Quantum Technologies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-quantum-technologies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Radiobiology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-radiobiology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Refugee and Forced Migration Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-refugee-and-forced-migration-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Reproductive Genetics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-reproductive-genetics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Russian and East European Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-russian-and-east-european-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Sleep Medicine",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-sleep-medicine",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Social Anthropology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-social-anthropology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Social Data Science",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-social-data-science",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Social Science of the Internet",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-social-science-of-the-internet",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Sociology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-sociology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Software and Systems Security",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-software-and-systems-security",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Software Engineering",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-software-engineering",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Statistical Science",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-statistical-science",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Surgical Science and Practice",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-surgical-science-and-practice",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Sustainability, Enterprise and the Environment",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-sustainability-enterprise-and-the-environment",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Sustainable Urban Development",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-sustainable-urban-development",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Taxation",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-taxation",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Teacher Education",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-teacher-education",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Theoretical and Computational Chemistry",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-theoretical-and-computational-chemistry",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Translational Health Sciences",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-translational-health-sciences",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Visual, Material and Museum Anthropology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-visual-material-and-museum-anthropology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Water Science, Policy and Management",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/msc-water-science-policy-and-management",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Ancient History",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-ancient-history",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Ancient Philosophy",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-ancient-philosophy",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Asian and Middle Eastern Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-asian-and-middle-eastern-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Bible Interpretation",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-bible-interpretation",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Celtic Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-celtic-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Classical Archaeology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-classical-archaeology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Classical Hebrew Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-classical-hebrew-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Comparative Literature and Critical Translation",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-comparative-literature-and-critical-translation",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Contemporary Art History and Theory",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-contemporary-art-history-and-theory",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Creative Translation",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-creative-translation",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Creative Writing",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-creative-writing",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Diplomatic Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-diplomatic-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in English (1550-1700)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-english-1550-1700",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in English (1700-1830)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-english-1700-1830",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in English (1830-1914)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-english-1830-1914",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in English (1900-present)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-english-1900-present",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in English (650-1550)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-english-650-1550",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in English and American Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-english-and-american-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Film Aesthetics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-film-aesthetics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Global and Imperial History",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-global-and-imperial-history",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Greek and/or Latin Languages and Literature",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-greek-andor-latin-languages-and-literature",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Historical Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-historical-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Histories and Cultures of Colonisation",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-histories-and-cultures-of-colonisation",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in History (British and European History 1700-1850)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-history-british-and-european",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in History (Early Modern History 1500-1700)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-history-early-modern",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in History (History of War)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-history-of-war",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in History (Intellectual History)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-history-intellectual",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in History (Medieval History)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-history-medieval",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in History (Modern British History 1850-present)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-history-modern-british",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in History (Modern European History 1850-Present)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-history-modern-european",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in History (US History)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-history-united-states",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in History (Women's, Gender and Queer History)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-history-womens-gender-queer",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in History of Art and Visual Culture",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-history-art-and-visual-culture",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in History of Design",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-the-history-design",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Islamic Art and Architecture",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-islamic-art-and-architecture",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Islamic Studies and History",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-islamic-studies-and-history",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Jewish Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-jewish-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Jewish Studies in the Graeco-Roman Period",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-jewish-studies-graeco-roman-period",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Korean Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-korean-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Late Antique and Byzantine Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-late-antique-and-byzantine-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Linguistics, Philology and Phonetics (Advanced Study)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-linguistics-philology-phonetics-advanced-study",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Linguistics, Philology and Phonetics (Research Preparation)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-linguistics-philology-phonetics-research-prep",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Literature and Arts",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-literature-and-arts",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Medieval Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-medieval-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Mindfulness-Based Cognitive Therapy",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-mindfulness-based-cognitive-therapy",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Modern Languages",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-modern-languages",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Music (Composition)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-music-composition",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Music (Musicology)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-music-musicology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Music (Performance)",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-music-performance",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Philosophical Theology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-philosophical-theology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Philosophy of Physics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-philosophy-physics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Practical Ethics",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-practical-ethics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Psychodynamic Practice",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-psychodynamic-practice",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Slavonic Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-slavonic-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Study of Religions",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-study-religions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Syriac Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-syriac-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Theology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-theology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Traditional China",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-traditional-china",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Women's, Gender, and Sexuality Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-womens-gender-sexuality-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in World Literatures in English",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-world-literatures-english",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Yiddish Studies",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mst-yiddish-studies",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "MTh in Applied Theology",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/mth-applied-theology",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "Oxford 1+1 MBA Programme",
+      "sourceUrl": "https://www.sbs.ox.ac.uk/programmes/mbas/oxford-11-mba",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Two-degree master's pathway; separate Saïd Business School application process."
+    },
+    {
+      "schoolId": "university-of-oxford",
+      "name": "Public Policy 1+1",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/public-policy-1plus1-programme",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Two-degree master's pathway; see the official programme page for the component degrees."
+    }
+  ],
+  "coverage": [
+    {
+      "schoolId": "university-of-oxford",
+      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/courses/departments",
+      "count": 248,
+      "completeness": "directory",
+      "note": "All 55 official department directory pages inspected, with Saïd's separate degree links included. Deduplicated identical programme URLs across departments and study modes. Includes master's research awards, BCL/MJur and the two explicitly listed 1+1 master's pathways; excludes joint MPhil+DPhil doctoral route and certificate/diploma-only courses. The History of Art department currently lists no course cards, but its MSt in History of Art and Visual Culture is present in the History department list. Directory coverage does not assert that every programme currently accepts applications."
+    }
+  ],
+  "audit": {
+    "retrievedAt": "2026-10-17",
+    "oxfordDepartmentCount": 55,
+    "oxfordDirectoryTotalAvailable": false,
+    "oxfordMethod": "Official graduate department directory crawl, plus Saïd external programme links; the new A-Z component failed to load its JS, so no unsupported A-Z total is claimed.",
+    "uclPublishedCourseCards": 698,
+    "uclFetchedCourseCards": 698,
+    "uclMastersMainProgrammes": 501,
+    "uclNamedStudyOptions": 53,
+    "uclComingSoonProgrammeDetails": [
+      {
+        "name": "Emerging Digital Technologies MSc",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/emerging-digital-technologies-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "Environmental Anthropology MSc",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/environmental-anthropology-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "Housing and City Planning MSc",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/housing-and-city-planning-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "Integrated Machine Learning Systems MSc",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/integrated-machine-learning-systems-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MA Linguistics (Computational Linguistics)",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/linguistics-specialisation-computational-linguistics-ma-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MSc Advanced Physiotherapy (Cardiorespiratory)",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/advanced-physiotherapy-cardiorespiratory-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MSc Advanced Physiotherapy (Neurophysiotherapy)",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/advanced-physiotherapy-neurophysiotherapy-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MSc Health in Urban Development",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/health-urban-development-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MSc Physiotherapy Studies (Cardiorespiratory)",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/physiotherapy-studies-cardiorespiratory-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MSc Physiotherapy Studies (Neurophysiotherapy)",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/physiotherapy-studies-neurophysiotherapy-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MSc Physiotherapy Studies (Paediatrics)",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/physiotherapy-studies-paediatrics-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "Real Estate Economics and Investment Analysis MSc",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/real-estate-economics-and-investment-analysis-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      }
+    ],
+    "uclDegreeLevelCounts": {
+      "Postgraduate Certificate (PG Cert)": 18,
+      "Master of Science (MSc)": 328,
+      "Master of Research (MRes)": 27,
+      "Master of Surgery (MS)": 2,
+      "Master of Arts (MA)": 106,
+      "Doctor of Philosophy (PhD)": 128,
+      "Master of Architecture (MArch)": 7,
+      "Postgraduate Certificate in Education (PGCE)": 29,
+      "Master of Business Administration (MBA)": 5,
+      "Postgraduate Diploma (PG Dip)": 15,
+      "Master of Planning (MPlan)": 1,
+      "Master of Public Administration (MPA)": 6,
+      "Doctor in Clinical Psychology (DClinPsy)": 1,
+      "Master of Fine Art (MFA)": 2,
+      "Master of Arts and Sciences (MASc)": 3,
+      "International Master of Arts (MA (International))": 4,
+      "Doctor in Engineering (EngD)": 1,
+      "Doctor of Public Health (DrPH)": 1,
+      "Doctor of Business Administration (DBA)": 1,
+      "Master of Landscape Architecture (MLA)": 1,
+      "Master of Laws (LLM)": 1,
+      "Master of Philosophy (MPhil)": 2,
+      "Master of Clinical Dentistry (MClinDent)": 5,
+      "Doctor in Dentistry (DDent)": 1,
+      "Doctor in Educational Psychology (DEdPsy)": 1,
+      "Master of Public Health (MPH)": 1,
+      "Doctor of Public Administration (DPA)": 1
+    },
+    "sourceSnapshots": [
+      "top10-ou-oxford-departments.json",
+      "top10-ou-oxford-depts1.json",
+      "top10-ou-oxford-depts2.json",
+      "top10-ou-oxford-nav-*.json",
+      "top10-ou-oxford-business.json",
+      "top10-ou-ucl-2027-rows.json",
+      "top10-ou-ucl-taught-dom.json"
+    ]
+  }
+}

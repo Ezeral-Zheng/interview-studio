@@ -1,0 +1,54 @@
+{
+  "school": {
+    "id": "california-institute-of-technology-caltech",
+    "name": "California Institute of Technology (Caltech)",
+    "nameZh": "加州理工学院",
+    "qsRank": 7
+  },
+  "entries": [
+    {
+      "schoolId": "california-institute-of-technology-caltech",
+      "name": "Master of Science in Aeronautics",
+      "sourceUrl": "https://aerospace.caltech.edu/academics/grad/grad_an",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "官方招生 FAQ 列为可直接申请 terminal MS 的三个方向之一；以院系当期招生要求为准。"
+    },
+    {
+      "schoolId": "california-institute-of-technology-caltech",
+      "name": "Master of Science in Electrical Engineering",
+      "sourceUrl": "https://www.ee.caltech.edu/academics/grad",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "官方招生 FAQ 列为可直接申请 terminal MS 的三个方向之一；以院系当期招生要求为准。"
+    },
+    {
+      "schoolId": "california-institute-of-technology-caltech",
+      "name": "Master of Science in Space Engineering",
+      "sourceUrl": "https://aerospace.caltech.edu/academics/grad/grad_as",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "官方招生 FAQ 列为可直接申请 terminal MS 的三个方向之一；以院系当期招生要求为准。"
+    }
+  ],
+  "coverage": [
+    {
+      "schoolId": "california-institute-of-technology-caltech",
+      "sourceUrl": "https://gradoffice.caltech.edu/admissions/faq-applicants",
+      "count": 3,
+      "completeness": "directory",
+      "note": "招生办公室 FAQ 明确只有 Aeronautics、Electrical Engineering、Space Engineering 可直接申请 terminal MS。其他院系仅招 PhD；途中的 MS 不伪装成独立招生项目。"
+    }
+  ],
+  "audit": {
+    "excluded": [
+      {
+        "schoolId": "california-institute-of-technology-caltech",
+        "reason": "其他研究生 options 即使可在 PhD 过程中授予 MS，也不作为可直接申请的独立硕士选项。",
+        "sourceUrl": "https://gradoffice.caltech.edu/admissions/faq-applicants"
+      }
+    ],
+    "sources": [],
+    "counts": 3
+  }
+}

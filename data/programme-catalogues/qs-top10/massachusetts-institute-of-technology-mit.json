@@ -1,0 +1,402 @@
+{
+  "school": {
+    "id": "massachusetts-institute-of-technology-mit",
+    "name": "Massachusetts Institute of Technology (MIT)",
+    "nameZh": "麻省理工学院",
+    "qsRank": 1
+  },
+  "entries": [
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Leaders for Global Operations (MBA / SM Dual Degree)",
+      "sourceUrl": "https://oge.mit.edu/programs/leaders-for-global-operations/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "MBA 与工程学 SM 双学位，一份联合申请。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master in City Planning (MCP)",
+      "sourceUrl": "https://oge.mit.edu/programs/urban-studies-and-planning/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master in Sustainability Studies and Urban Planning (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/urban-studies-and-planning/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "特殊录取的中期职业硕士：要求杰出专业实践、明确论文计划及已确定导师的推荐/支持。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Applied Science in Data, Economics, and Design of Policy",
+      "sourceUrl": "https://oge.mit.edu/programs/data-economics-and-development-policy/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "须先完成 MITx MicroMasters in Data, Economics, and Design of Policy。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Applied Science in Music Technology and Computation (MASc)",
+      "sourceUrl": "https://oge.mit.edu/programs/music-technology-and-computation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Applied Science in Supply Chain Management (Blended)",
+      "sourceUrl": "https://oge.mit.edu/programs/supply-chain-management-blended/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "须先完成 MITx MicroMasters in Supply Chain Management；该选项为硕士项目，非 MicroMasters 证书。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Applied Science in Supply Chain Management (Residential)",
+      "sourceUrl": "https://oge.mit.edu/programs/supply-chain-management-residential/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Architecture (MArch)",
+      "sourceUrl": "https://oge.mit.edu/programs/architecture/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Business Analytics (MBAn)",
+      "sourceUrl": "https://oge.mit.edu/programs/mit-sloan-master-of-business-analytics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Engineering in Civil and Environmental Engineering (MEng)",
+      "sourceUrl": "https://oge.mit.edu/programs/civil-and-environmental-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Engineering in Manufacturing (MEng)",
+      "sourceUrl": "https://oge.mit.edu/programs/mechanical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Engineering in Supply Chain Management (Blended)",
+      "sourceUrl": "https://oge.mit.edu/programs/supply-chain-management-blended/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "须先完成 MITx MicroMasters in Supply Chain Management；该选项为硕士项目，非 MicroMasters 证书。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Engineering in Supply Chain Management (Residential)",
+      "sourceUrl": "https://oge.mit.edu/programs/supply-chain-management-residential/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Finance (MFin)",
+      "sourceUrl": "https://oge.mit.edu/programs/mit-sloan-master-of-finance/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Aeronautics and Astronautics (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/aeronautics-and-astronautics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Architecture Studies (SMArchS)",
+      "sourceUrl": "https://oge.mit.edu/programs/architecture/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Art, Culture and Technology (SMACT)",
+      "sourceUrl": "https://oge.mit.edu/programs/architecture/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Atmospheric Science (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/earth-atmospheric-and-planetary-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Building Technology (SMBT)",
+      "sourceUrl": "https://oge.mit.edu/programs/architecture/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Chemical Engineering Practice (MSCEP)",
+      "sourceUrl": "https://oge.mit.edu/programs/chemical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Civil and Environmental Engineering (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/civil-and-environmental-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Climate Physics and Chemistry (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/earth-atmospheric-and-planetary-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Earth and Planetary Sciences (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/earth-atmospheric-and-planetary-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Engineering and Management (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/system-design-and-management/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "须有工程/科学/技术本科学位及至少五年技术工作经验，或相关硕士及至少三年工作经验；经验须包含领导职责。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Management Studies (MSMS)",
+      "sourceUrl": "https://oge.mit.edu/programs/mit-sloan-master-of-science-in-management-studies/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "面向认可合作院校或指定项目的学生/校友；需核对官网合作项目资格。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Materials Science and Engineering (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/materials-science-and-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Mechanical Engineering (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/mechanical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Media Arts and Sciences (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/media-arts-and-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Music Technology and Computation (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/music-technology-and-computation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "2027 年秋季 SM 仅接受 MIT 在读本科生申请；MASc 为另一学位路径。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Naval Architecture and Marine Engineering (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/mechanical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Nuclear Science and Engineering (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/nuclear-science-and-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Ocean Engineering (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/mechanical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Oceanographic Engineering (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/mechanical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Operations Research (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/operations-research-center/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Political Science (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/political-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Real Estate Development (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/center-for-real-estate/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Science Writing (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/science-writing/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Technology and Policy (SM)",
+      "sourceUrl": "https://oge.mit.edu/programs/technology-and-policy-program/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Master of Science in Transportation (MST)",
+      "sourceUrl": "https://oge.mit.edu/programs/transportation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "MIT Sloan Evening MBA Program",
+      "sourceUrl": "https://oge.mit.edu/programs/mit-sloan-evening-mba-program/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "MIT Sloan Executive MBA Program",
+      "sourceUrl": "https://oge.mit.edu/programs/mit-sloan-executive-mba-program/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "面向有至少十年工作经验的中期职业管理者。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "MIT Sloan Fellows MBA Program",
+      "sourceUrl": "https://oge.mit.edu/programs/mit-sloan-fellows-mba-program/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "面向已有本科学位、至少十年相关全职工作经验的职业人士。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "MIT Sloan MBA Program",
+      "sourceUrl": "https://oge.mit.edu/programs/mit-sloan-mba-program/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "MIT-WHOI Joint Program (SM for U.S. Naval Officers)",
+      "sourceUrl": "https://oge.mit.edu/programs/mit-whoi-joint-program-in-oceanography-applied-ocean-science-and-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "该 SM 申请路径限定美国海军军官，夏季入学；非一般独立硕士申请。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Simultaneous Master’s Degrees in Architecture and City Planning (MArch/MCP or SMArchS/MCP)",
+      "sourceUrl": "https://oge.mit.edu/programs/architecture/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "联合/同时修读两个硕士的路径；须满足两项目录取与学位要求。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Simultaneous Master’s Degrees in City Planning and Real Estate Development (MCP/RED)",
+      "sourceUrl": "https://oge.mit.edu/programs/urban-studies-and-planning/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "联合/同时修读两个硕士的路径；须满足两项目录取与学位要求。"
+    },
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "name": "Simultaneous Master’s Degrees in City Planning and Transportation (MCP/MST)",
+      "sourceUrl": "https://oge.mit.edu/programs/urban-studies-and-planning/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "联合/同时修读两个硕士的路径；须满足两项目录取与学位要求。"
+    }
+  ],
+  "coverage": [
+    {
+      "schoolId": "massachusetts-institute-of-technology-mit",
+      "sourceUrl": "https://oge.mit.edu/graduate-admissions/programs/masters-degrees/",
+      "count": 47,
+      "completeness": "directory",
+      "note": "逐行抓取官方 OGE 硕士招生目录的 30 个项目/院系列表及其学位详情；展开实际硕士学位，保留在职/双学位及限定资格；未将其他大学联盟学位、证书、PhD、Engineer 学位和单纯研究方向算为独立硕士。"
+    }
+  ],
+  "audit": {
+    "excluded": [
+      {
+        "schoolId": "massachusetts-institute-of-technology-mit",
+        "name": "Master of Science in Computational Science and Engineering",
+        "sourceUrl": "https://cse.mit.edu/programs-admissions/cse-sm/",
+        "reason": "官网明确暂停外部招生；仅部分 MIT 在读研究生可申请第二硕士。"
+      },
+      {
+        "schoolId": "massachusetts-institute-of-technology-mit",
+        "name": "Master of Science in Mathematics of Data",
+        "sourceUrl": "https://math.mit.edu/academics/grad/sm/",
+        "reason": "仅限 MIT 数学相关本科生延续的五年路径；不列作一般外部硕士。"
+      },
+      {
+        "schoolId": "massachusetts-institute-of-technology-mit",
+        "name": "EECS / other Course 6 MEng internal pathways",
+        "sourceUrl": "https://catalog.mit.edu/degree-charts/",
+        "reason": "MIT 本科生限定的内部 MEng 路径；不列作一般外部硕士招生。"
+      }
+    ],
+    "sources": [
+      {
+        "schoolId": "massachusetts-institute-of-technology-mit",
+        "url": "https://mitsloan.mit.edu/mit-sloan-fellows-mba-program/admissions",
+        "supports": "Sloan Fellows >=10 年全职经验资格"
+      },
+      {
+        "schoolId": "massachusetts-institute-of-technology-mit",
+        "url": "https://sdm.mit.edu/admission/how-to-apply-ms/",
+        "supports": "SDM 学历与工作经验资格"
+      },
+      {
+        "schoolId": "massachusetts-institute-of-technology-mit",
+        "url": "https://catalog.mit.edu/schools/architecture-planning/urban-studies-planning/",
+        "supports": "Sustainability Studies and Urban Planning SM 中期职业与导师支持要求"
+      }
+    ],
+    "counts": 47
+  }
+}

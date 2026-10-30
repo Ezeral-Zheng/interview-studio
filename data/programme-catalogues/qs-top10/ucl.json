@@ -1,0 +1,4020 @@
+{
+  "school": {
+    "id": "ucl",
+    "name": "UCL",
+    "nameZh": "伦敦大学学院",
+    "qsRank": 8
+  },
+  "entries": [
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Audiology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-audiology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Audiology: Audiovestibular Medicine MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-audiology-audiovestibular-medicine-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Biomedical Imaging MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-biomedical-imaging-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Clinical Practice MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-clinical-practice-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Clinical Practice: Critical Care Practitioner MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-clinical-practice-msc?option=TMSMDS00442A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Clinical Practice: Perioperative Care Practitioner MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-clinical-practice-msc?option=TMSMDS00443A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Materials Science (Data-driven Innovation) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-materials-science-data-driven-innovation-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Materials Science (Energy Storage) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-materials-science-energy-storage-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Materials Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-materials-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Materials Science: Materials Innovation and Enterprise MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-materials-science-materials-innovation-and-enterprise-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Materials Science: Sustainability MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-materials-science-sustainability-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Musculoskeletal Physiotherapy Clinical Practice MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-musculoskeletal-physiotherapy-clinical-practice-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Musculoskeletal Physiotherapy MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-musculoskeletal-physiotherapy-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Neuroimaging MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-neuroimaging-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Neuroimaging MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-neuroimaging-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Paediatric Physiotherapy Clinical Practice MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-paediatric-physiotherapy-clinical-practice-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Advanced Pharmacy Practice MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/advanced-pharmacy-practice-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Aesthetics (Aesthetic Surgery) MS",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/ms-aesthetics-aesthetic-surgery",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Aesthetics (Minimally-invasive Aesthetics) MS",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/ms-aesthetics-minimally-invasive-aesthetics",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Anaesthesia and Perioperative Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/anaesthesia-and-perioperative-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Ancient History MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/ancient-history-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Anthropology and Professional Practice MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/anthropology-and-professional-practice-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Anthropology MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/anthropology-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Applied Analytical Chemistry MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/applied-analytical-chemistry-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Applied Infectious Disease Epidemiology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/applied-infectious-disease-epidemiology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Applied Linguistics MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/applied-linguistics-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Applied Paediatric Neuropsychology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/applied-paediatric-neuropsychology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Aquatic Conservation, Ecology and Restoration MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/aquatic-conservation-ecology-and-restoration-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Archaeological Science: Technology and Materials MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/archaeological-science-technology-and-materials-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Archaeology and Heritage of Asia MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/archaeology-and-heritage-asia-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Archaeology and Heritage of the Mediterranean and Middle East MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/archaeology-and-heritage-mediterranean-and-middle-east-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Archaeology MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/archaeology-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Architectural Computation MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/architectural-computation-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Architectural Design MArch",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/architectural-design-march",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Architectural History MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/architectural-history-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Architecture and Historic Urban Environments MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/architecture-and-historic-urban-environments-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Architecture MArch",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/architecture-march",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Archives and Records Management MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/archives-and-records-management-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Art Education, Culture and Practice MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/art-education-culture-and-practice-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Artificial Intelligence and Data Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/artificial-intelligence-and-data-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Artificial Intelligence and Medical Imaging MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/artificial-intelligence-and-medical-imaging-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Artificial Intelligence Enabled Healthcare MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/artificial-intelligence-enabled-healthcare-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Artificial Intelligence for Biomedicine and Healthcare MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/artificial-intelligence-biomedicine-and-healthcare-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Artificial Intelligence for Sustainable Development MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/artificial-intelligence-sustainable-development-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Astrophysics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/astrophysics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Audio Storytelling for Radio and Podcast MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/audio-storytelling-radio-and-podcast-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Audiological Science (with Clinical Practice) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-audiological-science-clinical-practice",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Audiological Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/audiological-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Banking and Digital Finance MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/banking-and-digital-finance-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Behaviour Change MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/behaviour-change-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Bio-Integrated Design MArch",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/bio-integrated-design-march",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Bio-Integrated Design MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/bio-integrated-design-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Bioarchaeological and Forensic Anthropology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/bioarchaeological-and-forensic-anthropology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biochemical Engineering for Engineers (Advanced) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biochemical-engineering-engineers-msc?option=TMSENG00061A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Official named study option under Biochemical Engineering for Engineers MSc; the option label omits the parent programme's MSc award."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biochemical Engineering for Engineers MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biochemical-engineering-engineers-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biochemical Engineering for Scientists MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biochemical-engineering-scientists-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biodiversity and Global Change MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biodiversity-and-global-change-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biodiversity, Evolution and Conservation MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biodiversity-evolution-and-conservation-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biomaterials and Tissue Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biomaterials-and-tissue-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biomedical Sciences MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biomedical-sciences-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Bioscience: Innovation and Enterprise MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/bioscience-innovation-and-enterprise-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Bioscience: Research & Development MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/bioscience-research-development-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Bioscience: Research and Development with Practice MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/bioscience-research-and-development-practice-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biosciences MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biosciences-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biosciences: Biochemistry and Molecular Biology MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biosciences-mres?option=TMRLIF00023A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biosciences: Biology of Ageing and Age-Related Disease MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biosciences-mres?option=TMRLIF00024A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biosciences: Cell Biology MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biosciences-mres?option=TMRLIF00025A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biosciences: Circuits and Systems Neuroscience MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biosciences-mres?option=TMRLIF00028A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biosciences: Computational Biology MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biosciences-mres?option=TMRLIF00026A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biosciences: Evolution and Origins of Life MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biosciences-mres?option=TMRLIF00027A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biosciences: Molecular and Cellular Neuroscience MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biosciences-mres?option=TMRLIF00029A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biosciences: Stem Cells and Developmental Genetics MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biosciences-mres?option=TMRLIF0002AA",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biosciences: Structural Biology and Biophysics MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biosciences-mres?option=TMRLIF00022A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biosciences: Vertebrate Form, Function and Evolution MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biosciences-mres?option=TMRLIF00021A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Biotech and Pharmaceutical Management MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/biotech-and-pharmaceutical-management-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Brain and Mind Sciences MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/brain-and-mind-sciences-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Brain Sciences MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/brain-sciences-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Building and Urban Design in Development MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-building-and-urban-design-development",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Built Environment: Environmental Design and Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/built-environment-environmental-design-and-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Built Environment: Sustainable Heritage (Data Science) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/built-environment-sustainable-heritage-data-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Built Environment: Sustainable Heritage (Heritage Management) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/built-environment-sustainable-heritage-heritage-management-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Built Environment: Sustainable Heritage (Heritage Science) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/built-environment-sustainable-heritage-heritage-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Burns, Plastic and Reconstructive Surgery MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/burns-plastic-and-reconstructive-surgery-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Business Administration MBA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/business-administration-mba",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Business Analytics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/business-analytics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Business and Sustainability MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/business-and-sustainability-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Cancer MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/cancer-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Cardiovascular Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/cardiovascular-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Cell, Gene and Novel Therapies MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/cell-gene-and-novel-therapies-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Central and South-East European Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/central-and-south-east-european-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Chemical Research MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/chemical-research-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Chemical Research: Digital Chemistry MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/chemical-research-msc?option=TMSMAP00111A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Child and Adolescent Mental Health MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/child-and-adolescent-mental-health-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Child Development MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/child-development-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Child Health MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/child-health-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Cinematic and Videogame Architecture MArch",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/cinematic-and-videogame-architecture-march",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Citizenship Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/citizenship-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "City Planning MPlan",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/mplan-city-planning",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Civil Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/civil-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Civil Engineering with Integrated Design MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/civil-engineering-msc?option=TMSENG00123A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Classics MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/classics-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Climate Change MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-climate-change",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Climate Change Policy and Politics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/climate-change-policy-and-politics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Climate, Innovation and Sustainability Policy MPA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/climate-innovation-and-sustainability-policy-mpa",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical and Public Health Nutrition MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-and-public-health-nutrition-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Drug Development MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-drug-development-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Drug Development MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-drug-development-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Exercise Physiology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-exercise-physiology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Mental Health Sciences (Dementia) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-mental-health-sciences-msc?option=TMSBRN00161A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Mental Health Sciences MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-mental-health-sciences-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Neuroscience (Neuromuscular Disease) MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-neuroscience-neuromuscular-disease-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Neuroscience MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-neuroscience-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Neuroscience: Neuromuscular Disease MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-neuroscience-neuromuscular-disease-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Neuroscience: Stroke MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-neuroscience-stroke-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Paediatric Neuropsychology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-paediatric-neuropsychology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Pharmacy, International Practice and Policy MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-pharmacy-international-practice-and-policy-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Pharmacy, International Practice and Policy with Extended Placement MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-pharmacy-international-practice-and-policy-extended-placement-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Clinical Trials MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/clinical-trials-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Cognitive and Decision Sciences MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/cognitive-and-decision-sciences-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Cognitive Neuroscience MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/cognitive-neuroscience-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Cognitive Neuroscience MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/cognitive-neuroscience-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Comparative Business Economics MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/comparative-business-economics-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Comparative Economics and Policy MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/comparative-economics-and-policy-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Comparative Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/comparative-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Comparative Law LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW00011A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Comparative Literature MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/comparative-literature-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Competition Law LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW00012A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Computational Cancer MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/computational-cancer-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Computational Finance MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/computational-finance-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Computational Statistics and Machine Learning MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/computational-statistics-and-machine-learning-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Computer Graphics, Vision and Imaging MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/computer-graphics-vision-and-imaging-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Computer Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/computer-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Connected Environments MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/connected-environments-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Conservation for Archaeology and Museums MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/conservation-archaeology-and-museums-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Conservation MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/conservation-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Conservation of Contemporary Art and Media MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/conservation-contemporary-art-and-media-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Conservative Dentistry MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/conservative-dentistry-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Construction Economics and Management MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/construction-economics-and-management-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Corporate Law LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW00013A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Countering Extremist Crime and Terrorism MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/countering-extremist-crime-and-terrorism-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Creative and Collaborative Enterprise MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/creative-and-collaborative-enterprise-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Creative Documentary by Practice MFA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/mfa-creative-documentary-practice",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Creative Health MASc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/creative-health-masc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Creative Writing MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/creative-writing-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Creativity, Innovation and Leadership MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/creativity-innovation-and-leadership-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Crime and Forensic Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/crime-and-forensic-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Crime Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/crime-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Crime Science with Cybercrime MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/crime-science-msc?option=TMSENG00261A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Crime Science with Data Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/crime-science-msc?option=TMSENG00262A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Crime Science with Policing MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/crime-science-msc?option=TMSENG00264A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Crime Science with Serious and Organised Crime MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/crime-science-msc?option=TMSENG00263A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Cultural Heritage Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/cultural-heritage-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Data Science and Machine Learning MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/data-science-and-machine-learning-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Data Science and Public Policy (Economics) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/data-science-and-public-policy-economics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Data Science and Public Policy (Political Science) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/data-science-and-public-policy-political-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Data Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/data-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Dementia: from Neuroscience to Clinical Practice MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/dementia-neuroscience-clinical-practice-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Democracy and Comparative Politics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/democracy-and-comparative-politics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Dental Public Health MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/dental-public-health-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Design and Management for Sustainable Education MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/design-and-management-sustainable-education-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Design for Manufacture MArch",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/design-manufacture-march",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Designing Audio Experiences: Art, Science and Production MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/designing-audio-experiences-art-science-and-production-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Development Policy and Planning MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/development-policy-and-planning-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Development, Technology and Innovation Policy MPA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/development-technology-and-innovation-policy-mpa",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Developmental and Educational Psychology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/developmental-and-educational-psychology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Developmental Neuroscience and Psychopathology MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/developmental-neuroscience-and-psychopathology-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Developmental Psychology and Clinical Practice MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/developmental-psychology-and-clinical-practice-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Dietetics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/dietetics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Digital Anthropology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/digital-anthropology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Digital Health and Entrepreneurship MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/digital-health-and-entrepreneurship-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Digital Humanities MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/digital-humanities-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Digital Humanities MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/digital-humanities-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Digital Innovation Built Asset Management MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/digital-innovation-built-asset-management-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Digital Innovation MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/digital-innovation-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Digital Manufacturing of Advanced Materials MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/digital-manufacturing-advanced-materials-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Digital Media: Critical Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/digital-media-critical-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Digital Media: Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/digital-media-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Digital Media: Production MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/digital-media-production-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Digital Technologies and Policy MPA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/digital-technologies-and-policy-mpa",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Disability, Design and Innovation MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/disability-design-and-innovation-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Drug Design MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/drug-design-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Drug Design MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/drug-design-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Drug Discovery and Development MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/drug-discovery-and-development-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Drug Discovery and Pharma Management MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/drug-discovery-and-pharma-management-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Early Child Development and Clinical Applications MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/early-child-development-and-clinical-applications-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Early Modern Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/early-modern-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Early Years Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/early-years-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Earthquake Engineering with Disaster Management MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/earthquake-engineering-disaster-management-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "East European History MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/east-european-history-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "East European Studies MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/east-european-studies-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Eating Disorders and Clinical Nutrition MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/eating-disorders-and-clinical-nutrition-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Ecology and Data Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/ecology-and-data-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Ecology and Urban Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/ecology-and-urban-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Ecology Climate Change and Health MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/ecology-climate-change-and-health-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Economics and Policy of Energy and the Environment MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/economics-and-policy-energy-and-environment-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Economics MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/economics-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Economics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/economics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Economy, State and Society: Economics and Business MA (International)",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/economy-state-and-society-economics-and-business-ma-international",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Economy, State and Society: History and Society MA (International)",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/economy-state-and-society-history-and-society-ma-international",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Economy, State and Society: Politics and Security MA (International)",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/economy-state-and-society-politics-and-security-ma-international",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Economy, State and Society: Politics and the International Economy MA (International)",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/economy-state-and-society-politics-and-international-economy-ma-international",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Education (Psychology) MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/education-psychology-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Education and International Development MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/education-and-international-development-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Education and Technology MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/education-and-technology-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Education for Health Professionals MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/education-health-professionals-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Education, Conflict, Emergencies and Peace MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/education-conflict-emergencies-and-peace-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Education, Gender and International Development MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/education-gender-and-international-development-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Education, Health Promotion and International Development MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/education-health-promotion-and-international-development-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Educational Assessment MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/educational-assessment-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Educational Leadership MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/educational-leadership-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Educational Neuroscience MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/educational-neuroscience-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Educational Planning, Economics and International Development MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/educational-planning-economics-and-international-development-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Electrochemical Propulsion Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/electrochemical-propulsion-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Emerging Digital Technologies MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/emerging-digital-technologies-msc-2026",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Listed in the official 2027/28 directory as coming soon. The linked programme details are the official 2026/27 page until the new details are published; entry requirements and fees must not be carried forward."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Endodontics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/endodontics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Energy Systems and Data Analytics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/energy-systems-and-data-analytics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Engineering and Education MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/engineering-and-education-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Engineering for International Development MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/engineering-international-development-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Engineering with Finance MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/engineering-finance-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Engineering with Innovation and Entrepreneurship MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/engineering-innovation-and-entrepreneurship-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "English Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/english-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "English Linguistics MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/english-linguistics-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "English: Issues in Modern Culture MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/english-issues-modern-culture-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Entrepreneurship MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-entrepreneurship",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Environment and Sustainable Development MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/environment-and-sustainable-development-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Environment, Politics and Society MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/environment-politics-and-society-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Environmental Anthropology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/environmental-anthropology-msc-2026",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Listed in the official 2027/28 directory as coming soon. The linked programme details are the official 2026/27 page until the new details are published; entry requirements and fees must not be carried forward."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Environmental Archaeology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/environmental-archaeology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Environmental Law and Policy LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW00015A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Environmental Modelling MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/environmental-modelling-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Environmental Systems Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/environmental-systems-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Ethnographic and Documentary Film: Practical MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/ethnographic-and-documentary-film-practical-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "European Culture and Thought MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/european-culture-and-thought-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Executive Programme Health MBA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/executive-programme-health-mba",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Experimental and Translational Immunology MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/experimental-and-translational-immunology-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Experimental and Translational Immunology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/experimental-and-translational-immunology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Experimental Pharmacology and Therapeutics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/experimental-pharmacology-and-therapeutics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Film Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/film-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Finance MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/finance-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Finance with Data Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/finance-data-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Financial Mathematics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/financial-mathematics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Financial Risk Management MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/financial-risk-management-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Financial Technology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/financial-technology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Fine Art MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/fine-art-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Fine Art MFA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/fine-art-mfa",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Future Manufacturing and Nanoscale Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/future-manufacturing-and-nanoscale-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Gender, Society and Representation MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/gender-society-and-representation-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Genetics and Multiomics in Medicine MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/genetics-and-multiomics-medicine-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Genetics of Human Disease MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/genetics-human-disease-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Geography Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/geography-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Geophysical Hazards MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/geophysical-hazards-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Geoscience MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/geoscience-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Geospatial Sciences (Building Information Modelling and Surveying) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/geospatial-sciences-building-information-modelling-and-surveying-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Geospatial Sciences (Geographic Information Science and Computing) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/geospatial-sciences-geographic-information-science-and-computing-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Geospatial Sciences (Hydrographic Surveying) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/geospatial-sciences-hydrographic-surveying-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Geospatial Sciences MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/geospatial-sciences-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Global Governance and Ethics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/global-governance-and-ethics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Global Health and Development MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/global-health-and-development-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Global Healthcare Management (Analytics) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/global-healthcare-management-analytics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Global Healthcare Management (Finance) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/global-healthcare-management-finance-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Global Healthcare Management (Leadership) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/global-healthcare-management-leadership-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Global Management of Natural Resources (London) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/global-management-natural-resources-london-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Global Management of Natural Resources (with Year in Industry) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/global-management-natural-resources-msc?option=TMSENG00111A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Global Management of Natural Resources MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/global-management-natural-resources-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Global Mental Health MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/global-mental-health-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Global Prosperity MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/global-prosperity-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Global Prosperity: Social Economics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/global-prosperity-msc?option=TMSBEN00071A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Global Urbanism MASc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/global-urbanism-masc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Health Data Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/health-data-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Health Economics and Decision Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/health-economics-and-decision-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Health Humanities MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/health-humanities-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Health Informatics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/health-informatics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Health MBA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/health-mba",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Health Psychology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/health-psychology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Health Systems, Policy and Innovation MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/health-systems-policy-and-innovation-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Health, Technology and Public Policy MPA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/health-technology-and-public-policy-mpa",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Health, Wellbeing and Sustainable Buildings MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/health-wellbeing-and-sustainable-buildings-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Healthcare Facilities MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/healthcare-facilities-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Higher Education Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/higher-education-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "History and Philosophy of Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/history-and-philosophy-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "History Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/history-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "History MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/history-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "History of Art MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/ma-history-art",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Housing and City Planning MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/housing-and-city-planning-msc-2026",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Listed in the official 2027/28 directory as coming soon. The linked programme details are the official 2026/27 page until the new details are published; entry requirements and fees must not be carried forward."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Human Evolution and Behaviour MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/human-evolution-and-behaviour-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Human Rights Law LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW00017A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Human Rights MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/human-rights-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Human Tissue Repair MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/human-tissue-repair-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Human Tissue Repair MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/human-tissue-repair-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Human Tissue Repair: Immunotherapy MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/human-tissue-repair-mres?option=TMRMDS00021A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Human Tissue Repair: Immunotherapy MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/human-tissue-repair-msc?option=TMSMDS00171A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Human Tissue Repair: Tissue Engineering MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/human-tissue-repair-mres?option=TMRMDS00022A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Human Tissue Repair: Tissue Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/human-tissue-repair-msc?option=TMSMDS00172A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Human-Computer Interaction MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/human-computer-interaction-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Humanitarian Policy and Practice MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/humanitarian-policy-and-practice-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Immersive Factual Storytelling MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/immersive-factual-storytelling-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Implant Dentistry MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/implant-dentistry-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Infection and Immunity MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/infection-and-immunity-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Information Security MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/information-security-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Infrastructure Investment and Finance MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/infrastructure-investment-and-finance-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Infrastructure Planning, Appraisal and Development MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/infrastructure-planning-appraisal-and-development-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Innovation, Public Policy and Public Value MPA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/mpa-innovation-public-policy-and-public-value",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Integrated Machine Learning Systems MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/integrated-machine-learning-systems-msc-2026",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Listed in the official 2027/28 directory as coming soon. The linked programme details are the official 2026/27 page until the new details are published; entry requirements and fees must not be carried forward."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Intellectual Property Law LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW00018A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Intercultural Communication MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/intercultural-communication-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "International Banking and Finance Law LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW00019A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "International City Planning MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/international-city-planning-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "International Commercial Law LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW0001AA",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "International Development in the Americas MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/international-development-americas-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "International Law LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW0001BA",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "International Public Policy MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/international-public-policy-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "International Real Estate and Planning MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/international-real-estate-and-planning-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "International Relations of the Americas MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/international-relations-americas-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Internet Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/internet-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Jewish Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/jewish-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Jurisprudence and Legal Theory LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW0001CA",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Knowledge, Information and Data Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-knowledge-information-and-data-science",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Landscape Architecture MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/landscape-architecture-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Landscape Architecture MLA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/landscape-architecture-mla",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Language Sciences: Development of Language and Speech MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/language-sciences-development-language-and-speech-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Language Sciences: Neuroscience of Language and Speech MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/language-sciences-neuroscience-language-and-speech-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Language Sciences: Principles of Language and Speech MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/language-sciences-principles-language-and-speech-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Language Sciences: Sign Language and Deaf Studies MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/language-sciences-sign-language-and-deaf-studies-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Language Sciences: Technology of Language and Speech MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/language-sciences-technology-language-and-speech-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Language, Culture and History: Dutch Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/language-culture-and-history-dutch-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Language, Culture and History: French and Francophone Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/language-culture-and-history-french-and-francophone-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Language, Culture and History: German History MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/language-culture-and-history-german-history-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Language, Culture and History: German Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/language-culture-and-history-german-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Language, Culture and History: Hispanic Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/language-culture-and-history-hispanic-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Language, Culture and History: Italian Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/language-culture-and-history-italian-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Language, Culture and History: Scandinavian Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/language-culture-and-history-scandinavian-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Latin American Studies: History, Politics and Society MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/latin-american-studies-history-politics-and-society-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Law and Finance MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-and-finance-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Law and Social Justice LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW0001EA",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Law LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Legal and Political Theory MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/legal-and-political-theory-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Library and Information Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/library-and-information-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Light and Lighting MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-light-and-lighting",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Linguistics (Phonology) MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/linguistics-phonology-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Linguistics (Syntax) MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/linguistics-syntax-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Linguistics MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/linguistics-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Linguistics MPhil",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/linguistics-mphil",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Literacy and Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/literacy-and-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Litigation and Dispute Resolution LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW0001GA",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "MA Linguistics (Computational Linguistics)",
+      "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/linguistics-specialisation-computational-linguistics-ma-2026",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Listed in the official 2027/28 directory as coming soon. The linked programme details are the official 2026/27 page until the new details are published; entry requirements and fees must not be carried forward."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "MA Special and Inclusive Education (Autism)",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/ma-special-and-inclusive-education-autism",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "MA Special and Inclusive Education (Specific Learning Difficulties)",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/ma-special-and-inclusive-education-specific-learning-difficulties",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Machine Learning MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/machine-learning-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Major Infrastructure Delivery MBA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/major-infrastructure-delivery-mba",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Management MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/management-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Management of Complex Projects MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/management-complex-projects-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Management: Strategy, Finance and Technology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/management-strategy-finance-and-technology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Manufacture and Commercialisation of Stem Cell and Gene Therapies MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/manufacture-and-commercialisation-stem-cell-and-gene-therapies-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Manufacturing with Innovation and Entrepreneurship MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/manufacturing-innovation-and-entrepreneurship-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "MArch Design for Performance and Interaction",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/march-design-performance-and-interaction",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Marine Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/marine-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Maritime Law LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW0001HA",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Marketing Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/marketing-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Material and Visual Culture MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/material-and-visual-culture-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Materials and Molecular Modelling MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/materials-and-molecular-modelling-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Materials for Energy and Environment MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/materials-energy-and-environment-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Mathematical Modelling MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/mathematical-modelling-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Mathematics Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/mathematics-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Mathematics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/mathematics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Mechanical Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/mechanical-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Medical Anthropology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/medical-anthropology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Medical Physics and Biomedical Engineering MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/medical-physics-and-biomedical-engineering-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Medical Robotics and Artificial Intelligence MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/medical-robotics-and-artificial-intelligence-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Medical Statistics and Data Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/medical-statistics-and-data-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Medieval and Renaissance Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/medieval-and-renaissance-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Mental Health Sciences Research MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/mental-health-sciences-research-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Migration, Politics and Society MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-global-migration",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Modern European Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/modern-european-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "MSc Advanced Physiotherapy (Cardiorespiratory)",
+      "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/advanced-physiotherapy-cardiorespiratory-msc-2026",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Listed in the official 2027/28 directory as coming soon. The linked programme details are the official 2026/27 page until the new details are published; entry requirements and fees must not be carried forward."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "MSc Advanced Physiotherapy (Neurophysiotherapy)",
+      "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/advanced-physiotherapy-neurophysiotherapy-msc-2026",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Listed in the official 2027/28 directory as coming soon. The linked programme details are the official 2026/27 page until the new details are published; entry requirements and fees must not be carried forward."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "MSc Health in Urban Development",
+      "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/health-urban-development-msc-2026",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Listed in the official 2027/28 directory as coming soon. The linked programme details are the official 2026/27 page until the new details are published; entry requirements and fees must not be carried forward."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "MSc Physiotherapy Studies (Cardiorespiratory)",
+      "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/physiotherapy-studies-cardiorespiratory-msc-2026",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Listed in the official 2027/28 directory as coming soon. The linked programme details are the official 2026/27 page until the new details are published; entry requirements and fees must not be carried forward."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "MSc Physiotherapy Studies (Neurophysiotherapy)",
+      "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/physiotherapy-studies-neurophysiotherapy-msc-2026",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Listed in the official 2027/28 directory as coming soon. The linked programme details are the official 2026/27 page until the new details are published; entry requirements and fees must not be carried forward."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "MSc Physiotherapy Studies (Paediatrics)",
+      "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/physiotherapy-studies-paediatrics-msc-2026",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Listed in the official 2027/28 directory as coming soon. The linked programme details are the official 2026/27 page until the new details are published; entry requirements and fees must not be carried forward."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Musculoskeletal Science and Medical Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/musculoskeletal-science-and-medical-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Museum Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/museum-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Museums and Galleries in Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/museums-and-galleries-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Music Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/music-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Nanotechnology and Regenerative Medicine MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/nanotechnology-and-regenerative-medicine-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Nanotechnology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/nanotechnology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Naval Architecture MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/naval-architecture-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Neuroscience MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/neuroscience-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Neurosurgery MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/neurosurgery-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Obesity and Clinical Nutrition MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-obesity-and-clinical-nutrition",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Ophthalmology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/ophthalmology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Oral and Maxillofacial Surgery MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/oral-and-maxillofacial-surgery-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Oral Medicine MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/oral-medicine-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Oral Surgery (Advanced Training) MClinDent",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/oral-surgery-advanced-training-mclindent",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Oral Surgery MClinDent",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/oral-surgery-mclindent",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Organic Chemistry: Drug Discovery MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/organic-chemistry-drug-discovery-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Orthodontics (Advanced Training) MClinDent",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/orthodontics-advanced-training-mclindent",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Orthoptics (pre-registration) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/orthoptics-pre-registration-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Paediatric Dentistry MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/paediatric-dentistry-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Paediatrics and Child Health (Advanced Paediatrics) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/paediatrics-and-child-health-advanced-paediatrics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Paediatrics and Child Health (Community Child Health) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/paediatrics-and-child-health-community-child-health-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Paediatrics and Child Health (Global Child Health) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/paediatrics-and-child-health-global-child-health-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Paediatrics and Child Health (Molecular and Genomic Paediatrics) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/paediatrics-and-child-health-molecular-and-genomic-paediatrics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Paediatrics and Child Health: Intensive Care MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/paediatrics-and-child-health-intensive-care-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Pain Management MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-pain-management",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Palaeoanthropology and Palaeolithic Archaeology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/palaeoanthropology-and-palaeolithic-archaeology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "People Analytics and Human-Centric Management MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-people-analytics-and-human-centric-management",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Performing Arts Medicine MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/performing-arts-medicine-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Periodontology (Distance Learning) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/periodontology-distance-learning-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Periodontology MClinDent",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/periodontology-mclindent",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Perioperative Medicine MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/perioperative-medicine-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Perioperative Medicine: Orthopaedics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/perioperative-medicine-msc?option=TMSMDS00451A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Pharmaceutical Formulation and Entrepreneurship MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/pharmaceutical-formulation-and-entrepreneurship-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Pharmaceutical Research MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/pharmaceutical-research-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Pharmaceutics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/pharmaceutics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Philosophical Studies MPhil Stud",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/philosophical-studies-mphil-stud",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Philosophy MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/philosophy-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Philosophy of Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/philosophy-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Philosophy, Logic and Artificial Intelligence MASc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/philosophy-logic-and-artificial-intelligence-masc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Philosophy, Politics and Economics of Health MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/philosophy-politics-and-economics-health-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Philosophy, Public Policy and Social Change MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/philosophy-public-policy-and-social-change-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Photonic and Electronic Systems MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/mres-photonic-and-electronic-systems",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Physical Therapy in Musculoskeletal Healthcare and Rehabilitation MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/physical-therapy-musculoskeletal-healthcare-and-rehabilitation-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Physics and Engineering in Medicine (Biomedical Engineering and Medical Imaging) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/physics-and-engineering-medicine-msc?option=TMSENG00601A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Physics and Engineering in Medicine (by Distance Learning) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/physics-and-engineering-medicine-distance-learning-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Physics and Engineering in Medicine (Radiation Physics IPEM Accredited) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/physics-and-engineering-medicine-msc?option=TMSENG00602A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Physics and Engineering in Medicine (Radiation Physics) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/physics-and-engineering-medicine-msc?option=TMSENG00603A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Physics and Engineering in Medicine MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/physics-and-engineering-medicine-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Physics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/physics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Policy Studies in Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/policy-studies-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Political Analysis (Russia and Eastern Europe) MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/political-analysis-russia-and-eastern-europe-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Political Economy MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/political-economy-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Political Sociology (Russia and Eastern Europe) MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/political-sociology-russia-and-eastern-europe-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Population Health MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/population-health-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Power Systems Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/power-systems-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Precision Medicine MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/precision-medicine-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Primary Education (4–12) MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/primary-education-4-12-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Principles of Conservation MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/principles-conservation-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Private Equity with Digital Finance MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/private-equity-digital-finance-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Project and Enterprise Management MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/project-and-enterprise-management-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Prosperity, Innovation and Entrepreneurship MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/prosperity-innovation-and-entrepreneurship-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Prosperity, People and Planet MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/prosperity-people-and-planet-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Prosthodontics: Advanced Training MClinDent",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/prosthodontics-advanced-training-mclindent",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Psychological Science of Mental Health and Wellbeing in Education MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/psychological-science-mental-health-and-wellbeing-education-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Psychological Sciences MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/psychological-sciences-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Psychology and Trauma (Adult) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/psychology-and-trauma-adult-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Psychology and Trauma (Child and Adolescent) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/psychology-and-trauma-child-and-adolescent-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Psychology of Education MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/psychology-education-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Public Health MPH",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/public-health-mph",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Public History MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/public-history-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Public Law LLM",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/law-llm?option=TMLLAW0001IA",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Public Management and Leadership MPA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/public-management-and-leadership-mpa",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Public Policy MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/public-policy-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Publishing MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/ma-publishing",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Quantum Technologies MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/quantum-technologies-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Real Estate Economics and Investment Analysis MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/real-estate-economics-and-investment-analysis-msc-2026",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "Listed in the official 2027/28 directory as coming soon. The linked programme details are the official 2026/27 page until the new details are published; entry requirements and fees must not be carried forward."
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Reception of the Classical World MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/reception-classical-world-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Rehabilitation Engineering and Assistive Technologies MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/rehabilitation-engineering-and-assistive-technologies-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Remote Sensing and Environmental Mapping MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-remote-sensing-and-environmental-mapping",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Reproductive Science and Women's Health MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/reproductive-science-and-womens-health-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Reproductive Science and Women's Health MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/reproductive-science-and-womens-health-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Respiratory Medicine MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/respiratory-medicine-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Responsible Finance and Alternative Assets MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/responsible-finance-and-alternative-assets-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Restorative Dental Practice MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/restorative-dental-practice-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Risk and Disaster Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/risk-and-disaster-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Risk, Disaster and Resilience MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/risk-disaster-and-resilience-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Robotics and Artificial Intelligence MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/robotics-and-artificial-intelligence-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Russian and East European Literature and Culture MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/russian-and-east-european-literature-and-culture-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Russian and Post-Soviet Politics MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/russian-and-post-soviet-politics-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Russian Studies MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/russian-studies-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Science Communication MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-communication-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Science Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Science, Technology and Society (Responsible Innovation) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-technology-and-society-msc?option=TMSMAP00191A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Science, Technology and Society (Warning Research) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-technology-and-society-msc?option=TMSMAP00192A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Science, Technology and Society MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-technology-and-society-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Science, Technology, Engineering and Public Policy MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/science-technology-engineering-and-public-policy-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Scientific and Data Intensive Computing MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/scientific-and-data-intensive-computing-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Security Studies MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/security-studies-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Situated Practice MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/situated-practice-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Smart Buildings and Digital Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/smart-buildings-and-digital-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Smart Energy and the Built Environment MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/smart-energy-and-built-environment-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Social and Cultural Anthropology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/social-and-cultural-anthropology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Social and Geographic Data Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/social-and-geographic-data-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Social Cognition: Research and Applications MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/social-cognition-research-and-applications-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Social Development Practice MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/social-development-practice-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Social Epidemiology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/social-epidemiology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Social Justice and Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/social-justice-and-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Social Policy and Evidence Synthesis MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-social-policy-evidence-synthesis",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Social Policy and Quantitative Education Analysis MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/social-policy-and-quantitative-education-analysis-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Social Policy and Research Methods MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-social-policy-research-methods",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Social Research Methods with Data Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/social-research-methods-data-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Social Research MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/social-research-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Sociology and Data Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/sociology-and-data-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Sociology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/sociology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Sociology of Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/sociology-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Software Systems Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/software-systems-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Space Science and Engineering: Space Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-space-science-and-engineering-space-science",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Space Science and Engineering: Space Technology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/space-science-and-engineering-space-technology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Space Syntax: Architecture and Cities MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/space-syntax-architecture-and-cities-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Spatial Planning MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/spatial-planning-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Spatio-temporal Analytics and Big Data Mining MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/spatio-temporal-analytics-and-big-data-mining-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Special and Inclusive Education MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/special-and-inclusive-education-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Special Care Dentistry MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/special-care-dentistry-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Specific Learning Difficulties (Dyslexia) MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/specific-learning-difficulties-dyslexia-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Speech and Language Therapy MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/speech-and-language-therapy-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Sports Medicine, Exercise and Health MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/sports-medicine-exercise-and-health-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Statistics MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/statistics-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Strategic Accounting and Finance MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/strategic-accounting-and-finance-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Strategic Management and Leadership MBA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/mba-global-management",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Strategic Management of Projects MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/strategic-management-projects-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Supply Chain Management for Healthcare MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/supply-chain-management-healthcare-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Surgical Sciences MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/surgical-sciences-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Sustainable Chemical Process Engineering: Advanced Chemical Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/sustainable-chemical-process-engineering-advanced-chemical-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Sustainable Chemical Process Engineering: Advanced Chemical Engineering with Year in Industry MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/sustainable-chemical-process-engineering-advanced-chemical-engineering-msc?option=TMSENG00101A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Sustainable Chemical Process Engineering: Research MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/sustainable-chemical-process-engineering-research-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Sustainable Chemical Process Engineering: Research with Year in Industry MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/sustainable-chemical-process-engineering-research-msc?option=TMSENG00831A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Sustainable Chemistry MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/sustainable-chemistry-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Sustainable Resources: Economics, Policy and Transitions MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/sustainable-resources-economics-policy-and-transitions-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Sustainable Structural Engineering MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/sustainable-structural-engineering-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Sustainable Urbanism MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/sustainable-urbanism-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Synthetic Biology MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/synthetic-biology-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Systems Engineering for the Internet of Things MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/systems-engineering-internet-things-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Systems Engineering Management MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/systems-engineering-management-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Teaching of English to Speakers of Other Languages (In-Service) MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/teaching-english-speakers-other-languages-service-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Teaching of English to Speakers of Other Languages: Pre-Service MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/teaching-english-speakers-other-languages-pre-service-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Technology Management MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/msc-technology-management",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Telecommunications (IGDP) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/telecommunications-igdp-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Telecommunications MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/telecommunications-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Telecommunications MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/telecommunications-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Telecommunications with Business MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/telecommunications-business-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "The Politics and Economics of Eastern Europe MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/politics-and-economics-eastern-europe-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Theoretical Psychoanalytic Studies: Non-Clinical MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/theoretical-psychoanalytic-studies-non-clinical-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Translation (Translation and Culture) MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/translation-ma?option=TMAART00302A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Translation (Translation Studies) MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/translation-ma?option=TMAART00301A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Translation and Technology (Audiovisual) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/translation-and-technology-msc?option=TMSART00033A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Translation and Technology (Interpreting) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/translation-and-technology-msc?option=TMSART00032A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Translation and Technology (Scientific, Technical and Medical) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/translation-and-technology-msc?option=TMSART00031A",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Translation and Technology MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/translation-and-technology-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Translation MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/translation-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Translational Neuroscience MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/translational-neuroscience-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Transport and City Planning MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/transport-and-city-planning-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Transport and Mobility Systems MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/transport-and-mobility-systems-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "United States Studies: History and Politics MA",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/united-states-studies-history-and-politics-ma",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Urban and Spatial Data Science MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/urban-and-spatial-data-science-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Urban Design and City Planning MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/urban-design-and-city-planning-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Urban Design MArch",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/urban-design-march",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Urban Development Planning MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/urban-development-planning-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Urban Economic Development MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/urban-economic-development-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Urban Regeneration MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/urban-regeneration-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Urban Spatial Science (Degree Apprenticeship) MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/urban-spatial-science-degree-apprenticeship-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Urban Studies MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/urban-studies-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Urban Sustainability and Resilience MRes",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/urban-sustainability-and-resilience-mres",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Wireless and Optical Communications MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/wireless-and-optical-communications-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "ucl",
+      "name": "Women's Health MSc",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses/womens-health-msc",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    }
+  ],
+  "coverage": [
+    {
+      "schoolId": "ucl",
+      "sourceUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses",
+      "count": 554,
+      "completeness": "directory",
+      "note": "All 35 pages and 698 published 2027/28 course cards inspected. Extracted 501 master's cards plus 53 distinct named study options. Doctoral MPhil/PhD routes excluded based on official degree-level metadata; two standalone MPhil master's retained. Twelve master's detail pages are marked coming soon; those entries link the corresponding official 2026/27 details with an explicit admissionsNote. Individual course admission availability is not inferred from catalogue inclusion."
+    }
+  ],
+  "audit": {
+    "retrievedAt": "2026-10-17",
+    "oxfordDepartmentCount": 55,
+    "oxfordDirectoryTotalAvailable": false,
+    "oxfordMethod": "Official graduate department directory crawl, plus Saïd external programme links; the new A-Z component failed to load its JS, so no unsupported A-Z total is claimed.",
+    "uclPublishedCourseCards": 698,
+    "uclFetchedCourseCards": 698,
+    "uclMastersMainProgrammes": 501,
+    "uclNamedStudyOptions": 53,
+    "uclComingSoonProgrammeDetails": [
+      {
+        "name": "Emerging Digital Technologies MSc",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/emerging-digital-technologies-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "Environmental Anthropology MSc",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/environmental-anthropology-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "Housing and City Planning MSc",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/housing-and-city-planning-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "Integrated Machine Learning Systems MSc",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/integrated-machine-learning-systems-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MA Linguistics (Computational Linguistics)",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/linguistics-specialisation-computational-linguistics-ma-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MSc Advanced Physiotherapy (Cardiorespiratory)",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/advanced-physiotherapy-cardiorespiratory-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MSc Advanced Physiotherapy (Neurophysiotherapy)",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/advanced-physiotherapy-neurophysiotherapy-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MSc Health in Urban Development",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/health-urban-development-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MSc Physiotherapy Studies (Cardiorespiratory)",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/physiotherapy-studies-cardiorespiratory-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MSc Physiotherapy Studies (Neurophysiotherapy)",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/physiotherapy-studies-neurophysiotherapy-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "MSc Physiotherapy Studies (Paediatrics)",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/physiotherapy-studies-paediatrics-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      },
+      {
+        "name": "Real Estate Economics and Investment Analysis MSc",
+        "sourceUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/real-estate-economics-and-investment-analysis-msc-2026",
+        "directoryUrl": "https://www.ucl.ac.uk/study/prospective-students/graduate/courses"
+      }
+    ],
+    "uclDegreeLevelCounts": {
+      "Postgraduate Certificate (PG Cert)": 18,
+      "Master of Science (MSc)": 328,
+      "Master of Research (MRes)": 27,
+      "Master of Surgery (MS)": 2,
+      "Master of Arts (MA)": 106,
+      "Doctor of Philosophy (PhD)": 128,
+      "Master of Architecture (MArch)": 7,
+      "Postgraduate Certificate in Education (PGCE)": 29,
+      "Master of Business Administration (MBA)": 5,
+      "Postgraduate Diploma (PG Dip)": 15,
+      "Master of Planning (MPlan)": 1,
+      "Master of Public Administration (MPA)": 6,
+      "Doctor in Clinical Psychology (DClinPsy)": 1,
+      "Master of Fine Art (MFA)": 2,
+      "Master of Arts and Sciences (MASc)": 3,
+      "International Master of Arts (MA (International))": 4,
+      "Doctor in Engineering (EngD)": 1,
+      "Doctor of Public Health (DrPH)": 1,
+      "Doctor of Business Administration (DBA)": 1,
+      "Master of Landscape Architecture (MLA)": 1,
+      "Master of Laws (LLM)": 1,
+      "Master of Philosophy (MPhil)": 2,
+      "Master of Clinical Dentistry (MClinDent)": 5,
+      "Doctor in Dentistry (DDent)": 1,
+      "Doctor in Educational Psychology (DEdPsy)": 1,
+      "Master of Public Health (MPH)": 1,
+      "Doctor of Public Administration (DPA)": 1
+    },
+    "sourceSnapshots": [
+      "top10-ou-oxford-departments.json",
+      "top10-ou-oxford-depts1.json",
+      "top10-ou-oxford-depts2.json",
+      "top10-ou-oxford-nav-*.json",
+      "top10-ou-oxford-business.json",
+      "top10-ou-ucl-2027-rows.json",
+      "top10-ou-ucl-taught-dom.json"
+    ]
+  }
+}

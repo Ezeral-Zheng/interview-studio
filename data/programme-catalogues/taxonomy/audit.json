@@ -1,0 +1,1474 @@
+{
+  "classifiedAt": "2026-10-17",
+  "total": 17471,
+  "classified": 17179,
+  "unclassified": 292,
+  "counts": {
+    "business": 2897,
+    "science": 2687,
+    "social": 10389,
+    "engineering": 4541
+  },
+  "pending": [
+    {
+      "id": "catalogue-4509221beacdff1dad47",
+      "schoolId": "aalto-university",
+      "name": "Hakijapalvelut Aalto-yliopiston hakijapalveluiden yhteystiedot (MA)"
+    },
+    {
+      "id": "catalogue-4161f90e925054643d13",
+      "schoolId": "aalto-university",
+      "name": "Opiskelijan opas (MA)"
+    },
+    {
+      "id": "catalogue-c27acc3449fc1b76e06c",
+      "schoolId": "aalto-university",
+      "name": "Tapahtumat (MSc)"
+    },
+    {
+      "id": "catalogue-00aa5fdb613c5593523a",
+      "schoolId": "aalto-university",
+      "name": "Tietotekniikan laitos (MSc)"
+    },
+    {
+      "id": "catalogue-da1d590b971548694f89",
+      "schoolId": "aalto-university",
+      "name": "Uutiset (MSc)"
+    },
+    {
+      "id": "catalogue-b4a7911e79a256a48faf",
+      "schoolId": "adelaide-university",
+      "name": "Research scholarships"
+    },
+    {
+      "id": "catalogue-826b404ff622531da818",
+      "schoolId": "alma-mater-studiorum-universita-di-bologna",
+      "name": "Campus di Bologna (MA)"
+    },
+    {
+      "id": "catalogue-5f3ee265358f4fcd04f6",
+      "schoolId": "alma-mater-studiorum-universita-di-bologna",
+      "name": "Donazioni e 5x1000 (MA)"
+    },
+    {
+      "id": "catalogue-9fa0b724689342b57984",
+      "schoolId": "alma-mater-studiorum-universita-di-bologna",
+      "name": "Open Science (MA)"
+    },
+    {
+      "id": "catalogue-25db9a049c19a50c45b9",
+      "schoolId": "alma-mater-studiorum-universita-di-bologna",
+      "name": "Persone e comunità (MA)"
+    },
+    {
+      "id": "catalogue-b98e13ade6f1cf70f5ba",
+      "schoolId": "alma-mater-studiorum-universita-di-bologna",
+      "name": "PNRR: l’esperienza dell’Università di Bologna (MA)"
+    },
+    {
+      "id": "catalogue-69aa460e19c980cc4b42",
+      "schoolId": "australian-national-university-anu",
+      "name": "Master of Studies"
+    },
+    {
+      "id": "catalogue-3c13962388f8db51eb5b",
+      "schoolId": "carnegie-mellon-university",
+      "name": "The Graduate Student News (MArch)"
+    },
+    {
+      "id": "catalogue-535b7909234cf1e6d7b7",
+      "schoolId": "cornell-university",
+      "name": "Regional Science (MS)"
+    },
+    {
+      "id": "catalogue-8ae480ad0ddeb4fcdf89",
+      "schoolId": "cornell-university",
+      "name": "Systems (MS)"
+    },
+    {
+      "id": "catalogue-c1481b9195dad36a1fbb",
+      "schoolId": "curtin-university",
+      "name": "Higher degrees by research (MPhil + MRes)"
+    },
+    {
+      "id": "catalogue-9b28ddca5c5483a9cd9e",
+      "schoolId": "eindhoven-university-of-technology",
+      "name": "Master programs (MSc)"
+    },
+    {
+      "id": "catalogue-2af0c75a7df1e73083a0",
+      "schoolId": "eindhoven-university-of-technology",
+      "name": "Stay rates (MArch)"
+    },
+    {
+      "id": "catalogue-fa2bd6b501dc52bd1bb1",
+      "schoolId": "eth-zurich",
+      "name": "MAS ETH in Regenerative Systems"
+    },
+    {
+      "id": "catalogue-52023557d79a6a41647a",
+      "schoolId": "freie-universitaet-berlin",
+      "name": "Freie Universität Berlin Graduate Study Programs in Cooperation with national and international Universities"
+    },
+    {
+      "id": "catalogue-5315e38357daba3b6c17",
+      "schoolId": "freie-universitaet-berlin",
+      "name": "Freie Universität Berlin Masterstudium an der Freien Universität Berlin"
+    },
+    {
+      "id": "catalogue-3c8d2e6c30a9948e840f",
+      "schoolId": "freie-universitaet-berlin",
+      "name": "Freie Universität Berlin Numerus Clausus - Master's Programs"
+    },
+    {
+      "id": "catalogue-b9d6868ca68179a31c0d",
+      "schoolId": "freie-universitaet-berlin",
+      "name": "Freie Universität Berlin Study Programs"
+    },
+    {
+      "id": "catalogue-55706b67164680fba3bf",
+      "schoolId": "freie-universitaet-berlin",
+      "name": "Q-Master — Master"
+    },
+    {
+      "id": "catalogue-72ffb757060c9cbf93f2",
+      "schoolId": "institute-of-science-tokyo",
+      "name": "International Graduate Program (C) — Master’s"
+    },
+    {
+      "id": "catalogue-7d4a556a8c0e40fd4085",
+      "schoolId": "king-abdulaziz-university-kau",
+      "name": "Academic Programs Academic Programs (MA)"
+    },
+    {
+      "id": "catalogue-8cbb8b16326a086b3e27",
+      "schoolId": "kth-royal-institute-of-technology",
+      "name": "Application and tuition fees for master's studies"
+    },
+    {
+      "id": "catalogue-db8d1f76d280d92b9ecd",
+      "schoolId": "kth-royal-institute-of-technology",
+      "name": "Ask us about master's studies"
+    },
+    {
+      "id": "catalogue-88d33103334b8f4022e4",
+      "schoolId": "kth-royal-institute-of-technology",
+      "name": "Browse master's programmes by subject (MSc)"
+    },
+    {
+      "id": "catalogue-97b5324b34a7e229047c",
+      "schoolId": "kth-royal-institute-of-technology",
+      "name": "List of master's programmes (MSc)"
+    },
+    {
+      "id": "catalogue-c9d62143bfcbff31b70b",
+      "schoolId": "kth-royal-institute-of-technology",
+      "name": "Master's degree studies at KTH (MSc)"
+    },
+    {
+      "id": "catalogue-eaf1e169e98c8a5a518a",
+      "schoolId": "kth-royal-institute-of-technology",
+      "name": "Meet us at webinars, fairs and events"
+    },
+    {
+      "id": "catalogue-af3c81d6963455631c15",
+      "schoolId": "kth-royal-institute-of-technology",
+      "name": "Search schedules"
+    },
+    {
+      "id": "catalogue-e17ffdd5d303f205f1bb",
+      "schoolId": "kth-royal-institute-of-technology",
+      "name": "Study at KTH"
+    },
+    {
+      "id": "catalogue-8c87e903e53ab9d41f35",
+      "schoolId": "kyoto-university",
+      "name": "FAQ"
+    },
+    {
+      "id": "catalogue-e394b392ceece3e2ec15",
+      "schoolId": "lomonosov-moscow-state-university",
+      "name": "Национальные модели устойчивого развития"
+    },
+    {
+      "id": "catalogue-b9aa85b235323ab01789",
+      "schoolId": "ludwig-maximilians-universitat-munchen",
+      "name": "Explore a wide range of degree programs"
+    },
+    {
+      "id": "catalogue-9bc92e807e2cc5541bb2",
+      "schoolId": "ludwig-maximilians-universitat-munchen",
+      "name": "International degree programs"
+    },
+    {
+      "id": "catalogue-cff949ff5cfee36bcd55",
+      "schoolId": "ludwig-maximilians-universitat-munchen",
+      "name": "Studienangebot"
+    },
+    {
+      "id": "catalogue-8d280f86e08df3c96e31",
+      "schoolId": "monash-university",
+      "name": "Master of Arts (Research Training)"
+    },
+    {
+      "id": "catalogue-85b8fec397852286781a",
+      "schoolId": "monash-university",
+      "name": "Master of Science (Research)"
+    },
+    {
+      "id": "catalogue-0530a712815cd8a37a9c",
+      "schoolId": "nanyang-technological-university-singapore-ntu-singapore",
+      "name": "Master of Science (Research) | Sciences"
+    },
+    {
+      "id": "catalogue-2fb1a5d2b6fa441a64d7",
+      "schoolId": "nanyang-technological-university-singapore-ntu-singapore",
+      "name": "NTU-PKU Double Master's"
+    },
+    {
+      "id": "catalogue-52d3843556e54caa3add",
+      "schoolId": "national-tsing-hua-university-nthu",
+      "name": "International Intercollegiate Master Program"
+    },
+    {
+      "id": "catalogue-2bdff2edc1297b04c505",
+      "schoolId": "national-tsing-hua-university-nthu",
+      "name": "獎學金 Scholarships（MEng）"
+    },
+    {
+      "id": "catalogue-33bed073c44e6dbd2b8c",
+      "schoolId": "pohang-university-of-science-and-technology-postech",
+      "name": "Academics (MSc)"
+    },
+    {
+      "id": "catalogue-811365bbe3dfb28b07c2",
+      "schoolId": "politecnico-di-milano",
+      "name": "Alumni Politecnico di Milano | Home Page (MA)"
+    },
+    {
+      "id": "catalogue-83622982de1c9883b038",
+      "schoolId": "politecnico-di-milano",
+      "name": "Career Service - Politecnico di Milano"
+    },
+    {
+      "id": "catalogue-dd88359842d71e4ee07a",
+      "schoolId": "politecnico-di-milano",
+      "name": "Changing programmes, transfer, interruption"
+    },
+    {
+      "id": "catalogue-1739f4e35757cda4f1f0",
+      "schoolId": "politecnico-di-milano",
+      "name": "Costs and scholarships (MSc)"
+    },
+    {
+      "id": "catalogue-dc67c8501d25e4736ca9",
+      "schoolId": "politecnico-di-milano",
+      "name": "Politecnico di Milano figures (MArch + MSc)"
+    },
+    {
+      "id": "catalogue-678a3c8014249b5e879b",
+      "schoolId": "politecnico-di-milano",
+      "name": "Webinars about the admission tests"
+    },
+    {
+      "id": "catalogue-1d10ec950c57d0e77787",
+      "schoolId": "rice-university",
+      "name": "Dean of Undergraduates (MSc)"
+    },
+    {
+      "id": "catalogue-a1160bfeae5828b611b7",
+      "schoolId": "technical-university-of-denmark",
+      "name": "Structure of the Master of Science Programme at DTU"
+    },
+    {
+      "id": "catalogue-9e189fd6c767e8b1ecdc",
+      "schoolId": "technical-university-of-denmark",
+      "name": "Technical University of Denmark - DTU (MSc)"
+    },
+    {
+      "id": "catalogue-d9d9c36f8c9737ecb71e",
+      "schoolId": "technische-universitat-wien",
+      "name": "Forschungs Facilities Hinweis zu Cookies und anderen Techniken (MSc)"
+    },
+    {
+      "id": "catalogue-b202bad593a76e4a2754",
+      "schoolId": "technische-universitat-wien",
+      "name": "Masterstudien Hinweis zu Cookies und anderen Techniken (MSc)"
+    },
+    {
+      "id": "catalogue-2ddf914b61ab7aa9190b",
+      "schoolId": "technische-universitat-wien",
+      "name": "Studienangebot Hinweis zu Cookies und anderen Techniken (MSc)"
+    },
+    {
+      "id": "catalogue-3b8e56d33643dd765b82",
+      "schoolId": "the-chinese-university-of-hong-kong-cuhk",
+      "name": "MSc in Prehospital and Emergency Care"
+    },
+    {
+      "id": "catalogue-4e3c9d7d6dd9c307b488",
+      "schoolId": "the-hong-kong-polytechnic-university",
+      "name": "Master of Science in Brain-Machine Interface"
+    },
+    {
+      "id": "catalogue-e115491a65fb5dc39ed7",
+      "schoolId": "the-hong-kong-polytechnic-university",
+      "name": "Master of Science in Dietetics"
+    },
+    {
+      "id": "catalogue-5f61364777efd1654862",
+      "schoolId": "the-hong-kong-polytechnic-university",
+      "name": "Master of Science in Intelligent Construction"
+    },
+    {
+      "id": "catalogue-02fab2af446d1c2629d7",
+      "schoolId": "the-hong-kong-polytechnic-university",
+      "name": "Master of Science in Operational Research and Risk Analysis"
+    },
+    {
+      "id": "catalogue-36bbd9be65a41028f70d",
+      "schoolId": "the-hong-kong-university-of-science-and-technology",
+      "name": "Master of Science Program in Integrated Circuits"
+    },
+    {
+      "id": "catalogue-e46f763ee9ee7ec044b0",
+      "schoolId": "the-hong-kong-university-of-science-and-technology",
+      "name": "MSc in Data-Driven Modeling"
+    },
+    {
+      "id": "catalogue-4b0661afebd344574264",
+      "schoolId": "the-hong-kong-university-of-science-and-technology",
+      "name": "MSc in Global Operations"
+    },
+    {
+      "id": "catalogue-03900ab1aca800f97883",
+      "schoolId": "the-hong-kong-university-of-science-and-technology",
+      "name": "MSc in Integrated Circuits"
+    },
+    {
+      "id": "catalogue-d8b46eb1173f073bbde6",
+      "schoolId": "the-london-school-of-economics-and-political-science-lse",
+      "name": "K4U1 Executive MSc Cities"
+    },
+    {
+      "id": "catalogue-dff5755093255fe625d4",
+      "schoolId": "the-london-school-of-economics-and-political-science-lse",
+      "name": "MSc China in Comparative Perspective"
+    },
+    {
+      "id": "catalogue-265a8f2d7efff77bfb80",
+      "schoolId": "the-london-school-of-economics-and-political-science-lse",
+      "name": "MSc Empires, Colonialism and Globalisation"
+    },
+    {
+      "id": "catalogue-7591b9bee2b37a123b20",
+      "schoolId": "the-london-school-of-economics-and-political-science-lse",
+      "name": "MSc Regulation"
+    },
+    {
+      "id": "catalogue-63fc3c1c67c8a319df7b",
+      "schoolId": "the-university-of-auckland",
+      "name": "He Korowai Mātauranga Jump to section..."
+    },
+    {
+      "id": "catalogue-eb7005819fcd5566ecdd",
+      "schoolId": "the-university-of-auckland",
+      "name": "Master of Property Practice (online)"
+    },
+    {
+      "id": "catalogue-0cb09d403eb451ea79c6",
+      "schoolId": "the-university-of-auckland",
+      "name": "Me pēhea te tono | How to apply Jump to section..."
+    },
+    {
+      "id": "catalogue-318f98b1f1cdfc0dadf5",
+      "schoolId": "the-university-of-auckland",
+      "name": "Our research Jump to section..."
+    },
+    {
+      "id": "catalogue-eec8775dba7acb3cd028",
+      "schoolId": "the-university-of-auckland",
+      "name": "Postgraduate student information Jump to section..."
+    },
+    {
+      "id": "catalogue-930061885667f65d33ce",
+      "schoolId": "the-university-of-auckland",
+      "name": "Postgraduate study options Jump to section..."
+    },
+    {
+      "id": "catalogue-b9c566e99a7e8d11451d",
+      "schoolId": "the-university-of-auckland",
+      "name": "Virtual Book Club"
+    },
+    {
+      "id": "catalogue-9e434a866cd7becf4acd",
+      "schoolId": "the-university-of-hong-kong",
+      "name": "Master of Philosophy (MPhil) - School of Chinese"
+    },
+    {
+      "id": "catalogue-4f1f08a081f163e4c307",
+      "schoolId": "the-university-of-manchester",
+      "name": "Contact us (taught master's)"
+    },
+    {
+      "id": "catalogue-e464880e2076d140471b",
+      "schoolId": "the-university-of-manchester",
+      "name": "Digital Development MSc"
+    },
+    {
+      "id": "catalogue-3ebbb0409bfb98d652c7",
+      "schoolId": "the-university-of-manchester",
+      "name": "Meet us (taught master's)"
+    },
+    {
+      "id": "catalogue-2069b58a7daa1f8bd82f",
+      "schoolId": "the-university-of-manchester",
+      "name": "MPhil Coatings and Ceramics"
+    },
+    {
+      "id": "catalogue-edcf95217de603131361",
+      "schoolId": "the-university-of-manchester",
+      "name": "MPhil Multi-scale Modelling"
+    },
+    {
+      "id": "catalogue-f7d94b4eb8ba7ff434cf",
+      "schoolId": "the-university-of-manchester",
+      "name": "MPhil Textiles and Apparel"
+    },
+    {
+      "id": "catalogue-67be1a763cd8bc4fdb69",
+      "schoolId": "the-university-of-manchester",
+      "name": "MSc by Research Coatings and Ceramics"
+    },
+    {
+      "id": "catalogue-879195caa2dab2699536",
+      "schoolId": "the-university-of-manchester",
+      "name": "MSc by Research Multi-scale Modelling"
+    },
+    {
+      "id": "catalogue-dfbbd36a3dfa3a303352",
+      "schoolId": "the-university-of-manchester",
+      "name": "MSc by Research Textiles and Apparel"
+    },
+    {
+      "id": "catalogue-b0611d572a834237de0f",
+      "schoolId": "the-university-of-manchester",
+      "name": "Nature Recovery, Restoration and Rewilding MSc"
+    },
+    {
+      "id": "catalogue-9e3d0d46d0355e1a58a6",
+      "schoolId": "the-university-of-manchester",
+      "name": "Reproduction and Pregnancy (Research) MSc"
+    },
+    {
+      "id": "catalogue-88bed9c6b94e31160776",
+      "schoolId": "the-university-of-manchester",
+      "name": "Student support (taught master's)"
+    },
+    {
+      "id": "catalogue-8b6b2fa6fcc1df0304df",
+      "schoolId": "the-university-of-manchester",
+      "name": "Taught master's"
+    },
+    {
+      "id": "catalogue-371a46f29881d38f159e",
+      "schoolId": "the-university-of-manchester",
+      "name": "Taught master's Courses"
+    },
+    {
+      "id": "catalogue-a54d3551a078401f4f89",
+      "schoolId": "the-university-of-manchester",
+      "name": "Why Manchester? (taught master's)"
+    },
+    {
+      "id": "catalogue-a9a7ec16ed977e44de7b",
+      "schoolId": "the-university-of-manchester",
+      "name": "Why should I study a master’s?"
+    },
+    {
+      "id": "catalogue-ee900fbe899ad581f184",
+      "schoolId": "the-university-of-melbourne",
+      "name": "Master of Philosophy - Science"
+    },
+    {
+      "id": "catalogue-ef9240ea3238d68c1128",
+      "schoolId": "the-university-of-new-south-wales-unsw-sydney",
+      "name": "Aviation (MRes) - Master of Science (Research)"
+    },
+    {
+      "id": "catalogue-77f9cdc91c2d66ce2745",
+      "schoolId": "the-university-of-new-south-wales-unsw-sydney",
+      "name": "Science - Master of Philosophy (Program 2273)"
+    },
+    {
+      "id": "catalogue-5cdcf69e0b66ce6bfa48",
+      "schoolId": "the-university-of-new-south-wales-unsw-sydney",
+      "name": "Science - Master of Philosophy (Program 2475)"
+    },
+    {
+      "id": "catalogue-776940012ec466747612",
+      "schoolId": "the-university-of-new-south-wales-unsw-sydney",
+      "name": "Science (Industrial Research) - Master of Industrial Research"
+    },
+    {
+      "id": "catalogue-ccd076b737029b3af76b",
+      "schoolId": "the-university-of-queensland",
+      "name": "Master of Dietetics Studies"
+    },
+    {
+      "id": "catalogue-f551ea2dafe3258f96db",
+      "schoolId": "the-university-of-queensland",
+      "name": "Master of Science"
+    },
+    {
+      "id": "catalogue-511e415eac262b390697",
+      "schoolId": "the-university-of-queensland",
+      "name": "Master of Science (1.5 Years)"
+    },
+    {
+      "id": "catalogue-ff14a10cde21f704c19e",
+      "schoolId": "the-university-of-queensland",
+      "name": "Master of Science (2 Years)"
+    },
+    {
+      "id": "catalogue-0270ed6f2d3bc0626fa2",
+      "schoolId": "the-university-of-sheffield",
+      "name": "Funding for postgraduate taught courses"
+    },
+    {
+      "id": "catalogue-034c6b945702fe891e17",
+      "schoolId": "the-university-of-sheffield",
+      "name": "Key dates and deadlines for postgraduate courses (MSc)"
+    },
+    {
+      "id": "catalogue-a79d9d1fd586a4475ab3",
+      "schoolId": "the-university-of-sheffield",
+      "name": "Librarianship MA"
+    },
+    {
+      "id": "catalogue-e52dd32b27851eed8136",
+      "schoolId": "the-university-of-sheffield",
+      "name": "Muslim students"
+    },
+    {
+      "id": "catalogue-cafca70a1cb5922d53a8",
+      "schoolId": "the-university-of-sheffield",
+      "name": "Postgraduate study"
+    },
+    {
+      "id": "catalogue-73a01a2fb91b733cb29c",
+      "schoolId": "the-university-of-sheffield",
+      "name": "Postgraduate taught course tuition fees"
+    },
+    {
+      "id": "catalogue-2b655ca4dd65ae97e40f",
+      "schoolId": "the-university-of-sheffield",
+      "name": "Postgraduate taught courses"
+    },
+    {
+      "id": "catalogue-fec562a33b1cc13cd448",
+      "schoolId": "the-university-of-sheffield",
+      "name": "Postgraduate taught courses 2026-2027"
+    },
+    {
+      "id": "catalogue-823de48436b5776d0b45",
+      "schoolId": "the-university-of-sheffield",
+      "name": "Sheffield Live online events"
+    },
+    {
+      "id": "catalogue-5f797be22c9f1ae67dc6",
+      "schoolId": "the-university-of-sheffield",
+      "name": "The University of Sheffield homepage"
+    },
+    {
+      "id": "catalogue-eccdcee7989c7c055faa",
+      "schoolId": "the-university-of-sheffield",
+      "name": "Visit"
+    },
+    {
+      "id": "catalogue-29471f21e3f6865bf1bf",
+      "schoolId": "the-university-of-sydney",
+      "name": "Master of Philosophy (Science)"
+    },
+    {
+      "id": "catalogue-afb74aab71203ab5e9fd",
+      "schoolId": "the-university-of-technology-sydney-uts",
+      "name": "Master of Science (Extension)"
+    },
+    {
+      "id": "catalogue-67a981ba34b113d35ccf",
+      "schoolId": "the-university-of-western-australia",
+      "name": "Master of Philosophy"
+    },
+    {
+      "id": "catalogue-eac799a310137d956baf",
+      "schoolId": "the-university-of-western-australia",
+      "name": "Master of Science"
+    },
+    {
+      "id": "catalogue-76520440223657e18170",
+      "schoolId": "the-university-of-western-australia",
+      "name": "Master of Studies"
+    },
+    {
+      "id": "catalogue-51f1aa3174551d5f7154",
+      "schoolId": "the-university-of-western-australia",
+      "name": "Study Study Level Postgraduate The University of Western Australia"
+    },
+    {
+      "id": "catalogue-0931118a190543bce3e5",
+      "schoolId": "ucl",
+      "name": "Aesthetics (Minimally-invasive Aesthetics) MS"
+    },
+    {
+      "id": "catalogue-d0a60712d43a21e432a3",
+      "schoolId": "ucl",
+      "name": "Audio Storytelling for Radio and Podcast MA"
+    },
+    {
+      "id": "catalogue-6687f5d2ad54b1ef1446",
+      "schoolId": "ucl",
+      "name": "Brain Sciences MRes"
+    },
+    {
+      "id": "catalogue-a392a2c74644c10a3b24",
+      "schoolId": "ucl",
+      "name": "Cardiovascular Science MSc"
+    },
+    {
+      "id": "catalogue-d843bd0068c68a0c32f9",
+      "schoolId": "ucl",
+      "name": "Countering Extremist Crime and Terrorism MSc"
+    },
+    {
+      "id": "catalogue-729d18bef3684905402a",
+      "schoolId": "ucl",
+      "name": "Crime Science MSc"
+    },
+    {
+      "id": "catalogue-57c193fff678b551acf7",
+      "schoolId": "ucl",
+      "name": "Crime Science with Policing MSc"
+    },
+    {
+      "id": "catalogue-fe6f18487f0e128461e7",
+      "schoolId": "ucl",
+      "name": "Crime Science with Serious and Organised Crime MSc"
+    },
+    {
+      "id": "catalogue-c8ae198ac14c3697fe19",
+      "schoolId": "ucl",
+      "name": "Dietetics MSc"
+    },
+    {
+      "id": "catalogue-9a125fa4996358d0c755",
+      "schoolId": "ucl",
+      "name": "Early Modern Studies MA"
+    },
+    {
+      "id": "catalogue-27477f72bd3184f8ccc5",
+      "schoolId": "ucl",
+      "name": "Global Prosperity MSc"
+    },
+    {
+      "id": "catalogue-084f7e347512d0ec0470",
+      "schoolId": "ucl",
+      "name": "Human Tissue Repair MRes"
+    },
+    {
+      "id": "catalogue-4725922d2f0fe4649fd8",
+      "schoolId": "ucl",
+      "name": "Human Tissue Repair MSc"
+    },
+    {
+      "id": "catalogue-aa6a261dea8622f1ecaf",
+      "schoolId": "ucl",
+      "name": "Immersive Factual Storytelling MA"
+    },
+    {
+      "id": "catalogue-e81bf7695a0832db4fa6",
+      "schoolId": "ucl",
+      "name": "Light and Lighting MSc"
+    },
+    {
+      "id": "catalogue-f3b3e88535460bd4b382",
+      "schoolId": "ucl",
+      "name": "Prosperity, People and Planet MSc"
+    },
+    {
+      "id": "catalogue-b09f17cabf2d4059a2c2",
+      "schoolId": "ucl",
+      "name": "Situated Practice MA"
+    },
+    {
+      "id": "catalogue-103b4b6a7c9afede2903",
+      "schoolId": "universidad-de-buenos-aires-uba",
+      "name": "Maestría en Análisis del Discurso"
+    },
+    {
+      "id": "catalogue-2479a95d444d6bd91cc0",
+      "schoolId": "universitat-heidelberg",
+      "name": "Combine Degree Programmes All Subjects"
+    },
+    {
+      "id": "catalogue-175bb3ab82f68b14dad1",
+      "schoolId": "universite-catholique-de-louvain-uclouvain",
+      "name": "11 970 420 550 3 5 6 (MA)"
+    },
+    {
+      "id": "catalogue-57188f34a13389894fd0",
+      "schoolId": "universite-catholique-de-louvain-uclouvain",
+      "name": "Institut d’études européennes Saint-Louis | Université catholique de Louvain (MA)"
+    },
+    {
+      "id": "catalogue-f45298f20067efce6f47",
+      "schoolId": "universite-catholique-de-louvain-uclouvain",
+      "name": "Je suis chercheur-euse (MA)"
+    },
+    {
+      "id": "catalogue-57a950c3a1050e29c1c7",
+      "schoolId": "universite-catholique-de-louvain-uclouvain",
+      "name": "Je suis doctorant·e (MA)"
+    },
+    {
+      "id": "catalogue-f3326fe50c67b1d43ea3",
+      "schoolId": "universite-catholique-de-louvain-uclouvain",
+      "name": "Le doctorat à l'UCLouvain | Université catholique de Louvain (MA)"
+    },
+    {
+      "id": "catalogue-3f48d4176bef0cb2d6b6",
+      "schoolId": "universite-de-montreal",
+      "name": "Université de Montréal / Bourses d'études (MA)"
+    },
+    {
+      "id": "catalogue-64c4685829329ce7679a",
+      "schoolId": "universite-de-montreal",
+      "name": "Université de Montréal / UdeM français À l'UdeM, on met l'accent sur le français S’améliorer en continu Démarrer ou poursuivre son cursus en français Le français, une ouverture sur le monde Nouvelles"
+    },
+    {
+      "id": "catalogue-14ed48ed4c0fde1be8e8",
+      "schoolId": "universite-paris-saclay",
+      "name": "M2 Complex systems"
+    },
+    {
+      "id": "catalogue-c30fb65b4546e71bd852",
+      "schoolId": "universite-paris-saclay",
+      "name": "M2 Integration Circuits Systems"
+    },
+    {
+      "id": "catalogue-f281443318bf1cc437fc",
+      "schoolId": "universite-psl",
+      "name": "Master BE"
+    },
+    {
+      "id": "catalogue-f3832ffe9b30be60fbd2",
+      "schoolId": "universite-psl",
+      "name": "Master Sciences du Vivant - M2"
+    },
+    {
+      "id": "catalogue-282377e0c6a039ebf9d8",
+      "schoolId": "universiti-kebangsaan-malaysia-ukm",
+      "name": "FAITH KNOWLEDGE DEEDS (MA)"
+    },
+    {
+      "id": "catalogue-fdb80477225867afcf8f",
+      "schoolId": "university-of-bristol",
+      "name": "Widening participation and access"
+    },
+    {
+      "id": "catalogue-ff521332ebf51f5ea705",
+      "schoolId": "university-of-copenhagen",
+      "name": "Application and admission to master's degree programmes (MArch)"
+    },
+    {
+      "id": "catalogue-cfc77a24be1ec5d98ecd",
+      "schoolId": "university-of-copenhagen",
+      "name": "Application deposit fee and tuition fees"
+    },
+    {
+      "id": "catalogue-fc3aaf0f7e12d23088cc",
+      "schoolId": "university-of-copenhagen",
+      "name": "Degree programmes with study start in February"
+    },
+    {
+      "id": "catalogue-231cf0a27107aa119183",
+      "schoolId": "university-of-copenhagen",
+      "name": "Entrance qualifications"
+    },
+    {
+      "id": "catalogue-a3af60141cd73f051581",
+      "schoolId": "university-of-copenhagen",
+      "name": "Exchange (MA + MSc)"
+    },
+    {
+      "id": "catalogue-7373dc081f3a5d3f24db",
+      "schoolId": "university-of-copenhagen",
+      "name": "Exchange students from UCPH"
+    },
+    {
+      "id": "catalogue-04a6c413447e71fae9a5",
+      "schoolId": "university-of-copenhagen",
+      "name": "Find areas of interest"
+    },
+    {
+      "id": "catalogue-fe9b0fa8e5ace57a65e9",
+      "schoolId": "university-of-copenhagen",
+      "name": "Guide to the Application Portal"
+    },
+    {
+      "id": "catalogue-0864fc78289fad7b09ce",
+      "schoolId": "university-of-copenhagen",
+      "name": "Important dates and deadlines (MArch)"
+    },
+    {
+      "id": "catalogue-d30244738759a0d8eaa3",
+      "schoolId": "university-of-copenhagen",
+      "name": "Master's degree programmes"
+    },
+    {
+      "id": "catalogue-c871f6580f99485c6eb6",
+      "schoolId": "university-of-copenhagen",
+      "name": "Master's programmes at UCPH"
+    },
+    {
+      "id": "catalogue-06a60e78775366710e3e",
+      "schoolId": "university-of-copenhagen",
+      "name": "Meet the University of Copenhagen"
+    },
+    {
+      "id": "catalogue-e340e33890d57c8e581a",
+      "schoolId": "university-of-copenhagen",
+      "name": "New opportunities for master's degrees"
+    },
+    {
+      "id": "catalogue-b8225644deefdf4ecfb4",
+      "schoolId": "university-of-copenhagen",
+      "name": "Online Open House for the master's degree programmes"
+    },
+    {
+      "id": "catalogue-7820a04f0e2cbc5985af",
+      "schoolId": "university-of-copenhagen",
+      "name": "Part-time master’s degree for working professionals"
+    },
+    {
+      "id": "catalogue-34b6de281f3f0fa79e02",
+      "schoolId": "university-of-copenhagen",
+      "name": "Self-assessment forms (MSc)"
+    },
+    {
+      "id": "catalogue-ded7285e83d141cf6f8a",
+      "schoolId": "university-of-copenhagen",
+      "name": "Step by step: Join Open House on Zoom"
+    },
+    {
+      "id": "catalogue-61e733826ef5e8662ac6",
+      "schoolId": "university-of-copenhagen",
+      "name": "Student life"
+    },
+    {
+      "id": "catalogue-06bc017e9f88e7cc1408",
+      "schoolId": "university-of-copenhagen",
+      "name": "Study at UCPH"
+    },
+    {
+      "id": "catalogue-c5f41b9633c1efd3e1d5",
+      "schoolId": "university-of-exeter",
+      "name": "Application deadlines for Masters courses (MArch)"
+    },
+    {
+      "id": "catalogue-f4e5143f73c81b6a9c75",
+      "schoolId": "university-of-exeter",
+      "name": "Is a Masters degree from Exeter worth it?"
+    },
+    {
+      "id": "catalogue-ceb6c3e3e20354175441",
+      "schoolId": "university-of-exeter",
+      "name": "Masters degrees and courses (MA + MRes + MSc)"
+    },
+    {
+      "id": "catalogue-43aebee4587158b8041d",
+      "schoolId": "university-of-exeter",
+      "name": "Masters tuition fee deposits (MSc)"
+    },
+    {
+      "id": "catalogue-98b09d0b0eca3a761706",
+      "schoolId": "university-of-exeter",
+      "name": "MSc Advanced Practice"
+    },
+    {
+      "id": "catalogue-90232c52f5226d4e88c3",
+      "schoolId": "university-of-exeter",
+      "name": "Online university courses (MA)"
+    },
+    {
+      "id": "catalogue-e9064e1f2791934d2835",
+      "schoolId": "university-of-exeter",
+      "name": "Part-time Masters degrees and courses (MA + MSc)"
+    },
+    {
+      "id": "catalogue-327bf1a48cca1dffaa6e",
+      "schoolId": "university-of-geneva",
+      "name": "Digital Systems and Services — MSc"
+    },
+    {
+      "id": "catalogue-2433b3b512a95371e18e",
+      "schoolId": "university-of-glasgow",
+      "name": "Connect (MA)"
+    },
+    {
+      "id": "catalogue-657aa3ead3631275801e",
+      "schoolId": "university-of-glasgow",
+      "name": "Reparatory Justice [MSc/MA]"
+    },
+    {
+      "id": "catalogue-f1eea890ce59ffaec80a",
+      "schoolId": "university-of-glasgow",
+      "name": "Space Science [MSc]"
+    },
+    {
+      "id": "catalogue-3a41e03c184b3d197d2f",
+      "schoolId": "university-of-groningen",
+      "name": "Aardrijkskunde — Master"
+    },
+    {
+      "id": "catalogue-b9f8dc749cd204865409",
+      "schoolId": "university-of-groningen",
+      "name": "Archeologie — Master"
+    },
+    {
+      "id": "catalogue-8887618dcd49f546da3d",
+      "schoolId": "university-of-groningen",
+      "name": "Communicatiewetenschappen — Master"
+    },
+    {
+      "id": "catalogue-207dcfc153bb5a39af91",
+      "schoolId": "university-of-groningen",
+      "name": "Controlling profile — Master"
+    },
+    {
+      "id": "catalogue-e2efa4b72ab27b9f27d2",
+      "schoolId": "university-of-groningen",
+      "name": "Duits — Master"
+    },
+    {
+      "id": "catalogue-4c05f97d3b877067da6f",
+      "schoolId": "university-of-groningen",
+      "name": "Engels — Master"
+    },
+    {
+      "id": "catalogue-572cb4fada2f56268ffe",
+      "schoolId": "university-of-groningen",
+      "name": "Frans — Master"
+    },
+    {
+      "id": "catalogue-7a02306c38bbd6dc030d",
+      "schoolId": "university-of-groningen",
+      "name": "Fries — Master"
+    },
+    {
+      "id": "catalogue-8db7094739384b62cb0e",
+      "schoolId": "university-of-groningen",
+      "name": "Geestelijke Verzorging — Master"
+    },
+    {
+      "id": "catalogue-321fa71834feb94f68f8",
+      "schoolId": "university-of-groningen",
+      "name": "Grieks en Latijn — Master"
+    },
+    {
+      "id": "catalogue-ce1b9c7f10fa965047dc",
+      "schoolId": "university-of-groningen",
+      "name": "Griekse en Latijnse Taal en Cultuur — Master"
+    },
+    {
+      "id": "catalogue-28967ae2c910f570522c",
+      "schoolId": "university-of-groningen",
+      "name": "Human Movement Sciences — Master"
+    },
+    {
+      "id": "catalogue-93fab31d7861c8cc33c3",
+      "schoolId": "university-of-groningen",
+      "name": "Internationale Betrekkingen — Master"
+    },
+    {
+      "id": "catalogue-4c5db3726c9c71231ba1",
+      "schoolId": "university-of-groningen",
+      "name": "Leraar Voorbereidend Hoger Onderwijs in de Bètawetenschappen — Master"
+    },
+    {
+      "id": "catalogue-458499d587757321937a",
+      "schoolId": "university-of-groningen",
+      "name": "Leraar Voorbereidend Hoger Onderwijs in de Mens- en Maatschappijwetenschappen — Master"
+    },
+    {
+      "id": "catalogue-8515be479b60e9293b9e",
+      "schoolId": "university-of-groningen",
+      "name": "Leraar Voorbereidend Hoger Onderwijs in de Taal- en Cultuurwetenschappen — Master"
+    },
+    {
+      "id": "catalogue-ab608c95a539efbc9457",
+      "schoolId": "university-of-groningen",
+      "name": "Letterkunde — Master"
+    },
+    {
+      "id": "catalogue-ace285e9d2647981bded",
+      "schoolId": "university-of-groningen",
+      "name": "Maatschappijleer en Maatschappijwetenschappen — Master"
+    },
+    {
+      "id": "catalogue-a9994a3013d9cea9f193",
+      "schoolId": "university-of-groningen",
+      "name": "Master's Open Day (MArch)"
+    },
+    {
+      "id": "catalogue-1fc28f8c31de72fe7f33",
+      "schoolId": "university-of-groningen",
+      "name": "Onderwijsinnovatie - deeltijd — Master"
+    },
+    {
+      "id": "catalogue-ff888a8b7654773234df",
+      "schoolId": "university-of-groningen",
+      "name": "Onderwijsinnovatie - voltijd — Master"
+    },
+    {
+      "id": "catalogue-ddcb35055dbb777310cb",
+      "schoolId": "university-of-groningen",
+      "name": "Oudheidstudies — Master"
+    },
+    {
+      "id": "catalogue-d01326c4241159dc4405",
+      "schoolId": "university-of-groningen",
+      "name": "Population Studies — Master"
+    },
+    {
+      "id": "catalogue-eaea118300e058b7a01f",
+      "schoolId": "university-of-groningen",
+      "name": "Spaans — Master"
+    },
+    {
+      "id": "catalogue-96ce60ba7ecf9a3dbf6f",
+      "schoolId": "university-of-groningen",
+      "name": "Spatial Sciences — Master"
+    },
+    {
+      "id": "catalogue-bbdbde0abfaca4bfddda",
+      "schoolId": "university-of-groningen",
+      "name": "Taalwetenschappen — Master"
+    },
+    {
+      "id": "catalogue-ee57a7a8f01005a10bbd",
+      "schoolId": "university-of-groningen",
+      "name": "Talent Development and Creativity — Master"
+    },
+    {
+      "id": "catalogue-29416eb4bb57cd6aec6c",
+      "schoolId": "university-of-groningen",
+      "name": "Togamaster — Master"
+    },
+    {
+      "id": "catalogue-8cc2f8cae19ee4bd5be5",
+      "schoolId": "university-of-helsinki",
+      "name": "Master's Programme in Societal Security"
+    },
+    {
+      "id": "catalogue-dcad5071fd5c9b4bc4fd",
+      "schoolId": "university-of-helsinki",
+      "name": "Pathways — Pre-Incubator (MArch)"
+    },
+    {
+      "id": "catalogue-ee14cf43209bc32de140",
+      "schoolId": "university-of-illinois-urbana-champaign",
+      "name": "Game Development, MS"
+    },
+    {
+      "id": "catalogue-3fce0d5a53166e60b160",
+      "schoolId": "university-of-illinois-urbana-champaign",
+      "name": "Professional Science Master’s"
+    },
+    {
+      "id": "catalogue-723229844e294c8ea3a7",
+      "schoolId": "university-of-illinois-urbana-champaign",
+      "name": "Speech & Hearing Science, MA"
+    },
+    {
+      "id": "catalogue-e68de977bb4616f97184",
+      "schoolId": "university-of-leeds",
+      "name": "Course Search"
+    },
+    {
+      "id": "catalogue-32c2904880046176109a",
+      "schoolId": "university-of-leeds",
+      "name": "International students"
+    },
+    {
+      "id": "catalogue-27589c5f17a9103c1cff",
+      "schoolId": "university-of-leeds",
+      "name": "Masters courses"
+    },
+    {
+      "id": "catalogue-9970a79fa3d1eccd160d",
+      "schoolId": "university-of-leeds",
+      "name": "Open days and visits"
+    },
+    {
+      "id": "catalogue-48578547b9d4856d186b",
+      "schoolId": "university-of-liverpool",
+      "name": "Critical Care MSc"
+    },
+    {
+      "id": "catalogue-c7768646983ec2422ab8",
+      "schoolId": "university-of-liverpool",
+      "name": "Diagnostic Radiography (Pre-registration) MSc"
+    },
+    {
+      "id": "catalogue-208f995a5dfda97c94c1",
+      "schoolId": "university-of-liverpool",
+      "name": "International Slavery Studies MA"
+    },
+    {
+      "id": "catalogue-a1492766ed39ef4f149e",
+      "schoolId": "university-of-liverpool",
+      "name": "Irish Studies MRes"
+    },
+    {
+      "id": "catalogue-8a6c30e6a02c916a1006",
+      "schoolId": "university-of-liverpool",
+      "name": "Screen Studies MA"
+    },
+    {
+      "id": "catalogue-5de2ea5c7d4b26fa6972",
+      "schoolId": "university-of-macau",
+      "name": "Master of Philosophy in Macao Studies"
+    },
+    {
+      "id": "catalogue-d097694ca467bae80fe3",
+      "schoolId": "university-of-macau",
+      "name": "Master of Science in Smart Power Grid"
+    },
+    {
+      "id": "catalogue-0358f0255fe92660bd2d",
+      "schoolId": "university-of-michigan-ann-arbor",
+      "name": "Master of Science in Information"
+    },
+    {
+      "id": "catalogue-86c6b1134aba55ae3358",
+      "schoolId": "university-of-oslo",
+      "name": "Ibsen Studies — Master"
+    },
+    {
+      "id": "catalogue-8b73b40d2797a8974695",
+      "schoolId": "university-of-oslo",
+      "name": "Multilingualism — Master"
+    },
+    {
+      "id": "catalogue-e30e1aa3a4f71385c7f0",
+      "schoolId": "university-of-oslo",
+      "name": "Peace, Conflict, and Democracy — Master"
+    },
+    {
+      "id": "catalogue-6b3af5cbbd8a84e753f1",
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Celtic Studies"
+    },
+    {
+      "id": "catalogue-1573691a719026f3672f",
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Cuneiform Studies"
+    },
+    {
+      "id": "catalogue-0fe23fabd64fe48aab05",
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Slavonic Studies"
+    },
+    {
+      "id": "catalogue-45a140648ecf1467b3e4",
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Tibetan and Himalayan Studies"
+    },
+    {
+      "id": "catalogue-e7ca84605f219682d604",
+      "schoolId": "university-of-oxford",
+      "name": "MPhil in Traditional East Asia"
+    },
+    {
+      "id": "catalogue-393d8aa397bc7f06d731",
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Musculoskeletal Sciences"
+    },
+    {
+      "id": "catalogue-49368cf3c3df81e56f6c",
+      "schoolId": "university-of-oxford",
+      "name": "MSc by Research in Paediatrics"
+    },
+    {
+      "id": "catalogue-29061f6bd65a19dbbde4",
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Digital Scholarship"
+    },
+    {
+      "id": "catalogue-81f3963307f623f5413e",
+      "schoolId": "university-of-oxford",
+      "name": "MSc in Musculoskeletal Sciences"
+    },
+    {
+      "id": "catalogue-df9db3aa64bef057e29c",
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Bible Interpretation"
+    },
+    {
+      "id": "catalogue-b83dccd6a68f645fc1ac",
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Celtic Studies"
+    },
+    {
+      "id": "catalogue-e699cc148321849ce669",
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Diplomatic Studies"
+    },
+    {
+      "id": "catalogue-07cfa621bd3d553898b1",
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Psychodynamic Practice"
+    },
+    {
+      "id": "catalogue-4e7262cb103b876bfd1e",
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Slavonic Studies"
+    },
+    {
+      "id": "catalogue-f41870a4a856e33a4c4a",
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Syriac Studies"
+    },
+    {
+      "id": "catalogue-68647fc9e121552a9f83",
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Traditional China"
+    },
+    {
+      "id": "catalogue-8cc374bd1f955c4b9709",
+      "schoolId": "university-of-oxford",
+      "name": "MSt in Yiddish Studies"
+    },
+    {
+      "id": "catalogue-4b177a26b7bb314629cb",
+      "schoolId": "university-of-reading",
+      "name": "Integrated master's degrees (MEng)"
+    },
+    {
+      "id": "catalogue-5ec5bb90637b046035ab",
+      "schoolId": "university-of-reading",
+      "name": "MA Board Practice and Directorship"
+    },
+    {
+      "id": "catalogue-5b03ae2dc15c3ce07269",
+      "schoolId": "university-of-reading",
+      "name": "MSc Data and Decision Analysis (in Nanjing)"
+    },
+    {
+      "id": "catalogue-9eae927747fd60c677f5",
+      "schoolId": "university-of-reading",
+      "name": "MSc Dietetics"
+    },
+    {
+      "id": "catalogue-2f4e49047ab5cb91cf0a",
+      "schoolId": "university-of-southampton",
+      "name": "Earn your online master's with the University of Southampton (MA)"
+    },
+    {
+      "id": "catalogue-289e74cf073bb1e60127",
+      "schoolId": "university-of-southern-california",
+      "name": "Master of Arts in Long-Term Care Administration"
+    },
+    {
+      "id": "catalogue-a8d4b825b892ca7ffb0d",
+      "schoolId": "university-of-texas-at-austin",
+      "name": "Advisers & Coordinators Quick Reference Guide"
+    },
+    {
+      "id": "catalogue-9c97e528701892ada382",
+      "schoolId": "university-of-texas-at-austin",
+      "name": "Find Help"
+    },
+    {
+      "id": "catalogue-a69d8eeb9ab75eddac6e",
+      "schoolId": "university-of-texas-at-austin",
+      "name": "Mexican American and Latina/o Studies (MA)"
+    },
+    {
+      "id": "catalogue-edc21e6601cfa54cf292",
+      "schoolId": "university-of-toronto",
+      "name": "Information (MI)"
+    },
+    {
+      "id": "catalogue-a82810fdfc4d222f4987",
+      "schoolId": "university-of-vienna",
+      "name": "Hungarian Studies and Finno-Ugric Studies — Master"
+    },
+    {
+      "id": "catalogue-a7b628152e6dedb259dc",
+      "schoolId": "university-of-vienna",
+      "name": "Japanology — Master"
+    },
+    {
+      "id": "catalogue-3e0645500f22a2f4187d",
+      "schoolId": "university-of-vienna",
+      "name": "Romance Studies — Master"
+    },
+    {
+      "id": "catalogue-ebe9b8be22eace98d966",
+      "schoolId": "university-of-vienna",
+      "name": "Slavonic Studies — Master"
+    },
+    {
+      "id": "catalogue-d5b2eb4812de4a4e0b08",
+      "schoolId": "university-of-vienna",
+      "name": "Turkish Studies — Master"
+    },
+    {
+      "id": "catalogue-a60a9e8393222a32e410",
+      "schoolId": "university-of-warwick",
+      "name": "Accommodation (MSc)"
+    },
+    {
+      "id": "catalogue-8402da4abeafefcddc2a",
+      "schoolId": "university-of-warwick",
+      "name": "Accreditation (MEng)"
+    },
+    {
+      "id": "catalogue-18caa0303599cc6ee69a",
+      "schoolId": "university-of-warwick",
+      "name": "Career Development Theories (PGA) (MA)"
+    },
+    {
+      "id": "catalogue-aa0b713d7ff8b8615cd4",
+      "schoolId": "university-of-warwick",
+      "name": "Meet our Postgraduate Students (MA + MSc)"
+    },
+    {
+      "id": "catalogue-9a11911e8c027338b869",
+      "schoolId": "university-of-waterloo",
+      "name": "Catholic Thought - Master of Catholic Thought (MCT)"
+    },
+    {
+      "id": "catalogue-c68d0e1644787c1b2dee",
+      "schoolId": "university-of-waterloo",
+      "name": "Future Cities - Master of Future Cities (MFC) (Online)"
+    },
+    {
+      "id": "catalogue-dd75d503fb99f10dd45a",
+      "schoolId": "university-of-wisconsin-madison",
+      "name": "Bacteriology, MS"
+    },
+    {
+      "id": "catalogue-d0bb4bd5950d13e66f67",
+      "schoolId": "university-of-wisconsin-madison",
+      "name": "Chinese, MA"
+    },
+    {
+      "id": "catalogue-b8923efddc57ff080a2f",
+      "schoolId": "university-of-wisconsin-madison",
+      "name": "Dairy Science, MS"
+    },
+    {
+      "id": "catalogue-1363b2a1a8cc3f7bd30c",
+      "schoolId": "university-of-wisconsin-madison",
+      "name": "Information, MS"
+    },
+    {
+      "id": "catalogue-c025325ad3679592c01a",
+      "schoolId": "university-of-wisconsin-madison",
+      "name": "Special Graduate Committee, MA"
+    },
+    {
+      "id": "catalogue-349d9175a1062df1c44b",
+      "schoolId": "university-of-wisconsin-madison",
+      "name": "Special Graduate Committee, MS"
+    },
+    {
+      "id": "catalogue-bdcc5132e1d65aecf929",
+      "schoolId": "university-of-york",
+      "name": "Eighteenth Century Studies MA"
+    },
+    {
+      "id": "catalogue-6252ce7a0f56b3de273d",
+      "schoolId": "university-of-york",
+      "name": "Queer Studies MA"
+    },
+    {
+      "id": "catalogue-30056fbedf72ab5d2f4d",
+      "schoolId": "university-of-york",
+      "name": "Renaissance and Early Modern Studies MA"
+    },
+    {
+      "id": "catalogue-912c1babc3af9ba8bf91",
+      "schoolId": "university-of-york",
+      "name": "Study, work or volunteer abroad (MA)"
+    },
+    {
+      "id": "catalogue-ffade8e6481bad9d0c9f",
+      "schoolId": "university-of-zurich",
+      "name": "Studies Master of Arts (RVO19)"
+    },
+    {
+      "id": "catalogue-8baa9ce3029acbc85849",
+      "schoolId": "university-of-zurich",
+      "name": "Studies Master's degree programs – Vetsuisse-Faculty"
+    },
+    {
+      "id": "catalogue-81c171495c05ed86809a",
+      "schoolId": "uppsala-university",
+      "name": "Master’s studies (MArch)"
+    },
+    {
+      "id": "catalogue-dee52906babd5739f415",
+      "schoolId": "utrecht-university",
+      "name": "Master's Open Day (MA)"
+    },
+    {
+      "id": "catalogue-215625457ea1f2e7cc21",
+      "schoolId": "wageningen-university-research",
+      "name": "KennisOnline (MSc)"
+    },
+    {
+      "id": "catalogue-a4e3a7d52ea602250037",
+      "schoolId": "wageningen-university-research",
+      "name": "Master’s in Biobased Sciences"
+    },
+    {
+      "id": "catalogue-5327e0bc0c0b217d51de",
+      "schoolId": "wageningen-university-research",
+      "name": "Master’s in Consumer Studies"
+    },
+    {
+      "id": "catalogue-7cf1858207457f9e6a53",
+      "schoolId": "wageningen-university-research",
+      "name": "Masteropleidingen | WUR"
+    },
+    {
+      "id": "catalogue-8f4e4b1fadb293449669",
+      "schoolId": "western-university",
+      "name": "— Master's"
+    },
+    {
+      "id": "catalogue-b31b5975a83d6cc29827",
+      "schoolId": "western-university",
+      "name": "Theory and Criticism — Master of Arts"
+    },
+    {
+      "id": "catalogue-4ceac4fcf271bc3b84e5",
+      "schoolId": "yale-university",
+      "name": "MMS in Systemic Risk"
+    },
+    {
+      "id": "catalogue-b145d39230581008bfb6",
+      "schoolId": "yonsei-university",
+      "name": "Master of Global Civic Studies (MGCS)"
+    },
+    {
+      "id": "catalogue-169b9b05c00119d6424d",
+      "schoolId": "yonsei-university",
+      "name": "Quantom Information"
+    }
+  ]
+}

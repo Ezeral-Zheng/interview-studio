@@ -1,0 +1,1187 @@
+{
+  "school": {
+    "id": "imperial-college-london",
+    "name": "Imperial College London",
+    "nameZh": "帝国理工学院",
+    "qsRank": 2
+  },
+  "entries": [
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Advanced Aeronautical Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/advanced-aeronautical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Advanced Chemical Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/advanced-chemical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Advanced Chemical Engineering with Biotechnology MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/chemical-engineering-biotechnology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Advanced Computational Methods for Aeronautics, Flow Management and Fluid-Structure Interaction MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/computational-methods/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Advanced Computing MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/advanced-computing/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Advanced Materials for Sustainable Infrastructure MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/advanced-materials-sustainable-infrastructure/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Advanced Materials Science and Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/advanced-materials/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Advanced Mechanical Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/advanced-mechanical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Advanced Molecular Synthesis MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/molecular-synthesis/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Advanced Structural Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/advanced-structural-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Advanced Structural Engineering with Data Science MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/structural-engineering-data-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Aerospace Sciences MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/aerospace-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "AI, Economics and Policy MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/ai-economics-policy/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Alternative Protein MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/alternative-protein/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Analogue and Digital Integrated Circuit Design MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/analogue-digital-circuit-design/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Applied Biosciences and Biotechnology MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/biosciences-biotechnology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Applied Computational Science and Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/applied-computational-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Applied Machine Learning MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/applied-machine-learning/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Applied Mathematics MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/applied-mathematics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Applied Multiomics in Biomedicine MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/applied-multiomics-biomedicine/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Artificial Intelligence MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/artificial-intelligence/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Artificial Intelligence and Machine Learning MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/artificial-intelligence-machine-learning/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Artificial Intelligence Applications and Innovation MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/applications-innovation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biodiversity, Carbon and Nature-based Solutions MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/nature-based-solutions/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Bioengineering MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/bioengineering-mres/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Bioinformatics and Theoretical Systems Biology MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/bioinformatics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biomedical Engineering (Biomaterials) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/biomedical-engineering-biomaterials/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biomedical Engineering (Biomechanics and Mechanobiology) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/biomedical-engineering-biomechanics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biomedical Engineering (Computational Bioengineering) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/biomedical-engineering-computational/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biomedical Engineering (Medical Physics) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/biomedical-engineering-medical/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biomedical Engineering (Neurotechnology) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/biomedical-engineering-neurotechnology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biomedical Research (Bacterial Pathogenesis and Infection) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/bacterial-pathogenesis-infection/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biomedical Research (Data Science) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/data-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biomedical Research (Epidemiology, Evolution and Control of Infectious Diseases) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/epidemiology-evolution-control-infectious-diseases/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biomedical Research (General Biomedical Research) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/biomedical-research/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biomedical Research (Microbiome in Health and Disease) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/microbiome-health-disease/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biomedical Research (Molecular Basis of Human Disease) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/molecular-basis-of-human-disease/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biomedical Research (Respiratory and Cardiovascular Science) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/respiratory-cardiovascular-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Bioscience Futures: Communication, Innovation and Entrepreneurship MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/bioscience-futures/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Biosystematics MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/biosystematics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Business Analytics and AI MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/business-analytics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Business MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/business-mres/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Cancer Biology MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/cancer-biology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Cancer Biology (Cancer Informatics) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/cancer-informatics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Cancer Biology (Cancer Innovation) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/cancer-innovation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Cancer Technology MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/cancer-technology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Cardiovascular and Respiratory Healthcare (MSc)",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/cardiovascular-healthcare/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Catalysis: Chemistry and Engineering MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/catalysis/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Chemical Biology and Bio-Entrepreneurship MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/chemical-biology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Cleantech Innovation MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/cleantech-innovation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Climate Change, Management and Finance MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/climate-change-management-finance/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Clinical Research (Diabetes and Obesity) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/diabetes-obesity/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Clinical Research (Human Nutrition) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/human-nutrition/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Clinical Research (Multiple Long-Term Conditions) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/multiple-long-term-conditions/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Clinical Research (Translational Medicine) MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/clinical-research/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Communications and Signal Processing MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/communications-signal-processing/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Composites – the Science, Technology and Engineering Application of Advanced Composites MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/composites/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Computational Biomedicine (Computational Brain Sciences) (Online) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/computational-biomedicine-brain-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Computational Biomedicine (Computational Genomics) (Online) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/computational-biomedicine-genomics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Computational Ecology and Evolution MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/computational-methods-ecology-evolution-msc/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Computing MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/computing/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Computing (Artificial Intelligence and Machine Learning) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/computing-artificial-intelligence-msc/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Computing (Security and Reliability) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/computing-security-reliability-msc/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Computing (Software Engineering) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/computing-software-engineering-msc/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Computing (Visual Computing and Robotics) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/computing-visual-computing-robotics-msc/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Conservation Science and Practice MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/conservation-science-practice/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Control, Robotics and Optimisation MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/control-optimisation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Design Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/design-engineering-msc/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Design Engineering Research MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/design-engineering-mres/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Design with Behaviour Science MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/design-behaviour/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Digital Chemistry with AI and Automation (MSc)",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/digital-chemistry/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Drug Discovery and Development MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/drug-discovery-development/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Earthquake Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/earthquake-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Ecology, Evolution and Conservation MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/ecology-evolution-conservation-research/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Ecology, Evolution and Conservation MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/ecology-evolution-conservation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Ecology, Evolution and Conservation with AI Methods MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/ecology-evolution-conservation-ai-methods/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Ecology, Evolution and Conservation with AI Methods MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/ecology-evolution-conservation-research-ai-methods/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Economics and Strategy for Business MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/economics-strategy-business/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Engineering Fluid Mechanics for the Offshore, Coastal and Built Environments MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/fluid-mechanics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Engineering for Biomedicine MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/engineering-biomedicine/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Environmental Data Science and Machine Learning MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/environmental-data-science-machine-learning/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Environmental Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/environmental-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Environmental Engineering with Data Science MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/environmental-engineering-data-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Epidemiology (MSc)",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/epidemiology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Executive MBA",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/executive-mba/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Experimental Biomolecular Sciences (MRes)",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/experimental-biomolecular-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Experimental Neuroscience MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/experimental-neuroscience/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Finance MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/finance/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Finance and Accounting MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/finance-accounting/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Financial Technology MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/financial-technology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Full-Time MBA",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/full-time-mba/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Future Power Networks MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/future-power-networks/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Genes, Drugs and Stem Cells – Novel Therapies (MSc)",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/genes-drugs-stem-cells/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Genomic Medicine (MSc)",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/genomic-medicine/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Geo-Energy with Machine Learning and Data Science MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/geo-energy-machine-learning-data-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Geological Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/geological-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Geotechnical Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/geotechnical-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Geotechnical Engineering with Offshore Renewables MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/offshore-renewables/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Global Health Management MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/global-health-management/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Global Online MBA",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/global-mba/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Green Chemistry: Energy and the Environment MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/green-chemistry/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Health Data Analytics and Machine Learning MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/health-data-analytics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Health Policy (MSc)",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/health-policy/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Human and Biological Robotics MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/human-biological-robotics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Human Molecular Genetics MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/human-molecular-genetics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Hydrology and Water Resources Management MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/hydrology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Immunology (MSc)",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/immunology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Innovation Design Engineering MA/MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/innovation-design-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Innovation, Entrepreneurship and Management MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/innovation-entrepreneurship-management/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Investment and Wealth Management MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/investment-wealth-management/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Machine Learning and Big Data in the Physical Sciences MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/machine-learning-physical-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Machine Learning and Data Science (Online) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/machine-learning-data-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Machine Learning and Process Systems Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/process-systems-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Master of Public Health MPH",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/public-health-masters/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Master of Public Health (Online) MPH",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/mph-online/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Mathematics and Finance MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/mathematics-finance/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Medical Device Design and Entrepreneurship MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/medical-device-design/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Medical Robotics and Image-Guided Intervention MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/medical-robotics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Medical Robotics and Image-Guided Intervention: Clinical Robotics and AI MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/clinical-robotics-ai/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Medical Ultrasound (Echocardiography) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/medical-ultrasound-echocardiography/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Medical Ultrasound (Vascular) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/medical-ultrasound-vascular/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Molecular and Cellular Biosciences MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/molecular-cellular-biosciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Molecular Biology and Pathology of Viruses MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/molecular-biology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Molecular Medicine MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/molecular-medicine/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Molecular Plant and Microbial Sciences MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/molecular-plant-microbial-sciences/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "MSc in Management",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/management/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Nanomaterials MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/nanomaterials/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Nanomedicine and Nanodiagnostics MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/nanomedicine/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Neurotechnology MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/neurotechnology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Optics and Photonics MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/optics-photonics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Photonics MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/photonics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Physics MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/physics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Physics with Extended Research MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/physics-extended-research/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Physics with Fusion and Plasma Physics MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/fusion-plasma/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Physics with Quantum Dynamics MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/physics-quantum-dynamics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Pure Mathematics MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/pure-mathematics-msc/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Pure Mathematics (Formalisation of Mathematics) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/pure-mathematics-formalisation-msc/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Quantum Fields and Fundamental Forces MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/quantum-fields-fundamental-forces/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Renewable Energy with AI and Data Science: Geology and Geophysics MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/renewable-energy/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Reproductive and Developmental Biology (MSc)",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/reproductive-developmental-biology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Responsible Mining and Metals Finance MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/responsible-mining-metals-finance/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Risk Management and Financial Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/risk-management-financial-engineering/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Science Communication MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/science-communication/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Science Media Production MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/science-media-production/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Sensor Systems Engineering MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/sensor-systems/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Soft Electronic Materials MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/soft-electronic-materials/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Statistics MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/statistics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Statistics (Applied Statistics) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/statistics-applied-statistics/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Statistics (Data Science and Machine Learning) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/statistics-data-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Statistics (Statistical Finance) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/statistics-statistical-finance/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Statistics (Theory and Methods) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/statistics-theory-methods/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Strategic Marketing MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/strategic-marketing/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Strategic Marketing (Online) MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/strategic-marketing-online/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Structural Biology MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/structural-biology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Sustainability, Environmental Policy and Innovation MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/sustainability-environmental-policy-innovation/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Sustainable Agriculture and Technology MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/sustainable-agriculture-technology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Sustainable Energy Futures MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/sustainable-energy-futures/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Synthetic Cell Science MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/synthetic-cell-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Systems and Synthetic Biology MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/systems-synthetic-biology/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Taxonomy, Biodiversity and Evolution MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/taxonomy-biodiversity/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Translational Neuroscience MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/translational-neuroscience/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Translational Research in Surgery, Perioperative and Critical Care MRes",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/translational-research-perioperative/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Transport MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/transport/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Transport with Data Science MSc",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/transport-data-science/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "imperial-college-london",
+      "name": "Weekend MBA",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/weekend-mba/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    }
+  ],
+  "coverage": [
+    {
+      "schoolId": "imperial-college-london",
+      "sourceUrl": "https://www.imperial.ac.uk/study/courses/?courseType=postgraduate+taught",
+      "count": 165,
+      "completeness": "directory",
+      "note": "All 14 pages of the 2027 official postgraduate taught search: 166 course cards, 165 master's after excluding one PG Dip. MRes is included. The doctoral search offers PhD/professional doctorates/integrated PhD opportunities, not a separate master course catalogue."
+    }
+  ],
+  "audit": {
+    "pages": 14,
+    "officialResultCount": 166,
+    "fetchedCards": 166,
+    "excludedNonMasters": [
+      {
+        "name": "Digital Health Leadership (PG Dip)",
+        "qualification": "PG Dip",
+        "sourceUrl": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/2027/digital-health-leadership/"
+      }
+    ],
+    "doctoralSearchSource": "https://www.imperial.ac.uk/study/courses/?courseType=postgraduate+doctoral"
+  }
+}

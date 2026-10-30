@@ -1,0 +1,486 @@
+{
+  "school": {
+    "id": "stanford-university",
+    "name": "Stanford University",
+    "nameZh": "斯坦福大学",
+    "qsRank": 2
+  },
+  "entries": [
+    {
+      "schoolId": "stanford-university",
+      "name": "Aeronautics and Astronautics (MS)",
+      "sourceUrl": "https://aa.stanford.edu/academics-admissions/graduate-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Applied Physics (MS)",
+      "sourceUrl": "https://appliedphysics.stanford.edu/admissions/overview",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Art Practice (MFA)",
+      "sourceUrl": "https://art.stanford.edu/academics/graduate-programs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Bioengineering (MS)",
+      "sourceUrl": "https://bioengineering.stanford.edu/academics-admission/graduate-admission",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Biomedical Data Science (MS)",
+      "sourceUrl": "https://dbds.stanford.edu/for-prospective-students/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Chemical Engineering (MS)",
+      "sourceUrl": "https://cheme.stanford.edu/academics-admissions/graduate-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Civil and Environmental Engineering (MS)",
+      "sourceUrl": "https://cee.stanford.edu/academics-admission/graduate-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Clinical Informatics Management (MS)",
+      "sourceUrl": "https://med.stanford.edu/master-clinical-informatics-management/admissions.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Communication (MA)",
+      "sourceUrl": "https://comm.stanford.edu/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Community Health and Prevention Research (MS)",
+      "sourceUrl": "https://prevention.stanford.edu/education/chpr/external-applicants.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Computational and Mathematical Engineering (MS)",
+      "sourceUrl": "https://icme.stanford.edu/academics-admission/icme-graduate-program-application",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Computer Science (MS)",
+      "sourceUrl": "https://cs.stanford.edu/admissions/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Design (MS)",
+      "sourceUrl": "https://dschool.stanford.edu/study/graduate-degree/admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Documentary Film and Video (MFA)",
+      "sourceUrl": "https://art.stanford.edu/academics/graduate-programs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Earth and Planetary Sciences (MS)",
+      "sourceUrl": "https://epsci.stanford.edu/academics-admissions/graduate-program/application-information",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Earth System Science (MS)",
+      "sourceUrl": "https://earthsystemscience.stanford.edu/admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "East Asian Languages and Cultures (MA)",
+      "sourceUrl": "https://ealc.stanford.edu/academics/applying-graduate-program",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "East Asian Studies (MA)",
+      "sourceUrl": "https://ceas.stanford.edu/academics/how-apply",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Education Data Science (MS)",
+      "sourceUrl": "https://ed.stanford.edu/academics/masters/ed-data-science",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Electrical Engineering (MS)",
+      "sourceUrl": "https://ee.stanford.edu/admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Energy Science and Engineering (MS)",
+      "sourceUrl": "https://ese.stanford.edu/academics-admissions/ese-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "English (MA)",
+      "sourceUrl": "https://english.stanford.edu/academics/english-master-arts",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Environment and Resources (Joint MS)",
+      "sourceUrl": "https://www.gsb.stanford.edu/programs/mba/academic-experience/joint-dual-degrees/e-iper",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "仅与 MBA 或 JD 组成联合/双学位路径，非一般独立 MS 申请。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Epidemiology and Clinical Research (MS)",
+      "sourceUrl": "https://med.stanford.edu/epidemiology-dept",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "French (MA)",
+      "sourceUrl": "https://dlcl.stanford.edu/graduates/graduate-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Geophysics (MS)",
+      "sourceUrl": "https://geophysics.stanford.edu/academics-admissions/admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "German Studies (MA)",
+      "sourceUrl": "https://dlcl.stanford.edu/graduates/graduate-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Global and Comparative Education / International Education Policy Analysis (MA)",
+      "sourceUrl": "https://ed.stanford.edu/ice",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Health Policy (MS)",
+      "sourceUrl": "https://healthpolicy.fsi.stanford.edu/content/health-policy-graduate-programs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "History (MA)",
+      "sourceUrl": "https://history.stanford.edu/academics/graduate-degree-programs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Human Genetics and Genetic Counseling (MS)",
+      "sourceUrl": "https://med.stanford.edu/genetic-counseling/admissions.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Iberian and Latin American Cultures (MA)",
+      "sourceUrl": "https://dlcl.stanford.edu/graduates/graduate-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "International Policy (MA)",
+      "sourceUrl": "https://fsi.stanford.edu/masters-degree/admissions/how-to-apply",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Laboratory Animal Science (MS)",
+      "sourceUrl": "https://med.stanford.edu/compmed/masters-lab-animal-science/how-to-apply.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Latin American Studies (MA)",
+      "sourceUrl": "https://clas.stanford.edu/academics/masters-arts/how-apply",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Learning Design and Technology (MS)",
+      "sourceUrl": "https://ed.stanford.edu/ldt",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Management Science and Engineering (MS)",
+      "sourceUrl": "https://msande.stanford.edu/academics-admissions/graduate/how-apply",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Master of Business Administration (MBA)",
+      "sourceUrl": "https://www.gsb.stanford.edu/programs/mba",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Master of Laws (LLM) in Corporate Governance and Practice",
+      "sourceUrl": "https://law.stanford.edu/office-of-student-affairs/the-master-of-laws-llm-degree/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "申请者须已在美国以外获得法律第一学位；以当期法学院资格要求为准。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Master of Laws (LLM) in Environmental Law and Policy",
+      "sourceUrl": "https://law.stanford.edu/office-of-student-affairs/the-master-of-laws-llm-degree/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "申请者须已在美国以外获得法律第一学位；以当期法学院资格要求为准。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Master of Laws (LLM) in International Economic Law, Business and Policy",
+      "sourceUrl": "https://law.stanford.edu/office-of-student-affairs/the-master-of-laws-llm-degree/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "申请者须已在美国以外获得法律第一学位；以当期法学院资格要求为准。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Master of Laws (LLM) in Law, Science and Technology",
+      "sourceUrl": "https://law.stanford.edu/office-of-student-affairs/the-master-of-laws-llm-degree/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "申请者须已在美国以外获得法律第一学位；以当期法学院资格要求为准。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Master of Legal Studies (MLS)",
+      "sourceUrl": "https://law.stanford.edu/education/degrees/advanced-degree-programs/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "面向无既往法律训练、研究需要法律知识的高阶研究生；名额很少。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Master of Liberal Arts (MLA)",
+      "sourceUrl": "https://mla.stanford.edu/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "非全日制晚间授课，面向有工作与生活经验的成人学生。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Master of Science in Physician Assistant Studies",
+      "sourceUrl": "https://med.stanford.edu/pa.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "通过 PA 项目独立招生流程申请。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Master of the Science of Law (JSM) — Stanford Program in International Legal Studies",
+      "sourceUrl": "https://law.stanford.edu/education/degrees/advanced-degree-programs/",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "研究型硕士，面向已在美国以外获得法律第一学位的国际申请者。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Materials Science and Engineering (MS)",
+      "sourceUrl": "https://mse.stanford.edu/academics-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Mechanical Engineering (MS)",
+      "sourceUrl": "https://me.stanford.edu/academics-admissions/graduate-programs",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Music (MA)",
+      "sourceUrl": "https://music.stanford.edu/academics/graduate-students/prospective-graduates/admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Philosophy (MA)",
+      "sourceUrl": "https://philosophy.stanford.edu/graduate-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Policy, Organization, and Leadership Studies (MA)",
+      "sourceUrl": "https://ed.stanford.edu/pols",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Public Policy (MA)",
+      "sourceUrl": "https://publicpolicy.stanford.edu/graduate/graduate-admissions/application-process-stanford-alumni",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "申请资格有限：包括 Stanford 在读生、近五年校友及符合联合学位条件的外部申请者；需核对官网资格。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Public Policy (MPP)",
+      "sourceUrl": "https://publicpolicy.stanford.edu/graduate/graduate-admissions/application-process-stanford-alumni",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "申请资格有限：包括 Stanford 在读生、近五年校友及符合联合学位条件的外部申请者；需核对官网资格。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Russian, East European and Eurasian Studies (MA)",
+      "sourceUrl": "https://creees.stanford.edu/admissions/ma-program-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Slavic Languages and Literatures (MA)",
+      "sourceUrl": "https://dlcl.stanford.edu/graduates/graduate-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Stanford MSx (MS in Management)",
+      "sourceUrl": "https://www.gsb.stanford.edu/programs/msx",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "一年制全日制管理学硕士，面向有经验的职业人士。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Stanford Teacher Education Program (MA)",
+      "sourceUrl": "https://ed.stanford.edu/step",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17",
+      "admissionsNote": "含 elementary 与 secondary 两条教师培养路径。"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Statistics (MS)",
+      "sourceUrl": "https://statistics.stanford.edu/graduate-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Symbolic Systems (MS)",
+      "sourceUrl": "https://symsys.stanford.edu/graduatesms-admissions/external-admissions",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    },
+    {
+      "schoolId": "stanford-university",
+      "name": "Translational Research and Applied Medicine (MS)",
+      "sourceUrl": "https://med.stanford.edu/m-tram.html",
+      "sourceType": "official-directory",
+      "importedAt": "2026-10-17"
+    }
+  ],
+  "coverage": [
+    {
+      "schoolId": "stanford-university",
+      "sourceUrl": "https://gradadmissions.stanford.edu/explore-programs",
+      "count": 60,
+      "completeness": "directory",
+      "note": "官方公开 Slate grad-program-list 抓取 46 个非专业学院硕士条目；Education 的 MA/MS 总类展开为 5 个实际招生项目；补齐 GSB、Law、MLA、PA 和 E-IPER 联合 MS。非终结博士途中奖励、仅校内 coterminal 项目和暂停招生 CTE 不计为一般外部硕士。"
+    }
+  ],
+  "audit": {
+    "excluded": [
+      {
+        "schoolId": "stanford-university",
+        "name": "Curriculum and Teacher Education (MA)",
+        "sourceUrl": "https://ed.stanford.edu/academics/masters",
+        "reason": "官方明确 2027-28 不接受申请；不放入当前招生选项。"
+      },
+      {
+        "schoolId": "stanford-university",
+        "name": "Individually Designed MA in Education",
+        "sourceUrl": "https://ed.stanford.edu/academics/masters",
+        "reason": "仅限 Stanford 在读博士生；不伪装成一般外部硕士申请。"
+      }
+    ],
+    "sources": [
+      {
+        "schoolId": "stanford-university",
+        "url": "https://applygrad.stanford.edu/portal/explore-programs?cmd=grad-program-list",
+        "supports": "46 个研究生申请目录硕士条目，含项目官网、学位与招生信息"
+      },
+      {
+        "schoolId": "stanford-university",
+        "url": "https://ed.stanford.edu/academics/masters",
+        "supports": "五个独立招生教育硕士及 CTE 2027-28 暂停"
+      },
+      {
+        "schoolId": "stanford-university",
+        "url": "https://law.stanford.edu/education/degrees/advanced-degree-programs/",
+        "supports": "4 LLM specializations、JSM/SPILS 和 MLS"
+      }
+    ],
+    "counts": 60
+  }
+}

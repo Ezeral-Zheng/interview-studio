@@ -34,9 +34,12 @@ export function assessCollectedKnowledge(
 ) {
   const normal = (s: string) =>
     s.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]/g, "");
-  const schoolAliases = p.aliases.filter((a) =>
-    /大学|university|hkust|polyu|cuhk|cityu|hkbu|^hku$/i.test(a),
-  );
+  const schoolAliases = [
+    ...(p.schoolAliases ?? []),
+    ...p.aliases.filter((a) =>
+      /大学|university|hkust|polyu|cuhk|cityu|hkbu|^hku$/i.test(a),
+    ),
+  ];
   const schoolKeys = [p.school, ...schoolAliases].map(normal).filter(Boolean),
     programmeKeys = [
       p.name,
@@ -255,10 +258,8 @@ export async function collectProgramme(
       p.id,
     );
     await store.audit(actor, "collect_programme_once", p.id);
-    if (p.status === "ready") {
-      const { resumeWaitingProgramme } = await import("./process");
-      await resumeWaitingProgramme(store, p.id);
-    }
+    const { resumeWaitingProgramme } = await import("./process");
+    await resumeWaitingProgramme(store, p.id);
     return p;
   } catch (error) {
     p.version++;
