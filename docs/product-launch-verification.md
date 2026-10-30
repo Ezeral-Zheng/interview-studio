@@ -35,4 +35,4 @@ Local code/configuration checks do not establish personal Alipay eligibility, pr
 
 Final code: `4afb52e9fe8b52919d32116c0fc9d082e54fd5fc`. A final integration review passed after blocking expired attachments and paused programmes in both real and test payment preflight/atomic writes. Accepted uncollected projects remain eligible for their first collection after payment. Fresh root verification passed **233/233 tests**, TypeScript, ESLint for all **44 changed source files**, and the production build. A scan of 251 source files and 21 browser assets found no configured secret values and no tracked raw documents/databases/private env files.
 
-The local checkpoint is `product-local-mvp-2026-10-30`; the Git bundle/archive and fresh-clone recovery proof are stored only in ignored `outputs/checkpoints/`. See `local-version-history.md` for source recovery and runtime-backup boundaries.
+The local checkpoint is `product-local-mvp-2026-10-31`; the Git bundle/archive and fresh-clone recovery proof are stored only in ignored `outputs/checkpoints/`. See `local-version-history.md` for source recovery and runtime-backup boundaries.
