@@ -39,23 +39,25 @@ Task 1 implementation: `ca01eb5`; atomic recovery/resend fixes: `e50959c`. Indep
 
 **Files:** Create `lib/payments.ts`, `lib/alipay.ts`, `drizzle/0003_payments.sql`, `tests/payments.test.ts`; modify `lib/api.ts`, `lib/store.ts`, `lib/types.ts`, `lib/knowledge-refund.ts`, `.env.example`.
 
-- [ ] Use official RSA2 webpage checkout (`alipay.trade.page.pay`, desktop; `alipay.trade.wap.pay`, mobile), official gateway only, server-owned amount and out_trade_no, signed notify_url and same-origin return URL. Return URL is navigation only and never proves payment.
+- [x] Use official RSA2 webpage checkout (`alipay.trade.page.pay`, desktop; `alipay.trade.wap.pay`, mobile), official gateway only, server-owned amount and out_trade_no, signed notify_url and same-origin return URL. Return URL is navigation only and never proves payment.
 
 ```ts
 export type PaymentProvider = 'test' | 'alipay';
 export type Checkout = { id:string; provider:PaymentProvider; status:string; amount:number; currency:'CNY'; redirectUrl?:string; expiresAt:string };
 ```
 
-- [ ] Persist intents and provider event IDs; bind order, merchant/app, CNY amount in exact fen, paid state and refund state. Verify raw form notification signatures with the configured Alipay public key; reject duplicate form keys, wrong app/seller/currency/amount/order or unsupported trade status. Replay/parallel callbacks must create one paid transition and one generation dispatch.
+- [x] Persist intents and provider event IDs; bind order, merchant/app, CNY amount in exact fen, paid state and refund state. Verify raw form notification signatures with the configured Alipay public key; reject duplicate form keys, wrong app/seller/currency/amount/order or unsupported trade status. Replay/parallel callbacks must create one paid transition and one generation dispatch.
 
 ```sql
 CREATE UNIQUE INDEX payment_provider_event ON provider_events(provider,event_id);
 CREATE UNIQUE INDEX payment_intent_trade ON payment_intents(provider,trade_no);
 ```
 
-- [ ] Keep explicit test payments only under TEST_PAYMENTS_ENABLED and mark them throughout. Configure public available methods without returning any key. Missing Alipay credentials yields an actionable unavailable state. Private keys stay in runtime env, never settings JSON/browser bundles.
-- [ ] Implement original-route refund/query with `alipay.trade.refund` / `alipay.trade.fastpay.refund.query`, a stable refund request ID, signed response verification and reconciliation. Do not mark real funds refunded until provider confirmation; preserve pending/error states and retry idempotently.
-- [ ] Tests cover tampering, callback idempotency, parallel confirmation, refund confirmation/failure and missing credentials. Run the full suite/typecheck, commit owned files, then spec and quality review.
+- [x] Keep explicit test payments only under TEST_PAYMENTS_ENABLED and mark them throughout. Configure public available methods without returning any key. Missing Alipay credentials yields an actionable unavailable state. Private keys stay in runtime env, never settings JSON/browser bundles.
+- [x] Implement original-route refund/query with `alipay.trade.refund` / `alipay.trade.fastpay.refund.query`, a stable refund request ID, signed response verification and reconciliation. Do not mark real funds refunded until provider confirmation; preserve pending/error states and retry idempotently.
+- [x] Tests cover tampering, callback idempotency, parallel confirmation, refund confirmation/failure and missing credentials. Run the full suite/typecheck, commit owned files, then spec and quality review.
+
+Task 2 implementation: `c11601a`, types `966e122`; atomic refund arbitration fix `7efc00b`. Independent spec and quality reviews passed; payment tests 32/32 and full suite 160/160.
 
 ## Task 3: Persistent processing, cache identity, retention and downloads
 
