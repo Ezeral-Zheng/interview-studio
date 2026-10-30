@@ -4,6 +4,7 @@ import {
   schoolCatalogue,
   normalizeSchoolText,
   matchesProgrammeSchool,
+  isSchoolOnlyName,
 } from "./schools";
 import type { Programme } from "./types";
 import {
@@ -122,6 +123,12 @@ export async function resolveOrderProgramme(
         400,
         "INVALID_PROGRAMME",
         "请填写不超过200字的完整专业名称",
+      );
+    if (isSchoolOnlyName(name, school))
+      throw new ApiError(
+        400,
+        "INVALID_PROGRAMME",
+        "请填写专业名称，不能仅填写学校名称或简称",
       );
     const entries = programmeCatalogue.filter(
       (entry) => entry.schoolId === school.id,

@@ -54,6 +54,12 @@ const schoolAliases: Record<string, string[]> = {
   "imperial-college-london": ["IC", "帝国理工"],
   "the-university-of-new-south-wales-unsw-sydney": ["UNSW"],
 };
+export function isSchoolOnlyName(value: string, school: School): boolean {
+  const key = normalizeSchoolText(value);
+  return [school.name, school.nameZh, ...(schoolAliases[school.id] ?? [])].some(
+    (name) => normalizeSchoolText(name) === key,
+  );
+}
 export function filterSchools(region: SchoolRegion | "", query = "") {
   const needle = normalizeSchoolText(query);
   return schoolCatalogue.filter(

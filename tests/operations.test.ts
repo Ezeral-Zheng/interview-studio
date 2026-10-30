@@ -581,3 +581,140 @@ test("legacy synchronous shared-knowledge waits preserve the attempt budget thro
     globalThis.fetch = original;
   }
 });
+
+for (const concurrent of [false, true])
+  test(`refund rejection resumes paid outbox before any job exists${concurrent ? " with concurrent rejection" : ""}`, async () => {
+    const { env, store, id, sql } = await paidFixture();
+    assert.equal((await store.order(id)).job, undefined);
+    await call(env, `/orders/${id}/refund`, "POST", {
+      reason: "Refund before the worker starts",
+    });
+    const { recoverWork } = await import("../lib/work-queue");
+    await recoverWork(store);
+    assert.equal(
+      sql.prepare("SELECT status FROM work_queue WHERE order_id=?").get(id)!
+        .status,
+      "cancelled",
+    );
+    const refund = (await store.order(id)).refunds![0];
+    const reject = () =>
+      call(
+        env,
+        `/admin/refunds/${refund.id}`,
+        "POST",
+        { action: "reject", note: "Resume paid work" },
+        admin,
+      );
+    const results = concurrent
+      ? await Promise.all([reject(), reject()])
+      : [await reject()];
+    assert.ok(results.some((result) => result.status === 200));
+    assert.ok(results.every((result) => [200, 409].includes(result.status)));
+    await recoverWork(store);
+    await drainWorkQueue(store);
+    const delivered = await store.order(id);
+    assert.equal(delivered.status, "delivered");
+    assert.equal(delivered.job!.attempts, 1);
+    assert.equal(delivered.reports!.length, 1);
+  });
+
+test("school-only names are rejected as programme aliases while actual AFA aliases reuse knowledge", async () => {
+  const { env, sql } = setup();
+  const schoolId = "the-hong-kong-polytechnic-university";
+  for (const programmeName of [
+    "理大",
+    "港理工",
+    "PolyU",
+    "香港理工大学",
+    "The Hong Kong Polytechnic University",
+  ]) {
+    const result = await call(env, "/orders", "POST", {
+      schoolId,
+      programmeId: "other",
+      programmeName,
+    });
+    assert.equal(result.status, 400);
+    assert.equal(result.body.code, "INVALID_PROGRAMME");
+  }
+  for (const programmeName of ["AFA", "会计及金融分析"]) {
+    const result = await call(env, "/orders", "POST", {
+      schoolId,
+      programmeId: "other",
+      programmeName,
+    });
+    assert.equal(result.status, 200);
+    assert.equal(result.body.order.programmeId, "afa");
+  }
+  assert.equal(sql.prepare("SELECT COUNT(*) n FROM collections").get()!.n, 0);
+});
+
+for (const firstAction of ["approve", "reject"])
+  test(`concurrent ${firstAction}/refund decision cannot resume a refunded order`, async () => {
+    const { env, store, id } = await paidFixture();
+    await call(env, `/orders/${id}/refund`, "POST", {
+      reason: "Concurrent refund review",
+    });
+    const { recoverWork } = await import("../lib/work-queue");
+    await recoverWork(store);
+    const refund = (await store.order(id)).refunds![0];
+    const decide = (action: string) =>
+      call(
+        env,
+        `/admin/refunds/${refund.id}`,
+        "POST",
+        { action, note: "Concurrent operator decision" },
+        admin,
+      );
+    const decisions = await Promise.all([
+      decide(firstAction),
+      decide(firstAction === "approve" ? "reject" : "approve"),
+    ]);
+    assert.ok(decisions.every((result) => [200, 409].includes(result.status)));
+    await recoverWork(store);
+    await drainWorkQueue(store);
+    const current = await store.order(id);
+    if (current.refunds![0].status === "rejected") {
+      assert.equal(current.paymentStatus, "test_paid");
+      assert.equal(current.status, "delivered");
+      assert.equal(current.reports!.length, 1);
+    } else {
+      assert.equal(current.refunds![0].status, "test_refunded");
+      assert.equal(current.paymentStatus, "test_refunded");
+      assert.equal(current.status, "refunded");
+      assert.equal(current.report, undefined);
+      assert.equal(current.job, undefined);
+    }
+  });
+
+test("refund rejection invalidates a cancelled worker's unexpired outbox lease before resuming", async () => {
+  const { env, store, id } = await paidFixture();
+  await ensureJob(store, id);
+  const version = (await store.order(id)).materialVersion;
+  await store.run(
+    "UPDATE work_queue SET status='running',lease_token='previous-worker',lease_until=? WHERE order_id=?",
+    Date.now() + 600000,
+    id,
+  );
+  const { assertWorkLease } = await import("../lib/work-queue");
+  const previous = { orderId: id, version, token: "previous-worker" };
+  await assertWorkLease(store, previous);
+  await call(env, `/orders/${id}/refund`, "POST", {
+    reason: "Cancel the in-flight worker",
+  });
+  const refund = (await store.order(id)).refunds![0];
+  assert.equal(
+    (
+      await call(
+        env,
+        `/admin/refunds/${refund.id}`,
+        "POST",
+        { action: "reject", note: "Resume with a fresh claim" },
+        admin,
+      )
+    ).status,
+    200,
+  );
+  await assert.rejects(assertWorkLease(store, previous), /租约/);
+  await drainWorkQueue(store);
+  assert.equal((await store.order(id)).status, "delivered");
+});

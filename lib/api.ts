@@ -26,7 +26,12 @@ import { sampleMaterials, makeSampleReport } from "./sample";
 import { encryptSecret } from "./crypto";
 import { testProvider } from "./model";
 import { processOrder } from "./process";
-import { enqueueWork, enqueueStatement, drainWorkQueue } from "./work-queue";
+import {
+  enqueueWork,
+  enqueueStatement,
+  drainWorkQueue,
+  resumeRejectedRefundStatement,
+} from "./work-queue";
 import { deleteMaterialObjects } from "./baidu-parser";
 import { usageJobDataSql } from "./usage";
 import { withQuestionPostLinks, referencedSources } from "./post-links";
@@ -1316,6 +1321,9 @@ async function adminApi(
               o.id,
             ),
         );
+      statements.push(
+        resumeRejectedRefundStatement(store, o.id, o.materialVersion, r.id),
+      );
       const rejected = await store.db.batch(statements);
       if (!rejected[0].meta.changes)
         throw new ApiError(

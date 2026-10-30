@@ -10,6 +10,19 @@ export function enqueueStatement(store: Store, orderId: string) {
     )
     .bind(now(), orderId);
 }
+// Commit explicit refund rejection and its restored work together, even before a job exists.
+export function resumeRejectedRefundStatement(
+  store: Store,
+  orderId: string,
+  version: number,
+  refundId: string,
+) {
+  return store.db
+    .prepare(
+      "INSERT INTO work_queue(order_id,input_version,status,next_run_at,lease_token,lease_until,updated_at) SELECT id,material_version,'pending',0,NULL,0,? FROM orders WHERE id=? AND material_version=? AND payment_status IN ('paid','test_paid') AND status='paid' AND EXISTS(SELECT 1 FROM refunds WHERE id=? AND order_id=orders.id AND status='rejected') AND NOT EXISTS(SELECT 1 FROM reports WHERE order_id=orders.id AND version=orders.material_version) AND NOT EXISTS(SELECT 1 FROM jobs WHERE order_id=orders.id AND version=orders.material_version AND (status NOT IN ('pending','failed','needs_input') OR COALESCE(json_extract(data,'$.attempts'),0)>=3)) ON CONFLICT(order_id,input_version) DO UPDATE SET status='pending',next_run_at=0,lease_token=NULL,lease_until=0,error_code=NULL,updated_at=excluded.updated_at WHERE work_queue.status!='done'",
+    )
+    .bind(now(), orderId, version, refundId);
+}
 export async function enqueueWork(store: Store, orderId: string) {
   await enqueueStatement(store, orderId).run();
   // Explicit resume only; a rejected refund may restore its cancelled outbox when the job is resumable.
