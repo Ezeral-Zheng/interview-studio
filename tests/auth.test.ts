@@ -54,15 +54,13 @@ async function login(env: any, email = "Student@Test.Local", cookie?: string) {
 
 test("email mode rejects the supplied Sites identity and advertises request-scoped auth settings", async () => {
   const { env, sql } = fixture();
-  sql
-    .prepare("INSERT INTO settings(id,data) VALUES('main',?)")
-    .run(
-      JSON.stringify({
-        authMode: "site",
-        localEmailPreview: true,
-        emailDeliveryConfigured: true,
-      }),
-    );
+  sql.prepare("INSERT INTO settings(id,data) VALUES('main',?)").run(
+    JSON.stringify({
+      authMode: "site",
+      localEmailPreview: true,
+      emailDeliveryConfigured: true,
+    }),
+  );
   const b = await request(env, "/bootstrap");
   assert.equal(b.body.user, null);
   assert.equal(b.body.settings.authMode, "email");
@@ -461,4 +459,158 @@ test("preview is opt-in on exact loopback hosts; fifth guess may succeed and cre
     JSON.stringify(bootstrap.body).includes("private-sender@example.com"),
     false,
   );
+});
+
+test("a failed D1 auth batch rolls back code consumption and all session changes, permitting retry", async () => {
+  for (const existingAccount of [false, true]) {
+    const { env, sql } = fixture();
+    const previous = existingAccount ? await login(env) : null;
+    if (previous)
+      sql
+        .prepare("UPDATE auth_email_codes SET created_at=created_at-61000")
+        .run();
+    const email = "student@test.local";
+    const sent = await request(env, "/auth/code", { body: { email } });
+    const previousSessionCount = (
+      sql.prepare("SELECT COUNT(*) n FROM auth_sessions").get() as any
+    ).n;
+    const batch = env.DB.batch.bind(env.DB);
+    env.DB.batch = async (statements: any[]) =>
+      batch([
+        ...statements,
+        // Real SQL failure after all auth writes: the harness transaction must roll back everything.
+        env.DB.prepare(
+          "INSERT INTO auth_missing_table_for_fault_injection VALUES(1)",
+        ),
+      ]);
+    const failed = await request(env, "/auth/verify", {
+      body: { email, code: sent.body.devCode },
+      cookie: previous?.cookie ?? undefined,
+    });
+    assert.equal(failed.status, 500);
+    assert.equal(failed.body.code, "INTERNAL_ERROR");
+    assert.equal(failed.cookie, null);
+    assert.equal(
+      JSON.stringify(failed.body).includes(sent.body.devCode),
+      false,
+    );
+    const latest = sql
+      .prepare(
+        "SELECT * FROM auth_email_codes ORDER BY created_at DESC,rowid DESC LIMIT 1",
+      )
+      .get() as any;
+    assert.equal(JSON.stringify(failed.body).includes(latest.code_hash), false);
+    assert.equal(latest.status, "preview");
+    assert.equal(latest.consumed_at, null);
+    assert.equal(latest.attempts, 1);
+    assert.equal(
+      (sql.prepare("SELECT COUNT(*) n FROM auth_users").get() as any).n,
+      existingAccount ? 1 : 0,
+    );
+    assert.equal(
+      (sql.prepare("SELECT COUNT(*) n FROM auth_sessions").get() as any).n,
+      previousSessionCount,
+    );
+    if (previous)
+      assert.equal(
+        (await request(env, "/auth/session", { cookie: previous.cookie! })).body
+          .user.id,
+        previous.body.user.id,
+      );
+    env.DB.batch = batch;
+    const retried = await request(env, "/auth/verify", {
+      body: { email, code: sent.body.devCode },
+      cookie: previous?.cookie ?? undefined,
+    });
+    assert.equal(retried.status, 200);
+    assert.equal(
+      (sql.prepare("SELECT COUNT(*) n FROM auth_sessions").get() as any).n,
+      1,
+    );
+    if (previous) {
+      assert.equal(retried.body.user.id, previous.body.user.id);
+      assert.equal(
+        (await request(env, "/auth/session", { cookie: previous.cookie! })).body
+          .user,
+        null,
+      );
+    }
+  }
+});
+
+test("a concurrent newer code reservation invalidates an already-read older code, even if delivery fails", async () => {
+  for (const deliveryFails of [false, true]) {
+    const { env, sql } = fixture();
+    const email = "race@test.local";
+    const sent = await request(env, "/auth/code", { body: { email } });
+    let release!: () => void;
+    let reached!: () => void;
+    const paused = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const candidateRead = new Promise<void>((resolve) => {
+      reached = resolve;
+    });
+    const prepare = env.DB.prepare.bind(env.DB);
+    let intercept = true;
+    env.DB.prepare = (query: string) => {
+      const statement = prepare(query);
+      if (
+        intercept &&
+        query.includes("UPDATE auth_email_codes SET attempts=attempts+1")
+      ) {
+        intercept = false;
+        const first = statement.first.bind(statement);
+        statement.first = async () => {
+          const candidate = await first();
+          reached();
+          await paused;
+          return candidate;
+        };
+      }
+      return statement;
+    };
+    const verifying = request(env, "/auth/verify", {
+      body: { email, code: sent.body.devCode },
+    });
+    await candidateRead;
+    sql
+      .prepare("UPDATE auth_email_codes SET created_at=created_at-61000")
+      .run();
+    if (deliveryFails) env.AUTH_LOCAL_PREVIEW = "false";
+    const newer = await request(env, "/auth/code", { body: { email } });
+    release();
+    assert.equal(newer.status, deliveryFails ? 503 : 200);
+    const oldResult = await verifying;
+    assert.equal(oldResult.status, 400);
+    assert.equal(oldResult.body.code, "INVALID_CODE");
+    assert.equal(oldResult.cookie, null);
+    assert.equal(
+      (sql.prepare("SELECT COUNT(*) n FROM auth_users").get() as any).n,
+      0,
+    );
+    assert.equal(
+      (sql.prepare("SELECT COUNT(*) n FROM auth_sessions").get() as any).n,
+      0,
+    );
+    assert.equal(
+      (
+        sql
+          .prepare(
+            "SELECT COUNT(*) n FROM auth_email_codes WHERE status='consumed'",
+          )
+          .get() as any
+      ).n,
+      0,
+    );
+    if (!deliveryFails)
+      assert.equal(
+        (
+          await request(env, "/auth/verify", {
+            body: { email, code: newer.body.devCode },
+          })
+        ).status,
+        200,
+      );
+  }
 });

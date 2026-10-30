@@ -203,40 +203,63 @@ export async function verifyEmailCode(
   );
   if (!row || hash !== row.code_hash)
     throw new ApiError(400, "INVALID_CODE", "验证码无效或已过期，请重新获取");
-  const claimed = await store.run(
-    "UPDATE auth_email_codes SET status='consumed',consumed_at=? WHERE id=? AND status IN ('sent','preview') AND attempts<=5 AND expires_at>?",
-    time,
-    row.id,
-    time,
+  const token = hex(crypto.getRandomValues(new Uint8Array(32)));
+  const tokenHash = await sha256(token);
+  const oldToken = sessionToken(request);
+  const oldTokenHash = oldToken ? await sha256(oldToken) : null;
+  const claimTime = Date.now();
+  const eligible = `id=?
+    AND id=(SELECT id FROM auth_email_codes WHERE email=? ORDER BY created_at DESC,rowid DESC LIMIT 1)
+    AND status IN ('sent','preview') AND attempts<=5 AND expires_at>?`;
+  const claimParams = [row.id, email, claimTime];
+  // D1 batch is one transaction. Gate every write on the still-current code,
+  // then consume it in the same transaction. A losing claimant writes nothing;
+  // any SQL failure rolls back users, sessions, revocation and consumption together.
+  const statements = [
+    store.db
+      .prepare(
+        `INSERT OR IGNORE INTO auth_users(id,email,created_at)
+       SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM auth_email_codes WHERE ${eligible})`,
+      )
+      .bind(crypto.randomUUID(), email, claimTime, ...claimParams),
+    store.db
+      .prepare(
+        `INSERT INTO auth_sessions(token_hash,user_id,created_at,expires_at)
+       SELECT ?,id,?,? FROM auth_users WHERE email=?
+       AND EXISTS(SELECT 1 FROM auth_email_codes WHERE ${eligible})`,
+      )
+      .bind(
+        tokenHash,
+        claimTime,
+        claimTime + SESSION_SECONDS * 1000,
+        email,
+        ...claimParams,
+      ),
+  ];
+  if (oldTokenHash)
+    statements.push(
+      store.db
+        .prepare(
+          `DELETE FROM auth_sessions WHERE token_hash=?
+       AND EXISTS(SELECT 1 FROM auth_sessions WHERE token_hash=?)`,
+        )
+        .bind(oldTokenHash, tokenHash),
+    );
+  statements.push(
+    store.db
+      .prepare(
+        `UPDATE auth_email_codes SET status='consumed',consumed_at=? WHERE ${eligible}
+     AND EXISTS(SELECT 1 FROM auth_sessions WHERE token_hash=?)`,
+      )
+      .bind(claimTime, ...claimParams, tokenHash),
   );
-  if (!claimed.meta.changes)
+  const result = await store.db.batch(statements);
+  if (!result[result.length - 1].meta.changes)
     throw new ApiError(400, "INVALID_CODE", "验证码无效或已过期，请重新获取");
-  await store.run(
-    "INSERT OR IGNORE INTO auth_users(id,email,created_at) VALUES(?,?,?)",
-    crypto.randomUUID(),
-    email,
-    time,
-  );
   const user = await store.first<{ id: string }>(
     "SELECT id FROM auth_users WHERE email=?",
     email,
   );
-  const token = hex(crypto.getRandomValues(new Uint8Array(32)));
-  const oldToken = sessionToken(request);
-  const statements = [
-    store.db
-      .prepare(
-        "INSERT INTO auth_sessions(token_hash,user_id,created_at,expires_at) VALUES(?,?,?,?)",
-      )
-      .bind(await sha256(token), user!.id, time, time + SESSION_SECONDS * 1000),
-  ];
-  if (oldToken)
-    statements.push(
-      store.db
-        .prepare("DELETE FROM auth_sessions WHERE token_hash=?")
-        .bind(await sha256(oldToken)),
-    );
-  await store.db.batch(statements);
   return {
     identity: { userId: user!.id, email, displayName: email.split("@")[0] },
     cookie: cookie(request, token, SESSION_SECONDS),
