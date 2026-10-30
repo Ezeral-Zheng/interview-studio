@@ -8,6 +8,16 @@ import {
   CircleCheck,
   AlertCircle,
 } from "lucide-react";
+export class RequestError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+    public code?: string,
+    public retryAfter?: number,
+  ) {
+    super(message);
+  }
+}
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch("/api" + path, {
     ...init,
@@ -20,9 +30,16 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     .json()
     .catch(() => ({ error: "服务返回了无法读取的响应，请稍后重试" }))) as {
     error?: string;
+    code?: string;
+    retryAfter?: number;
   };
   if (!response.ok)
-    throw new Error(data.error || `请求失败（${response.status}）`);
+    throw new RequestError(
+      data.error || `请求失败（${response.status}）`,
+      response.status,
+      data.code,
+      data.retryAfter ?? Number(response.headers.get("Retry-After") || 0),
+    );
   return data as T;
 }
 export const post = <T,>(path: string, body: unknown = {}) =>
@@ -104,7 +121,9 @@ export function Modal({
   error?: string;
 }) {
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
   const dialogRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const previousFocus = document.activeElement as HTMLElement | null;
@@ -204,7 +223,8 @@ export const statusText: Record<string, string> = {
   accepted: "已接单 · 付款后建库",
   waiting_knowledge: "项目资料准备中",
   needs_review: "资料待核对",
-  pending: "待准备",
+  pending: "待确认",
+  closed: "已关闭",
   ready: "已建库",
   insufficient: "资料不足",
   collecting: "建库中",
@@ -213,10 +233,10 @@ export const statusText: Record<string, string> = {
   paused: "已暂停",
 };
 export const stageText: Record<string, string> = {
-  parse: "整理个人材料",
-  knowledge: "匹配历史面经",
-  generate: "生成双语问答",
-  check: "检查依据与一致性",
+  parse: "读取材料",
+  knowledge: "整理项目面经",
+  generate: "准备回答",
+  check: "检查报告",
   export: "整理报告",
   done: "自动交付",
 };

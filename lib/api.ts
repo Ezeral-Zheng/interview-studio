@@ -21,7 +21,12 @@ import {
 } from "./payments";
 import { Store, uid, now } from "./store";
 import type { RuntimeEnv } from "./store";
-import { ApiError, assertProcessable, escapeHtml } from "./core";
+import {
+  ApiError,
+  assertProcessable,
+  assertMaterialsSubmitted,
+  escapeHtml,
+} from "./core";
 import { sampleMaterials, makeSampleReport } from "./sample";
 import { encryptSecret } from "./crypto";
 import { testProvider } from "./model";
@@ -31,6 +36,7 @@ import {
   enqueueStatement,
   drainWorkQueue,
   resumeRejectedRefundStatement,
+  submitMaterials,
 } from "./work-queue";
 import { deleteMaterialObjects } from "./baidu-parser";
 import { usageJobDataSql } from "./usage";
@@ -335,6 +341,7 @@ async function upload(store: Store, o: Order, req: Request) {
   o.fictional = false;
   o.materialVersion++;
   o.status = o.paymentStatus === "unpaid" ? "draft" : "paid";
+  o.awaitingMaterials = o.paymentStatus !== "unpaid";
   try {
     await store.mutateOrder(o, expectedVersion, mutations);
   } catch (error) {
@@ -610,6 +617,7 @@ export async function handleApi(
           guard = store.orderGuard(o, expectedVersion);
         o.materialVersion++;
         o.status = o.paymentStatus === "unpaid" ? "draft" : "paid";
+        o.awaitingMaterials = o.paymentStatus !== "unpaid";
         await store.mutateOrder(o, expectedVersion, [
           store.db
             .prepare(
@@ -747,6 +755,7 @@ export async function handleApi(
       }
       if (path[2] === "process" && method === "POST") {
         requirePaid(o);
+        await submitMaterials(store, o);
         await runProcess(store, o.id, retain);
         return response({ order: await store.order(o.id) });
       }
@@ -866,6 +875,7 @@ export async function handleApi(
           );
         o.materialVersion++;
         o.status = "paid";
+        o.awaitingMaterials = true;
         await store.saveOrder(o);
         await store.audit(u.id, "open_revision", o.id);
         return response({ order: await store.order(o.id) });
@@ -1127,6 +1137,7 @@ async function adminApi(
     }
     if (path[2] === "regenerate" && method === "POST") {
       requirePaid(o);
+      assertMaterialsSubmitted(o);
       if (o.job?.status === "running")
         throw new ApiError(409, "JOB_RUNNING", "任务正在处理，请等待或取消");
       if (!o.report)
@@ -1181,6 +1192,7 @@ async function adminApi(
     }
     if (path[2] === "retry") {
       requirePaid(o);
+      assertMaterialsSubmitted(o);
       if (row.version !== o.materialVersion)
         throw new ApiError(
           409,
@@ -1274,7 +1286,11 @@ async function adminApi(
       // Only this request's winning CAS may restore order, job or queue state later in the batch.
       const rejectionDecisionId = uid();
       const currentReport = o.report?.version === o.materialVersion;
-      const resumable = o.job && o.job.status === "cancelled" && !currentReport;
+      const resumable =
+        !o.awaitingMaterials &&
+        o.job &&
+        o.job.status === "cancelled" &&
+        !currentReport;
       const restored = resumable
         ? {
             ...o.job,
@@ -1313,7 +1329,7 @@ async function adminApi(
         statements.push(
           store.db
             .prepare(
-              `UPDATE jobs SET status=?,data=${usageJobDataSql} WHERE id=? AND version=? AND status='cancelled' AND EXISTS(SELECT 1 FROM refunds WHERE id=? AND status='rejected' AND json_extract(refunds.data,'$.rejectionDecisionId')=?) AND EXISTS(SELECT 1 FROM orders WHERE id=? AND payment_status IN ('paid','test_paid') AND status IN ('paid','failed'))`,
+              `UPDATE jobs SET status=?,data=${usageJobDataSql} WHERE id=? AND version=? AND status='cancelled' AND EXISTS(SELECT 1 FROM refunds WHERE id=? AND status='rejected' AND json_extract(refunds.data,'$.rejectionDecisionId')=?) AND EXISTS(SELECT 1 FROM orders WHERE id=? AND payment_status IN ('paid','test_paid') AND status IN ('paid','failed') AND COALESCE(json_extract(orders.data,'$.awaitingMaterials'),0)=0)`,
             )
             .bind(
               restored.status,

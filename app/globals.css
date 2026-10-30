@@ -4405,3 +4405,205 @@ td .text-link {
   overflow-wrap: anywhere;
   margin-top: 3px;
 }
+
+
+/* Product flows keep the existing paper palette and readable controls. */
+.login-code-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 18px;
+}
+.login-code-row .field {
+  flex: 1;
+  margin-bottom: 0;
+  min-width: 0;
+}
+.login-code-row .btn {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+.checkout-card > .btn {
+  margin-top: 12px;
+}
+.checkout-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 20px 0 12px;
+}
+.checkout-consent input {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: #718456;
+}
+.checkout-consent a,
+.policy-copy a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.payment-state {
+  margin-top: 16px;
+}
+.history-filters {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  margin: 20px 0;
+}
+.history-filters .field {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+}
+.history-filters .field:first-child {
+  flex: 2;
+}
+.prepare-history button > div {
+  min-width: 0;
+}
+.prepare-history h3,
+.prepare-history span {
+  overflow-wrap: anywhere;
+}
+.prepare-footer {
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.processing-stages > div {
+  font-size: 12px;
+  color: #758169;
+}
+.processing-paper > .muted {
+  font-size: 13px;
+  line-height: 1.9;
+}
+.policy-main {
+  width: min(820px, calc(100% - 32px));
+  margin: 55px auto;
+}
+.policy-main h1 {
+  font-family: "Songti SC", serif;
+  font-size: 30px;
+  margin-bottom: 24px;
+}
+.policy-copy {
+  font-size: 14px;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+.policy-copy h2 {
+  font-size: 18px;
+  margin: 28px 0 10px;
+}
+.policy-copy p {
+  margin: 12px 0;
+}
+.readiness-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.readiness-grid > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.readiness-grid small {
+  width: 100%;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.action-center {
+  margin-bottom: 20px;
+}
+.action-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 15px;
+}
+.action-list button {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  text-align: left;
+}
+.payment-exception {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.maintenance-counts {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+}
+.maintenance-counts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.maintenance-counts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .history-filters {
+    flex-wrap: wrap;
+  }
+  .history-filters .field:first-child {
+    flex: 1 0 100%;
+  }
+  .history-filters .btn {
+    flex: 1;
+  }
+  .processing-stages {
+    flex-wrap: wrap;
+    gap: 16px 0;
+  }
+  .processing-stages > div {
+    flex: 1 0 33%;
+    font-size: 12px;
+  }
+  .processing-stages > div:after {
+    display: none;
+  }
+  .readiness-grid {
+    grid-template-columns: 1fr;
+  }
+  .checkout-card .btn,
+  .modal-actions .btn {
+    white-space: normal;
+    min-height: 42px;
+  }
+  .processing-paper .flex-actions .btn {
+    flex: 1 0 100%;
+  }
+  .policy-main {
+    margin-top: 28px;
+  }
+  .policy-copy {
+    padding: 22px;
+  }
+  .prepare-user {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .readiness-panel,
+  .action-center {
+    min-width: 0;
+  }
+}

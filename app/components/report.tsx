@@ -31,6 +31,8 @@ export function ReportView({
     [copied, setCopied] = useState("");
   useEffect(() => {
     try {
+      // Hydrate persisted practice markers after the client mounts; no report text is stored.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPracticed(
         JSON.parse(localStorage.getItem("practice-" + report.id) || "[]"),
       );
@@ -93,6 +95,15 @@ export function ReportView({
             <Button variant="ghost" onClick={onFeedback}>
               反馈纠错
             </Button>
+          )}
+          {orderId && (
+            <a
+              className="btn btn-secondary"
+              href={`/api/orders/${orderId}/export.docx?version=${report.version}`}
+            >
+              <Download size={15} />
+              下载 Word
+            </a>
           )}
           {orderId && (
             <a

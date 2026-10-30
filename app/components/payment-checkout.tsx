@@ -1,0 +1,258 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import type { Order, Payment, PublicSettings } from "@/lib/types";
+import { api, Button, Notice, post, RequestError, Status, fmt } from "./ui";
+export function PaymentCheckout({
+  order,
+  settings,
+  onUpdate,
+  onContact,
+  onNew,
+}: {
+  order: Order;
+  settings: PublicSettings;
+  onUpdate: (order: Order) => void;
+  onContact: () => void;
+  onNew: () => void;
+}) {
+  const [payment, setPayment] = useState<Payment | null>(null),
+    [consent, setConsent] = useState(false),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState(""),
+    [readError, setReadError] = useState(""),
+    [loaded, setLoaded] = useState(false),
+    [expired, setExpired] = useState(false),
+    [syncUntil, setSyncUntil] = useState(0),
+    [remaining, setRemaining] = useState(0);
+  const lock = useRef(false),
+    onUpdateRef = useRef(onUpdate),
+    returned = useRef("");
+  useEffect(() => {
+    onUpdateRef.current = onUpdate;
+  }, [onUpdate]);
+  const methods = settings.paymentMethods || [];
+  useEffect(() => {
+    const tick = () =>
+      setRemaining(Math.max(0, Math.ceil((syncUntil - Date.now()) / 1000)));
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, [syncUntil]);
+  useEffect(() => {
+    let cancelled = false;
+    const read = async () => {
+      try {
+        const r = await api<{ order: Order; payment: Payment | null }>(
+          `/orders/${order.id}/payment`,
+        );
+        if (!cancelled) {
+          setPayment(r.payment);
+          if (r.payment && Date.parse(r.payment.expiresAt) <= Date.now())
+            setExpired(true);
+          onUpdateRef.current(r.order);
+          setReadError("");
+          setLoaded(true);
+        }
+      } catch (e) {
+        if (!cancelled) setReadError((e as Error).message);
+      }
+    };
+    void read();
+    const timer = setInterval(() => void read(), 4000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [order.id]);
+  const run = async (fn: () => Promise<void>) => {
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      await fn();
+    } catch (e) {
+      setError((e as Error).message);
+      if (e instanceof RequestError && e.code === "PAYMENT_EXPIRED")
+        setExpired(true);
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
+  };
+  const sync = async () => {
+    setSyncUntil(Date.now() + 20000);
+    const r = await post<{ order: Order; payment: Payment | null }>(
+      `/orders/${order.id}/payment-sync`,
+    );
+    setPayment(r.payment);
+    onUpdateRef.current(r.order);
+  };
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get("payment_return") !== "1" || returned.current === order.id)
+      return;
+    returned.current = order.id;
+    void run(sync);
+    // One provider query on return; regular polling reads local state only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [order.id]);
+  useEffect(() => {
+    if (!payment) return;
+    const timer = setTimeout(
+      () => setExpired(true),
+      Math.max(0, Date.parse(payment.expiresAt) - Date.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [payment]);
+  const isExpired = expired;
+  const blocked =
+    payment && ["closed", "needs_review", "refunded"].includes(payment.status);
+  const ready = ["ps", "cv"].every((k) =>
+    order.materials.some((m) => m.kind === k && !m.expiredAt),
+  );
+  return (
+    <>
+      <span className="eyebrow">YOUR PERSONAL PLAYBOOK</span>
+      <h3>单项目面试准备包</h3>
+      <div className="price">
+        <small>¥</small>
+        {order.amount.toFixed(2)}
+        <span>/ 项目</span>
+      </div>
+      {error && <Notice error>{error}</Notice>}
+      {readError && (
+        <Notice error>
+          付款状态暂未更新：{readError}。正在重试读取，已有订单仍保留。
+        </Notice>
+      )}
+      {!loaded && !readError && (
+        <p role="status" className="small-copy">
+          正在读取付款状态…
+        </p>
+      )}
+      {payment && (
+        <div className="payment-state">
+          <Status value={payment.status} />
+          <p className="small-copy">
+            支付宝付款以确认结果为准。返回本页不代表付款成功。
+          </p>
+          {payment.status === "pending" && (
+            <p className="small-copy">收银台有效至 {fmt(payment.expiresAt)}</p>
+          )}
+        </div>
+      )}
+      {isExpired && (
+        <Notice>
+          收银台已过期。请先核对付款结果；如已扣款或状态不明，请联系运营者。核对前请勿重复付款。
+        </Notice>
+      )}
+      {payment?.status === "needs_review" && (
+        <Notice>
+          这笔付款需要运营者核对，暂不继续收款或生成。请联系运营者。
+        </Notice>
+      )}
+      {!payment && !methods.length && (
+        <Notice>付款暂不可用，请联系运营者了解后续安排。</Notice>
+      )}
+      {!blocked && !isExpired && methods.length > 0 && (
+        <>
+          <label className="checkout-consent">
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+            />
+            <span>
+              我已阅读并同意{" "}
+              <a href="/terms" target="_blank" rel="noreferrer">
+                服务说明
+              </a>{" "}
+              和{" "}
+              <a href="/privacy" target="_blank" rel="noreferrer">
+                隐私说明
+              </a>
+              ，确认目标项目和材料。
+            </span>
+          </label>
+          {!ready && <p className="small-copy">请先补齐有效的 PS 和 CV。</p>}
+          {methods.includes("alipay") &&
+            settings.alipayConfigured &&
+            !order.fictional && (
+              <Button
+                className="full-width"
+                disabled={!loaded || busy || !consent || !ready}
+                onClick={() =>
+                  void run(async () => {
+                    const r = await post<{ order: Order; payment: Payment }>(
+                      `/orders/${order.id}/pay`,
+                      {
+                        provider: "alipay",
+                        device: matchMedia("(max-width: 700px)").matches
+                          ? "mobile"
+                          : "desktop",
+                        idempotencyKey: "alipay-" + order.id,
+                      },
+                    );
+                    setPayment(r.payment);
+                    onUpdateRef.current(r.order);
+                    if (
+                      r.payment.status === "pending" &&
+                      Date.parse(r.payment.expiresAt) > Date.now() &&
+                      r.payment.redirectUrl
+                    )
+                      location.assign(r.payment.redirectUrl);
+                  })
+                }
+              >
+                {busy
+                  ? "正在确认…"
+                  : payment?.status === "pending"
+                    ? "继续前往支付宝"
+                    : "支付宝付款并生成"}
+              </Button>
+            )}
+          {methods.includes("test") && !payment && (
+            <Button
+              className="full-width"
+              variant={methods.includes("alipay") ? "secondary" : "primary"}
+              disabled={!loaded || busy || !consent || !ready}
+              onClick={() =>
+                void run(async () => {
+                  const r = await post<{ order: Order }>(
+                    `/orders/${order.id}/pay`,
+                    { provider: "test", idempotencyKey: "test-" + order.id },
+                  );
+                  onUpdateRef.current(r.order);
+                })
+              }
+            >
+              测试生成（不扣款）
+            </Button>
+          )}
+        </>
+      )}
+      {payment && payment.status !== "refunded" && (
+        <Button
+          variant="secondary"
+          className="full-width"
+          disabled={busy || remaining > 0}
+          onClick={() => void run(sync)}
+        >
+          {remaining > 0 ? `${remaining} 秒后可再核对` : "我已付款，核对结果"}
+        </Button>
+      )}
+      {(isExpired || blocked) && (
+        <Button variant="ghost" onClick={onNew}>
+          新建准备
+        </Button>
+      )}
+      <button className="text-link mt" onClick={onContact}>
+        联系与退款说明
+      </button>
+      <p className="checkout-hint">
+        付款确认后自动开始准备。历史面经不保证覆盖本次问题，也不保证录取结果。
+      </p>
+    </>
+  );
+}

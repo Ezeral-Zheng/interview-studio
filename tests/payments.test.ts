@@ -207,6 +207,15 @@ test("desktop/mobile checkout signs official product and server amount; repeated
     const u = new URL(p.redirectUrl);
     assert.equal(u.origin, "https://openapi.alipay.com");
     const fields = Object.fromEntries(u.searchParams);
+    assert.equal(new URL(fields.return_url).pathname, "/studio");
+    assert.equal(
+      new URL(fields.return_url).searchParams.get("order"),
+      first.order.id,
+    );
+    assert.equal(
+      new URL(fields.return_url).searchParams.get("payment_return"),
+      "1",
+    );
     assert.equal(
       await rsaVerify(canonical(fields), fields.sign, publicKey),
       true,

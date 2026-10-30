@@ -113,7 +113,7 @@ export class Store {
         price: 99,
         contact: "请通过订单反馈联系运营者",
         serviceDescription:
-          "面向一个学生、一个具体专业的双语面试准备包。历史资料、个人经历、核心回答、扩展追问及练习计划。当前仅启用无真实资金流转的测试付款。",
+          "面向一个学生、一个具体专业的双语面试准备包。历史资料、个人经历、核心回答、扩展追问及练习计划。",
         testPayments: this.env.TEST_PAYMENTS_ENABLED === "true",
         providerConfigured: !!this.env.DEEPSEEK_API_KEY,
         model: "deepseek-flash",

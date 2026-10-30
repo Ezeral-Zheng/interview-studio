@@ -7,13 +7,9 @@ import {
   BookOpen,
   Check,
   CircleDollarSign,
-  Clock3,
   Database,
-  Eye,
   FileText,
-  Gauge,
   LayoutDashboard,
-  LoaderCircle,
   MessageSquare,
   Plus,
   RefreshCw,
@@ -21,7 +17,6 @@ import {
   Settings2,
   ShieldCheck,
   Sparkles,
-  Users,
   Workflow,
   X,
   Play,
@@ -54,10 +49,13 @@ import {
   stageText,
 } from "./ui";
 import { ReportView } from "./report";
+import { EmailLogin } from "./email-login";
+import { Readiness } from "./operations-readiness";
 import { PostLinks } from "./post-links";
 import { referencedSources } from "@/lib/post-links";
 type Tab = "overview" | "library" | "orders" | "jobs" | "support" | "settings";
 export function Admin() {
+  const [loginOpen, setLoginOpen] = useState(false);
   const [bootstrap, setBootstrap] = useState<Bootstrap | null>(null),
     [data, setData] = useState<AdminData | null>(null),
     [tab, setTab] = useState<Tab>("overview"),
@@ -151,9 +149,41 @@ export function Admin() {
     { id: "support", name: "反馈与退款", icon: <MessageSquare size={18} /> },
     { id: "settings", name: "服务设置", icon: <Settings2 size={18} /> },
   ];
-  const needsAttention =
-    data?.jobs.filter((j) => ["failed", "needs_input"].includes(j.status))
-      .length || 0;
+  const attentionJobs =
+    data?.jobs.filter(
+      (j) =>
+        ["failed", "needs_input"].includes(j.status) &&
+        !["KNOWLEDGE_WAITING", "DOCUMENT_PARSE_WAITING"].includes(
+          j.errorCode || "",
+        ),
+    ) || [];
+  const attentionRefunds =
+    data?.refunds.filter((r) =>
+      ["requested", "processing", "failed", "pending"].includes(r.status),
+    ) || [];
+  const attentionKnowledge =
+    data?.programmes.filter((p) =>
+      ["needs_review", "insufficient"].includes(p.status),
+    ) || [];
+  const attentionFeedback =
+    data?.feedbacks.filter((f) => f.status === "open") || [];
+  const needsAttention = attentionJobs.length;
+  const logout = () =>
+    act(async () => {
+      await post("/auth/logout");
+      setData(null);
+      setBootstrap(null);
+      setProgramme(null);
+      setDetailOrder(null);
+      setDetailJob(null);
+      setEditingQuestion(null);
+      setEditingSource(null);
+      setReplyTo(null);
+      setRefundTo(null);
+      setNewProgramme(false);
+      setToken("");
+      location.reload();
+    });
   const filteredOrders =
     data?.orders.filter((o) =>
       (o.id + o.school + o.programmeName + o.userId)
@@ -170,6 +200,20 @@ export function Admin() {
             学生端
             <ArrowUpRight size={15} />
           </a>
+          {bootstrap?.user &&
+            (bootstrap.settings.authMode === "site" ? (
+              <a
+                className="text-link"
+                href="/signout-with-chatgpt?return_to=/admin"
+                target="_top"
+              >
+                退出登录
+              </a>
+            ) : (
+              <button className="text-link" onClick={logout}>
+                退出登录
+              </button>
+            ))}
           <span className="user-chip">
             <span>管</span>
             {bootstrap?.user?.name || "管理员"}
@@ -183,14 +227,21 @@ export function Admin() {
           <ShieldCheck size={35} />
           <h1>登录管理空间</h1>
           <p>请先登录，再使用管理员账户访问。</p>
-          <a
-            className="btn btn-primary"
-            target="_top"
-            href="/signin-with-chatgpt?return_to=/admin"
-          >
-            登录
-            <ArrowRight size={16} />
-          </a>
+          {bootstrap.settings.authMode === "site" ? (
+            <a
+              className="btn btn-primary"
+              target="_top"
+              href="/signin-with-chatgpt?return_to=/admin"
+            >
+              登录
+              <ArrowRight size={16} />
+            </a>
+          ) : (
+            <Button onClick={() => setLoginOpen(true)}>
+              邮箱登录
+              <ArrowRight size={16} />
+            </Button>
+          )}
         </div>
       ) : !bootstrap.user.isAdmin ? (
         <div className="admin-access paper">
@@ -242,9 +293,12 @@ export function Admin() {
               >
                 {n.icon}
                 {n.name}
-                {n.id === "support" && (data?.stats.refunds || 0) > 0 && (
-                  <i className="nav-count">{data?.stats.refunds}</i>
-                )}
+                {n.id === "support" &&
+                  attentionRefunds.length + attentionFeedback.length > 0 && (
+                    <i className="nav-count">
+                      {attentionRefunds.length + attentionFeedback.length}
+                    </i>
+                  )}
               </button>
             ))}
             <div className="sidebar-bottom">
@@ -253,10 +307,17 @@ export function Admin() {
                 <p>让流程自己运转。</p>
                 <small>你专注资料、异常与服务。</small>
               </div>
-              <a href="/signout-with-chatgpt?return_to=/" target="_top">
-                <ArrowLeft size={16} />
-                退出登录
-              </a>
+              {bootstrap.settings.authMode === "site" ? (
+                <a href="/signout-with-chatgpt?return_to=/admin" target="_top">
+                  <ArrowLeft size={16} />
+                  退出登录
+                </a>
+              ) : (
+                <button className="text-link" onClick={logout}>
+                  <ArrowLeft size={16} />
+                  退出登录
+                </button>
+              )}
             </div>
           </aside>
           <main className="workspace-content admin-content">
@@ -308,33 +369,143 @@ export function Admin() {
                         </Tag>
                       }
                     />
+                    <p className="small-copy">
+                      订单与异常汇总限最近 200 个订单、500
+                      个任务；不是全部历史累计收入。
+                    </p>
                     <div className="stat-grid">
                       <Stat
                         icon={<CircleDollarSign />}
-                        label="已付款订单"
-                        value={data.stats.paid}
-                        note="以服务端支付记录为准"
+                        label="真实已付款订单"
+                        value={
+                          data.orders.filter((o) => o.paymentStatus === "paid")
+                            .length
+                        }
+                        note={`近期订单；另有 ${data.orders.filter((o) => o.paymentStatus === "test_paid").length} 个测试付款订单`}
                       />
                       <Stat
                         icon={<BookOpen />}
                         label="已自动交付"
                         value={data.stats.delivered}
-                        note="完成系统检查并发布"
+                        note="最近订单范围内，含测试报告"
                       />
                       <Stat
                         icon={<Workflow />}
                         label="待处理异常"
-                        value={data.stats.failed}
+                        value={attentionJobs.length}
                         note="失败与需处理的任务"
                       />
                       <Stat
                         icon={<MessageSquare />}
                         label="待处理退款"
-                        value={data.stats.refunds}
+                        value={attentionRefunds.length}
                         note="需要查看申请及处理结果"
                       />
                     </div>
-                    <div className="admin-overview-grid">
+                    <section className="paper action-center">
+                      <h3>需要处理</h3>
+                      <div className="flex-actions mt">
+                        <Button
+                          variant="secondary"
+                          onClick={() => setTab("support")}
+                        >
+                          退款 {attentionRefunds.length} · 未解决反馈{" "}
+                          {attentionFeedback.length}
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          onClick={() => setTab("jobs")}
+                        >
+                          失败 / 待补充任务 {attentionJobs.length}
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          onClick={() => setTab("library")}
+                        >
+                          项目资料待核对 / 不足 {attentionKnowledge.length}
+                        </Button>
+                      </div>
+                      <div className="action-list">
+                        {attentionJobs.slice(0, 4).map((j) => (
+                          <button
+                            className="text-link"
+                            key={j.id}
+                            onClick={() => setDetailJob(j)}
+                          >
+                            任务 {j.orderId.slice(-8)} ·{" "}
+                            {stageText[j.stage] || j.stage}
+                            <Status value={j.status} />
+                          </button>
+                        ))}
+                        {attentionKnowledge.slice(0, 4).map((p) => (
+                          <button
+                            className="text-link"
+                            key={p.id}
+                            onClick={() => openProgramme(p.id)}
+                          >
+                            {p.school} · {p.name}
+                            <Status value={p.status} />
+                          </button>
+                        ))}
+                      </div>
+                      <h4 className="mt">
+                        支付异常 · {data.paymentExceptions?.length || 0}
+                      </h4>
+                      {data.paymentExceptions?.map((p) => {
+                        const o = data.orders.find((o) => o.id === p.orderId);
+                        return (
+                          <div className="payment-exception" key={p.id}>
+                            <span>
+                              订单 {p.orderId.slice(-8)} · ¥
+                              {p.amount.toFixed(2)} · {fmt(p.updatedAt)}
+                            </span>
+                            <Status value={p.status} />
+                            {o ? (
+                              <>
+                                <Button
+                                  variant="secondary"
+                                  onClick={() => setDetailOrder(o)}
+                                >
+                                  查看订单与核对付款
+                                </Button>
+                              </>
+                            ) : (
+                              <div>
+                                <p className="small-copy">
+                                  未关联最近订单，可能已删除或超出范围；迟到款项需人工核验原支付账目，不应直接发起退款。
+                                </p>
+                                <Button
+                                  variant="secondary"
+                                  disabled={busy}
+                                  onClick={() =>
+                                    act(async () => {
+                                      const r = await post<{
+                                        configured: boolean;
+                                        attempted: boolean;
+                                        order: Order;
+                                      }>(
+                                        `/admin/orders/${p.orderId}/payment-reconcile`,
+                                      );
+                                      setDetailOrder(r.order);
+                                      setSuccess(
+                                        r.attempted
+                                          ? "已定位订单并核对付款结果"
+                                          : "已定位订单，仅返回本地付款状态",
+                                      );
+                                      await reload();
+                                    })
+                                  }
+                                >
+                                  定位订单并核对付款
+                                </Button>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </section>
+                    <Readiness value={data.readiness} />
+                    <div className="admin-overview-grid mt">
                       <section className="paper">
                         <div className="paper-title">
                           <div>
@@ -400,6 +571,14 @@ export function Admin() {
                             </span>
                           </div>
                           <p>已有项目直接读库，不因新订单重复采集。</p>
+                          {data.cacheMetrics && (
+                            <p className="small-copy">
+                              实际使用 {data.cacheMetrics.uses} 次 ·
+                              已有版本复用 {data.cacheMetrics.hits} 次 ·
+                              采集记录 {data.cacheMetrics.firstCollections} 次 ·
+                              采集请求 {data.cacheMetrics.requests} 次
+                            </p>
+                          )}
                           <button
                             className="text-link"
                             onClick={() => setTab("library")}
@@ -471,6 +650,30 @@ export function Admin() {
                           <span className="programme-school">{p.school}</span>
                           <h3>{p.name}</h3>
                           <p>{p.summary}</p>
+                          {data.cacheMetrics && (
+                            <div className="small-copy">
+                              {data.cacheMetrics.byProgrammeVersion
+                                .filter((v) => v.programmeId === p.id)
+                                .map((v) => (
+                                  <p key={v.knowledgeVersion}>
+                                    V{v.knowledgeVersion}：使用 {v.uses} · 复用{" "}
+                                    {v.hits} · 首次采集使用{" "}
+                                    {v.firstCollectionUses}
+                                  </p>
+                                ))}
+                              {data.cacheMetrics.collections
+                                .filter((c) => c.programmeId === p.id)
+                                .map((c, i) => (
+                                  <p key={i}>
+                                    采集请求 {c.requests} 次 ·{" "}
+                                    <Status value={c.status} />
+                                    {c.knowledgeVersion !== null
+                                      ? ` · V${c.knowledgeVersion}`
+                                      : ""}
+                                  </p>
+                                ))}
+                            </div>
+                          )}
                           <div className="programme-data">
                             <span>
                               <b>{p.sourceCount}</b>来源
@@ -530,7 +733,11 @@ export function Admin() {
                               <td className="mono">{o.userId.slice(0, 15)}</td>
                               <td>
                                 ¥{o.amount.toFixed(2)}
-                                <small>{o.testMode ? "测试订单" : ""}</small>
+                                <small>
+                                  {o.paymentStatus.startsWith("test_")
+                                    ? "测试订单"
+                                    : ""}
+                                </small>
                               </td>
                               <td>
                                 <Status value={o.paymentStatus} />
@@ -684,9 +891,12 @@ export function Admin() {
                                 订单 {r.orderId.slice(-8)} · {fmt(r.createdAt)}
                               </small>
                               {r.note && <blockquote>{r.note}</blockquote>}
-                              {["requested", "pending", "processing"].includes(
-                                r.status,
-                              ) && (
+                              {[
+                                "requested",
+                                "pending",
+                                "processing",
+                                "failed",
+                              ].includes(r.status) && (
                                 <div className="flex-actions">
                                   <Button
                                     onClick={() => {
@@ -732,7 +942,8 @@ export function Admin() {
                       title="服务设置"
                       description="配置模型与服务信息。密钥仅加密保存在服务端，不会返回浏览器。"
                     />
-                    <div className="settings-grid">
+                    <Readiness value={data.readiness} />
+                    <div className="settings-grid mt">
                       <section className="paper">
                         <div className="paper-title">
                           <div>
@@ -788,17 +999,18 @@ export function Admin() {
                             disabled={busy}
                             onClick={() =>
                               act(async () => {
-                                const r = await api<{
-                                  settings: AdminData["settings"];
-                                }>("/admin/settings", {
-                                  method: "PATCH",
-                                  body: JSON.stringify({
-                                    model: settings.model,
-                                    ...(settings.apiKey
-                                      ? { apiKey: settings.apiKey }
-                                      : {}),
-                                  }),
-                                });
+                                await api<{ settings: AdminData["settings"] }>(
+                                  "/admin/settings",
+                                  {
+                                    method: "PATCH",
+                                    body: JSON.stringify({
+                                      model: settings.model,
+                                      ...(settings.apiKey
+                                        ? { apiKey: settings.apiKey }
+                                        : {}),
+                                    }),
+                                  },
+                                );
                                 setSettings({ ...settings, apiKey: "" });
                                 await reload();
                                 setSuccess("DeepSeek 配置已保存");
@@ -828,7 +1040,7 @@ export function Admin() {
                         </div>
                         <p className="small-copy mt">
                           服务地址固定为
-                          api.deepseek.com。未配置时，真实材料的生成会显示可恢复错误；虚构样例仍可测试流程。
+                          api.deepseek.com。未配置时，真实材料的生成需要运营者完成配置；虚构样例仍可测试流程。
                         </p>
                       </section>
                       <section className="paper">
@@ -900,9 +1112,12 @@ export function Admin() {
                       <section className="paper">
                         <h3>支付环境</h3>
                         <Notice>
-                          {data.settings.testPayments
-                            ? "当前允许测试支付，不会发生真实收款。"
-                            : "测试支付已关闭。"}
+                          {data.settings.paymentMethods?.includes("alipay")
+                            ? "支付宝收款已配置，商户产品审批及上线条件需另外核实。"
+                            : "支付宝收款未配置。"}{" "}
+                          {data.settings.paymentMethods?.includes("test")
+                            ? "另提供明确标注的不扣款测试生成。"
+                            : "测试生成关闭。"}
                         </Notice>
                         <p className="small-copy">
                           真实支付渠道需要经营主体与支付商户配置。未接通时不展示虚假的收款成功。测试订单退款仅更新测试记录。
@@ -926,6 +1141,21 @@ export function Admin() {
             )}
           </main>
         </div>
+      )}
+      {loginOpen && bootstrap && bootstrap.settings.authMode !== "site" && (
+        <EmailLogin
+          settings={bootstrap.settings}
+          onClose={() => setLoginOpen(false)}
+          onSuccess={async () => {
+            const b = await api<Bootstrap>("/bootstrap");
+            setBootstrap(b);
+            setLoginOpen(false);
+            if (b.user?.isAdmin) {
+              const r = await reload();
+              setSettings({ ...r.settings, apiKey: "" });
+            }
+          }}
+        />
       )}
       {programme && (
         <Modal
@@ -1424,6 +1654,7 @@ export function Admin() {
           wide
         >
           <div className="admin-order-detail">
+            {success && <Notice>{success}</Notice>}
             <div className="detail-facts">
               <div>
                 <small>目标项目</small>
@@ -1438,7 +1669,11 @@ export function Admin() {
                 <small>支付状态</small>
                 <Status value={detailOrder.paymentStatus} />
                 <span>
-                  {detailOrder.testMode ? "测试订单 · 无真实资金" : "真实订单"}
+                  {detailOrder.paymentStatus.startsWith("test_")
+                    ? "测试订单 · 无真实资金"
+                    : detailOrder.paymentStatus === "unpaid"
+                      ? "尚未付款"
+                      : "真实付款记录"}
                 </span>
               </div>
               <div>
@@ -1446,6 +1681,40 @@ export function Admin() {
                 <strong>¥{detailOrder.amount.toFixed(2)}</strong>
               </div>
             </div>
+            {!detailOrder.paymentStatus.startsWith("test_") && (
+              <div className="paper mt">
+                <h3>支付核对</h3>
+                <p className="small-copy">
+                  仅查询现有支付账目，不发起收款或退款。支付渠道未配置时，只读取本地状态。
+                </p>
+                <Button
+                  variant="secondary"
+                  disabled={busy}
+                  onClick={() =>
+                    act(async () => {
+                      const r = await post<{
+                        configured: boolean;
+                        attempted: boolean;
+                        order: Order;
+                        payment: import("@/lib/types").Payment | null;
+                      }>(`/admin/orders/${detailOrder.id}/payment-reconcile`);
+                      setDetailOrder(r.order);
+                      await reload();
+                      setSuccess(
+                        (r.attempted
+                          ? "已核对渠道结果。"
+                          : "未查询支付渠道，仅读取本地状态。") +
+                          (r.payment
+                            ? `支付状态：${r.payment.status}。`
+                            : "无支付宝付款账目。"),
+                      );
+                    })
+                  }
+                >
+                  核对付款结果
+                </Button>
+              </div>
+            )}
             <h3>个人材料</h3>
             {detailOrder.materials?.map((m) => (
               <div className="admin-material" key={m.id}>
@@ -1513,7 +1782,10 @@ export function Admin() {
                     纠错后重新生成
                   </Button>
                 </div>
-                <ReportView report={detailOrder.report} />
+                <ReportView
+                  report={detailOrder.report}
+                  orderId={detailOrder.id}
+                />
               </>
             ) : (
               <p className="small-copy mt">尚未交付报告。</p>
@@ -1549,8 +1821,10 @@ export function Admin() {
             <Button
               disabled={
                 busy ||
-                !["failed", "needs_input", "cancelled"].includes(
-                  detailJob.status,
+                !["failed", "needs_input"].includes(detailJob.status) ||
+                detailJob.attempts >= 3 ||
+                ["TOKEN_BUDGET", "ORDER_TOKEN_BUDGET", "RETRY_BUDGET"].includes(
+                  detailJob.errorCode || "",
                 )
               }
               onClick={() =>

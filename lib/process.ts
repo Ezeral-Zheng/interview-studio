@@ -1,4 +1,10 @@
-import { assertProcessable, canPublish, checkReport, ApiError } from "./core";
+import {
+  assertProcessable,
+  assertMaterialsSubmitted,
+  canPublish,
+  checkReport,
+  ApiError,
+} from "./core";
 import { Store, uid, now } from "./store";
 import { parseMaterial, validateMaterialText } from "./parser";
 import { parseWithBaidu, usesBaidu, type StoredMaterial } from "./baidu-parser";
@@ -18,6 +24,7 @@ type RuntimeJob = Job & { leaseToken?: string; leaseExpiresAt?: number };
 export async function ensureJob(store: Store, id: string) {
   const o = await store.order(id);
   assertProcessable(o);
+  assertMaterialsSubmitted(o);
   const j: Job = {
     id: uid(),
     orderId: id,
@@ -124,6 +131,7 @@ export async function processOrder(
 ) {
   const initial = await store.order(id);
   assertProcessable(initial);
+  assertMaterialsSubmitted(initial);
   const version = initial.materialVersion;
   let job: RuntimeJob = await ensureJob(store, id);
   if (
@@ -144,7 +152,7 @@ export async function processOrder(
     leaseExpiresAt: Date.now() + 10 * 60 * 1000,
   };
   const claim = await store.run(
-    `UPDATE jobs SET status='running',data=${usageJobDataSql} WHERE id=? AND (status IN ('pending','failed','needs_input') OR (status='running' AND COALESCE(json_extract(data,'$.leaseExpiresAt'),0)<?)) AND COALESCE(json_extract(data,'$.nextRunAt'),0)<=? AND EXISTS(SELECT 1 FROM orders WHERE orders.id=jobs.order_id AND material_version=jobs.version AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled'))`,
+    `UPDATE jobs SET status='running',data=${usageJobDataSql} WHERE id=? AND (status IN ('pending','failed','needs_input') OR (status='running' AND COALESCE(json_extract(data,'$.leaseExpiresAt'),0)<?)) AND COALESCE(json_extract(data,'$.nextRunAt'),0)<=? AND EXISTS(SELECT 1 FROM orders WHERE orders.id=jobs.order_id AND material_version=jobs.version AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled') AND COALESCE(json_extract(orders.data,'$.awaitingMaterials'),0)=0)`,
     JSON.stringify(job),
     job.id,
     Date.now(),
@@ -172,6 +180,7 @@ export async function processOrder(
       throw new ApiError(409, "LEASE_LOST", "任务租约已过期");
     const order = await store.order(id);
     assertProcessable(order);
+    assertMaterialsSubmitted(order);
     if (
       order.materialVersion !== version ||
       order.job?.id !== job.id ||
@@ -463,7 +472,7 @@ export async function processOrder(
       : "";
     const workParams = workLease ? [workLease.token] : [];
     const predicate =
-      "id=? AND material_version=? AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled') AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND jobs.status='running' AND json_extract(jobs.data,'$.leaseToken')=?) AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id AND version=orders.material_version)<=60000 AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id)<=? AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND COALESCE(json_extract(jobs.data,'$.leaseExpiresAt'),0)>CAST((julianday('now')-2440587.5)*86400000 AS INTEGER))" +
+      "id=? AND material_version=? AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled') AND COALESCE(json_extract(orders.data,'$.awaitingMaterials'),0)=0 AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND jobs.status='running' AND json_extract(jobs.data,'$.leaseToken')=?) AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id AND version=orders.material_version)<=60000 AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id)<=? AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND COALESCE(json_extract(jobs.data,'$.leaseExpiresAt'),0)>CAST((julianday('now')-2440587.5)*86400000 AS INTEGER))" +
       workPredicate;
     const completedJob = {
       ...job,

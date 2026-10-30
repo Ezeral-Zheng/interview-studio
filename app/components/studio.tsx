@@ -16,12 +16,12 @@ import {
   X,
   RefreshCw,
   Trash2,
-  CreditCard,
   ChevronDown,
 } from "lucide-react";
 import type { Bootstrap, Order, Material, Report } from "@/lib/types";
 import {
   api,
+  RequestError,
   post,
   Brand,
   Button,
@@ -35,7 +35,15 @@ import {
   stageText,
 } from "./ui";
 import { ReportView } from "./report";
-import { isKnowledgeWaiting, shouldPollOrder } from "@/lib/presentation";
+import { EmailLogin } from "./email-login";
+import { PaymentCheckout } from "./payment-checkout";
+import { OrderHistory } from "./order-history";
+import {
+  isKnowledgeWaiting,
+  shouldPollOrder,
+  canRetryOrder,
+  needsMaterialInput,
+} from "@/lib/presentation";
 import { SchoolPicker } from "./school-picker";
 import { ProgrammePicker } from "./programme-picker";
 import { FounderProfile } from "./founder-profile";
@@ -76,6 +84,10 @@ export function Studio() {
     [confirmOpen, setConfirmOpen] = useState(false),
     [submitting, setSubmitting] = useState(false),
     [processingRequest, setProcessingRequest] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false),
+    [loginIntent, setLoginIntent] = useState<"confirm" | "order" | null>(null),
+    [resumeId, setResumeId] = useState(""),
+    [pollError, setPollError] = useState("");
   const alive = useRef(true);
   const reload = async () => {
     const v = await api<Bootstrap>("/bootstrap");
@@ -89,9 +101,21 @@ export function Studio() {
         const params = new URLSearchParams(window.location.search),
           id = params.get("order");
         if (id) {
-          const result = await api<{ order: Order }>("/orders/" + id);
-          setOrder(result.order);
+          setResumeId(id);
           setPage("order");
+          if (!v.user) {
+            setLoginIntent("order");
+            setLoginOpen(true);
+          } else {
+            try {
+              const result = await api<{ order: Order }>("/orders/" + id);
+              setOrder(result.order);
+            } catch {
+              setError(
+                "无法打开订单，请使用下单邮箱登录，或从「我的报告」查看自己的订单。",
+              );
+            }
+          }
         } else if (params.get("view") === "reports") {
           setPage("list");
         } else {
@@ -113,14 +137,17 @@ export function Studio() {
       alive.current = false;
     };
   }, []);
+  const orderId = order?.id;
+  const polling = shouldPollOrder(order, processingRequest);
   useEffect(() => {
-    if (!order || !shouldPollOrder(order, processingRequest)) return;
+    if (!orderId || !polling) return;
     let cancelled = false;
     const timer = setInterval(async () => {
       try {
-        const result = await api<{ order: Order }>("/orders/" + order.id);
+        const result = await api<{ order: Order }>("/orders/" + orderId);
         if (!cancelled) {
           setOrder(result.order);
+          setPollError("");
           if (
             [
               "delivered",
@@ -134,14 +161,14 @@ export function Studio() {
             reload().catch(() => {});
         }
       } catch (e) {
-        if (!cancelled) setError((e as Error).message);
+        if (!cancelled) setPollError((e as Error).message);
       }
     }, 1800);
     return () => {
       cancelled = true;
       clearInterval(timer);
     };
-  }, [order?.id, order?.status, order?.job?.errorCode, processingRequest]);
+  }, [orderId, polling]);
   const act = async (fn: () => Promise<void>) => {
     setBusy(true);
     setError("");
@@ -166,6 +193,7 @@ export function Studio() {
     act(async () => {
       const result = await api<{ order: Order }>("/orders/" + o.id);
       setOrder(result.order);
+      setResumeId(o.id);
       setPage("order");
       history.replaceState(null, "", "/studio?order=" + o.id);
     });
@@ -173,6 +201,7 @@ export function Studio() {
     if (id) setSelected(id);
     setPage("new");
     setOrder(null);
+    setResumeId("");
     setError("");
     history.replaceState(null, "", "/studio" + (id ? "?programme=" + id : ""));
   };
@@ -270,14 +299,68 @@ export function Studio() {
         setDrafts([]);
         setInvitationText("");
         setSubmitting(false);
-        await runOrder(`/orders/${current.id}/pay`, {
-          provider: "test",
-          idempotencyKey: "test-" + current.id,
-        });
+        await reload();
       } finally {
         setSubmitting(false);
       }
     });
+  const signedIn = async () => {
+    const b = await reload();
+    setLoginOpen(false);
+    setError("");
+    if (loginIntent === "confirm") setConfirmOpen(true);
+    if (resumeId && (loginIntent === "order" || page === "order")) {
+      try {
+        const r = await api<{ order: Order }>("/orders/" + resumeId);
+        setOrder(r.order);
+        setPage("order");
+      } catch (e) {
+        setOrder(null);
+        setError(
+          e instanceof RequestError && [403, 404].includes(e.status)
+            ? "请使用下单邮箱登录，或从「我的报告」查看自己的订单。"
+            : (e as Error).message,
+        );
+      }
+    }
+    if (!b.user) setError("登录状态未能读取，请重试登录。");
+    setLoginIntent(null);
+  };
+  const logout = () =>
+    act(async () => {
+      await post("/auth/logout");
+      setOrder(null);
+      setDrafts([]);
+      setInvitationText("");
+      setResumeId("");
+      setSample(null);
+      setModal(null);
+      setConfirmOpen(false);
+      setPage("new");
+      setPollError("");
+      setData(null);
+      history.replaceState(null, "", "/studio");
+      await reload();
+    });
+  const requestConfirm = () => {
+    try {
+      if (
+        !targetValid ||
+        !["ps", "cv"].every((k) => drafts.some((d) => d.material.kind === k))
+      )
+        throw new Error("请选择目标项目，并提交 PS 和 CV");
+      validateExtraFiles(
+        submissionDrafts(drafts, invitationText).map((d) => d.material),
+        [],
+      );
+      if (!data?.user) {
+        setLoginIntent("confirm");
+        setLoginOpen(true);
+      } else setConfirmOpen(true);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
   const update = async (result: Promise<{ order: Order }>) => {
     const r = await result;
     setOrder(r.order);
@@ -325,7 +408,9 @@ export function Studio() {
   const loginHref =
     "/signin-with-chatgpt?return_to=" +
     encodeURIComponent(
-      "/studio" + (returnParams.size ? "?" + returnParams.toString() : ""),
+      page === "order" && resumeId
+        ? "/studio?order=" + encodeURIComponent(resumeId)
+        : "/studio" + (returnParams.size ? "?" + returnParams.toString() : ""),
     );
   return (
     <div className="prepare-app">
@@ -335,19 +420,33 @@ export function Studio() {
           {data?.user ? (
             <>
               <span className="prepare-user">{data.user.name}</span>
-              <a
-                className="signout"
-                aria-label="退出登录"
-                href="/signout-with-chatgpt?return_to=/studio"
-                target="_top"
-              >
-                <LogOut size={16} />
-              </a>
+              {data.settings.authMode === "site" ? (
+                <a
+                  className="signout"
+                  aria-label="退出登录"
+                  href="/signout-with-chatgpt?return_to=/studio"
+                  target="_top"
+                >
+                  <LogOut size={16} />
+                </a>
+              ) : (
+                <button
+                  className="signout icon-btn"
+                  aria-label="退出登录"
+                  onClick={logout}
+                >
+                  <LogOut size={16} />
+                </button>
+              )}
             </>
-          ) : (
+          ) : data?.settings.authMode === "site" ? (
             <a className="text-link" href={loginHref} target="_top">
               登录
             </a>
+          ) : (
+            <button className="text-link" onClick={() => setLoginOpen(true)}>
+              登录
+            </button>
           )}
         </div>
       </header>
@@ -381,7 +480,7 @@ export function Studio() {
               onClick={goList}
             >
               <FolderOpen size={15} />
-              我的报告{data.orders.length ? ` (${data.orders.length})` : ""}
+              我的报告
             </button>
           )}
         </nav>
@@ -470,30 +569,32 @@ export function Studio() {
                 新建报告
               </Button>
             </div>
-            {data.orders.length ? (
-              <div className="prepare-history">
-                {data.orders.map((o) => (
-                  <button key={o.id} onClick={() => openOrder(o)}>
-                    <div>
-                      <span>
-                        {o.school} · {fmt(o.createdAt)}
-                      </span>
-                      <h3>{o.programmeName}</h3>
-                    </div>
-                    <Status value={o.status} />
-                    <ArrowRight size={17} />
-                  </button>
-                ))}
-              </div>
+            {data.user ? (
+              <OrderHistory
+                key={data.user.id}
+                initial={{
+                  orders: data.orders,
+                  nextCursor: data.nextCursor || null,
+                }}
+                onOpen={openOrder}
+                onNew={() => start()}
+              />
             ) : (
               <Empty
-                title="还没有准备报告"
-                description="选择目标项目，上传材料，即可开始。"
+                title="登录查看我的报告"
+                description="请使用下单邮箱登录。"
                 action={
-                  <Button onClick={() => start()}>
-                    开始准备
-                    <ArrowRight size={16} />
-                  </Button>
+                  data.settings.authMode === "site" ? (
+                    <a
+                      className="btn btn-primary"
+                      href={loginHref}
+                      target="_top"
+                    >
+                      登录
+                    </a>
+                  ) : (
+                    <Button onClick={() => setLoginOpen(true)}>登录</Button>
+                  )
                 }
               />
             )}
@@ -542,11 +643,7 @@ export function Studio() {
               </div>
               {!data.user && (
                 <p className="form-signin-note">
-                  <a href={loginHref} target="_top">
-                    登录后添加材料
-                    <ArrowRight size={13} />
-                  </a>
-                  <span>登录后可保存和找回报告。</span>
+                  可以先添加材料，继续时登录。未提交的内容仅保留在当前页面。
                 </p>
               )}
               <div className="material-upload-grid">
@@ -556,7 +653,7 @@ export function Studio() {
                     kind={kind}
                     order={{ materials: drafts.map((d) => d.material) }}
                     pending
-                    disabled={busy || !data.user}
+                    disabled={busy}
                     onUpload={(form) =>
                       addDraft(kind, form.get("file") as File)
                     }
@@ -572,7 +669,7 @@ export function Studio() {
               <InvitationInput
                 value={invitationText}
                 onChange={setInvitationText}
-                disabled={busy || !data.user}
+                disabled={busy}
               />
               <details className="optional-materials extra-materials-section">
                 <summary>
@@ -593,7 +690,7 @@ export function Studio() {
                   order={{ materials: drafts.map((d) => d.material) }}
                   pending
                   hideLabel
-                  disabled={busy || !data.user}
+                  disabled={busy}
                   onFiles={addExtraDraftFiles}
                   onUpload={(form) =>
                     addDraft("extra", form.get("file") as File)
@@ -611,41 +708,19 @@ export function Studio() {
                   <strong>
                     ¥{data.settings.price.toFixed(2)} <span>/ 项目</span>
                   </strong>
-                  {data.settings.testPayments && (
-                    <small>当前为测试体验，不会扣款</small>
+                  {data.settings.paymentMode === "test" && (
+                    <small>仅测试生成，不会扣款</small>
                   )}
                 </div>
-                {data.user ? (
-                  <Button
-                    disabled={
-                      busy ||
-                      !targetValid ||
-                      !["ps", "cv"].every((kind) =>
-                        drafts.some((d) => d.material.kind === kind),
-                      )
-                    }
-                    onClick={() => {
-                      try {
-                        validateExtraFiles(
-                          submissionDrafts(drafts, invitationText).map(
-                            (d) => d.material,
-                          ),
-                          [],
-                        );
-                        setConfirmOpen(true);
-                      } catch (e) {
-                        setError((e as Error).message);
-                      }
-                    }}
-                  >
-                    开始生成报告
-                    <ArrowRight size={17} />
-                  </Button>
-                ) : (
+                {data.settings.authMode === "site" && !data.user ? (
                   <a className="btn btn-primary" href={loginHref} target="_top">
                     登录并继续
-                    <ArrowRight size={17} />
                   </a>
+                ) : (
+                  <Button disabled={busy} onClick={requestConfirm}>
+                    确认项目与材料
+                    <ArrowRight size={17} />
+                  </Button>
                 )}
               </div>
               <p className="prepare-footnote">
@@ -662,6 +737,25 @@ export function Studio() {
           />
         ) : order ? (
           <>
+            {pollError && (
+              <Notice error>
+                状态暂未更新，已保留当前内容。
+                <button
+                  className="text-link"
+                  onClick={() =>
+                    act(async () => {
+                      const r = await api<{ order: Order }>(
+                        "/orders/" + order.id,
+                      );
+                      setOrder(r.order);
+                      setPollError("");
+                    })
+                  }
+                >
+                  重试读取
+                </button>
+              </Notice>
+            )}
             {order.status === "delivered" && order.report ? (
               <>
                 <div className="order-meta-row">
@@ -740,11 +834,8 @@ export function Studio() {
                   </div>
                   <Status value={order.status} />
                 </div>
-                {(!isKnowledgeWaiting(order) &&
-                  ["draft", "unpaid", "needs_input", "failed"].includes(
-                    order.status,
-                  )) ||
-                (order.status === "paid" && order.job?.status !== "running") ? (
+                {["draft", "unpaid"].includes(order.status) ||
+                needsMaterialInput(order) ? (
                   <div className="materials-layout">
                     <div>
                       <section className="paper">
@@ -904,7 +995,7 @@ export function Studio() {
                           />
                         </details>
                       </section>
-                      {data.settings.testPayments && (
+                      {data.settings.paymentMethods?.includes("test") && (
                         <details className="prepare-test-tools">
                           <summary>使用虚构资料测试流程</summary>
                           <p className="small-copy">
@@ -931,89 +1022,60 @@ export function Studio() {
                         </details>
                       )}
                       {order.job?.error && (
-                        <Notice error>{order.job.error}</Notice>
+                        <Notice error>
+                          {order.job.errorCode === "MATERIAL_EXPIRED"
+                            ? "部分材料已过保存期限，请删除过期材料后重新上传。"
+                            : order.job.error}
+                        </Notice>
                       )}
                     </div>
                     <aside className="checkout-card paper">
-                      <span className="eyebrow">YOUR PERSONAL PLAYBOOK</span>
-                      <h3>单项目面试准备包</h3>
-                      <div className="price">
-                        <small>¥</small>
-                        {order.amount.toFixed(2)}
-                        <span>/ 项目</span>
-                      </div>
-                      <p className="small-copy">材料齐备后即可生成报告。</p>
                       {["paid", "test_paid"].includes(order.paymentStatus) ? (
                         <>
                           <Tag tone="green">已付款，无需重复支付</Tag>
-                          <Button
-                            className="full-width"
-                            disabled={busy}
-                            onClick={() =>
-                              act(() => runOrder(`/orders/${order.id}/process`))
-                            }
-                          >
-                            {busy ? (
-                              <LoaderCircle className="spin" size={15} />
-                            ) : (
-                              <RefreshCw size={15} />
-                            )}
-                            继续处理
-                          </Button>
-                        </>
-                      ) : (
-                        <>
-                          <div className="test-payment-note">
-                            <CreditCard size={17} />
-                            <span>
-                              当前为测试支付
-                              <br />
-                              <small>不会扣款，正式收款尚未开启</small>
-                            </span>
-                          </div>
+                          <p className="small-copy">
+                            请替换缺失或过期的材料后继续。此前报告仍保留。
+                          </p>
                           <Button
                             className="full-width"
                             disabled={
                               busy ||
                               !["ps", "cv"].every((k) =>
-                                order.materials.some((m) => m.kind === k),
+                                order.materials.some(
+                                  (m) => m.kind === k && !m.expiredAt,
+                                ),
                               ) ||
-                              !data.settings.testPayments
+                              order.materials.some((m) => Boolean(m.expiredAt))
                             }
                             onClick={() =>
-                              act(() =>
-                                runOrder(`/orders/${order.id}/pay`, {
-                                  provider: "test",
-                                  idempotencyKey: "test-" + order.id,
-                                }),
-                              )
+                              act(() => runOrder(`/orders/${order.id}/process`))
                             }
                           >
-                            {busy ? (
-                              <LoaderCircle size={16} className="spin" />
-                            ) : null}
-                            确认测试支付并生成
-                            <ArrowRight size={16} />
+                            材料已补齐，继续准备
                           </Button>
+                          <button
+                            className="text-link mt"
+                            onClick={() => {
+                              setFormText("");
+                              setModal("refund");
+                            }}
+                          >
+                            联系运营者
+                          </button>
                         </>
+                      ) : (
+                        <PaymentCheckout
+                          key={order.id}
+                          order={order}
+                          settings={data.settings}
+                          onUpdate={setOrder}
+                          onContact={() => {
+                            setFormText("");
+                            setModal("feedback");
+                          }}
+                          onNew={() => start()}
+                        />
                       )}
-                      <p className="checkout-hint">
-                        材料仅用于当前准备服务。若有问题，可从订单联系运营者或申请退款。
-                      </p>
-                      <button
-                        className="text-link"
-                        onClick={() => {
-                          setFormText("");
-                          setModal(
-                            ["paid", "test_paid"].includes(order.paymentStatus)
-                              ? "refund"
-                              : "help",
-                          );
-                        }}
-                      >
-                        联系与退款说明
-                        <ArrowUpRight size={14} />
-                      </button>
                     </aside>
                   </div>
                 ) : (
@@ -1030,12 +1092,46 @@ export function Studio() {
                     }
                     onContact={() => {
                       setFormText("");
-                      setModal("refund");
+                      setModal(
+                        ["paid", "test_paid"].includes(order.paymentStatus)
+                          ? "refund"
+                          : "feedback",
+                      );
                     }}
+                    onRetry={() =>
+                      act(() => runOrder(`/orders/${order.id}/process`))
+                    }
+                    onNew={() => start()}
                   />
                 )}
               </>
             )}
+            {order.status !== "delivered" &&
+              order.report &&
+              ["paid", "test_paid"].includes(order.paymentStatus) && (
+                <details className="paper mt">
+                  <summary>查看已交付报告与历史版本</summary>
+                  <div className="flex-actions mt">
+                    {(order.reports || [order.report]).map((r) => (
+                      <Button
+                        key={r.id}
+                        variant="secondary"
+                        onClick={() =>
+                          act(async () => {
+                            const v = await api<{ report: Report }>(
+                              `/orders/${order.id}/report?version=${r.version}`,
+                            );
+                            setOrder({ ...order, report: v.report });
+                          })
+                        }
+                      >
+                        报告 V{r.version}
+                      </Button>
+                    ))}
+                  </div>
+                  <ReportView report={order.report} orderId={order.id} />
+                </details>
+              )}
             {(order.feedbacks?.length || 0) > 0 && (
               <section className="paper feedback-history">
                 <h3>反馈与处理记录</h3>
@@ -1059,13 +1155,36 @@ export function Studio() {
                     {r.note && <p>{r.note}</p>}
                     <small>
                       {fmt(r.createdAt)}
-                      {order.testMode ? " · 测试订单，未发生真实资金收退" : ""}
+                      {order.paymentStatus.startsWith("test_")
+                        ? " · 测试订单，未发生真实资金收退"
+                        : ""}
                     </small>
                   </div>
                 ))}
               </section>
             )}
           </>
+        ) : page === "order" ? (
+          <Empty
+            title="登录后查看订单"
+            description="请使用下单邮箱登录，或返回我的报告查找订单。"
+            action={
+              data?.settings.authMode === "site" ? (
+                <a className="btn btn-primary" href={loginHref} target="_top">
+                  登录查看订单
+                </a>
+              ) : (
+                <Button
+                  onClick={() => {
+                    setLoginIntent("order");
+                    setLoginOpen(true);
+                  }}
+                >
+                  使用下单邮箱登录
+                </Button>
+              )
+            }
+          />
         ) : null}
       </main>
       <footer className="prepare-footer">
@@ -1077,11 +1196,17 @@ export function Studio() {
         >
           帮助与联系
         </button>
+        <a href="/terms" target="_blank" rel="noreferrer">
+          服务说明
+        </a>
+        <a href="/privacy" target="_blank" rel="noreferrer">
+          隐私说明
+        </a>
         {data?.user?.isAdmin && <a href="/admin">管理后台</a>}
       </footer>
       {confirmOpen && data && (
         <Modal
-          title="确认生成报告"
+          title="确认项目与材料"
           error={error}
           onClose={() => setConfirmOpen(false)}
         >
@@ -1094,26 +1219,28 @@ export function Studio() {
             </p>
           </div>
           <p className="body-copy">
-            确认后将根据你的申请材料生成面试准备报告，完成后可在「我的报告」中查看。
-          </p>
-          <p className="prepare-footnote">
-            {data.settings.testPayments
-              ? "当前为测试支付，不会产生真实扣款。"
-              : "正式支付尚未开启，请联系运营者。"}
+            确认后保存订单与材料，并进入付款选择。付款确认后自动开始准备，报告可从「我的报告」查看。
           </p>
           <div className="modal-actions">
             <Button variant="secondary" onClick={() => setConfirmOpen(false)}>
               返回修改
             </Button>
-            <Button
-              disabled={busy || !data.settings.testPayments}
-              onClick={create}
-            >
-              确认测试支付并生成
+            <Button disabled={busy} onClick={create}>
+              确认并进入付款
               <ArrowRight size={16} />
             </Button>
           </div>
         </Modal>
+      )}
+      {loginOpen && data && data.settings.authMode !== "site" && (
+        <EmailLogin
+          settings={data.settings}
+          onClose={() => {
+            setLoginOpen(false);
+            setLoginIntent(null);
+          }}
+          onSuccess={signedIn}
+        />
       )}
       {sample && (
         <Modal
@@ -1315,11 +1442,13 @@ function MaterialUpload({
                 <strong>{m.name}</strong>
                 <small>
                   {Math.max(1, Math.ceil(m.size / 1024))} KB ·{" "}
-                  {pending
-                    ? "已选择"
-                    : m.parsed
-                      ? "已整理"
-                      : "已上传，付款后读取"}
+                  {m.expiredAt
+                    ? "材料已过期，请删除后重新上传"
+                    : pending
+                      ? "已选择"
+                      : m.parsed
+                        ? "已整理"
+                        : "已上传，付款后读取"}
                 </small>
               </span>
               <button
@@ -1462,56 +1591,80 @@ function Processing({
   busy,
   onRefresh,
   onContact,
+  onRetry,
+  onNew,
 }: {
   order: Order;
   busy: boolean;
   onRefresh: () => void;
   onContact: () => void;
+  onRetry: () => void;
+  onNew: () => void;
 }) {
   const stages = ["parse", "knowledge", "generate", "check", "done"];
   const current = stages.indexOf(order.job?.stage || "parse");
+  const waiting = isKnowledgeWaiting(order);
+  const working =
+    ["paid", "processing", "waiting_knowledge"].includes(order.status) ||
+    waiting;
+  const terminal = ["cancelled", "refunded"].includes(order.status);
+  const latestRefund = order.refunds?.[0];
+  const refunding = order.status === "refunding";
+  const title = waiting
+    ? "项目资料正在准备"
+    : refunding
+      ? "付款与退款处理中"
+      : order.status === "refunded"
+        ? "本次退款已确认"
+        : order.status === "cancelled"
+          ? "本次准备已取消"
+          : working
+            ? "正在把经历，整理成好回答。"
+            : "本次准备需要处理";
+  const description = waiting
+    ? "正在整理该项目的面试资料，完成后会继续准备报告。"
+    : refunding
+      ? latestRefund?.status === "failed"
+        ? "退款尚未成功，请联系运营者核对。准备工作已暂停。"
+        : latestRefund?.status === "processing"
+          ? "退款仍在支付渠道处理中，尚未确认退回。准备工作已暂停。"
+          : "运营者正在核对付款或退款申请。提交申请不代表退款已完成，准备工作已暂停。"
+      : order.status === "refunded"
+        ? order.paymentStatus === "test_refunded"
+          ? "测试退款已完成，未发生真实资金收退。"
+          : "支付渠道已确认退款。"
+        : order.status === "cancelled"
+          ? "如有未确认的付款，请联系运营者核对。"
+          : working
+            ? "可以离开页面，稍后从「我的报告」查看。"
+            : canRetryOrder(order)
+              ? "暂未完成报告，可重试本次准备，或联系运营者。"
+              : "需要运营者核对后继续，请通过订单说明问题。";
   return (
     <section className="paper processing-paper">
       <div className="processing-illustration">
         <BookOpen size={43} strokeWidth={1} />
-        {(["paid", "processing"].includes(order.status) ||
-          isKnowledgeWaiting(order)) && (
+        {working && (
           <span className="processing-spark">
             <Sparkles size={18} />
           </span>
         )}
       </div>
       <Tag tone="green">
-        {order.testMode ? "测试订单 · 不涉及真实扣款" : "个人准备报告"}
+        {order.paymentStatus.startsWith("test_")
+          ? "测试订单 · 不涉及真实扣款"
+          : "个人准备报告"}
       </Tag>
-      <h2>
-        {isKnowledgeWaiting(order)
-          ? "项目资料正在准备"
-          : order.status === "refunding"
-            ? "退款申请已提交"
-            : order.status.includes("refund")
-              ? "退款处理记录"
-              : order.status === "cancelled"
-                ? "本次任务已取消"
-                : "正在把经历，整理成好回答。"}
-      </h2>
-      <p className="muted">
-        {isKnowledgeWaiting(order)
-          ? "正在整理该项目的面试资料，完成后会继续生成你的报告。"
-          : order.status === "refunding"
-            ? "运营者会查看申请并处理，结果会显示在订单记录中。"
-            : order.status === "refunded" &&
-                order.job?.errorCode === "KNOWLEDGE_UNAVAILABLE"
-              ? "未找到足够的相关面经，本次准备已自动退款。测试订单未发生真实资金收退。"
-              : "你可以离开页面，稍后从「我的报告」继续查看。"}
+      <h2>{title}</h2>
+      <p className="muted" role="status">
+        {description}
       </p>
-      {(["paid", "processing"].includes(order.status) ||
-        isKnowledgeWaiting(order)) && (
-        <div className="processing-stages">
-          {stages.map((s, i) => (
+      {working && (
+        <div className="processing-stages" aria-label="准备阶段">
+          {stages.map((stage, i) => (
             <div
               className={i < current ? "done" : i === current ? "active" : ""}
-              key={s}
+              key={stage}
             >
               <span>
                 {i < current ? (
@@ -1522,22 +1675,36 @@ function Processing({
                   i + 1
                 )}
               </span>
-              {stageText[s]}
+              {stageText[stage]}
             </div>
           ))}
         </div>
       )}
-      {order.job?.error && (
-        <Notice error={!isKnowledgeWaiting(order)}>{order.job.error}</Notice>
+      {!working && !terminal && !refunding && order.job?.errorCode && (
+        <Notice error>
+          {["TOKEN_BUDGET", "ORDER_TOKEN_BUDGET", "RETRY_BUDGET"].includes(
+            order.job.errorCode,
+          )
+            ? "本次准备已达到处理限额，请联系运营者核对后续安排。"
+            : order.job.errorCode.includes("KNOWLEDGE")
+              ? "项目面经资料尚需运营者核对，不能继续准备报告。"
+              : "本次报告暂未通过准备或检查，请联系运营者核对具体原因。"}
+        </Notice>
       )}
       <div className="flex-actions center">
         <Button variant="secondary" disabled={busy} onClick={onRefresh}>
           <RefreshCw size={15} />
           刷新状态
         </Button>
+        {canRetryOrder(order) && (
+          <Button disabled={busy} onClick={onRetry}>
+            重试本次准备
+          </Button>
+        )}
         <Button variant="ghost" onClick={onContact}>
           联系运营者
         </Button>
+        {terminal && <Button onClick={onNew}>新建准备</Button>}
       </div>
     </section>
   );

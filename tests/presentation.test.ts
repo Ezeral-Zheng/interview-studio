@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { shouldPollOrder, isKnowledgeWaiting } from "../lib/presentation";
+import {
+  shouldPollOrder,
+  isKnowledgeWaiting,
+  canRetryOrder,
+  needsMaterialInput,
+} from "../lib/presentation";
 import type { Order } from "../lib/types";
 const waiting = {
   status: "needs_input",
@@ -21,4 +26,174 @@ test("genuine missing student input does not keep polling or masquerade as knowl
 test("delivered or refunded orders stop polling even while an old request settles", () => {
   assert.equal(shouldPollOrder({ status: "delivered" } as Order, true), false);
   assert.equal(shouldPollOrder({ status: "refunded" } as Order, true), false);
+});
+test("pending payment and refund processing poll only local order state", () => {
+  assert.equal(
+    shouldPollOrder(
+      { status: "draft", paymentStatus: "unpaid" } as Order,
+      false,
+      { status: "pending" } as import("../lib/types").Payment,
+    ),
+    true,
+  );
+  assert.equal(shouldPollOrder({ status: "refunding" } as Order, false), true);
+  assert.equal(
+    shouldPollOrder({ status: "needs_review" } as Order, false),
+    false,
+  );
+});
+test("deferred shared collection is waiting in the persisted processing state", () => {
+  const deferred = {
+    status: "processing",
+    job: {
+      status: "pending",
+      stage: "knowledge",
+      errorCode: "KNOWLEDGE_WAITING",
+    },
+  } as Order;
+  assert.equal(isKnowledgeWaiting(deferred), true);
+});
+test("expired unpaid intents are not treated as settled payment", () => {
+  assert.equal(
+    shouldPollOrder(
+      { status: "draft", paymentStatus: "unpaid" } as Order,
+      false,
+    ),
+    false,
+  );
+  assert.equal(
+    shouldPollOrder(
+      { status: "cancelled", paymentStatus: "pending" } as Order,
+      true,
+    ),
+    false,
+  );
+});
+
+test("retry is limited to recoverable failures within the existing attempt budget", () => {
+  const failed = {
+    status: "failed",
+    paymentStatus: "paid",
+    job: {
+      status: "failed",
+      attempts: 2,
+      errorCode: "MODEL_GENERATION_FAILED",
+    },
+  } as Order;
+  assert.equal(canRetryOrder(failed), true);
+  assert.equal(
+    canRetryOrder({ ...failed, job: { ...failed.job!, attempts: 3 } }),
+    false,
+  );
+  for (const code of [
+    "TOKEN_BUDGET",
+    "ORDER_TOKEN_BUDGET",
+    "RETRY_BUDGET",
+    "MODEL_NOT_CONFIGURED",
+    "UNKNOWN",
+  ]) {
+    assert.equal(
+      canRetryOrder({ ...failed, job: { ...failed.job!, errorCode: code } }),
+      false,
+    );
+    assert.equal(
+      needsMaterialInput({
+        ...failed,
+        status: "needs_input",
+        job: { ...failed.job!, errorCode: code },
+      }),
+      false,
+    );
+  }
+  assert.equal(
+    needsMaterialInput({
+      ...failed,
+      status: "needs_input",
+      job: { ...failed.job!, errorCode: "MATERIAL_EXPIRED" },
+    }),
+    true,
+  );
+  assert.equal(canRetryOrder({ ...failed, status: "refunding" }), false);
+  assert.equal(canRetryOrder({ ...failed, awaitingMaterials: true }), false);
+});
+test("an open delivered-report revision waits for materials while a newly paid order runs automatically", () => {
+  const revision = {
+    status: "paid",
+    paymentStatus: "paid",
+    materialVersion: 4,
+    report: { version: 3 },
+    job: { status: "done" },
+  } as Order;
+  assert.equal(needsMaterialInput(revision), true);
+  assert.equal(shouldPollOrder(revision, false), false);
+  assert.equal(
+    needsMaterialInput({
+      status: "paid",
+      paymentStatus: "paid",
+      materialVersion: 3,
+    } as Order),
+    false,
+  );
+  assert.equal(
+    shouldPollOrder(
+      { status: "paid", paymentStatus: "paid", materialVersion: 3 } as Order,
+      false,
+    ),
+    true,
+  );
+});
+test("unreadable materials request replacement while programme coverage needs operator help", () => {
+  for (const code of [
+    "TEXT_INSUFFICIENT",
+    "PDF_UNREADABLE",
+    "OCR_UNAVAILABLE",
+    "TEXT_ENCODING_UNSUPPORTED",
+    "EML_COMPLEX",
+  ]) {
+    assert.equal(
+      needsMaterialInput({
+        status: "needs_input",
+        job: { errorCode: code },
+      } as Order),
+      true,
+    );
+  }
+  assert.equal(
+    needsMaterialInput({
+      status: "needs_input",
+      job: { errorCode: "KNOWLEDGE_NOT_READY" },
+    } as Order),
+    false,
+  );
+});
+
+test("persisted material-edit hold is an editable draft even before a first report", () => {
+  const held = {
+    status: "paid",
+    paymentStatus: "test_paid",
+    materialVersion: 5,
+    awaitingMaterials: true,
+    job: { status: "needs_input", errorCode: "MATERIAL_NEEDS_INPUT" },
+  } as Order;
+  assert.equal(needsMaterialInput(held), true);
+  assert.equal(shouldPollOrder(held, false), false);
+  assert.equal(
+    needsMaterialInput({
+      ...held,
+      awaitingMaterials: false,
+      job: { ...held.job!, status: "pending" },
+    }),
+    false,
+  );
+  assert.equal(
+    shouldPollOrder(
+      {
+        ...held,
+        awaitingMaterials: false,
+        job: { ...held.job!, status: "pending" },
+      },
+      false,
+    ),
+    true,
+  );
 });

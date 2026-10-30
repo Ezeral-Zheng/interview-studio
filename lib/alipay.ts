@@ -180,8 +180,15 @@ export async function checkoutUrl(
   amount: number,
   device: "desktop" | "mobile",
   expiresAt: string,
+  orderId?: string,
 ) {
   const { origin, sellerId } = alipayConfig(env);
+  const returnUrl = orderId
+    ? origin +
+      "/studio?order=" +
+      encodeURIComponent(orderId) +
+      "&payment_return=1"
+    : origin + "/";
   const fields = await parameters(
     env,
     device === "desktop" ? "alipay.trade.page.pay" : "alipay.trade.wap.pay",
@@ -197,12 +204,12 @@ export async function checkoutUrl(
         .slice(0, 19)
         .replace("T", " "),
       ...(device === "mobile"
-        ? { quit_url: origin + "/", seller_id: sellerId }
+        ? { quit_url: returnUrl, seller_id: sellerId }
         : {}),
     },
     {
       notify_url: origin + "/api/payments/webhooks/alipay",
-      return_url: origin + "/",
+      return_url: returnUrl,
     },
   );
   return ALIPAY_GATEWAY + "?" + new URLSearchParams(fields).toString();

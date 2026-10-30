@@ -134,6 +134,8 @@ export type Order = {
   createdAt: string;
   updatedAt: string;
   materialVersion: number;
+  // Paid material edits stay private drafts until explicit owner /process submission.
+  awaitingMaterials?: boolean;
   materials: Material[];
   job?: Job;
   report?: Report;

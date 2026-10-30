@@ -165,7 +165,14 @@ export async function createAlipayPayment(
     expires = new Date(
       Math.floor((Date.now() + 30 * 60000) / 1000) * 1000,
     ).toISOString(),
-    redirect = await checkoutUrl(store.env, id, amount, input.device, expires);
+    redirect = await checkoutUrl(
+      store.env,
+      id,
+      amount,
+      input.device,
+      expires,
+      order.id,
+    );
   await store.db.batch([
     store.db
       .prepare(

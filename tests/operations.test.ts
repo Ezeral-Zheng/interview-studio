@@ -475,11 +475,14 @@ test("expired raw material cannot silently be reused for a revision", async () =
   const { expireMaterials } = await import("../lib/maintenance");
   await expireMaterials(store);
   await call(env, `/orders/${id}/revise`, "POST", {});
-  await call(env, `/orders/${id}/process`, "POST", {});
+  const rejected = await call(env, `/orders/${id}/process`, "POST", {});
+  assert.equal(rejected.status, 409);
+  assert.equal(rejected.body.code, "MATERIAL_EXPIRED");
   await drainWorkQueue(store);
   const order = await store.order(id);
-  assert.equal(order.status, "needs_input");
-  assert.equal(order.job!.errorCode, "MATERIAL_EXPIRED");
+  assert.equal(order.status, "paid");
+  assert.equal(order.awaitingMaterials, true);
+  assert.equal(order.job!.status, "done");
   assert.equal(order.reports!.length, 1);
 });
 test("rejected refunds restore cancelled outbox work for a resumable paid job", async () => {
@@ -812,3 +815,265 @@ for (const scenario of [
       await loser;
     }
   });
+
+test("material revisions and partial paid uploads stay held through maintenance until explicit valid completion", async () => {
+  const { env, store, id, sql } = await paidFixture();
+  await drainWorkQueue(store);
+  const originalFetch = globalThis.fetch;
+  let modelCalls = 0;
+  globalThis.fetch = async () => {
+    modelCalls++;
+    return Response.json({
+      choices: [
+        {
+          message: {
+            content: JSON.stringify({
+              needsInput: "Please confirm your project role",
+            }),
+          },
+          finish_reason: "stop",
+        },
+      ],
+      usage: { total_tokens: 20 },
+    });
+  };
+  const { recoverWork, enqueueWork } = await import("../lib/work-queue");
+  try {
+    const revision = await call(env, `/orders/${id}/revise`, "POST", {});
+    assert.equal(revision.status, 200);
+    const revisionVersion = revision.body.order.materialVersion;
+    await recoverWork(store);
+    await enqueueWork(store, id);
+    await drainWorkQueue(store);
+    assert.equal(
+      sql
+        .prepare("SELECT COUNT(*) n FROM jobs WHERE order_id=? AND version=?")
+        .get(id, revisionVersion)!.n,
+      0,
+    );
+    assert.equal(modelCalls, 0);
+    assert.equal((await store.order(id)).awaitingMaterials, true);
+    const uploaded = await call(env, `/orders/${id}/materials`, "POST", {
+      kind: "ps",
+      name: "ps.txt",
+      text: "I led a university statistics project, cleaned the dataset, and compared regression results for a team report.",
+    });
+    assert.equal(uploaded.status, 200);
+    assert.equal(uploaded.body.order.materials.length, 1);
+    const version = uploaded.body.order.materialVersion;
+    await recoverWork(store);
+    await drainWorkQueue(store);
+    assert.equal(
+      sql
+        .prepare("SELECT COUNT(*) n FROM jobs WHERE order_id=? AND version=?")
+        .get(id, version)!.n,
+      0,
+    );
+    const incomplete = await call(env, `/orders/${id}/process`, "POST", {});
+    assert.equal(incomplete.status, 409);
+    assert.equal(incomplete.body.code, "CORE_MATERIALS_REQUIRED");
+    assert.equal((await store.order(id)).awaitingMaterials, true);
+    await call(env, `/orders/${id}/materials`, "POST", {
+      kind: "cv",
+      name: "cv.txt",
+      text: "Education: BSc Statistics. Experience: university research assistant, analysed customer data and documented the regression study.",
+    });
+    const current = await store.order(id);
+    await store.run(
+      "UPDATE materials SET data=json_set(data,'$.expiredAt','2020-01-01') WHERE order_id=? AND json_extract(data,'$.kind')='cv'",
+      id,
+    );
+    const expired = await call(env, `/orders/${id}/process`, "POST", {});
+    assert.equal(expired.status, 409);
+    assert.equal(expired.body.code, "MATERIAL_EXPIRED");
+    assert.equal((await store.order(id)).awaitingMaterials, true);
+    await store.run(
+      "UPDATE materials SET data=json_remove(data,'$.expiredAt') WHERE order_id=?",
+      id,
+    );
+    env.DEEPSEEK_API_KEY = "fake-model-boundary";
+    const submitted = await call(env, `/orders/${id}/process`, "POST", {});
+    assert.equal(submitted.status, 200);
+    assert.equal(submitted.body.order.awaitingMaterials, false);
+    assert.equal(
+      sql
+        .prepare(
+          "SELECT status FROM work_queue WHERE order_id=? AND input_version=?",
+        )
+        .get(id, current.materialVersion)!.status,
+      "pending",
+    );
+    await drainWorkQueue(store);
+    assert.equal(modelCalls, 1);
+    assert.equal((await store.order(id)).job!.status, "needs_input");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("refund rejection preserves an open material draft and only owner completion releases it", async () => {
+  const { env, store, id, sql } = await paidFixture();
+  await drainWorkQueue(store);
+  await call(env, `/orders/${id}/revise`, "POST", {});
+  const version = (await store.order(id)).materialVersion;
+  await call(env, `/orders/${id}/refund`, "POST", {
+    reason: "Review while editing materials",
+  });
+  const refund = (await store.order(id)).refunds![0];
+  const rejected = await call(
+    env,
+    `/admin/refunds/${refund.id}`,
+    "POST",
+    { action: "reject", note: "Continue editing, do not submit yet" },
+    admin,
+  );
+  assert.equal(rejected.status, 200);
+  const { recoverWork } = await import("../lib/work-queue");
+  await recoverWork(store);
+  await drainWorkQueue(store);
+  assert.equal((await store.order(id)).awaitingMaterials, true);
+  assert.equal(
+    sql
+      .prepare("SELECT COUNT(*) n FROM jobs WHERE order_id=? AND version=?")
+      .get(id, version)!.n,
+    0,
+  );
+  assert.equal(
+    (await call(env, `/orders/${id}/process`, "POST", {})).status,
+    200,
+  );
+  await drainWorkQueue(store);
+  assert.equal((await store.order(id)).status, "delivered");
+  assert.equal((await store.order(id)).reports!.length, 2);
+});
+
+for (const change of ["version", "refund", "expiry"] as const)
+  test(`material completion cannot release or enqueue a stale draft after concurrent ${change}`, async () => {
+    const { env, store, id, sql } = await paidFixture();
+    await drainWorkQueue(store);
+    await call(env, `/orders/${id}/revise`, "POST", {});
+    const version = (await store.order(id)).materialVersion;
+    const originalBatch = env.DB.batch;
+    let intercepted = false;
+    env.DB.batch = async (statements: { query: string }[]) => {
+      if (
+        !intercepted &&
+        statements[0]?.query.startsWith("UPDATE orders SET status=CASE")
+      ) {
+        intercepted = true;
+        if (change === "version")
+          await store.run(
+            "UPDATE orders SET material_version=material_version+1 WHERE id=?",
+            id,
+          );
+        if (change === "refund")
+          await store.run(
+            "UPDATE orders SET status='refunding' WHERE id=?",
+            id,
+          );
+        if (change === "expiry")
+          await store.run(
+            "UPDATE materials SET data=json_set(data,'$.expiredAt','2020-01-01') WHERE order_id=?",
+            id,
+          );
+      }
+      return originalBatch(statements);
+    };
+    const result = await call(env, `/orders/${id}/process`, "POST", {});
+    assert.equal(intercepted, true);
+    assert.equal(result.status, 409);
+    assert.equal(result.body.code, "ORDER_CHANGED");
+    assert.equal((await store.order(id)).awaitingMaterials, true);
+    assert.equal(
+      sql
+        .prepare(
+          "SELECT COUNT(*) n FROM work_queue WHERE order_id=? AND input_version>=?",
+        )
+        .get(id, version)!.n,
+      0,
+    );
+  });
+
+test("a preexisting pending outbox and direct processor cannot bypass a held material version", async () => {
+  const { env, store, id, sql } = await paidFixture();
+  await drainWorkQueue(store);
+  await call(env, `/orders/${id}/revise`, "POST", {});
+  const version = (await store.order(id)).materialVersion;
+  await store.run(
+    "INSERT INTO work_queue(order_id,input_version,updated_at) VALUES(?,?,?)",
+    id,
+    version,
+    new Date().toISOString(),
+  );
+  const result = await drainWorkQueue(store);
+  assert.equal(result.claimed, 0);
+  const { processOrder } = await import("../lib/process");
+  await assert.rejects(processOrder(store, id), {
+    code: "MATERIALS_AWAITING_SUBMISSION",
+  });
+  assert.equal(
+    sql
+      .prepare("SELECT COUNT(*) n FROM jobs WHERE order_id=? AND version=?")
+      .get(id, version)!.n,
+    0,
+  );
+});
+
+test("deleting paid material before the first worker starts holds the new version", async () => {
+  const { env, store, id, sql } = await paidFixture();
+  const before = await store.order(id);
+  const removed = await call(
+    env,
+    `/orders/${id}/materials/${before.materials[0].id}`,
+    "DELETE",
+  );
+  assert.equal(removed.status, 200);
+  assert.equal(removed.body.order.awaitingMaterials, true);
+  const { recoverWork } = await import("../lib/work-queue");
+  await recoverWork(store);
+  await drainWorkQueue(store);
+  assert.equal(
+    sql.prepare("SELECT COUNT(*) n FROM jobs WHERE order_id=?").get(id)!.n,
+    0,
+  );
+  assert.equal((await store.order(id)).awaitingMaterials, true);
+  assert.equal(
+    (await call(env, `/orders/${id}/process`, "POST", {})).body.code,
+    "CORE_MATERIALS_REQUIRED",
+  );
+});
+
+test("explicit material submission durably restores a held cancelled outbox before request continuation", async () => {
+  const { env, store, id, sql } = await paidFixture();
+  await drainWorkQueue(store);
+  await call(env, `/orders/${id}/revise`, "POST", {});
+  const held = await store.order(id);
+  await store.run(
+    "INSERT INTO work_queue(order_id,input_version,updated_at) VALUES(?,?,?)",
+    id,
+    held.materialVersion,
+    new Date().toISOString(),
+  );
+  const { recoverWork, submitMaterials } = await import("../lib/work-queue");
+  await recoverWork(store);
+  assert.equal(
+    sql
+      .prepare(
+        "SELECT status FROM work_queue WHERE order_id=? AND input_version=?",
+      )
+      .get(id, held.materialVersion)!.status,
+    "cancelled",
+  );
+  await submitMaterials(store, held);
+  assert.equal(
+    sql
+      .prepare(
+        "SELECT status FROM work_queue WHERE order_id=? AND input_version=?",
+      )
+      .get(id, held.materialVersion)!.status,
+    "pending",
+  );
+  await recoverWork(store);
+  await drainWorkQueue(store);
+  assert.equal((await store.order(id)).status, "delivered");
+});

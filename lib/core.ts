@@ -18,13 +18,29 @@ export function assertProcessable(order: {
   if (["refunding", "refunded", "cancelled"].includes(order.status))
     throw new ApiError(409, "PROCESSING_STOPPED", "退款或取消已停止处理");
 }
+export function assertMaterialsSubmitted(order: {
+  awaitingMaterials?: boolean;
+}) {
+  if (order.awaitingMaterials)
+    throw new ApiError(
+      409,
+      "MATERIALS_AWAITING_SUBMISSION",
+      "请补齐并确认提交材料后继续准备",
+    );
+}
 export function canPublish(
-  order: { paymentStatus: string; status: string; materialVersion: number },
+  order: {
+    paymentStatus: string;
+    status: string;
+    materialVersion: number;
+    awaitingMaterials?: boolean;
+  },
   version: number,
   checked: boolean,
 ) {
   try {
     assertProcessable(order);
+    assertMaterialsSubmitted(order);
     return checked && order.materialVersion === version;
   } catch {
     return false;
