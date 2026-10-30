@@ -31,6 +31,20 @@ export function shouldPollOrder(
     isKnowledgeWaiting(order)
   );
 }
+// Automatic checks read local state only while a checkout can still be paid.
+export function shouldPollPayment(
+  order: Order | null,
+  payment: Payment | null,
+  now: number,
+): boolean {
+  return Boolean(
+    order &&
+      ["draft", "unpaid"].includes(order.status) &&
+      order.paymentStatus === "unpaid" &&
+      payment?.status === "pending" &&
+      Date.parse(payment.expiresAt) > now,
+  );
+}
 const materialCodes = new Set([
   "TEXT_INSUFFICIENT",
   "PDF_UNREADABLE",

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   shouldPollOrder,
+  shouldPollPayment,
   isKnowledgeWaiting,
   canRetryOrder,
   needsMaterialInput,
@@ -196,4 +197,54 @@ test("persisted material-edit hold is an editable draft even before a first repo
     ),
     true,
   );
+});
+
+test("local payment reads poll only active unexpired pending checkout", () => {
+  const now = Date.parse("2026-10-30T10:00:00Z");
+  const order = { status: "draft", paymentStatus: "unpaid" } as Order;
+  const pending = {
+    status: "pending",
+    expiresAt: "2026-10-30T10:30:00Z",
+  } as import("../lib/types").Payment;
+  assert.equal(shouldPollPayment(order, pending, now), true);
+  assert.equal(shouldPollPayment(order, null, now), false);
+  assert.equal(shouldPollPayment(null, pending, now), false);
+  for (const status of ["closed", "needs_review", "paid", "refunded"] as const)
+    assert.equal(shouldPollPayment(order, { ...pending, status }, now), false);
+  assert.equal(
+    shouldPollPayment(
+      order,
+      { ...pending, expiresAt: "2026-10-30T10:00:00Z" },
+      now,
+    ),
+    false,
+  );
+  assert.equal(
+    shouldPollPayment(order, { ...pending, expiresAt: "invalid" }, now),
+    false,
+  );
+  assert.equal(
+    shouldPollPayment(order, pending, Date.parse(pending.expiresAt) + 1),
+    false,
+  );
+  for (const status of [
+    "paid",
+    "processing",
+    "delivered",
+    "refunding",
+    "refunded",
+    "cancelled",
+    "needs_review",
+  ])
+    assert.equal(shouldPollPayment({ ...order, status }, pending, now), false);
+  for (const paymentStatus of [
+    "paid",
+    "test_paid",
+    "refunded",
+    "test_refunded",
+  ])
+    assert.equal(
+      shouldPollPayment({ ...order, paymentStatus }, pending, now),
+      false,
+    );
 });

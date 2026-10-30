@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Order, Payment, PublicSettings } from "@/lib/types";
+import { shouldPollPayment } from "@/lib/presentation";
 import { api, Button, Notice, post, RequestError, Status, fmt } from "./ui";
 export function PaymentCheckout({
   order,
@@ -21,6 +22,7 @@ export function PaymentCheckout({
     [error, setError] = useState(""),
     [readError, setReadError] = useState(""),
     [loaded, setLoaded] = useState(false),
+    [readAttempt, setReadAttempt] = useState(0),
     [expired, setExpired] = useState(false),
     [syncUntil, setSyncUntil] = useState(0),
     [remaining, setRemaining] = useState(0);
@@ -38,32 +40,59 @@ export function PaymentCheckout({
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
   }, [syncUntil]);
-  useEffect(() => {
-    let cancelled = false;
-    const read = async () => {
+  const readPayment = useCallback(
+    async (signal: AbortSignal) => {
       try {
         const r = await api<{ order: Order; payment: Payment | null }>(
           `/orders/${order.id}/payment`,
+          { signal },
         );
-        if (!cancelled) {
-          setPayment(r.payment);
-          if (r.payment && Date.parse(r.payment.expiresAt) <= Date.now())
-            setExpired(true);
-          onUpdateRef.current(r.order);
-          setReadError("");
-          setLoaded(true);
-        }
+        if (signal.aborted) return null;
+        setPayment(r.payment);
+        if (r.payment && Date.parse(r.payment.expiresAt) <= Date.now())
+          setExpired(true);
+        onUpdateRef.current(r.order);
+        setReadError("");
+        setLoaded(true);
+        return r;
       } catch (e) {
-        if (!cancelled) setReadError((e as Error).message);
+        if (!signal.aborted) setReadError((e as Error).message);
+        return null;
       }
+    },
+    [order.id],
+  );
+  useEffect(() => {
+    const controller = new AbortController();
+    // Hydrate the remote snapshot; state updates happen after the awaited HTTP response.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void readPayment(controller.signal);
+    return () => controller.abort();
+  }, [readPayment, readAttempt]);
+  useEffect(() => {
+    if (expired || !shouldPollPayment(order, payment, Date.now())) return;
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    const read = async () => {
+      if (
+        controller.signal.aborted ||
+        !shouldPollPayment(order, payment, Date.now())
+      )
+        return;
+      const result = await readPayment(controller.signal);
+      if (
+        controller.signal.aborted ||
+        (result && !shouldPollPayment(result.order, result.payment, Date.now()))
+      )
+        return;
+      timer = setTimeout(() => void read(), 4000);
     };
-    void read();
-    const timer = setInterval(() => void read(), 4000);
+    timer = setTimeout(() => void read(), 4000);
     return () => {
-      cancelled = true;
-      clearInterval(timer);
+      controller.abort();
+      clearTimeout(timer);
     };
-  }, [order.id]);
+  }, [order, payment, expired, readPayment, readAttempt]);
   const run = async (fn: () => Promise<void>) => {
     if (lock.current) return;
     lock.current = true;
@@ -123,7 +152,13 @@ export function PaymentCheckout({
       {error && <Notice error>{error}</Notice>}
       {readError && (
         <Notice error>
-          付款状态暂未更新：{readError}。正在重试读取，已有订单仍保留。
+          付款状态暂未更新：{readError}。已有订单仍保留。
+          <button
+            className="text-link"
+            onClick={() => setReadAttempt((attempt) => attempt + 1)}
+          >
+            重试读取
+          </button>
         </Notice>
       )}
       {!loaded && !readError && (
