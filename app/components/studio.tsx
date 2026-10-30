@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,9 +20,9 @@ import {
 } from "lucide-react";
 import type { Bootstrap, Order, Material, Report } from "@/lib/types";
 import {
-  api,
+  api as rawApi,
   RequestError,
-  post,
+  post as rawPost,
   Brand,
   Button,
   Tag,
@@ -38,6 +38,11 @@ import { ReportView } from "./report";
 import { EmailLogin } from "./email-login";
 import { PaymentCheckout } from "./payment-checkout";
 import { OrderHistory } from "./order-history";
+import {
+  RequestScope,
+  StaleRequestError,
+  type RequestToken,
+} from "@/lib/request-scope";
 import {
   isKnowledgeWaiting,
   shouldPollOrder,
@@ -88,16 +93,57 @@ export function Studio() {
     [loginIntent, setLoginIntent] = useState<"confirm" | "order" | null>(null),
     [resumeId, setResumeId] = useState(""),
     [pollError, setPollError] = useState("");
-  const alive = useRef(true);
-  const reload = async () => {
+  const [requests] = useState(() => new RequestScope());
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [draftContext, setDraftContext] = useState(0);
+  const knownUser = useRef<string | null | undefined>(undefined);
+  const renderedRequest = requests.capture();
+  const api = useCallback(
+    <T,>(path: string, init?: RequestInit) =>
+      requests.request((signal) => rawApi<T>(path, { ...init, signal })),
+    [requests],
+  );
+  const post = <T,>(path: string, body: unknown = {}) =>
+    api<T>(path, { method: "POST", body: JSON.stringify(body) });
+  const clearPrivate = useCallback((clearDrafts = false) => {
+    setOrder(null);
+    setResumeId("");
+    setSample(null);
+    setModal(null);
+    setConfirmOpen(false);
+    setLoginOpen(false);
+    setLoginIntent(null);
+    setFormText("");
+    setPollError("");
+    setMessage("");
+    setSubmitting(false);
+    setProcessingRequest(false);
+    if (clearDrafts) {
+      setDrafts([]);
+      setInvitationText("");
+      setDraftContext((context) => context + 1);
+    }
+  }, []);
+  const reload = useCallback(async () => {
+    const token = requests.capture();
     const v = await api<Bootstrap>("/bootstrap");
-    if (alive.current) setData(v);
+    token.assertCurrent();
+    const userId = v.user?.id || null;
+    if (knownUser.current !== undefined && knownUser.current !== userId) {
+      requests.invalidate();
+      clearPrivate(Boolean(knownUser.current));
+      setBusy(false);
+    }
+    knownUser.current = userId;
+    setData(v);
     return v;
-  };
+  }, [api, requests, clearPrivate]);
   useEffect(() => {
-    alive.current = true;
+    requests.activate();
+    const token = requests.capture();
     reload()
       .then(async (v) => {
+        token.assertCurrent();
         const params = new URLSearchParams(window.location.search),
           id = params.get("order");
         if (id) {
@@ -109,8 +155,10 @@ export function Studio() {
           } else {
             try {
               const result = await api<{ order: Order }>("/orders/" + id);
+              token.assertCurrent();
               setOrder(result.order);
             } catch {
+              if (!token.isCurrent()) return;
               setError(
                 "无法打开订单，请使用下单邮箱登录，或从「我的报告」查看自己的订单。",
               );
@@ -132,20 +180,24 @@ export function Studio() {
           setCustomProgramme(params.get("name") || "");
         }
       })
-      .catch((e) => setError(e.message));
+      .catch((e) => {
+        if (token.isCurrent()) setError(e.message);
+      });
     return () => {
-      alive.current = false;
+      requests.dispose();
     };
-  }, []);
+  }, [api, reload, requests]);
   const orderId = order?.id;
   const polling = shouldPollOrder(order, processingRequest);
   useEffect(() => {
     if (!orderId || !polling) return;
     let cancelled = false;
+    const token = requests.capture();
     const timer = setInterval(async () => {
       try {
+        token.assertCurrent();
         const result = await api<{ order: Order }>("/orders/" + orderId);
-        if (!cancelled) {
+        if (!cancelled && token.isCurrent()) {
           setOrder(result.order);
           setPollError("");
           if (
@@ -161,37 +213,42 @@ export function Studio() {
             reload().catch(() => {});
         }
       } catch (e) {
-        if (!cancelled) setPollError((e as Error).message);
+        if (!cancelled && token.isCurrent()) setPollError((e as Error).message);
       }
     }, 1800);
     return () => {
       cancelled = true;
       clearInterval(timer);
     };
-  }, [orderId, polling]);
-  const act = async (fn: () => Promise<void>) => {
+  }, [orderId, polling, api, reload, requests]);
+  const act = async (fn: (token: RequestToken) => Promise<void>) => {
+    const token = requests.capture();
+    if (!token.isCurrent()) return;
     setBusy(true);
     setError("");
     setMessage("");
     try {
-      await fn();
+      await fn(token);
     } catch (e) {
-      setError((e as Error).message);
+      if (token.isCurrent() && !(e instanceof StaleRequestError))
+        setError((e as Error).message);
     } finally {
-      setBusy(false);
+      if (token.isCurrent()) setBusy(false);
     }
   };
   const showSample = (id?: string) =>
-    act(async () => {
+    act(async (token) => {
       const result = await api<{ report: Report }>(
         "/sample?programmeId=" +
           encodeURIComponent(id || data?.programmes[0]?.id || ""),
       );
+      token.assertCurrent();
       setSample(result.report);
     });
   const openOrder = (o: Order) =>
-    act(async () => {
+    act(async (token) => {
       const result = await api<{ order: Order }>("/orders/" + o.id);
+      token.assertCurrent();
       setOrder(result.order);
       setResumeId(o.id);
       setPage("order");
@@ -245,7 +302,7 @@ export function Studio() {
     }
   };
   const create = () =>
-    act(async () => {
+    act(async (token) => {
       if (
         !targetValid ||
         !["ps", "cv"].every((kind) =>
@@ -266,6 +323,7 @@ export function Studio() {
                 : { schoolId, programmeName: customProgramme.trim() },
           )
         ).order;
+        token.assertCurrent();
         setOrder(current);
         setPage("order");
         history.replaceState(null, "", "/studio?order=" + current.id);
@@ -294,27 +352,42 @@ export function Studio() {
               })
             ).order;
           }
+          token.assertCurrent();
           setOrder(current);
         }
+        token.assertCurrent();
         setDrafts([]);
         setInvitationText("");
         setSubmitting(false);
         await reload();
       } finally {
-        setSubmitting(false);
+        if (token.isCurrent()) setSubmitting(false);
       }
     });
   const signedIn = async () => {
+    requests.invalidate();
+    clearPrivate(Boolean(knownUser.current));
+    knownUser.current = undefined;
+    setData((previous) =>
+      previous
+        ? { ...previous, user: null, orders: [], nextCursor: null }
+        : null,
+    );
+    const token = requests.capture();
     const b = await reload();
+    token.assertCurrent();
     setLoginOpen(false);
     setError("");
     if (loginIntent === "confirm") setConfirmOpen(true);
     if (resumeId && (loginIntent === "order" || page === "order")) {
+      setResumeId(resumeId);
       try {
         const r = await api<{ order: Order }>("/orders/" + resumeId);
+        token.assertCurrent();
         setOrder(r.order);
         setPage("order");
       } catch (e) {
+        if (!token.isCurrent()) return;
         setOrder(null);
         setError(
           e instanceof RequestError && [403, 404].includes(e.status)
@@ -326,22 +399,25 @@ export function Studio() {
     if (!b.user) setError("登录状态未能读取，请重试登录。");
     setLoginIntent(null);
   };
-  const logout = () =>
-    act(async () => {
-      await post("/auth/logout");
-      setOrder(null);
-      setDrafts([]);
-      setInvitationText("");
-      setResumeId("");
-      setSample(null);
-      setModal(null);
-      setConfirmOpen(false);
-      setPage("new");
-      setPollError("");
-      setData(null);
-      history.replaceState(null, "", "/studio");
-      await reload();
-    });
+  const logout = async () => {
+    requests.invalidate();
+    clearPrivate(true);
+    setData(null);
+    setPage("new");
+    setBusy(true);
+    setLoggingOut(true);
+    setError("");
+    try {
+      await rawPost("/auth/logout");
+      requests.dispose();
+      window.location.replace("/studio");
+    } catch (e) {
+      setError((e as Error).message);
+      setBusy(false);
+      setLoggingOut(false);
+      await reload().catch(() => {});
+    }
+  };
   const requestConfirm = () => {
     try {
       if (
@@ -362,16 +438,19 @@ export function Studio() {
     }
   };
   const update = async (result: Promise<{ order: Order }>) => {
+    const token = requests.capture();
     const r = await result;
+    token.assertCurrent();
     setOrder(r.order);
     await reload();
   };
   const runOrder = async (path: string, body: unknown = {}) => {
+    const token = requests.capture();
     setProcessingRequest(true);
     try {
       await update(post(path, body));
     } finally {
-      setProcessingRequest(false);
+      if (token.isCurrent()) setProcessingRequest(false);
     }
   };
   const goList = () => {
@@ -379,7 +458,10 @@ export function Studio() {
     setOrder(null);
     setError("");
     history.replaceState(null, "", "/studio?view=reports");
-    reload().catch((e) => setError(e.message));
+    const token = requests.capture();
+    reload().catch((e) => {
+      if (token.isCurrent()) setError(e.message);
+    });
   };
   const activeSchool = schoolCatalogue.find((s) => s.id === schoolId);
   const schoolProgrammes = programmeOptionsForSchool(
@@ -426,6 +508,11 @@ export function Studio() {
                   aria-label="退出登录"
                   href="/signout-with-chatgpt?return_to=/studio"
                   target="_top"
+                  onClick={() => {
+                    requests.invalidate();
+                    clearPrivate(true);
+                    setData(null);
+                  }}
                 >
                   <LogOut size={16} />
                 </a>
@@ -444,7 +531,11 @@ export function Studio() {
               登录
             </a>
           ) : (
-            <button className="text-link" onClick={() => setLoginOpen(true)}>
+            <button
+              className="text-link"
+              disabled={loggingOut}
+              onClick={() => setLoginOpen(true)}
+            >
               登录
             </button>
           )}
@@ -605,7 +696,7 @@ export function Studio() {
               <h1>准备你的下一场面试。</h1>
               <p>选好项目，带上 PS 和 CV，生成你的专属面试准备报告。</p>
             </div>
-            <div className="paper preparation-form">
+            <div className="paper preparation-form" key={draftContext}>
               <SchoolPicker
                 school={activeSchool}
                 disabled={busy}
@@ -743,10 +834,11 @@ export function Studio() {
                 <button
                   className="text-link"
                   onClick={() =>
-                    act(async () => {
+                    act(async (token) => {
                       const r = await api<{ order: Order }>(
                         "/orders/" + order.id,
                       );
+                      token.assertCurrent();
                       setOrder(r.order);
                       setPollError("");
                     })
@@ -782,10 +874,11 @@ export function Studio() {
                         <button
                           key={r.id}
                           onClick={() =>
-                            act(async () => {
+                            act(async (token) => {
                               const result = await api<{ report: Report }>(
                                 `/orders/${order.id}/report?version=${r.version}`,
                               );
+                              token.assertCurrent();
                               setOrder({ ...order, report: result.report });
                             })
                           }
@@ -947,9 +1040,10 @@ export function Studio() {
                             hideLabel
                             disabled={busy}
                             onFiles={(files) =>
-                              act(async () => {
+                              act(async (token) => {
                                 validateExtraFiles(order.materials, files);
                                 for (const file of files) {
+                                  token.assertCurrent();
                                   const form = new FormData();
                                   form.set("kind", "extra");
                                   form.set("file", file);
@@ -1068,7 +1162,9 @@ export function Studio() {
                           key={order.id}
                           order={order}
                           settings={data.settings}
-                          onUpdate={setOrder}
+                          onUpdate={(next) => {
+                            if (renderedRequest.isCurrent()) setOrder(next);
+                          }}
                           onContact={() => {
                             setFormText("");
                             setModal("feedback");
@@ -1083,10 +1179,11 @@ export function Studio() {
                     order={order}
                     busy={busy}
                     onRefresh={() =>
-                      act(async () => {
+                      act(async (token) => {
                         const r = await api<{ order: Order }>(
                           "/orders/" + order.id,
                         );
+                        token.assertCurrent();
                         setOrder(r.order);
                       })
                     }
@@ -1117,10 +1214,11 @@ export function Studio() {
                         key={r.id}
                         variant="secondary"
                         onClick={() =>
-                          act(async () => {
+                          act(async (token) => {
                             const v = await api<{ report: Report }>(
                               `/orders/${order.id}/report?version=${r.version}`,
                             );
+                            token.assertCurrent();
                             setOrder({ ...order, report: v.report });
                           })
                         }
@@ -1239,7 +1337,9 @@ export function Studio() {
             setLoginOpen(false);
             setLoginIntent(null);
           }}
-          onSuccess={signedIn}
+          onSuccess={async () => {
+            if (renderedRequest.isCurrent()) await signedIn();
+          }}
         />
       )}
       {sample && (
@@ -1288,8 +1388,9 @@ export function Studio() {
                   variant="danger"
                   disabled={busy}
                   onClick={() =>
-                    act(async () => {
+                    act(async (token) => {
                       await api(`/orders/${order!.id}`, { method: "DELETE" });
+                      token.assertCurrent();
                       setModal(null);
                       goList();
                       setMessage("个人资料与报告已删除");
@@ -1324,12 +1425,13 @@ export function Studio() {
               <Button
                 disabled={busy || !formText.trim()}
                 onClick={() =>
-                  act(async () => {
+                  act(async (token) => {
                     if (!data?.user) throw new Error("请先登录后提交需求");
                     await post("/feedback", {
                       type: "programme_request",
                       message: formText,
                     });
+                    token.assertCurrent();
                     setModal(null);
                     setMessage("需求已登记，运营者可以在后台查看");
                   })
@@ -1366,7 +1468,7 @@ export function Studio() {
               <Button
                 disabled={busy || formText.trim().length < 3}
                 onClick={() =>
-                  act(async () => {
+                  act(async (token) => {
                     await update(
                       post(
                         `/orders/${order!.id}/${modal === "refund" ? "refund" : "feedback"}`,
@@ -1375,6 +1477,7 @@ export function Studio() {
                           : { type: "correction", message: formText },
                       ),
                     );
+                    token.assertCurrent();
                     setModal(null);
                     setMessage(
                       modal === "refund"
