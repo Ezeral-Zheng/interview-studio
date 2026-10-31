@@ -42,6 +42,15 @@ export type Material = {
   expiredAt?: string;
   createdAt: string;
   text?: string;
+  review?: {
+    status: "pending" | "confirmed";
+    warnings: string[];
+    emptyPages?: number[];
+    pageCount?: number;
+    errorCode?: string;
+    source?: "parsed" | "supplemented" | "manual";
+    confirmedAt?: string;
+  };
 };
 export type QuestionCard = {
   id: string;

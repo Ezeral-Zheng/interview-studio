@@ -275,7 +275,7 @@ export function PaymentCheckout({
                   ? "正在确认…"
                   : payment?.status === "pending"
                     ? "继续前往支付宝"
-                    : "支付宝付款并生成"}
+                    : "支付宝付款并解析材料"}
               </Button>
             )}
           {methods.includes("test") && !payment && (
@@ -293,7 +293,9 @@ export function PaymentCheckout({
                 })
               }
             >
-              测试生成（不扣款）
+              {order.fictional
+                ? "测试生成（不扣款）"
+                : "测试解析材料（不扣款）"}
             </Button>
           )}
         </>
@@ -317,7 +319,7 @@ export function PaymentCheckout({
         联系与退款说明
       </button>
       <p className="checkout-hint">
-        付款确认后自动开始准备。历史面经不保证覆盖本次问题，也不保证录取结果。
+        付款后先解析材料，待你核对正文后再生成报告。历史面经不保证覆盖本次问题，也不保证录取结果。
       </p>
     </>
   );

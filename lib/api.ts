@@ -34,6 +34,7 @@ import { sampleMaterials, makeSampleReport } from "./sample";
 import { encryptSecret } from "./crypto";
 import { testProvider } from "./model";
 import { processOrder } from "./process";
+import { confirmMaterialReview, reviewableParseError } from "./material-review";
 import {
   enqueueWork,
   enqueueStatement,
@@ -605,6 +606,50 @@ export async function handleApi(
         await store.run("DELETE FROM orders WHERE id=?", o.id);
         await store.audit(u.id, "delete_private_data", o.id);
         return response({ deleted: true });
+      }
+      if (
+        path.length === 3 &&
+        path[2] === "material-review" &&
+        method === "POST"
+      ) {
+        requirePaid(o);
+        await editable(store, o);
+        await confirmMaterialReview(store, o, await body(request));
+        await runProcess(store, o.id, retain);
+        return response({ order: await store.order(o.id) });
+      }
+      if (
+        path.length === 3 &&
+        path[2] === "material-preview" &&
+        method === "POST"
+      ) {
+        requirePaid(o);
+        assertMaterialsSubmitted(o);
+        await editable(store, o);
+        const b = await body(request);
+        if (b.version !== o.materialVersion)
+          throw new ApiError(
+            409,
+            "ORDER_CHANGED",
+            "材料版本已变化，请刷新后再试",
+          );
+        if (
+          o.fictional ||
+          o.job?.stage !== "parse" ||
+          !reviewableParseError(o.job?.errorCode || "")
+        )
+          throw new ApiError(
+            409,
+            "PREVIEW_NOT_RECOVERABLE",
+            "当前任务不能重新进入材料解析，请核对任务状态",
+          );
+        o.materialVersion++;
+        o.status = "paid";
+        o.awaitingMaterials = false;
+        await store.saveOrder(o);
+        await store.audit(u.id, "recover_material_preview", o.id);
+        await runProcess(store, o.id, retain);
+        return response({ order: await store.order(o.id) });
       }
       if (path[2] === "materials" && path.length === 3 && method === "POST")
         return response({ order: await upload(store, o, request) });

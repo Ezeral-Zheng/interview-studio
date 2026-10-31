@@ -3,7 +3,7 @@ import { createPrivateKey } from "node:crypto";
 /* eslint-disable @typescript-eslint/no-explicit-any -- malformed provider data and D1 test boundary. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { setup, call, admin, other } from "./harness";
+import { confirmParsedMaterials, setup, call, admin, other } from "./harness";
 import { handleApi } from "../lib/api";
 import { Store } from "../lib/store";
 import { refundUnavailableKnowledge } from "../lib/knowledge-refund";
@@ -961,6 +961,12 @@ test("webhook background continuation generates once for concurrent valid notifi
     ]);
     for (const r of results) assert.equal(await r.text(), "success");
     await Promise.all(pending);
+    assert.equal(
+      (await store.order(o.id)).job?.errorCode,
+      "MATERIAL_REVIEW_REQUIRED",
+    );
+    assert.equal(calls, 0);
+    await confirmParsedMaterials(h.env, o.id);
     assert.equal((await store.order(o.id)).status, "delivered");
     assert.equal(calls, 2);
     assert.equal(

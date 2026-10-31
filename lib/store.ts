@@ -216,12 +216,21 @@ export class Store {
       paymentStatus: row.payment_status,
       materialVersion: row.material_version,
     };
-    const materialRows = await this.list<
-      Material & { documentParse?: unknown }
-    >("materials", "WHERE order_id=?", id);
-    o.materials = materialRows.map((stored) => {
-      const material = { ...stored };
+    const materialRows = await this.all<{
+      data: string;
+      parsed_text: string | null;
+    }>("SELECT data,parsed_text FROM materials WHERE order_id=?", id);
+    o.materials = materialRows.map((row) => {
+      const material: Material & { documentParse?: unknown } = {
+        ...JSON.parse(row.data),
+      };
       delete material.documentParse;
+      delete material.text;
+      if (
+        ["paid", "test_paid"].includes(o.paymentStatus) &&
+        !material.expiredAt
+      )
+        material.text = row.parsed_text || "";
       return material;
     });
     const jobs = await this.all<{ data: string; status: string }>(

@@ -207,6 +207,7 @@ export const statusText: Record<string, string> = {
   queued: "排队中",
   running: "处理中",
   needs_input: "待补充材料",
+  material_review: "待核对材料",
   failed: "需要处理",
   delivered: "已交付",
   completed: "已完成",
@@ -234,6 +235,7 @@ export const statusText: Record<string, string> = {
 };
 export const stageText: Record<string, string> = {
   parse: "读取材料",
+  review: "核对材料",
   knowledge: "整理项目面经",
   generate: "准备回答",
   check: "检查报告",

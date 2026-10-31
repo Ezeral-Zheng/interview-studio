@@ -1,5 +1,36 @@
 import test from "node:test";
+import {
+  needsMaterialReview,
+  canRecoverMaterialPreview,
+} from "../lib/presentation";
 import assert from "node:assert/strict";
+test("material confirmation pauses polling and parser failures offer a bounded preview recovery", () => {
+  const waiting = {
+    status: "needs_input",
+    paymentStatus: "test_paid",
+    fictional: false,
+    job: { stage: "review", errorCode: "MATERIAL_REVIEW_REQUIRED" },
+  } as Order;
+  assert.equal(needsMaterialReview(waiting), true);
+  assert.equal(shouldPollOrder(waiting, true), false);
+  const failed = {
+    ...waiting,
+    status: "failed",
+    job: { stage: "parse", errorCode: "BAIDU_NETWORK", attempts: 3 },
+  } as Order;
+  assert.equal(canRecoverMaterialPreview(failed), true);
+  assert.equal(
+    canRecoverMaterialPreview({ ...failed, status: "refunded" }),
+    false,
+  );
+  assert.equal(
+    canRecoverMaterialPreview({
+      ...failed,
+      job: { stage: "generate", errorCode: "TOKEN_BUDGET" },
+    } as Order),
+    false,
+  );
+});
 import {
   shouldPollOrder,
   shouldPollPayment,

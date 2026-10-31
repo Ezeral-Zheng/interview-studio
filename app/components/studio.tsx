@@ -38,6 +38,7 @@ import { ReportView } from "./report";
 import { EmailLogin } from "./email-login";
 import { PaymentCheckout } from "./payment-checkout";
 import { OrderHistory } from "./order-history";
+import { MaterialReview } from "./material-review";
 import {
   RequestScope,
   StaleRequestError,
@@ -48,6 +49,8 @@ import {
   shouldPollOrder,
   canRetryOrder,
   needsMaterialInput,
+  needsMaterialReview,
+  canRecoverMaterialPreview,
 } from "@/lib/presentation";
 import { SchoolPicker } from "./school-picker";
 import { ProgrammePicker } from "./programme-picker";
@@ -825,7 +828,9 @@ export function Studio() {
           (processingRequest && order?.paymentStatus === "unpaid") ? (
           <Busy
             text={
-              submitting ? "正在提交你的申请材料…" : "正在确认付款并启动生成…"
+              submitting
+                ? "正在提交你的申请材料…"
+                : "正在确认付款并开始读取材料…"
             }
           />
         ) : order ? (
@@ -927,10 +932,30 @@ export function Studio() {
                       {order.id.slice(-8).toUpperCase()}
                     </p>
                   </div>
-                  <Status value={order.status} />
+                  <Status
+                    value={
+                      needsMaterialReview(order)
+                        ? "material_review"
+                        : order.status
+                    }
+                  />
                 </div>
-                {["draft", "unpaid"].includes(order.status) ||
-                needsMaterialInput(order) ? (
+                {needsMaterialReview(order) ? (
+                  <MaterialReview
+                    key={`${order.id}:${order.materialVersion}`}
+                    order={order}
+                    busy={busy}
+                    onConfirm={(input) =>
+                      act(() =>
+                        update(
+                          post(`/orders/${order.id}/material-review`, input),
+                        ),
+                      )
+                    }
+                  />
+                ) : ["draft", "unpaid"].includes(order.status) ||
+                  (needsMaterialInput(order) &&
+                    !canRecoverMaterialPreview(order)) ? (
                   <div className="materials-layout">
                     <div>
                       <section className="paper">
@@ -1205,6 +1230,15 @@ export function Studio() {
                     onRetry={() =>
                       act(() => runOrder(`/orders/${order.id}/process`))
                     }
+                    onReview={() =>
+                      act(() =>
+                        update(
+                          post(`/orders/${order.id}/material-preview`, {
+                            version: order.materialVersion,
+                          }),
+                        ),
+                      )
+                    }
                     onNew={() => start()}
                   />
                 )}
@@ -1324,7 +1358,7 @@ export function Studio() {
             </p>
           </div>
           <p className="body-copy">
-            确认后保存订单与材料，并进入付款选择。付款确认后自动开始准备，报告可从「我的报告」查看。
+            确认后保存订单与材料，并进入付款选择。付款后先解析材料，待你核对正文后再生成报告，报告可从「我的报告」查看。
           </p>
           <div className="modal-actions">
             <Button variant="secondary" onClick={() => setConfirmOpen(false)}>
@@ -1411,7 +1445,7 @@ export function Studio() {
           ) : modal === "help" ? (
             <>
               <Notice>
-                个人报告付款后自动生成和交付。历史面经不保证覆盖本次问题。
+                付款后先解析材料，核对正文后生成和交付报告。历史面经不保证覆盖本次问题。
               </Notice>
               <h3 className="mt">联系运营者</h3>
               <p className="body-copy">
@@ -1702,6 +1736,7 @@ function Processing({
   onRefresh,
   onContact,
   onRetry,
+  onReview,
   onNew,
 }: {
   order: Order;
@@ -1709,9 +1744,10 @@ function Processing({
   onRefresh: () => void;
   onContact: () => void;
   onRetry: () => void;
+  onReview: () => void;
   onNew: () => void;
 }) {
-  const stages = ["parse", "knowledge", "generate", "check", "done"];
+  const stages = ["parse", "review", "knowledge", "generate", "check", "done"];
   const current = stages.indexOf(order.job?.stage || "parse");
   const waiting = isKnowledgeWaiting(order);
   const working =
@@ -1809,6 +1845,11 @@ function Processing({
         {canRetryOrder(order) && (
           <Button disabled={busy} onClick={onRetry}>
             重试本次准备
+          </Button>
+        )}
+        {canRecoverMaterialPreview(order) && (
+          <Button disabled={busy} onClick={onReview}>
+            查看并核对材料
           </Button>
         )}
         <Button variant="ghost" onClick={onContact}>

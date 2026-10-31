@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- Tests deliberately cover malformed JSON and emulate platform boundary adapters. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { setup, call } from "./harness";
+import { setup, call, payAndConfirm } from "./harness";
 import { Store } from "../lib/store";
 import { sampleMaterials, makeSampleReport } from "../lib/sample";
 async function realFixture() {
@@ -47,7 +47,7 @@ test("real provider adapter and independent audit can publish a complete checked
     });
   }) as typeof fetch;
   try {
-    const paid = await call(env, `/orders/${id}/pay`, "POST", {
+    const paid = await payAndConfirm(env, `/orders/${id}/pay`, "POST", {
       provider: "test",
       idempotencyKey: "checked-report",
     });
@@ -108,7 +108,7 @@ for (const fence of ["refund", "input-version", "cancel"])
       });
     }) as typeof fetch;
     try {
-      const result = await call(env, `/orders/${id}/pay`, "POST", {
+      const result = await payAndConfirm(env, `/orders/${id}/pay`, "POST", {
         provider: "test",
         idempotencyKey: "fence-" + fence,
       });
@@ -148,7 +148,7 @@ test("SQL publication predicate rejects a refund arriving after the final applic
     return batch(statements);
   };
   try {
-    await call(env, `/orders/${id}/pay`, "POST", {
+    await payAndConfirm(env, `/orders/${id}/pay`, "POST", {
       provider: "test",
       idempotencyKey: "sql-fence",
     });
@@ -201,7 +201,7 @@ test("expired worker lease is recoverable and the old runner cannot overwrite th
     });
   }) as typeof fetch;
   try {
-    const first = call(env, `/orders/${id}/pay`, "POST", {
+    const first = payAndConfirm(env, `/orders/${id}/pay`, "POST", {
       provider: "test",
       idempotencyKey: "lease-pay",
     });
@@ -246,7 +246,7 @@ test("generation usage survives a later audit failure and bounds cumulative retr
     });
   }) as typeof fetch;
   try {
-    await call(env, `/orders/${id}/pay`, "POST", {
+    await payAndConfirm(env, `/orders/${id}/pay`, "POST", {
       provider: "test",
       idempotencyKey: "usage-before-audit",
     });
@@ -288,7 +288,7 @@ test("malformed provider report cannot publish or reach the model audit", async 
     });
   }) as typeof fetch;
   try {
-    const result = await call(env, `/orders/${id}/pay`, "POST", {
+    const result = await payAndConfirm(env, `/orders/${id}/pay`, "POST", {
       provider: "test",
       idempotencyKey: "invalid-schema",
     });
@@ -339,7 +339,7 @@ test("in-flight usage reservations survive refund cancellation and a replacement
     });
   }) as typeof fetch;
   try {
-    const first = call(env, `/orders/${id}/pay`, "POST", {
+    const first = payAndConfirm(env, `/orders/${id}/pay`, "POST", {
       provider: "test",
       idempotencyKey: "usage-refund-lease",
     });
@@ -405,7 +405,7 @@ test("SQL publication rejects an outbox lease that expires after application che
     return batch(statements);
   };
   try {
-    await call(env, `/orders/${id}/pay`, "POST", {
+    await payAndConfirm(env, `/orders/${id}/pay`, "POST", {
       provider: "test",
       idempotencyKey: "outbox-final-fence",
     });

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- Network boundaries and untrusted provider payloads are intentionally emulated. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { setup, call, user, other, admin } from "./harness";
+import { setup, call, user, other, admin, payAndConfirm } from "./harness";
 import { sampleMaterials, makeSampleReport } from "../lib/sample";
 async function acceptedOrders(count = 2) {
   const fixture = setup(),
@@ -131,7 +131,7 @@ function provider(beforeFirstDetail?: () => Promise<void>) {
   }) as typeof fetch;
   return { calls, fetcher };
 }
-test("two accepted-project paid orders share one first collection and automatically receive reports", async () => {
+test("two accepted-project paid orders share one first collection and receive reports after owner confirmation", async () => {
   const { env, sql, ids, programme } = await acceptedOrders(),
     mock = provider(),
     original = globalThis.fetch;
@@ -139,7 +139,7 @@ test("two accepted-project paid orders share one first collection and automatica
   try {
     const orders = await Promise.all(
       ids.map((id, i) =>
-        call(
+        payAndConfirm(
           env,
           `/orders/${id}/pay`,
           "POST",
@@ -207,7 +207,7 @@ test("first collection completion drains five paid orders after all bounded wait
     });
   globalThis.fetch = mock.fetcher;
   try {
-    const first = call(
+    const first = payAndConfirm(
       env,
       `/orders/${ids[0]}/pay`,
       "POST",
@@ -219,7 +219,7 @@ test("first collection completion drains five paid orders after all bounded wait
       ids
         .slice(1)
         .map((id, i) =>
-          call(
+          payAndConfirm(
             env,
             `/orders/${id}/pay`,
             "POST",

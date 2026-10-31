@@ -101,3 +101,41 @@ export async function call(
   );
   return { status: res.status, body: (await res.json()) as any };
 }
+// Explicit user steps for tests whose subject is downstream provider/lease behavior.
+export async function confirmParsedMaterials(
+  env: any,
+  id: string,
+  identity: any = user,
+) {
+  const current = await call(env, `/orders/${id}`, "GET", undefined, identity);
+  if (current.body.order?.job?.errorCode !== "MATERIAL_REVIEW_REQUIRED")
+    throw new Error("Fixture is not awaiting material confirmation");
+  return call(
+    env,
+    `/orders/${id}/material-review`,
+    "POST",
+    {
+      version: current.body.order.materialVersion,
+      materials: current.body.order.materials.map((m: any) => ({
+        id: m.id,
+        action: "confirm",
+      })),
+    },
+    identity,
+  );
+}
+export async function payAndConfirm(
+  env: any,
+  path: string,
+  method: string,
+  body: any,
+  identity: any = user,
+) {
+  const result = await call(env, path, method, body, identity);
+  if (
+    result.status === 200 &&
+    result.body.order?.job?.errorCode === "MATERIAL_REVIEW_REQUIRED"
+  )
+    return confirmParsedMaterials(env, result.body.order.id, identity);
+  return result;
+}

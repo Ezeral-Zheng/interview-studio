@@ -1,4 +1,35 @@
 @import "tailwindcss";
+
+.material-review-flow { display: grid; gap: 20px; }
+.review-intro h2 { margin: 12px 0; font-size: clamp(24px, 3vw, 32px); }
+.review-intro p { margin: 10px 0 0; line-height: 1.7; }
+.review-material-heading { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
+.review-material h3 { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 18px; overflow-wrap: anywhere; }
+.review-text-label { display: block; margin: 18px 0 10px; font-size: 14px; }
+.review-material textarea { box-sizing: border-box; width: 100%; resize: vertical; padding: 16px; border: 1px solid #d8dfce; border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.8; color: #29382f; background: #fffefa; }
+.review-material .review-extracted { background: #f7f8f2; min-height: 180px; }
+.review-choices { border: 0; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.review-choices legend { padding: 0 0 12px; font-size: 14px; }
+.review-choices label { display: flex; align-items: flex-start; gap: 9px; padding: 14px; border: 1px solid #dde2d5; border-radius: 8px; cursor: pointer; }
+.review-choices label.selected { border-color: #285442; background: #f0f4e9; }
+.review-choices input { accent-color: #285442; flex-shrink: 0; margin-top: 4px; }
+.review-choices strong { display: block; font-size: 14px; font-weight: 500; }
+.review-choices small { display: block; font-size: 12px; color: #75806e; margin-top: 6px; line-height: 1.5; }
+.review-edit { margin-top: 22px; }
+.review-edit > label { font-size: 15px; font-weight: 500; }
+.review-edit > p { margin: 8px 0 12px; }
+.review-final { margin-top: 14px; }
+.review-final summary { font-size: 14px; cursor: pointer; color: #285442; }
+.review-final pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 14px; line-height: 1.8; max-height: 400px; overflow: auto; margin-top: 12px; }
+.review-validation { color: #a45231; font-size: 13px; margin-top: 10px; }
+.review-submit { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.review-submit p { margin-top: 8px; }
+@media (max-width: 700px) {
+  .review-choices { grid-template-columns: 1fr; }
+  .review-submit { flex-direction: column; align-items: stretch; }
+  .review-submit .btn { width: 100%; }
+  .review-material-heading { flex-wrap: wrap; }
+}
 :root {
   --bg: #f7f7f2;
   --paper: #fffefa;

@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { handleApi } from "../lib/api";
-import { setup, call, user, admin, other } from "./harness";
+import { setup, call, user, admin, other, payAndConfirm } from "./harness";
 test("anonymous protected APIs and admin APIs enforce server identity", async () => {
   const { env } = setup();
   assert.equal(
@@ -133,7 +133,7 @@ test("real paid text never receives a fabricated fixture when the model is not c
       name: kind + ".txt",
       text: "This is real student material about my accounting coursework and analytical experience, with sufficient text for parsing.",
     });
-  const paid = await call(env, `/orders/${id}/pay`, "POST", {
+  const paid = await payAndConfirm(env, `/orders/${id}/pay`, "POST", {
     provider: "test",
     idempotencyKey: "real-key",
   });
@@ -172,7 +172,12 @@ test("screenshot invitation blocks complete delivery with an explicit OCR action
     idempotencyKey: "image-key",
   });
   assert.equal(paid.body.order.status, "needs_input");
-  assert.match(paid.body.order.job.error, /OCR/);
+  assert.match(
+    paid.body.order.materials
+      .find((m: any) => m.kind === "invitation")
+      .review.warnings.join(" "),
+    /OCR/,
+  );
   assert.equal(paid.body.order.report, undefined);
 });
 test("settings store API key as authenticated ciphertext and never return it", async () => {
@@ -304,7 +309,7 @@ test("three processing attempts cap provider retries for a fixed material versio
       name: kind + ".txt",
       text: "Sufficient real personal material for parsing, including actual coursework and project details.",
     });
-  await call(env, `/orders/${id}/pay`, "POST", {
+  await payAndConfirm(env, `/orders/${id}/pay`, "POST", {
     provider: "test",
     idempotencyKey: "retry-budget",
   });
@@ -328,7 +333,7 @@ test("rejecting a pre-delivery refund restores a safely claimable generation job
       name: kind + ".txt",
       text: "Real student material that is sufficient for parsing coursework and individual project contributions.",
     });
-  await call(env, `/orders/${id}/pay`, "POST", {
+  await payAndConfirm(env, `/orders/${id}/pay`, "POST", {
     provider: "test",
     idempotencyKey: "reject-resume",
   });

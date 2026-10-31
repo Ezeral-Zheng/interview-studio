@@ -1,4 +1,29 @@
 import type { Order, Payment } from "./types";
+export function needsMaterialReview(order: Order): boolean {
+  return (
+    !order.fictional &&
+    ["paid", "test_paid"].includes(order.paymentStatus) &&
+    !order.materials?.some((m) => m.expiredAt) &&
+    order.status === "needs_input" &&
+    order.job?.errorCode === "MATERIAL_REVIEW_REQUIRED"
+  );
+}
+export function canRecoverMaterialPreview(order: Order): boolean {
+  return (
+    !order.fictional &&
+    ["paid", "test_paid"].includes(order.paymentStatus) &&
+    !order.awaitingMaterials &&
+    !order.materials?.some((m) => m.expiredAt) &&
+    ["failed", "needs_input"].includes(order.status) &&
+    order.job?.stage === "parse" &&
+    (/^(BAIDU_|DOCUMENT_|PDF_|TEXT_|OCR_|EML_|DOCX_)/.test(
+      order.job.errorCode || "",
+    ) ||
+      ["MATERIAL_TOO_LONG", "PARSE_RESULT_TOO_LARGE"].includes(
+        order.job.errorCode || "",
+      ))
+  );
+}
 export function isKnowledgeWaiting(order: Order): boolean {
   return (
     ["needs_input", "processing", "waiting_knowledge", "paid"].includes(
@@ -15,6 +40,7 @@ export function shouldPollOrder(
 ): boolean {
   if (
     !order ||
+    needsMaterialReview(order) ||
     needsMaterialInput(order) ||
     ["delivered", "refunded", "cancelled", "needs_review"].includes(
       order.status,
@@ -70,6 +96,11 @@ const materialCodes = new Set([
   "INVITATION_CONFLICT",
 ]);
 export function needsMaterialInput(order: Order): boolean {
+  if (
+    order.status === "needs_input" &&
+    order.materials?.some((m) => m.expiredAt)
+  )
+    return true;
   if (order.awaitingMaterials && ["paid", "needs_input"].includes(order.status))
     return true;
   if (

@@ -183,7 +183,7 @@ function object(value: unknown): Record<string, unknown> {
     ? (value as Record<string, unknown>)
     : {};
 }
-export function textFromBaiduResult(data: Record<string, unknown>) {
+export function inspectBaiduResult(data: Record<string, unknown>) {
   if (!Array.isArray(data.pages) || !data.pages.length)
     throw new ApiError(
       422,
@@ -217,17 +217,25 @@ export function textFromBaiduResult(data: Record<string, unknown>) {
       return layoutText;
     return plainText || layoutText;
   });
-  // Do not accept a partly unread document silently.
-  if (pages.some((p) => !p))
+  return {
+    text: pages
+      .join("\n\n")
+      .replace(/\u0000/g, "")
+      .trim(),
+    emptyPages: pages.flatMap((text, index) => (text ? [] : [index + 1])),
+    pageCount: pages.length,
+  };
+}
+export function textFromBaiduResult(data: Record<string, unknown>) {
+  const result = inspectBaiduResult(data);
+  // Strict callers retain their prior contract. Preview callers must show the warnings.
+  if (result.emptyPages.length)
     throw new ApiError(
       422,
       "BAIDU_INCOMPLETE_RESULT",
       "有页面未识别出文字，请检查空白页或扫描清晰度，并补充对应材料正文",
     );
-  return pages
-    .join("\n\n")
-    .replace(/\u0000/g, "")
-    .trim();
+  return result.text;
 }
 function resultUrl(value: unknown) {
   if (typeof value !== "string")
@@ -278,7 +286,12 @@ export async function parseWithBaidu({
   state?: BaiduParseState;
   saveState: (state: BaiduParseState) => Promise<void>;
   fence: () => Promise<unknown>;
-}): Promise<{ text: string; state: BaiduParseState }> {
+}): Promise<{
+  text: string;
+  state: BaiduParseState;
+  emptyPages: number[];
+  pageCount: number;
+}> {
   if (!env.BUCKET)
     throw new ApiError(503, "STORAGE_UNAVAILABLE", "私人文件存储未配置");
   if (state?.status === "complete") {
@@ -289,10 +302,10 @@ export async function parseWithBaidu({
         "BAIDU_CACHE_MISSING",
         "已解析材料的缓存缺失，请联系运营者恢复",
       );
-    const text = textFromBaiduResult(
+    const result = inspectBaiduResult(
       JSON.parse(new TextDecoder().decode(await cached.arrayBuffer())),
     );
-    return { text, state };
+    return { ...result, state };
   }
   if (state?.status === "submitting" && !state.taskId)
     throw new ApiError(
@@ -399,7 +412,7 @@ export async function parseWithBaidu({
       "文档解析服务返回异常，请重试",
     );
   const parsed = await fetchJson(resultUrl(result.parse_result_url));
-  const text = textFromBaiduResult(parsed);
+  const preview = inspectBaiduResult(parsed);
   await fence();
   await env.BUCKET.put(parseResultKey(sourceKey), JSON.stringify(parsed));
   state = { ...state, status: "complete", nextPollAt: undefined };
@@ -409,5 +422,5 @@ export async function parseWithBaidu({
     await env.BUCKET.delete(parseResultKey(sourceKey));
     throw error;
   }
-  return { text, state };
+  return { ...preview, state };
 }

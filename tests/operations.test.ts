@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { setup, call } from "./harness";
+import { setup, call, confirmParsedMaterials } from "./harness";
 import { Store } from "../lib/store";
 import { drainWorkQueue } from "../lib/work-queue";
 async function paidFixture() {
@@ -903,6 +903,13 @@ test("material revisions and partial paid uploads stay held through maintenance 
         .get(id, current.materialVersion)!.status,
       "pending",
     );
+    await drainWorkQueue(store);
+    assert.equal(modelCalls, 0);
+    assert.equal(
+      (await store.order(id)).job?.errorCode,
+      "MATERIAL_REVIEW_REQUIRED",
+    );
+    await confirmParsedMaterials(env, id);
     await drainWorkQueue(store);
     assert.equal(modelCalls, 1);
     assert.equal((await store.order(id)).job!.status, "needs_input");

@@ -98,6 +98,34 @@ function context() {
     state: () => state,
   };
 }
+test("partial Baidu pages are cached as a reviewable preview without losing readable text", async () => {
+  const fixture = context(),
+    provider = fakeProvider();
+  const original = globalThis.fetch;
+  globalThis.fetch = (async (input: any, init?: RequestInit) => {
+    if (new URL(String(input)).hostname === "test.bj.bcebos.com")
+      return Response.json({
+        pages: [{ text: pageText }, { text: "", layouts: [] }],
+      });
+    return provider.fetcher(input, init);
+  }) as typeof fetch;
+  try {
+    await assert.rejects(() => parseWithBaidu(fixture.args()), {
+      code: "DOCUMENT_PARSE_WAITING",
+    });
+    fixture.ready();
+    const preview = await parseWithBaidu(fixture.args());
+    assert.equal(preview.text, pageText);
+    assert.deepEqual((preview as any).emptyPages, [2]);
+    assert.equal((preview as any).pageCount, 2);
+    assert.equal(fixture.state()?.status, "complete");
+    const cached = await parseWithBaidu(fixture.args());
+    assert.deepEqual((cached as any).emptyPages, [2]);
+    assert.equal(provider.counts.submit, 1);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
 test("Baidu async submission persists task, polls without resubmission, and caches page structure privately", async () => {
   const fixture = context(),
     provider = fakeProvider();

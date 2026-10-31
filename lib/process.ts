@@ -6,7 +6,7 @@ import {
   ApiError,
 } from "./core";
 import { Store, uid, now } from "./store";
-import { parseMaterial, validateMaterialText } from "./parser";
+import { parseMaterial } from "./parser";
 import { parseWithBaidu, usesBaidu, type StoredMaterial } from "./baidu-parser";
 import { generateReport, auditReport } from "./model";
 import { makeSampleReport } from "./sample";
@@ -20,6 +20,7 @@ import {
   usageTotals,
 } from "./usage";
 import { assertWorkLease, enqueueWork, type WorkLease } from "./work-queue";
+import { reviewableParseError } from "./material-review";
 type RuntimeJob = Job & { leaseToken?: string; leaseExpiresAt?: number };
 export async function ensureJob(store: Store, id: string) {
   const o = await store.order(id);
@@ -250,7 +251,7 @@ export async function processOrder(
           "原材料已按保留期限清理，请删除已过期材料并重新上传后恢复处理",
         );
       let text = row.parsed_text;
-      if (!text) {
+      if (!text && (initial.fictional || !m.review)) {
         if (!store.env.BUCKET)
           throw new ApiError(503, "STORAGE_UNAVAILABLE", "私人文件存储未配置");
         const object = await store.env.BUCKET.get(row.object_key);
@@ -263,49 +264,82 @@ export async function processOrder(
         const bytes = new Uint8Array(await object.arrayBuffer());
         const minimumLength =
           m.kind === "invitation" || m.kind === "extra" ? 1 : 30;
-        if (!initial.fictional && usesBaidu(m.name, store.env)) {
-          if (
-            m.documentParse?.status === "pending" &&
-            Date.now() - m.documentParse.submittedAt > 86400000
-          )
-            throw new ApiError(
-              422,
-              "DOCUMENT_PARSE_TIMEOUT",
-              "文档解析已等待超过24小时，已暂停自动轮询，请运营者核查原任务或重新上传可读材料",
-            );
-          const result = await parseWithBaidu({
-            env: store.env,
-            bytes,
-            name: m.name,
-            sourceKey: row.object_key,
-            state: m.documentParse,
-            fence,
-            saveState: async (state) => {
-              await fence();
-              m.documentParse = state;
-              const saved = await store.run(
-                "UPDATE materials SET data=? WHERE id=? AND EXISTS(SELECT 1 FROM orders WHERE id=? AND material_version=? AND status='processing') AND EXISTS(SELECT 1 FROM jobs WHERE id=? AND status='running' AND json_extract(data,'$.leaseToken')=?)",
-                JSON.stringify(m),
-                m.id,
-                id,
-                version,
-                job.id,
-                job.leaseToken,
+        try {
+          if (!initial.fictional && usesBaidu(m.name, store.env)) {
+            if (
+              m.documentParse?.status === "pending" &&
+              Date.now() - m.documentParse.submittedAt > 86400000
+            )
+              throw new ApiError(
+                422,
+                "DOCUMENT_PARSE_TIMEOUT",
+                "文档解析已等待超过24小时，已暂停自动轮询，请运营者核查原任务或重新上传可读材料",
               );
-              if (!saved.meta.changes)
-                throw new ApiError(
-                  409,
-                  "STALE_INPUT",
-                  "材料已更新，本次解析结果不会使用",
+            const result = await parseWithBaidu({
+              env: store.env,
+              bytes,
+              name: m.name,
+              sourceKey: row.object_key,
+              state: m.documentParse,
+              fence,
+              saveState: async (state) => {
+                await fence();
+                m.documentParse = state;
+                const saved = await store.run(
+                  "UPDATE materials SET data=? WHERE id=? AND EXISTS(SELECT 1 FROM orders WHERE id=? AND material_version=? AND status='processing') AND EXISTS(SELECT 1 FROM jobs WHERE id=? AND status='running' AND json_extract(data,'$.leaseToken')=?)",
+                  JSON.stringify(m),
+                  m.id,
+                  id,
+                  version,
+                  job.id,
+                  job.leaseToken,
                 );
-            },
-          });
-          text = validateMaterialText(result.text, minimumLength);
-        } else {
-          text = await parseMaterial(bytes, m.name, m.type, minimumLength);
+                if (!saved.meta.changes)
+                  throw new ApiError(
+                    409,
+                    "STALE_INPUT",
+                    "材料已更新，本次解析结果不会使用",
+                  );
+              },
+            });
+            text = result.text;
+            m.review = {
+              status: "pending",
+              source: "parsed",
+              emptyPages: result.emptyPages,
+              pageCount: result.pageCount,
+              warnings: result.emptyPages.length
+                ? [
+                    `第 ${result.emptyPages.join("、")} 页未识别出文字，请核对是否空白或有遗漏。`,
+                  ]
+                : [],
+            };
+          } else {
+            text = await parseMaterial(
+              bytes,
+              m.name,
+              m.type,
+              initial.fictional ? minimumLength : 1,
+            );
+          }
+        } catch (error) {
+          if (
+            initial.fictional ||
+            !(error instanceof ApiError) ||
+            !reviewableParseError(error.code) ||
+            error.code === "DOCUMENT_PARSE_WAITING"
+          )
+            throw error;
+          text = "";
+          m.review = {
+            status: "pending",
+            warnings: [error.message],
+            errorCode: error.code,
+            source: "parsed",
+          };
         }
         await fence();
-        m.parsed = true;
+        m.parsed = Boolean(text);
         await store.run(
           "UPDATE materials SET parsed_text=?,data=? WHERE id=?",
           text,
@@ -313,9 +347,29 @@ export async function processOrder(
           m.id,
         );
       }
-      const modelMaterial = { ...m, text };
+      if (!initial.fictional && !m.review) {
+        m.review = { status: "pending", warnings: [], source: "parsed" };
+        await fence();
+        await store.run(
+          "UPDATE materials SET data=? WHERE id=?",
+          JSON.stringify(m),
+          m.id,
+        );
+      }
+      const modelMaterial = { ...m, text: text || "" };
       delete modelMaterial.documentParse;
       materials.push(modelMaterial);
+    }
+    if (
+      !initial.fictional &&
+      materials.some((m) => m.review?.status !== "confirmed")
+    ) {
+      await stage("review", "材料解析结果已准备，请学生核对、补充或替换正文");
+      throw new ApiError(
+        422,
+        "MATERIAL_REVIEW_REQUIRED",
+        "请核对每份材料的解析正文，确认后继续准备报告",
+      );
     }
     if (
       !materials.some((m) => m.kind === "ps") ||
@@ -562,6 +616,8 @@ export async function processOrder(
     }
     // Legacy synchronous waiting keeps its existing presentation, but no generation was attempted.
     if (e.code === "KNOWLEDGE_WAITING")
+      job.attempts = Math.max(0, job.attempts - 1);
+    if (e.code === "MATERIAL_REVIEW_REQUIRED")
       job.attempts = Math.max(0, job.attempts - 1);
     job.error = e.message;
     job.errorCode = e.code;
