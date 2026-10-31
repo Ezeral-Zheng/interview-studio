@@ -1,4 +1,7 @@
 import vinext from "vinext";
+import { alipaySafeDebug } from "./build/alipay-safe-debug";
+import { existsSync } from "node:fs";
+import { loadAlipaySandboxConfig, sandboxConfigPath } from "./build/alipay-sandbox-loader.mjs";
 import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
@@ -52,6 +55,7 @@ export default defineConfig(async ({ command }) => {
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
   return {
+    optimizeDeps: { exclude: ["alipay-sdk", "urllib"] },
     server: {
       ...(managedLinux
         ? { host: "0.0.0.0", allowedHosts: ["terminal.local"] }
@@ -61,6 +65,7 @@ export default defineConfig(async ({ command }) => {
         : {}),
     },
     plugins: [
+      alipaySafeDebug(),
       vinext(),
       sites({ mockAuth: !managedLinux }),
       connectorPreview(),
@@ -71,6 +76,7 @@ export default defineConfig(async ({ command }) => {
           ...localBindingConfig,
           ...(command === "serve"
             ? {
+                ...(existsSync(sandboxConfigPath) ? { vars: loadAlipaySandboxConfig() } : {}),
                 services: [
                   {
                     binding: "CONNECTORS",

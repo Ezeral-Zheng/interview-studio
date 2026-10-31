@@ -1,3 +1,5 @@
+import { AlipaySdk } from "alipay-sdk";
+import { createPrivateKey } from "node:crypto";
 /* eslint-disable @typescript-eslint/no-explicit-any -- malformed provider data and D1 test boundary. */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -37,8 +39,11 @@ function configured() {
     DEEPSEEK_API_KEY: "fake-never-called",
     ALIPAY_APP_ID: "202600001",
     ALIPAY_SELLER_ID: "208800001",
-    ALIPAY_PRIVATE_KEY: privateKey,
-    ALIPAY_PUBLIC_KEY: publicKey,
+    ALIPAY_PRIVATE_KEY: createPrivateKey(privateKey)
+      .export({ type: "pkcs1", format: "der" })
+      .toString("base64"),
+    ALIPAY_PUBLIC_KEY: publicKey.replace(/-----[^-]+-----|\s/g, ""),
+    ALIPAY_NOTIFY_URL: "https://merchant.example/api/payments/webhooks/alipay",
     APP_PUBLIC_URL: "https://merchant.example",
   });
   return h;
@@ -105,15 +110,30 @@ function fakeProvider(
   h: ReturnType<typeof configured>,
   callback: (method: string, biz: any) => Promise<Response>,
 ) {
-  const original = globalThis.fetch;
-  globalThis.fetch = async (_input, init) => {
-    const p = new URLSearchParams(String(init?.body));
-    return callback(p.get("method")!, JSON.parse(p.get("biz_content")!));
+  const original = AlipaySdk.prototype.exec;
+  AlipaySdk.prototype.exec = async function (method, params) {
+    const response = await callback(method, params?.bizContent);
+    return (await signedResponse(
+      await response.text(),
+      method,
+      this.config.alipayPublicKey,
+    )) as any;
   };
   return () => {
-    globalThis.fetch = original;
+    AlipaySdk.prototype.exec = original;
   };
 }
+function formFields(html: string) {
+  const action = html.match(/<form action="([^"]+)"/)?.[1];
+  assert(action);
+  const result = Object.fromEntries(new URL(action).searchParams);
+  for (const input of html.matchAll(
+    /<input type="hidden" name="([^"]+)" value="([^"]*)"/g,
+  ))
+    result[input[1]] = input[2].replaceAll("&quot;", '"');
+  return { origin: new URL(action).origin, fields: result };
+}
+
 function row(h: ReturnType<typeof configured>, id: string) {
   return h.sql
     .prepare("SELECT * FROM payment_intents WHERE id=?")
@@ -204,28 +224,21 @@ test("desktop/mobile checkout signs official product and server amount; repeated
     const p = first.payment;
     assert.equal(p.status, "pending");
     assert.equal(first.order.testMode, false);
-    const u = new URL(p.redirectUrl);
-    assert.equal(u.origin, "https://openapi.alipay.com");
-    const fields = Object.fromEntries(u.searchParams);
-    assert.equal(new URL(fields.return_url).pathname, "/studio");
+    const { origin, fields } = formFields(p.paymentHtml);
+    assert.equal(origin, "https://openapi.alipay.com");
+    assert.equal(new URL(fields.return_url).pathname, "/payments/return");
     assert.equal(
       new URL(fields.return_url).searchParams.get("order"),
       first.order.id,
     );
-    assert.equal(
-      new URL(fields.return_url).searchParams.get("payment_return"),
-      "1",
-    );
+
     assert.equal(
       await rsaVerify(canonical(fields), fields.sign, publicKey),
       true,
     );
     const biz = JSON.parse(fields.biz_content);
     assert.equal(biz.total_amount, "99.00");
-    assert.equal(
-      biz.product_code,
-      device === "desktop" ? "FAST_INSTANT_TRADE_PAY" : "QUICK_WAP_WAY",
-    );
+    assert.equal(biz.product_code, "FAST_INSTANT_TRADE_PAY");
     const second = await call(h.env, `/orders/${first.order.id}/pay`, "POST", {
       provider: "alipay",
       device,
@@ -592,16 +605,17 @@ test("maintenance reconciles pending payments without model calls", async () => 
 });
 test("official request errors and invalid response signatures never expose provider body", async () => {
   const h = configured();
-  const original = globalThis.fetch;
-  globalThis.fetch = async () =>
-    new Response('{"secret":"credential-details"}');
+  const original = AlipaySdk.prototype.exec;
+  AlipaySdk.prototype.exec = async () => {
+    throw new Error("credential-details");
+  };
   try {
     await assert.rejects(
       () => alipayRequest(h.env, "alipay.trade.query", { out_trade_no: "x" }),
       (e) => !String(e).includes("credential-details"),
     );
   } finally {
-    globalThis.fetch = original;
+    AlipaySdk.prototype.exec = original;
   }
 });
 
@@ -662,6 +676,8 @@ test("missing fund_change requires a verified full refund query rather than assu
       { action: "approve", note: "approved" },
       admin,
     );
+    assert.equal(row(h, c.payment.id).refund_status, "processing");
+    await reconcilePendingRefunds(new Store(h.env));
     assert.equal(row(h, c.payment.id).status, "refunded");
   } finally {
     restore();
@@ -833,6 +849,7 @@ test("refund query rejects wrong refund number, trade, merchant and refund amoun
         { action: "approve", note: "approved" },
         admin,
       );
+      await reconcilePendingRefunds(new Store(h.env));
       assert.equal(row(h, c.payment.id).status, "paid");
       assert.equal(row(h, c.payment.id).refund_status, "failed");
     } finally {
@@ -985,7 +1002,7 @@ test("checkout shares one absolute Asia/Shanghai expiration with both official g
     const h = configured();
     const c = await checkout(h, device);
     const biz = JSON.parse(
-      new URL(c.payment.redirectUrl).searchParams.get("biz_content")!,
+      formFields(c.payment.paymentHtml).fields.biz_content,
     );
     assert.equal(typeof biz.time_expire, "string");
     assert.equal(
@@ -1394,3 +1411,238 @@ for (const provider of ["alipay", "test"] as const) {
     );
   });
 }
+
+test("refund and split notifications cannot mark an unpaid order paid", async () => {
+  for (const event of [
+    { out_biz_no: "refund-1" },
+    { gmt_refund: "2026-01-01 00:00:00" },
+    { refund_fee: "1.00" },
+  ] as Record<string, string>[]) {
+    const h = configured(),
+      c = await checkout(h);
+    assert.equal(
+      await (await notification(h, c.payment, event)).text(),
+      "success",
+    );
+    assert.equal(row(h, c.payment.id).status, "pending");
+    assert.equal(
+      (await new Store(h.env).order(c.order.id)).paymentStatus,
+      "unpaid",
+    );
+  }
+});
+test("unknown trade query remains pending without an HTTP 500", async () => {
+  const h = configured(),
+    c = await checkout(h);
+  const restore = fakeProvider(h, async (method) =>
+    providerResponse(method, {
+      code: "10000",
+      out_trade_no: c.payment.id,
+      total_amount: "99.00",
+      trade_status: "UNKNOWN_FUTURE_STATE",
+    }),
+  );
+  try {
+    const result = await call(
+      h.env,
+      `/orders/${c.order.id}/payment-sync`,
+      "POST",
+      {},
+    );
+    assert.equal(result.status, 200);
+    assert.equal(result.body.payment.status, "pending");
+  } finally {
+    restore();
+  }
+});
+test("close checks order ownership and never closes a paid intent", async () => {
+  const h = configured(),
+    c = await checkout(h);
+  let closes = 0;
+  const restore = fakeProvider(h, async (method) => {
+    if (method === "alipay.trade.close") closes++;
+    return providerResponse(
+      method,
+      method === "alipay.trade.query"
+        ? {
+            code: "10000",
+            out_trade_no: c.payment.id,
+            total_amount: "99.00",
+            trade_status: "WAIT_BUYER_PAY",
+          }
+        : { code: "10000", out_trade_no: c.payment.id },
+    );
+  });
+  try {
+    assert.equal(
+      (
+        await call(
+          h.env,
+          `/orders/${c.order.id}/payment-close`,
+          "POST",
+          {},
+          other,
+        )
+      ).status,
+      404,
+    );
+    assert.equal(closes, 0);
+    assert.equal(
+      (await call(h.env, `/orders/${c.order.id}/payment-close`, "POST", {}))
+        .body.payment.status,
+      "closed",
+    );
+    assert.equal(closes, 1);
+    assert.equal(
+      (await call(h.env, `/orders/${c.order.id}/payment-close`, "POST", {}))
+        .status,
+      409,
+    );
+  } finally {
+    restore();
+  }
+});
+
+test("sandbox experience rejects production, remote hosts, cross-origin calls and another browser session", async () => {
+  const h = configured();
+  const request = (url: string, origin: string, input: unknown, cookie = "") =>
+    handleApi(
+      new Request(url, {
+        method: "POST",
+        headers: {
+          Origin: origin,
+          Cookie: cookie,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(input),
+      }),
+      h.env,
+      null,
+    );
+  const local = "http://localhost:5173";
+  assert.equal(
+    (
+      await request(local + "/api/payments/sandbox", local, {
+        action: "create",
+      })
+    ).status,
+    404,
+  );
+  h.env.ALIPAY_ENV = "sandbox";
+  h.env.APP_PUBLIC_URL = local;
+  assert.equal(
+    (
+      await request(
+        "https://merchant.example/api/payments/sandbox",
+        "https://merchant.example",
+        { action: "create" },
+      )
+    ).status,
+    404,
+  );
+  assert.equal(
+    (
+      await request(local + "/api/payments/sandbox", "https://other.example", {
+        action: "create",
+      })
+    ).status,
+    403,
+  );
+  const created = await request(local + "/api/payments/sandbox", local, {
+    action: "create",
+  });
+  const payment = (await created.json()) as any;
+  assert.equal(created.status, 200);
+  assert.equal(payment.amount, "0.01");
+  const cookie = created.headers.get("Set-Cookie")!.split(";")[0];
+  const fields = formFields(payment.paymentHtml);
+  assert.equal(fields.origin, "https://openapi-sandbox.dl.alipaydev.com");
+  assert.equal(new URL(fields.fields.return_url).pathname, "/payments/sandbox");
+  assert.equal(
+    (
+      await request(local + "/api/payments/sandbox", local, {
+        action: "query",
+        orderId: payment.orderId,
+      })
+    ).status,
+    404,
+  );
+  const restore = fakeProvider(h, async (method) =>
+    providerResponse(method, {
+      code: "10000",
+      out_trade_no: payment.orderId,
+      total_amount: "0.01",
+      trade_status: "TRADE_SUCCESS",
+    }),
+  );
+  try {
+    const queried = await request(
+      local + "/api/payments/sandbox",
+      local,
+      { action: "query", orderId: payment.orderId },
+      cookie,
+    );
+    assert.equal(((await queried.json()) as any).status, "paid");
+  } finally {
+    restore();
+  }
+});
+
+test("official SDK fetch transport verifies raw envelopes, rejects redirects, and preserves signed parameters", async () => {
+  const h = configured();
+  const original = globalThis.fetch;
+  let mode = "valid";
+  globalThis.fetch = async (input, init) => {
+    const url = new URL(String(input));
+    assert.equal(url.origin, "https://openapi.alipay.com");
+    assert.equal(init?.redirect, "manual");
+    if (mode === "redirect")
+      return new Response("", {
+        status: 302,
+        headers: { Location: "https://other.example" },
+      });
+    const fields = {
+      ...Object.fromEntries(url.searchParams),
+      ...Object.fromEntries(new URLSearchParams(String(init?.body))),
+    };
+    assert.equal(
+      await rsaVerify(canonical(fields), fields.sign, publicKey),
+      true,
+    );
+    assert.match(fields.timestamp, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
+    const response = await providerResponse("alipay.trade.query", {
+      code: "10000",
+      out_trade_no: "verify-transport",
+      total_amount: "0.01",
+      trade_status: "WAIT_BUYER_PAY",
+    });
+    if (mode === "tampered")
+      return new Response((await response.text()).replace("0.01", "99.00"));
+    if (mode === "duplicate")
+      return new Response(
+        (await response.text()).replace(
+          '"sign":',
+          '"alipay_trade_query_response":{"code":"10000","trade_status":"TRADE_SUCCESS"},"sign":',
+        ),
+      );
+    return response;
+  };
+  try {
+    assert.equal(
+      (
+        await alipayRequest(h.env, "alipay.trade.query", {
+          out_trade_no: "verify-transport",
+        })
+      ).trade_status,
+      "WAIT_BUYER_PAY",
+    );
+    for (mode of ["tampered", "redirect", "duplicate"])
+      await assert.rejects(() =>
+        alipayRequest(h.env, "alipay.trade.query", {
+          out_trade_no: "verify-transport",
+        }),
+      );
+  } finally {
+    globalThis.fetch = original;
+  }
+});

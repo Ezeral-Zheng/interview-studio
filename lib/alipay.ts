@@ -1,6 +1,10 @@
+import { AlipaySdk, type ProxyAgent } from "alipay-sdk";
+import { createAlipayFetchDispatcher } from "./alipay-transport";
 import { ApiError } from "./core";
 import type { RuntimeEnv } from "./store";
 export const ALIPAY_GATEWAY = "https://openapi.alipay.com/gateway.do";
+export const ALIPAY_SANDBOX_GATEWAY =
+  "https://openapi-sandbox.dl.alipaydev.com/gateway.do";
 const algorithm = { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" };
 const encoder = new TextEncoder();
 const problem = () =>
@@ -124,13 +128,17 @@ export function alipayConfigured(env: RuntimeEnv) {
   try {
     const u = new URL(env.APP_PUBLIC_URL!);
     return (
-      u.protocol === "https:" &&
+      (u.protocol === "https:" ||
+        (env.ALIPAY_ENV === "sandbox" &&
+          u.protocol === "http:" &&
+          ["localhost", "127.0.0.1"].includes(u.hostname))) &&
       !u.username &&
       !u.password &&
       !u.search &&
       !u.hash &&
       u.pathname === "/" &&
-      !["localhost", "127.0.0.1", "[::1]"].includes(u.hostname)
+      (env.ALIPAY_ENV === "sandbox" ||
+        !["localhost", "127.0.0.1", "[::1]"].includes(u.hostname))
     );
   } catch {
     return false;
@@ -149,70 +157,58 @@ export function alipayConfig(env: RuntimeEnv) {
     privateKey: env.ALIPAY_PRIVATE_KEY!,
     publicKey: env.ALIPAY_PUBLIC_KEY!,
     origin: new URL(env.APP_PUBLIC_URL!).origin,
+    gateway:
+      env.ALIPAY_ENV === "sandbox" ? ALIPAY_SANDBOX_GATEWAY : ALIPAY_GATEWAY,
   };
 }
-async function parameters(
-  env: RuntimeEnv,
-  method: string,
-  biz: Record<string, unknown>,
-  extra: Record<string, string> = {},
-) {
+export function alipaySdk(env: RuntimeEnv) {
   const config = alipayConfig(env);
-  const fields: Record<string, string> = {
-    app_id: config.appId,
-    method,
-    charset: "UTF-8",
-    sign_type: "RSA2",
-    timestamp: new Date(Date.now() + 8 * 3600000)
-      .toISOString()
-      .slice(0, 19)
-      .replace("T", " "),
-    version: "1.0",
-    biz_content: JSON.stringify(biz),
-    ...extra,
-  };
-  fields.sign = await rsaSign(canonical(fields), config.privateKey);
-  return fields;
+  return new AlipaySdk({
+    appId: config.appId,
+    privateKey: config.privateKey,
+    alipayPublicKey: config.publicKey,
+    gateway: config.gateway,
+    proxyAgent: createAlipayFetchDispatcher((raw, method) =>
+      signedResponse(raw, method, config.publicKey),
+    ) as unknown as ProxyAgent,
+    keyType: "PKCS1",
+    signType: "RSA2",
+    camelcase: false,
+    timeout: 10000,
+  });
+}
+function alipayTime(value: number) {
+  return new Date(value + 8 * 3600000)
+    .toISOString()
+    .slice(0, 19)
+    .replace("T", " ");
 }
 export async function checkoutUrl(
   env: RuntimeEnv,
   trade: string,
   amount: number,
-  device: "desktop" | "mobile",
+  _device: "desktop" | "mobile",
   expiresAt: string,
   orderId?: string,
+  returnPath = "/payments/return",
 ) {
-  const { origin, sellerId } = alipayConfig(env);
-  const returnUrl = orderId
-    ? origin +
-      "/studio?order=" +
-      encodeURIComponent(orderId) +
-      "&payment_return=1"
-    : origin + "/";
-  const fields = await parameters(
-    env,
-    device === "desktop" ? "alipay.trade.page.pay" : "alipay.trade.wap.pay",
-    {
+  const config = alipayConfig(env);
+  const options = {
+    timestamp: alipayTime(Date.now()),
+    returnUrl:
+      config.origin +
+      returnPath +
+      (orderId ? "?order=" + encodeURIComponent(orderId) : ""),
+    ...(env.ALIPAY_NOTIFY_URL ? { notifyUrl: env.ALIPAY_NOTIFY_URL } : {}),
+    bizContent: {
       out_trade_no: trade,
       total_amount: yuan(amount),
       subject: "硕士面试准备报告",
-      product_code:
-        device === "desktop" ? "FAST_INSTANT_TRADE_PAY" : "QUICK_WAP_WAY",
-      // Both official PC/WAP models support an absolute China Standard Time deadline.
-      time_expire: new Date(Date.parse(expiresAt) + 8 * 3600000)
-        .toISOString()
-        .slice(0, 19)
-        .replace("T", " "),
-      ...(device === "mobile"
-        ? { quit_url: returnUrl, seller_id: sellerId }
-        : {}),
+      product_code: "FAST_INSTANT_TRADE_PAY",
+      time_expire: alipayTime(Date.parse(expiresAt)),
     },
-    {
-      notify_url: origin + "/api/payments/webhooks/alipay",
-      return_url: returnUrl,
-    },
-  );
-  return ALIPAY_GATEWAY + "?" + new URLSearchParams(fields).toString();
+  };
+  return alipaySdk(env).pageExec("alipay.trade.page.pay", "POST", options);
 }
 // Parse JSON structurally, rejecting duplicate keys, and keep the exact signed node bytes.
 // Parsing and re-serializing a response changes whitespace/escaping and invalidates RSA2.
@@ -326,22 +322,11 @@ export async function alipayRequest(
   method: string,
   biz: Record<string, unknown>,
 ) {
-  const config = alipayConfig(env);
-  const fields = await parameters(env, method, biz);
   try {
-    const response = await fetch(ALIPAY_GATEWAY, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-      },
-      body: new URLSearchParams(fields).toString(),
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!response.ok) throw problem();
-    return await signedResponse(
-      await response.text(),
+    return await alipaySdk(env).exec(
       method,
-      config.publicKey,
+      { bizContent: biz, timestamp: alipayTime(Date.now()) },
+      { validateSign: true },
     );
   } catch {
     throw problem();
@@ -362,14 +347,12 @@ export async function notificationFields(request: Request, env: RuntimeEnv) {
     if (Object.hasOwn(fields, key)) throw problem();
     Object.defineProperty(fields, key, { value, enumerable: true });
   }
+  const config = alipayConfig(env);
   if (
+    fields.app_id !== config.appId ||
     fields.sign_type !== "RSA2" ||
     !fields.sign ||
-    !(await rsaVerify(
-      canonical(fields, true),
-      fields.sign,
-      alipayConfig(env).publicKey,
-    ))
+    !alipaySdk(env).checkNotifySignV2(fields)
   )
     throw problem();
   return fields;

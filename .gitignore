@@ -45,6 +45,8 @@ next-env.d.ts
 !/build/sites-vite-plugin.LICENSE
 !/build/sites-vite-plugin.ts
 !/build/sites-worker.ts
+!/build/alipay-sandbox-loader.mjs
+!/build/alipay-safe-debug.ts
 
 /dist/
 /.wrangler/
@@ -62,3 +64,4 @@ next-env.d.ts
 !.env.example
 *.tsbuildinfo
 __pycache__/
+/.alipay-sandbox.json

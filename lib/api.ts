@@ -1,3 +1,4 @@
+import { sandboxPayment } from "./alipay-sandbox";
 import { alipayConfigured } from "./alipay";
 import { assertCheckoutEligibility, checkoutEligibilitySql } from "./checkout";
 import { operationsReadiness, cacheMetrics } from "./readiness";
@@ -14,6 +15,7 @@ import {
 import {
   createAlipayPayment,
   assertNoLivePayment,
+  closeAlipayPayment,
   paymentForOrder,
   syncAlipayPayment,
   receiveAlipayWebhook,
@@ -385,6 +387,8 @@ export async function handleApi(
         .split("/")
         .filter(Boolean),
       method = request.method;
+    if (url.pathname === "/api/payments/sandbox" && method === "POST")
+      return await sandboxPayment(store, request);
     if (url.pathname === "/api/payments/webhooks/alipay" && method === "POST") {
       try {
         const result = await receiveAlipayWebhook(store, request);
@@ -685,6 +689,8 @@ export async function handleApi(
           await deleteMaterialObjects(env, row.object_key);
         return response({ order: await store.order(o.id) });
       }
+      if (path.length === 3 && path[2] === "payment-close" && method === "POST")
+        return response(await closeAlipayPayment(store, o.id));
       if (path.length === 3 && path[2] === "payment" && method === "GET")
         return response({
           order: o,

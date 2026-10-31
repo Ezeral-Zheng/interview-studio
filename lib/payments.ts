@@ -48,7 +48,7 @@ export function publicPayment(p: PaymentIntent): Payment {
     status: p.status,
     amount: p.amount_cents / 100,
     currency: "CNY",
-    ...(p.status === "pending" ? { redirectUrl: p.redirect_url } : {}),
+    ...(p.status === "pending" ? { paymentHtml: p.redirect_url } : {}),
     expiresAt: p.expires_at,
     ...(p.refund_status ? { refundStatus: p.refund_status } : {}),
   };
@@ -265,8 +265,12 @@ async function recordTrade(
       "TRADE_CLOSED",
     ].includes(status)
   )
-    throw invalid();
-  const success = status === "TRADE_SUCCESS" || status === "TRADE_FINISHED";
+    return false; // Unknown provider state remains pending; never claim success.
+  const success =
+    (status === "TRADE_SUCCESS" || status === "TRADE_FINISHED") &&
+    !data.out_biz_no &&
+    !data.gmt_refund &&
+    !data.refund_fee;
   const at = now();
   const statements = [
     store.db
@@ -454,6 +458,10 @@ async function executeRefund(store: Store, p: PaymentIntent) {
         return;
       }
     }
+    if (previous !== "processing") {
+      await refundResult(store, p, token, "processing");
+      return; // Let maintenance query after the refund has had time to settle.
+    }
     const data = await alipayRequest(
       store.env,
       "alipay.trade.fastpay.refund.query",
@@ -546,4 +554,29 @@ export async function paymentExceptions(store: Store) {
     refundRequestNo: p.refund_request_no,
     updatedAt: p.updated_at,
   }));
+}
+
+export async function closeAlipayPayment(store: Store, orderId: string) {
+  await syncAlipayPayment(store, orderId);
+  const p = await store.first<PaymentIntent>(
+    "SELECT * FROM payment_intents WHERE order_id=?",
+    orderId,
+  );
+  if (!p || p.status !== "pending")
+    throw new ApiError(409, "PAYMENT_STATE_CONFLICT", "只能关闭未付款交易");
+  const data = await alipayRequest(store.env, "alipay.trade.close", {
+    out_trade_no: p.trade_no,
+  });
+  if (data.code !== "10000" || data.out_trade_no !== p.trade_no)
+    throw invalid();
+  matchMerchant(store, p, data);
+  await store.run(
+    "UPDATE payment_intents SET status='closed',updated_at=? WHERE id=? AND status='pending'",
+    now(),
+    p.id,
+  );
+  return {
+    order: await store.order(orderId),
+    payment: await paymentForOrder(store, orderId),
+  };
 }

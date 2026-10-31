@@ -255,9 +255,19 @@ export function PaymentCheckout({
                     if (
                       r.payment.status === "pending" &&
                       Date.parse(r.payment.expiresAt) > Date.now() &&
-                      r.payment.redirectUrl
-                    )
-                      location.assign(r.payment.redirectUrl);
+                      r.payment.paymentHtml
+                    ) {
+                      const container = document.createElement("div");
+                      container.hidden = true;
+                      container.innerHTML = r.payment.paymentHtml;
+                      document.body.appendChild(container);
+                      const form = container.querySelector("form");
+                      if (!form) {
+                        container.remove();
+                        throw new Error("支付表单暂不可用，请重试");
+                      }
+                      form.submit();
+                    }
                   })
                 }
               >

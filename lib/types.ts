@@ -149,7 +149,7 @@ export type Payment = {
   status: "pending" | "paid" | "closed" | "refunded" | "needs_review";
   amount: number;
   currency: "CNY";
-  redirectUrl?: string;
+  paymentHtml?: string;
   expiresAt: string;
   refundStatus?: string;
 };

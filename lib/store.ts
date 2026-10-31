@@ -32,6 +32,8 @@ export type RuntimeEnv = {
   BAIDU_OCR_API_KEY?: string;
   BAIDU_OCR_SECRET_KEY?: string;
   TEST_PAYMENTS_ENABLED?: string;
+  ALIPAY_ENV?: "sandbox" | "production";
+  ALIPAY_NOTIFY_URL?: string;
   ALIPAY_APP_ID?: string;
   ALIPAY_SELLER_ID?: string;
   ALIPAY_PRIVATE_KEY?: string;
