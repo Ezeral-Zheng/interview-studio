@@ -1865,6 +1865,12 @@ small {
 .report-main .paper {
   padding: 30px;
 }
+.interview-flow-steps { list-style: none; padding: 0; margin: 22px 0; }
+.interview-flow-steps > li { padding: 20px 0; border-bottom: 1px solid #e2e7dc; }
+.interview-flow-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.interview-flow-heading h3 { margin: 0; font-size: 16px; }
+.interview-flow-preparation { margin-top: 10px; line-height: 1.7; overflow-wrap: anywhere; }
+.interview-flow-variations h3 { font-size: 15px; margin-bottom: 10px; }
 .section-number {
   display: block;
   color: #a1ad8e;

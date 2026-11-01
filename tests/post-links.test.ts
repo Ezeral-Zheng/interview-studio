@@ -127,9 +127,9 @@ test("printed core and extension questions expose their related URLs, including 
   );
   assert.equal(exported.status, 200);
   const html = await exported.text();
-  const core = html.split("三、核心双语问答")[1].split("四、扩展追问")[0];
+  const core = html.split("四、核心双语问答")[1].split("五、扩展追问")[0];
   assert.match(core, /相关小红书帖子/);
   assert.ok(core.includes(`href="${post}"`));
-  const extensions = html.split("四、扩展追问")[1].split("五、练习计划")[0];
+  const extensions = html.split("五、扩展追问")[1].split("六、练习计划")[0];
   assert.ok(extensions.includes(`href="${post}"`));
 });

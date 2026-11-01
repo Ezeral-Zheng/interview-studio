@@ -1,6 +1,7 @@
 import { zipSync, strToU8 } from "fflate";
 import type { Report } from "./types";
 import { referencedSources } from "./post-links";
+import { reportInterviewFlow, flowBasisLabel } from "./interview-flow";
 const xml = (value: string) =>
   value
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")
@@ -43,25 +44,38 @@ export function reportDocx(report: Report): Uint8Array {
     referencedSources(report.sources, ids)
       .map((source) => link("相关小红书帖子：" + source.title, source.url))
       .join("");
+  const flow = reportInterviewFlow(report);
   const body = [
     p(report.title, "Title"),
     p(report.summary),
     p(
       `报告版本 ${report.version} · 知识库版本 ${report.knowledgeVersion} · ${report.createdAt}${report.fictional ? " · 虚构样例" : ""}`,
     ),
+    p("一、面试流程情况", "Heading1"),
+    p(flow.overview),
+    ...flow.steps.flatMap((step, index) => [
+      p(`${index + 1}. ${step.title}`, "Heading2"),
+      p("依据：" + flowBasisLabel[step.basis]),
+      p(step.description),
+      p("你可以准备：" + step.preparation),
+      ...(step.basis === "invitation" ? [p("依据材料：已提交的面试邀请")] : []),
+      sources(step.sourceIds),
+    ]),
+    p("场次差异与未确认事项", "Heading2"),
+    ...flow.variations.map((item) => p("• " + item)),
     p("优先练习", "Heading1"),
     ...report.priorities.map((item) => p("• " + item)),
-    p("一、项目面经概览", "Heading1"),
+    p("二、项目面经概览", "Heading1"),
     p(report.overview),
     ...report.themes.map((theme) =>
       p(`${theme.name}：${theme.intent}\n避免：${theme.avoid}`),
     ),
-    p("二、个人定位", "Heading1"),
+    p("三、个人定位", "Heading1"),
     p(report.positioning),
     ...report.strengths.map((strength) =>
       p(`${strength.title}：${strength.evidence}`),
     ),
-    p("三、核心双语问答", "Heading1"),
+    p("四、核心双语问答", "Heading1"),
     ...report.core.flatMap((question) => [
       p(question.zh, "Heading2"),
       p(question.en),
@@ -76,7 +90,7 @@ export function reportDocx(report: Report): Uint8Array {
       p("个人事实依据：" + question.evidence.join("；")),
       sources(question.sourceIds),
     ]),
-    p("四、扩展追问", "Heading1"),
+    p("五、扩展追问", "Heading1"),
     ...report.extensions.flatMap((question) => [
       p(question.zh, "Heading2"),
       p(question.en),
@@ -84,7 +98,7 @@ export function reportDocx(report: Report): Uint8Array {
       p("回答思路：" + question.outline.join(" → ")),
       sources(question.sourceIds),
     ]),
-    p("五、练习计划", "Heading1"),
+    p("六、练习计划", "Heading1"),
     ...report.plan.flatMap((day) => [
       p(day.day, "Heading2"),
       ...day.tasks.map((task) => p("• " + task)),

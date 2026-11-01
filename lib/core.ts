@@ -79,14 +79,38 @@ export function checkReport(
   });
   return [
     check(
-      "五部分结构",
-      !!r.overview &&
+      "面试流程情况",
+      !!r.interviewFlow,
+      "独立说明面试环节、学生准备方式和场次变化；未知安排须明确标记",
+    ),
+    check(
+      "面试流程依据",
+      !!r.interviewFlow &&
+        r.interviewFlow.steps.every(
+          (step) =>
+            step.sourceIds.every((id) => ids.has(id)) &&
+            step.materialIds.every((id) =>
+              materials.some(
+                (m) => m.id === id && m.kind === "invitation" && !m.expiredAt,
+              ),
+            ) &&
+            (step.basis !== "history" || step.sourceIds.length > 0) &&
+            (step.basis !== "invitation" || step.materialIds.length > 0) &&
+            (step.basis !== "unknown" ||
+              (step.sourceIds.length === 0 && step.materialIds.length === 0)),
+        ),
+      "历史环节引用已入库帖子；邀请确认引用实际邀请材料；未确认环节不得伪装为已确认",
+    ),
+    check(
+      "报告结构",
+      !!r.interviewFlow &&
+        !!r.overview &&
         !!r.positioning &&
         !!r.priorities?.length &&
         !!r.themes?.length &&
         !!r.strengths?.length &&
         !!r.plan?.length,
-      "面经概览、个人定位、核心问答、扩展追问、练习计划均须完整",
+      "面试流程、面经概览、个人定位、核心问答、扩展追问、练习计划均须完整",
     ),
     check(
       "目标项目",

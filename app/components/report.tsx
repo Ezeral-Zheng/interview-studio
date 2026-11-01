@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { referencedSources } from "@/lib/post-links";
 import { PostLinks } from "./post-links";
+import { reportInterviewFlow, flowBasisLabel } from "@/lib/interview-flow";
 import type { Report, QuestionCard, Source } from "@/lib/types";
 import { Button, Tag, Modal, External, Notice } from "./ui";
 export function ReportView({
@@ -60,6 +61,7 @@ export function ReportView({
     ["extensions", `深入追问 ${report.extensions?.length || 0}`],
     ["sources", "来源依据"],
   ];
+  const flow = reportInterviewFlow(report);
   return (
     <div className="report-view">
       <div className="report-cover">
@@ -121,8 +123,59 @@ export function ReportView({
       {tab === "overview" && (
         <div className="report-grid">
           <div className="report-main">
+            <section className="paper" aria-label="面试流程情况">
+              <span className="section-number">01 / INTERVIEW FLOW</span>
+              <h2>面试流程情况</h2>
+              <p className="body-copy">{flow.overview}</p>
+              <ol className="interview-flow-steps">
+                {flow.steps.map((step, index) => (
+                  <li key={index}>
+                    <div className="interview-flow-heading">
+                      <h3>
+                        {index + 1}. {step.title}
+                      </h3>
+                      <Tag
+                        tone={
+                          step.basis === "invitation"
+                            ? "green"
+                            : step.basis === "unknown"
+                              ? "orange"
+                              : undefined
+                        }
+                      >
+                        {flowBasisLabel[step.basis]}
+                      </Tag>
+                    </div>
+                    <p className="body-copy">{step.description}</p>
+                    <p className="interview-flow-preparation">
+                      <strong>你可以准备：</strong>
+                      {step.preparation}
+                    </p>
+                    {step.basis === "invitation" && (
+                      <p className="small-copy">依据材料：已提交的面试邀请</p>
+                    )}
+                    <PostLinks
+                      sources={referencedSources(
+                        report.sources,
+                        step.sourceIds,
+                      )}
+                    />
+                  </li>
+                ))}
+              </ol>
+              {flow.variations.length > 0 && (
+                <div className="interview-flow-variations">
+                  <h3>场次差异与未确认事项</h3>
+                  {flow.variations.map((item, index) => (
+                    <p className="small-copy" key={index}>
+                      {item}
+                    </p>
+                  ))}
+                </div>
+              )}
+            </section>
             <section className="paper">
-              <span className="section-number">01 / PRIORITIES</span>
+              <span className="section-number">02 / PRIORITIES</span>
               <h2>先把这些，准备扎实。</h2>
               <div className="priority-list">
                 {report.priorities.map((p, i) => (
@@ -135,7 +188,7 @@ export function ReportView({
             </section>
             <section className="paper">
               <span className="section-number">
-                02 / UNDERSTAND THE INTERVIEW
+                03 / UNDERSTAND THE INTERVIEW
               </span>
               <h2>这个项目，想了解怎样的你？</h2>
               <p className="body-copy">{report.overview}</p>
@@ -150,7 +203,7 @@ export function ReportView({
               </div>
             </section>
             <section className="paper">
-              <span className="section-number">03 / YOUR STORY</span>
+              <span className="section-number">04 / YOUR STORY</span>
               <h2>把经历连成自己的表达。</h2>
               <blockquote>{report.positioning}</blockquote>
               <div className="strengths">

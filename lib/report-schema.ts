@@ -52,6 +52,24 @@ export const reportSchema = z
     summary: text,
     priorities: z.array(text).min(1),
     overview: text,
+    interviewFlow: z
+      .object({
+        overview: text,
+        steps: z
+          .array(
+            z.object({
+              title: text,
+              description: text,
+              preparation: text,
+              basis: z.enum(["invitation", "history", "unknown"]),
+              sourceIds: ids,
+              materialIds: ids,
+            }),
+          )
+          .min(1),
+        variations: z.array(text),
+      })
+      .optional(),
     themes: z.array(z.object({ name: text, intent: text, avoid: text })).min(1),
     positioning: text,
     strengths: z.array(z.object({ title: text, evidence: text })).min(1),

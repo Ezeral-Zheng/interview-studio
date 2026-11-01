@@ -160,7 +160,7 @@ test("DOCX export is a genuine sourced bilingual OpenXML document, owner scoped 
   for (const text of [
     order.report!.core[0].english,
     order.report!.core[0].chinese,
-    "五、练习计划",
+    "六、练习计划",
     "检查记录",
     order.report!.extensions[0].intent,
   ])

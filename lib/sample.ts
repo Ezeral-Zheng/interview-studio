@@ -1,4 +1,5 @@
 import type { Programme, Material, Report } from "./types";
+import { unknownInterviewFlow } from "./interview-flow";
 export function sampleMaterials(programmeId: string): Material[] {
   const afa = programmeId === "afa";
   return [
@@ -182,6 +183,9 @@ export function makeSampleReport(
       "准备工具选择、局限和下一步追问",
     ],
     overview: p.summary,
+    interviewFlow: unknownInterviewFlow(
+      "此为虚构演示。现有示例未提供实际邀请，面试形式、语言、人数、时长和具体顺序尚未确认。",
+    ),
     themes: (p.questions ?? []).map((q) => ({
       name: q.theme,
       intent: q.intent,

@@ -44,6 +44,8 @@ Git 不包含 `.dev.vars`、学生原文件、D1/R2 运行数据、依赖或构�
 
 ## 本地使用
 
+2026-11-01 更新：标签 `interview-flow-2026-11-01` 保存报告独立“面试流程情况”章节，覆盖网页、Word及打印版，旧报告保守兼容。详见 [interview-flow.md](interview-flow.md)。
+
 2026-10-31 更新：当前学生端改用 <http://127.0.0.1:5173/studio>，下列 5178 为早先快照的启动端口。支付宝接入的前置代码快照为 `0704a85`；本轮材料确认流程保留在同一开发分支，标签 `material-confirmation-2026-10-31`，行为与验收记录见 [material-confirmation.md](material-confirmation.md)。
 
 - 用户端：<http://127.0.0.1:5178/studio>

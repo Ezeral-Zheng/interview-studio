@@ -66,6 +66,18 @@ export type QuestionCard = {
   sourceIds: string[];
   evidence: string[];
 };
+export type InterviewFlow = {
+  overview: string;
+  steps: {
+    title: string;
+    description: string;
+    preparation: string;
+    basis: "invitation" | "history" | "unknown";
+    sourceIds: string[];
+    materialIds: string[];
+  }[];
+  variations: string[];
+};
 export type Report = {
   id: string;
   version: number;
@@ -77,6 +89,8 @@ export type Report = {
   summary: string;
   priorities: string[];
   overview: string;
+  // Optional only for persisted legacy reports. New generation/publication require it.
+  interviewFlow?: InterviewFlow;
   themes: { name: string; intent: string; avoid: string }[];
   positioning: string;
   strengths: { title: string; evidence: string }[];
