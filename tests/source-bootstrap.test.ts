@@ -4,6 +4,7 @@ import {
   validateArchive,
   validateEntries,
   hydrateAndBuild,
+  safeBuildError,
 } from "../scripts/vercel-source-bootstrap.mjs";
 const sha = "1234567890abcdef1234567890abcdef12345678";
 test("Vercel bootstrap accepts only the expected private repository and exact revision", () => {
@@ -44,4 +45,32 @@ test("source bootstrap refuses to replace the current checkout", async () => {
     if (previous === undefined) delete process.env.VERCEL;
     else process.env.VERCEL = previous;
   }
+});
+
+test("build diagnostics expose only allowlisted reasons and never source credentials", () => {
+  assert.equal(
+    safeBuildError(new Error("Existing source must not be overwritten")),
+    "Existing source must not be overwritten",
+  );
+  assert.equal(
+    safeBuildError(new Error("https://private.example/?token=secret")),
+    "Verified source build failed. Check source expiry and build configuration.",
+  );
+});
+
+test("GitHub archives with full commit directory names pass the same path guard", () => {
+  validateEntries(
+    `Ezeral-Zheng-interview-studio-${sha}/\nEzeral-Zheng-interview-studio-${sha}/package.json\n`,
+    sha,
+  );
+  validateEntries(
+    `Ezeral-Zheng-interview-studio-${sha.slice(0, 12)}/\nEzeral-Zheng-interview-studio-${sha.slice(0, 12)}/app/page.tsx\n`,
+    sha,
+  );
+  assert.throws(() =>
+    validateEntries(
+      `Ezeral-Zheng-interview-studio-${sha.slice(0, -1)}9/\n`,
+      sha,
+    ),
+  );
 });
