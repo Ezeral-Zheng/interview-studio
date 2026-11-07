@@ -149,3 +149,46 @@ test("proxy supports the full existing 10 MB upload without parsing or altering 
   assert.equal(result[0], 7);
   assert.equal(result.at(-1), 9);
 });
+
+test("provider callback is reachable directly but unsigned payments are rejected", async () => {
+  const env = environment();
+  const callback = await worker.fetch(
+    new Request("https://backend.workers.dev/api/payments/webhooks/alipay", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "trade_status=TRADE_SUCCESS&sign=forged",
+    }),
+    env,
+  );
+  assert.equal(callback.status, 400);
+  assert.equal(await callback.text(), "fail");
+  for (const [method, path] of [
+    ["GET", "/api/payments/webhooks/alipay"],
+    ["POST", "/api/payments/webhooks/alipay/other"],
+    ["POST", "/api/internal/maintenance"],
+  ])
+    assert.equal(
+      (
+        await worker.fetch(
+          new Request("https://backend.workers.dev" + path, { method }),
+          env,
+        )
+      ).status,
+      403,
+    );
+});
+test("bootstrap identifies sandbox payment without exposing its credentials", async () => {
+  const env = environment();
+  env.ALIPAY_ENV = "sandbox";
+  const response = await worker.fetch(
+    new Request("https://backend.workers.dev/api/bootstrap", {
+      headers: { "x-interview-origin-secret": secret },
+    }),
+    env,
+  );
+  const data = (await response.json()) as {
+    settings: { alipayEnvironment: string; alipayConfigured: boolean };
+  };
+  assert.equal(data.settings.alipayEnvironment, "sandbox");
+  assert.equal(data.settings.alipayConfigured, false);
+});

@@ -238,6 +238,11 @@ export function PaymentCheckout({
                 : "，确认目标项目和材料。"}
             </span>
           </label>
+          {settings.alipayEnvironment === "sandbox" && (
+            <Notice>
+              当前为支付宝沙箱联调，使用沙箱账户，不扣除真实款项。
+            </Notice>
+          )}
           {issue && <Notice error>{issue.message}</Notice>}
           {!issue && unavailable && (
             <Notice error>
@@ -285,11 +290,13 @@ export function PaymentCheckout({
               >
                 {busy
                   ? "正在确认…"
-                  : payment?.status === "pending"
-                    ? "继续前往支付宝"
-                    : order.productType === "summary"
-                      ? "支付宝付款，获取面经汇总"
-                      : "支付宝付款并解析材料"}
+                  : settings.alipayEnvironment === "sandbox"
+                    ? "前往支付宝沙箱测试（不扣真实款）"
+                    : payment?.status === "pending"
+                      ? "继续前往支付宝"
+                      : order.productType === "summary"
+                        ? "支付宝付款，获取面经汇总"
+                        : "支付宝付款并解析材料"}
               </Button>
             )}
           {methods.includes("test") && !payment && (

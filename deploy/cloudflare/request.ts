@@ -12,7 +12,16 @@ export async function publicRequest(request: Request, env: BackendEnv) {
   const [a, b] = await Promise.all([digest(expected), digest(provided)]);
   let difference = 0;
   for (let i = 0; i < a.length; i++) difference |= a[i] ^ b[i];
-  if (difference || provided.length !== expected.length)
+  // Alipay cannot send our Vercel proxy credential. Only this exact POST path
+  // is directly reachable; the existing handler independently verifies RSA2 and
+  // checks the application, payee, order, amount and payment status.
+  const directNotification =
+    request.method === "POST" &&
+    new URL(request.url).pathname === "/api/payments/webhooks/alipay";
+  if (
+    !directNotification &&
+    (difference || provided.length !== expected.length)
+  )
     throw new Error("ORIGIN_UNAUTHORIZED");
   if (env.AUTH_MODE !== "email" || env.AUTH_LOCAL_PREVIEW === "true")
     throw new Error("BACKEND_NOT_CONFIGURED");

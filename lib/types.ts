@@ -243,6 +243,7 @@ export type PaymentException = Payment & {
 export type PublicSettings = {
   paymentMethods?: ("test" | "alipay")[];
   alipayConfigured?: boolean;
+  alipayEnvironment?: "sandbox" | "production";
   paymentMode?: "live" | "test" | "unavailable";
   authMode?: "email" | "site";
   emailDeliveryConfigured?: boolean;

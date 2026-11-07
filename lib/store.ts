@@ -155,6 +155,8 @@ export class Store {
     const s = await this.settings();
     return {
       alipayConfigured: alipayConfigured(this.env),
+      alipayEnvironment:
+        this.env.ALIPAY_ENV === "sandbox" ? "sandbox" : "production",
       paymentMethods: [
         ...(s.testPayments ? ["test" as const] : []),
         ...(alipayConfigured(this.env) ? ["alipay" as const] : []),

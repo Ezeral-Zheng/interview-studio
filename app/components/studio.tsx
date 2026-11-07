@@ -615,6 +615,9 @@ export function Studio() {
             </button>
           )}
         </nav>
+        {data?.settings.alipayEnvironment === "sandbox" && (
+          <Notice>当前为沙箱联调环境，支付宝测试不扣除真实款项。</Notice>
+        )}
         {error && (
           <Notice error>
             {error}
@@ -903,6 +906,9 @@ export function Studio() {
                   <strong>
                     ¥{servicePrice.toFixed(2)} <span>/ 项目</span>
                   </strong>
+                  {data.settings.alipayEnvironment === "sandbox" && (
+                    <small>支付宝沙箱联调，不扣除真实款项</small>
+                  )}
                   {data.settings.paymentMode === "test" && (
                     <small>仅测试生成，不会扣款</small>
                   )}
