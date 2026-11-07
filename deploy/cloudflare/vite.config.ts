@@ -1,10 +1,14 @@
 import { defineConfig } from "vite";
-import { isBuiltin } from "node:module";
+import { builtinModules } from "node:module";
+import { esmExternalRequirePlugin } from "rolldown/plugins";
 import { fileURLToPath } from "node:url";
 import { alipaySafeDebug } from "../../build/alipay-safe-debug";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 export default defineConfig({
-  plugins: [alipaySafeDebug()],
+  plugins: [
+    alipaySafeDebug(),
+    esmExternalRequirePlugin({ external: [/^node:/, ...builtinModules] }),
+  ],
   resolve: { alias: { "@": root } },
   build: {
     target: "es2022",
@@ -16,6 +20,5 @@ export default defineConfig({
       formats: ["es"],
       fileName: () => "worker.js",
     },
-    rollupOptions: { external: (id) => isBuiltin(id) },
   },
 });

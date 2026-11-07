@@ -56,3 +56,9 @@ Cloudflare OAuth已成功，线上预览数据库 `interview-studio` 已创建�
 为避免要求用户再次配置另一GitHub账号的安装权限，首次Vercel发布采用一次性私有归档构建：GitHub生成绑定确切提交、短期有效的下载地址，作为Vercel加密构建变量传入；Vercel仅取得该次源代码归档，不获得GitHub访问令牌。隔离引导程序核对仓库、完整提交及解包路径，拒绝覆盖现有本地源码，并在依赖安装前移除下载凭证。后续自动Git部署仍需私有仓库的读取授权。
 
 沙箱环境在网页与付款按钮明确显示。预览环境可让支付宝直接POST后台的唯一通知路径 `/api/payments/webhooks/alipay`，以避免Vercel预览登录保护拦截机器通知；此路径仍由原支付处理器执行RSA2验签和订单、金额、收款方核对，伪造通知测试拒绝通过，其余后台路径继续要求Vercel来源密钥。通知地址应保持HTTPS且由服务端配置，不携带Vercel预览访问凭据。
+
+## 后台运行时修复
+
+实际发布复现了SDK依赖的CommonJS外部 `require(node:assert)` 无法在Worker模块中加载；仅完成静态编译或dry-run不能发现该初始化错误。新增 `verify:backend`，对完整后台产物在隔离workerd中实际启动，拒绝未认证请求并关闭运行时，不调用收费服务。该检查修复前失败、修复后通过。
+
+后台构建采用Rolldown官方 `esmExternalRequirePlugin` 将Node内置模块的外部require转换为静态ESM导入，移除冲突的外部模块配置，保留SDK验签与支付业务规则。Rolldown及Miniflare列为明确的开发依赖。远端Worker已成功通过验证并发布到预览环境，R2私有桶已创建；前端与完整支付链路继续验收。
