@@ -1,0 +1,50 @@
+# Vercel 部署与支付宝预检
+
+日期：2026-11-07（北京时间）。当前为迁移候选分支，未完成公网部署、支付回调或真实资金验收。
+
+## 选择的结构
+
+Vercel 托管 React 前端静态资源，同源 `/api` 通过 Vercel 路由到独立 Cloudflare Worker；D1 保存订单及任务账本，R2 保持材料私有，Cron 消费现有持久任务。沿用现有业务实现，不迁移本地学生材料或测试订单到线上。
+
+原项目原生 Next.js 构建遇到 `cloudflare:workers` 协议错误。因此新增独立前端构建入口，复用现有 React 组件；原本地 Vinext 预览保持原启动方式。Vercel 不运行 Cloudflare 虚拟模块，也不以函数请求承载整份报告生成。
+
+`npm run build:vercel` 生成 Build Output API v3 的 `.vercel/output/`，要求服务端变量 `INTERVIEW_API_ORIGIN`（后台 HTTPS origin）及 `INTERVIEW_ORIGIN_SECRET`（32随机字节的64位十六进制字符串）。密钥只进入私有服务端路由配置，不进入静态JS或HTML。API路由覆盖客户端同名认证头；所有API响应禁止CDN缓存。前端不保存数据库、模型或支付私钥。
+
+`npm run build:backend` 生成 `outputs/cloudflare-backend/`。将 `deploy/cloudflare/wrangler.example.jsonc` 中的绑定替换为实际D1/R2，执行 drizzle 的0000至0004迁移，配置私有密钥后再发布Worker。不要将示例数据库ID用于部署；不要把本地Wrangler目录当作线上数据库。
+
+后台要求 `AUTH_MODE=email`、`AUTH_LOCAL_PREVIEW=false`，不接受Sites请求头身份；同源判断使用服务端配置的 `APP_PUBLIC_URL`，不信任请求任意选择的转发主机。登录Cookie、文件字节、支付宝通知原文均保留。未经共享密钥认证的后台直连请求被拒绝。Vercel同源API代理需在真实部署后验证10MB文件上传和120秒代理超时；本地流转测试不等于边缘网络验收。
+
+Cron每分钟检查持久任务。发布前应核实Cloudflare套餐的CPU与Cron限制，验证后台长任务、重试和租约恢复。邮箱、DeepSeek、TikHub及百度解析密钥按实际能力配置；缺少服务凭证时不得宣称完整产品可用。
+
+## 支付宝真实沙箱预检
+
+使用本机已有的支付宝沙箱凭证，通过现有 `lib/alipay.ts` 和官方SDK执行，未打印、提交或上传私钥：
+
+- 向 `openapi-sandbox.dl.alipaydev.com` 实际发起 `alipay.trade.query`，HTTP200，支付宝响应验签通过。构造的不存在订单返回 `40004 / ACQ.TRADE_NOT_EXIST`，验证了本次请求的联网、应用凭证和签名接受情况，不表示付款成功。
+- 实际提交RSA2签名的 `alipay.trade.page.pay` 沙箱请求（0.01元），收到HTTP302，目标为官方 `unitradeprod-sandbox.dl.alipaydev.com` 收银台。未完成付款，不涉及真实资金。
+- 本地沙箱配置未包含公网 `notify_url`。目前未提供正式环境AppID、收款方ID、私钥、公钥及生产开通结果，正式收款未验证。
+
+下一步公网闭环：取得固定HTTPS站点地址 → `APP_PUBLIC_URL`设为该地址 → `ALIPAY_NOTIFY_URL`设为 `/api/payments/webhooks/alipay` 的完整地址 → 沙箱付款 → 通知验签及核对app_id/订单号/金额/收款方 → 订单只更新一次 → 主动查询补偿及测试退款。浏览器回跳不能作为支付成功依据。支付通知路径不得被Vercel登录保护或Cloudflare挑战页拦截。
+
+正式收款前换成同一正式应用的完整凭证，并核对产品签约生效状态。保持测试和正式账目隔离。当前 `TEST_PAYMENTS_ENABLED=false` 配置示例避免把开发用模拟付款公开为正式收款。
+
+## 域名与账号
+
+阿里云注册域名后可以按Vercel实际给出的DNS记录绑定站点并启用HTTPS。注册商不改变服务器所在地；Vercel仍为境外托管，不能因此承诺大陆稳定访问。收费运营应采用符合商业用途的Vercel套餐，Hobby仅限官方允许的个人非商业使用。
+
+本次已确认Vercel连接能读取账号，但目标工作区写入要求额外授权；Cloudflare OAuth未完成正常登录且等待超时。账号授权完成前不能发布，不能把构建成功称为已部署。
+
+参考：
+
+- [Vercel中国大陆访问说明](https://vercel.com/kb/guide/accessing-vercel-hosted-sites-from-mainland-china)
+- [Vercel路由与外部来源](https://vercel.com/docs/routing/rewrites)
+- [Build Output API配置](https://vercel.com/docs/build-output-api/configuration)
+- [Vercel代理120秒限制](https://vercel.com/docs/limits#proxied-request-timeout)
+- [Vercel Hobby用途限制](https://vercel.com/docs/plans/hobby)
+- [支付宝网页应用收款接入](https://aipay.alipay.com/docs/vibe-pay/ai-web-app-payment-qianyi/ai-web-app-payment-integration-guide.html)
+
+## 本地候选验收
+
+前端 Vercel Build Output API v3 构建、后台构建、Worker发布 dry-run、TypeScript与迁移源码ESLint通过。新增5项代理与认证测试验证Cookie/回调原文不变、跨站请求被拒绝、伪造Sites身份无效、同名来源认证头被覆盖、10MB字节流完整。全部290项业务回归测试通过。
+
+隔离测试资料的浏览器验收：Vercel前端包展示83题总结，未观察到页面脚本错误；390px无横向溢出；支付回跳链接正确指向原订单。用于验收的共享来源密钥未进入静态JS/CSS。以上为本地候选验证，不包含公网代理、付款或回调成功的结论。

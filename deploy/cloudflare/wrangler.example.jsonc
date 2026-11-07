@@ -1,0 +1,26 @@
+{
+  "name": "interview-studio-api",
+  "main": "../../outputs/cloudflare-backend/worker.js",
+  "compatibility_date": "2026-11-07",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "interview-studio",
+      "database_id": "REPLACE_WITH_REAL_DATABASE_ID",
+      "migrations_dir": "../../drizzle",
+    },
+  ],
+  "r2_buckets": [
+    { "binding": "BUCKET", "bucket_name": "interview-studio-private" },
+  ],
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": {
+    "AUTH_MODE": "email",
+    "AUTH_LOCAL_PREVIEW": "false",
+    "TEST_PAYMENTS_ENABLED": "false",
+    "BACKGROUND_PROCESSING": "true",
+    "REPORT_FORMAT_VERSION": "4",
+    "ALIPAY_ENV": "sandbox",
+  },
+}

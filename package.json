@@ -14,7 +14,9 @@
     "db:generate": "drizzle-kit generate",
     "test": "node --import ./tests/register.mjs --experimental-strip-types --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "maintenance": "node --env-file=.dev.vars scripts/run-maintenance.mjs"
+    "maintenance": "node --env-file=.dev.vars scripts/run-maintenance.mjs",
+    "build:vercel": "node scripts/build-vercel.mjs",
+    "build:backend": "vite build --config deploy/cloudflare/vite.config.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
