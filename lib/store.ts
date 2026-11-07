@@ -11,9 +11,11 @@ import type {
 import { ApiError } from "./core";
 import { usageJobDataSql } from "./usage";
 import { seedProgrammes } from "./seed";
+import curatedAfa from "./curated-afa.json" with { type: "json" };
 import { alipayConfigured } from "./alipay";
 import { emailDeliveryConfigured, localEmailPreview } from "./email";
 export type RuntimeEnv = {
+  REPORT_FORMAT_VERSION?: string;
   BACKGROUND_PROCESSING?: string;
   MAINTENANCE_TOKEN?: string;
   MATERIAL_RETENTION_DAYS?: string;
@@ -106,6 +108,27 @@ export class Store {
         JSON.stringify(p),
       );
     }
+    // Upgrade only the untouched historical bootstrap; preserve all administrative edits.
+    const afa = await this.json<Programme>("programmes", "afa");
+    if (
+      this.env.REPORT_FORMAT_VERSION === "4" &&
+      afa?.version === 1 &&
+      afa.questionCount === 8 &&
+      afa.sourceCount === 26
+    ) {
+      const next = curatedAfa as Programme;
+      await this.run(
+        "UPDATE programmes SET data=? WHERE id='afa' AND json_extract(data,'$.version')=1",
+        JSON.stringify(next),
+      );
+      await this.run(
+        "INSERT OR IGNORE INTO knowledge_versions(id,programme_id,version,data) VALUES(?,?,?,?)",
+        "afa-2",
+        "afa",
+        2,
+        JSON.stringify(next),
+      );
+    }
   }
   async settings(): Promise<Settings> {
     const stored =
@@ -113,9 +136,10 @@ export class Store {
     return {
       ...{
         price: 99,
+        summaryPrice: 19.9,
         contact: "请通过订单反馈联系运营者",
         serviceDescription:
-          "面向一个学生、一个具体专业的双语面试准备包。历史资料、个人经历、核心回答、扩展追问及练习计划。",
+          "面向一个学生、一个具体专业的双语面试准备包。面试流程、完整历史题目，以及结合真实背景的逐题双语回答与讨论思路。",
         testPayments: this.env.TEST_PAYMENTS_ENABLED === "true",
         providerConfigured: !!this.env.DEEPSEEK_API_KEY,
         model: "deepseek-flash",
@@ -144,6 +168,7 @@ export class Store {
       emailDeliveryConfigured: emailDeliveryConfigured(this.env),
       localEmailPreview: localEmailPreview(this.env, request),
       price: s.price,
+      summaryPrice: s.summaryPrice,
       contact: s.contact,
       serviceDescription: s.serviceDescription,
       testPayments: s.testPayments,
@@ -283,6 +308,7 @@ export class Store {
       const data = JSON.parse(row.data) as Order;
       return {
         id: data.id,
+        productType: data.productType ?? "personalized",
         userId: data.userId,
         programmeId: data.programmeId,
         school: data.school,

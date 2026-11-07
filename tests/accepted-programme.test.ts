@@ -14,9 +14,9 @@ async function acceptedOrders(count = 2) {
       "/admin/programmes",
       "POST",
       {
-        school: "测试学校",
+        school: "Test University",
         name: "测试自动专业",
-        shortName: "测试自动",
+        shortName: "TP",
         aliases: ["测试自动专业"],
       },
       admin,
@@ -77,7 +77,7 @@ function provider(beforeFirstDetail?: () => Promise<void>) {
             items: Array.from({ length: 5 }, (_, i) => ({
               note: {
                 id: "1234567890abcdef1234567" + i,
-                title: "测试学校 测试自动专业 面经",
+                title: "Test University 测试自动专业 面经",
               },
             })),
           },
@@ -91,9 +91,9 @@ function provider(beforeFirstDetail?: () => Promise<void>) {
           note_list: [
             {
               id: u.searchParams.get("note_id"),
-              title: "测试学校 测试自动专业 面经",
+              title: "Test University 测试自动专业 面经",
               desc:
-                "测试学校 测试自动专业面试：自我介绍；Why申请动机；项目经历；Python工具。记录" +
+                "Test University 测试自动专业面试：自我介绍；Why申请动机；项目经历；Python工具。记录" +
                 u.searchParams.get("note_id"),
             },
           ],
@@ -158,7 +158,7 @@ test("two accepted-project paid orders share one first collection and receive re
       assert.equal(result.body.order.report.core.length, 8);
       assert.equal(result.body.order.report.fictional, false);
     }
-    assert.deepEqual(mock.calls, { searches: 1, details: 5, generations: 2 });
+    assert.deepEqual(mock.calls, { searches: 2, details: 5, generations: 2 });
     assert.equal(
       (sql.prepare("SELECT COUNT(*) n FROM collections").get() as any).n,
       1,
@@ -242,7 +242,7 @@ test("first collection completion drains five paid orders after all bounded wait
       assert.equal(resumed.status, "delivered");
       assert.equal(resumed.job.attempts, 1);
     }
-    assert.deepEqual(mock.calls, { searches: 1, details: 5, generations: 5 });
+    assert.deepEqual(mock.calls, { searches: 2, details: 5, generations: 5 });
   } finally {
     release();
     globalThis.fetch = original;

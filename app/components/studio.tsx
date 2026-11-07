@@ -18,7 +18,13 @@ import {
   Trash2,
   ChevronDown,
 } from "lucide-react";
-import type { Bootstrap, Order, Material, Report } from "@/lib/types";
+import type {
+  Bootstrap,
+  Order,
+  Material,
+  Report,
+  ProductType,
+} from "@/lib/types";
 import {
   api as rawApi,
   RequestError,
@@ -78,6 +84,7 @@ export function Studio() {
     [busy, setBusy] = useState(false),
     [order, setOrder] = useState<Order | null>(null),
     [page, setPage] = useState<"list" | "new" | "order" | "about">("new"),
+    [productType, setProductType] = useState<ProductType>("personalized"),
     [selected, setSelected] = useState(""),
     [schoolId, setSchoolId] = useState(""),
     [customProgramme, setCustomProgramme] = useState(""),
@@ -151,6 +158,7 @@ export function Studio() {
         token.assertCurrent();
         const params = new URLSearchParams(window.location.search),
           id = params.get("order");
+        if (params.get("service") === "summary") setProductType("summary");
         if (id) {
           setResumeId(id);
           setPage("order");
@@ -310,11 +318,16 @@ export function Studio() {
     act(async (token) => {
       if (
         !targetValid ||
-        !["ps", "cv"].every((kind) =>
-          drafts.some((d) => d.material.kind === kind),
-        )
+        (productType !== "summary" &&
+          !["ps", "cv"].every((kind) =>
+            drafts.some((d) => d.material.kind === kind),
+          ))
       )
-        throw new Error("请选择目标项目，并提交 PS 和 CV");
+        throw new Error(
+          productType === "summary"
+            ? "请选择目标项目"
+            : "请选择目标项目，并提交 PS 和 CV",
+        );
       setConfirmOpen(false);
       setSubmitting(true);
       try {
@@ -322,17 +335,28 @@ export function Studio() {
           await post<{ order: Order }>(
             "/orders",
             activeProgramme
-              ? { schoolId, programmeId: activeProgramme.id }
+              ? { schoolId, programmeId: activeProgramme.id, productType }
               : activeOption?.catalogueId
-                ? { schoolId, catalogueId: activeOption.catalogueId }
-                : { schoolId, programmeName: customProgramme.trim() },
+                ? {
+                    schoolId,
+                    catalogueId: activeOption.catalogueId,
+                    productType,
+                  }
+                : {
+                    schoolId,
+                    programmeName: customProgramme.trim(),
+                    productType,
+                  },
           )
         ).order;
         token.assertCurrent();
         setOrder(current);
         setPage("order");
         history.replaceState(null, "", "/studio?order=" + current.id);
-        const materials = submissionDrafts(drafts, invitationText);
+        const materials =
+          productType === "summary"
+            ? []
+            : submissionDrafts(drafts, invitationText);
         validateExtraFiles(
           materials.map((d) => d.material),
           [],
@@ -427,13 +451,19 @@ export function Studio() {
     try {
       if (
         !targetValid ||
-        !["ps", "cv"].every((k) => drafts.some((d) => d.material.kind === k))
+        (productType !== "summary" &&
+          !["ps", "cv"].every((k) => drafts.some((d) => d.material.kind === k)))
       )
-        throw new Error("请选择目标项目，并提交 PS 和 CV");
-      validateExtraFiles(
-        submissionDrafts(drafts, invitationText).map((d) => d.material),
-        [],
-      );
+        throw new Error(
+          productType === "summary"
+            ? "请选择目标项目"
+            : "请选择目标项目，并提交 PS 和 CV",
+        );
+      if (productType !== "summary")
+        validateExtraFiles(
+          submissionDrafts(drafts, invitationText).map((d) => d.material),
+          [],
+        );
       if (!data?.user) {
         setLoginIntent("confirm");
         setLoginOpen(true);
@@ -487,7 +517,12 @@ export function Studio() {
   const targetValid = Boolean(
     activeSchool && targetName && targetName.length <= 200,
   );
+  const servicePrice =
+    productType === "summary"
+      ? (data?.settings.summaryPrice ?? 19.9)
+      : (data?.settings.price ?? 99);
   const returnParams = new URLSearchParams();
+  if (productType === "summary") returnParams.set("service", "summary");
   if (schoolId) returnParams.set("school", schoolId);
   if (selected) returnParams.set("programme", selected);
   if (selected === "other" && customProgramme.trim())
@@ -597,34 +632,50 @@ export function Studio() {
           <Busy text="正在加载…" />
         ) : page === "about" ? (
           <section className="report-intro">
+            <section className="paper">
+              <h2>只想了解项目往年怎么面？</h2>
+              <p className="body-copy">
+                选择「项目面经汇总」，无需上传个人材料。先了解面试流程，再按实际题型阅读历史问题和相关帖子来源，支持
+                Word 下载和打印 / 另存 PDF。¥
+                {(data.settings.summaryPrice ?? 19.9).toFixed(2)} / 项目。
+              </p>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setProductType("summary");
+                  start();
+                }}
+              >
+                获取项目面经汇总
+              </Button>
+            </section>
             <div className="prepare-heading">
               <h1>一份可以直接拿来练习的报告。</h1>
               <p>
-                结合目标项目的历史面经和你的申请材料，梳理重点、回答与追问。
+                沿用项目面经的完整题目，结合你的材料，在每道题下直接给出回答。
               </p>
             </div>
             <div className="paper report-contents">
               {[
                 [
                   "面试流程情况",
-                  "了解各环节会发生什么、如何准备，并区分邀请已明确、历史参考与尚未确认的安排。",
-                ],
-                ["面试会考察什么", "总结历史面经中的常见题型与准备重点。"],
-                [
-                  "问题背后在考什么",
-                  "拆解问题的考察意图，明确回答需要提供哪些证据。",
+                  "用一页了解面试形式、主要环节和笔试情况；有面试邀请时优先采用邀请中的安排。",
                 ],
                 [
-                  "你应该怎样介绍自己",
-                  "提炼个人优势，把经历、申请动机和职业目标连成主线。",
+                  "按题型整理的完整问题",
+                  "分类根据该专业实际面经归纳，逐题呈现历史问题。",
                 ],
                 [
-                  "核心问答，中英文逐字稿",
-                  "给出可口述的双语回答、作答逻辑与练习提示。",
+                  "逐题中英文回答",
+                  "个人经历和动机题结合你的真实背景，通常提供可口述1–2分钟的双语回答；知识题直接讲清原理。",
                 ],
                 [
-                  "更多追问与回答思路",
-                  "提供扩展题、准备方向和练习安排，相关历史题附小红书帖子链接。",
+                  "讨论与辩论思路",
+                  "遇到讨论或辩论任务，按论点、论据、反方回应和结论展开，提供约5分钟的分点思路与英文表达。",
+                ],
+                [
+                  "笔试题目与解答",
+                  "有笔试的项目单列笔试部分，纳入已核实的全部题目；定制版补充推导步骤或代码解答。",
                 ],
               ].map(([title, text], i) => (
                 <div key={title}>
@@ -643,7 +694,7 @@ export function Studio() {
                 onClick={() => showSample(selected)}
               >
                 <BookOpen size={16} />
-                查看完整报告示例
+                查看面经总结示例
               </Button>
               <Button onClick={() => start()}>
                 填写我的信息
@@ -651,7 +702,7 @@ export function Studio() {
               </Button>
             </div>
             <p className="prepare-footnote">
-              示例使用虚构学生资料。历史面经用于确定准备方向，不代表本次必问。
+              示例展示项目面经总结的完整结构；定制版会在每道题下增加对应的双语回答或讨论思路。
             </p>
           </section>
         ) : page === "list" ? (
@@ -700,9 +751,52 @@ export function Studio() {
           <section>
             <div className="prepare-heading">
               <h1>准备你的下一场面试。</h1>
-              <p>选好项目，带上 PS 和 CV，生成你的专属面试准备报告。</p>
+              <p>
+                选择项目，获取历史面经汇总，或结合个人材料生成专属准备报告。
+              </p>
             </div>
             <div className="paper preparation-form" key={draftContext}>
+              <fieldset className="service-options">
+                <legend>选择服务</legend>
+                {(
+                  [
+                    [
+                      "summary",
+                      "项目面经汇总",
+                      "面试流程、按题型整理的历史问题与来源链接，无需上传材料",
+                      data.settings.summaryPrice ?? 19.9,
+                    ],
+                    [
+                      "personalized",
+                      "定制面试准备",
+                      "上传 PS 和 CV，在每道题下获得对应的双语回答或讨论思路",
+                      data.settings.price,
+                    ],
+                  ] as const
+                ).map(([value, title, description, price]) => (
+                  <label
+                    key={value}
+                    className={`service-option ${productType === value ? "selected" : ""}`}
+                  >
+                    <input
+                      type="radio"
+                      name="service"
+                      value={value}
+                      checked={productType === value}
+                      disabled={busy}
+                      onChange={() => {
+                        setProductType(value);
+                        setError("");
+                      }}
+                    />
+                    <span>
+                      <strong>{title}</strong>
+                      <small>{description}</small>
+                    </span>
+                    <b>¥{price.toFixed(2)}</b>
+                  </label>
+                ))}
+              </fieldset>
               <SchoolPicker
                 school={activeSchool}
                 disabled={busy}
@@ -734,76 +828,80 @@ export function Studio() {
                   />
                 </label>
               )}
-              <div className="form-material-title">
-                <h2>申请材料</h2>
-                <span>PDF、DOCX 或文本 · 每份不超过10 MB</span>
-              </div>
-              {!data.user && (
-                <p className="form-signin-note">
-                  可以先添加材料，继续时登录。未提交的内容仅保留在当前页面。
-                </p>
-              )}
-              <div className="material-upload-grid">
-                {(["ps", "cv"] as const).map((kind) => (
-                  <MaterialUpload
-                    key={kind}
-                    kind={kind}
-                    order={{ materials: drafts.map((d) => d.material) }}
-                    pending
+              {productType !== "summary" && (
+                <>
+                  <div className="form-material-title">
+                    <h2>申请材料</h2>
+                    <span>PDF、DOCX 或文本 · 每份不超过10 MB</span>
+                  </div>
+                  {!data.user && (
+                    <p className="form-signin-note">
+                      可以先添加材料，继续时登录。未提交的内容仅保留在当前页面。
+                    </p>
+                  )}
+                  <div className="material-upload-grid">
+                    {(["ps", "cv"] as const).map((kind) => (
+                      <MaterialUpload
+                        key={kind}
+                        kind={kind}
+                        order={{ materials: drafts.map((d) => d.material) }}
+                        pending
+                        disabled={busy}
+                        onUpload={(form) =>
+                          addDraft(kind, form.get("file") as File)
+                        }
+                        onText={(text, name) =>
+                          addDraft(kind, undefined, text, name)
+                        }
+                        onDelete={(id) =>
+                          setDrafts(drafts.filter((d) => d.material.id !== id))
+                        }
+                      />
+                    ))}
+                  </div>
+                  <InvitationInput
+                    value={invitationText}
+                    onChange={setInvitationText}
                     disabled={busy}
-                    onUpload={(form) =>
-                      addDraft(kind, form.get("file") as File)
-                    }
-                    onText={(text, name) =>
-                      addDraft(kind, undefined, text, name)
-                    }
-                    onDelete={(id) =>
-                      setDrafts(drafts.filter((d) => d.material.id !== id))
-                    }
                   />
-                ))}
-              </div>
-              <InvitationInput
-                value={invitationText}
-                onChange={setInvitationText}
-                disabled={busy}
-              />
-              <details className="optional-materials extra-materials-section">
-                <summary>
-                  <span>
-                    额外经历材料（选填）
-                    <small className="optional-material-prompt">
-                      补充更多经历细节，帮助我们进一步挖掘你的优势，以及与目标项目的契合点。
-                    </small>
-                  </span>
-                  <ChevronDown size={15} />
-                </summary>
-                <p className="optional-material-hint">
-                  主要补充实习、竞赛、科研、课程项目等信息，可上传多份
-                  PDF、Word（.docx）文件，也可粘贴文本。
-                </p>
-                <MaterialUpload
-                  kind="extra"
-                  order={{ materials: drafts.map((d) => d.material) }}
-                  pending
-                  hideLabel
-                  disabled={busy}
-                  onFiles={addExtraDraftFiles}
-                  onUpload={(form) =>
-                    addDraft("extra", form.get("file") as File)
-                  }
-                  onText={(text, name) =>
-                    addDraft("extra", undefined, text, name)
-                  }
-                  onDelete={(id) =>
-                    setDrafts(drafts.filter((d) => d.material.id !== id))
-                  }
-                />
-              </details>
+                  <details className="optional-materials extra-materials-section">
+                    <summary>
+                      <span>
+                        额外经历材料（选填）
+                        <small className="optional-material-prompt">
+                          补充更多经历细节，帮助我们进一步挖掘你的优势，以及与目标项目的契合点。
+                        </small>
+                      </span>
+                      <ChevronDown size={15} />
+                    </summary>
+                    <p className="optional-material-hint">
+                      主要补充实习、竞赛、科研、课程项目等信息，可上传多份
+                      PDF、Word（.docx）文件，也可粘贴文本。
+                    </p>
+                    <MaterialUpload
+                      kind="extra"
+                      order={{ materials: drafts.map((d) => d.material) }}
+                      pending
+                      hideLabel
+                      disabled={busy}
+                      onFiles={addExtraDraftFiles}
+                      onUpload={(form) =>
+                        addDraft("extra", form.get("file") as File)
+                      }
+                      onText={(text, name) =>
+                        addDraft("extra", undefined, text, name)
+                      }
+                      onDelete={(id) =>
+                        setDrafts(drafts.filter((d) => d.material.id !== id))
+                      }
+                    />
+                  </details>
+                </>
+              )}
               <div className="prepare-submit">
                 <div>
                   <strong>
-                    ¥{data.settings.price.toFixed(2)} <span>/ 项目</span>
+                    ¥{servicePrice.toFixed(2)} <span>/ 项目</span>
                   </strong>
                   {data.settings.paymentMode === "test" && (
                     <small>仅测试生成，不会扣款</small>
@@ -815,13 +913,17 @@ export function Studio() {
                   </a>
                 ) : (
                   <Button disabled={busy} onClick={requestConfirm}>
-                    确认项目与材料
+                    {productType === "summary"
+                      ? "确认项目，获取面经汇总"
+                      : "确认项目与材料"}
                     <ArrowRight size={17} />
                   </Button>
                 )}
               </div>
               <p className="prepare-footnote">
-                请先移除联系方式、证件号等敏感信息。确认付款后才读取和分析材料。
+                {productType === "summary"
+                  ? "付款后交付所选项目的历史面经汇总，不含个人分析与定制回答。"
+                  : "请先移除联系方式、证件号等敏感信息。确认付款后才读取和分析材料。"}
               </p>
             </div>
           </section>
@@ -830,7 +932,9 @@ export function Studio() {
           <Busy
             text={
               submitting
-                ? "正在提交你的申请材料…"
+                ? productType === "summary"
+                  ? "正在创建面经汇总订单…"
+                  : "正在提交你的申请材料…"
                 : "正在确认付款并开始读取材料…"
             }
           />
@@ -863,7 +967,12 @@ export function Studio() {
                     返回我的报告
                   </button>
                   <div className="flex-actions">
-                    <Tag>{order.testMode ? "测试订单" : "准备订单"}</Tag>
+                    <Tag>
+                      {order.productType === "summary"
+                        ? "项目面经汇总"
+                        : "定制面试准备"}
+                      {order.testMode ? " · 测试订单" : ""}
+                    </Tag>
                     <button
                       className="text-link"
                       onClick={() => {
@@ -906,19 +1015,23 @@ export function Studio() {
                   }}
                 />
                 <div className="report-bottom-actions">
-                  <Button
-                    variant="secondary"
-                    onClick={() =>
-                      act(() => update(post(`/orders/${order.id}/revise`)))
-                    }
-                    disabled={busy}
-                  >
-                    <RefreshCw size={15} />
-                    补充材料并修订
-                  </Button>
+                  {order.productType !== "summary" && (
+                    <Button
+                      variant="secondary"
+                      onClick={() =>
+                        act(() => update(post(`/orders/${order.id}/revise`)))
+                      }
+                      disabled={busy}
+                    >
+                      <RefreshCw size={15} />
+                      补充材料并修订
+                    </Button>
+                  )}
                   <Button variant="ghost" onClick={() => setModal("delete")}>
                     <Trash2 size={15} />
-                    删除个人资料与报告
+                    {order.productType === "summary"
+                      ? "删除汇总报告"
+                      : "删除个人资料与报告"}
                   </Button>
                 </div>
               </>
@@ -954,6 +1067,30 @@ export function Studio() {
                       )
                     }
                   />
+                ) : order.productType === "summary" &&
+                  ["draft", "unpaid"].includes(order.status) ? (
+                  <section className="checkout-card paper summary-checkout">
+                    <p className="body-copy">
+                      {order.school} · {order.programmeName}
+                    </p>
+                    <PaymentCheckout
+                      key={order.id}
+                      order={order}
+                      settings={data.settings}
+                      programmeStatus={
+                        data.programmes.find((p) => p.id === order.programmeId)
+                          ?.status
+                      }
+                      onUpdate={(next) => {
+                        if (renderedRequest.isCurrent()) setOrder(next);
+                      }}
+                      onContact={() => {
+                        setFormText("");
+                        setModal("feedback");
+                      }}
+                      onNew={() => start()}
+                    />
+                  </section>
                 ) : ["draft", "unpaid"].includes(order.status) ||
                   (needsMaterialInput(order) &&
                     !canRecoverMaterialPreview(order)) ? (
@@ -1346,7 +1483,9 @@ export function Studio() {
       </footer>
       {confirmOpen && data && (
         <Modal
-          title="确认项目与材料"
+          title={
+            productType === "summary" ? "确认项目面经汇总" : "确认项目与材料"
+          }
           error={error}
           onClose={() => setConfirmOpen(false)}
         >
@@ -1354,12 +1493,16 @@ export function Studio() {
             <span>{activeSchool?.nameZh}</span>
             <h3>{targetName}</h3>
             <p>
-              {drafts.length + (invitationText.trim() ? 1 : 0)} 份材料 · ¥
-              {data.settings.price.toFixed(2)} / 项目
+              {productType === "summary"
+                ? "项目面经汇总，无需材料"
+                : `${drafts.length + (invitationText.trim() ? 1 : 0)} 份材料`}{" "}
+              · ¥{servicePrice.toFixed(2)} / 项目
             </p>
           </div>
           <p className="body-copy">
-            确认后保存订单与材料，并进入付款选择。付款后先解析材料，待你核对正文后再生成报告，报告可从「我的报告」查看。
+            {productType === "summary"
+              ? "确认后进入付款选择。付款确认后整理该项目的面经概览、历史题目、考察意图和来源链接，可从「我的报告」查看。不含个人材料分析与定制回答。"
+              : "确认后保存订单与材料，并进入付款选择。付款后先解析材料，待你核对正文后再生成报告，报告可从「我的报告」查看。"}
           </p>
           <div className="modal-actions">
             <Button variant="secondary" onClick={() => setConfirmOpen(false)}>
@@ -1409,7 +1552,9 @@ export function Studio() {
               : modal === "refund"
                 ? "联系运营者 / 申请退款"
                 : modal === "delete"
-                  ? "删除个人资料与报告"
+                  ? order?.productType === "summary"
+                    ? "删除面经汇总报告"
+                    : "删除个人资料与报告"
                   : "帮助与联系"
           }
           onClose={() => {
@@ -1420,7 +1565,9 @@ export function Studio() {
           {modal === "delete" ? (
             <>
               <p className="body-copy">
-                将删除本订单的个人材料、解析结果和报告，必要订单及支付记录会保留。此操作完成后不能恢复已删除的内容。
+                {order?.productType === "summary"
+                  ? "将删除本订单的汇总报告，必要订单及支付记录会保留。此操作完成后不能恢复已删除的内容。"
+                  : "将删除本订单的个人材料、解析结果和报告，必要订单及支付记录会保留。此操作完成后不能恢复已删除的内容。"}
               </p>
               <div className="modal-actions">
                 <Button variant="secondary" onClick={() => setModal(null)}>
@@ -1435,7 +1582,11 @@ export function Studio() {
                       token.assertCurrent();
                       setModal(null);
                       goList();
-                      setMessage("个人资料与报告已删除");
+                      setMessage(
+                        order?.productType === "summary"
+                          ? "面经汇总报告已删除"
+                          : "个人资料与报告已删除",
+                      );
                     })
                   }
                 >
@@ -1446,7 +1597,7 @@ export function Studio() {
           ) : modal === "help" ? (
             <>
               <Notice>
-                付款后先解析材料，核对正文后生成和交付报告。历史面经不保证覆盖本次问题。
+                项目面经汇总无需上传材料，付款后整理交付；定制准备在付款后先解析材料，核对正文后生成报告。历史面经不保证覆盖本次问题。
               </Notice>
               <h3 className="mt">联系运营者</h3>
               <p className="body-copy">
@@ -1748,8 +1899,13 @@ function Processing({
   onReview: () => void;
   onNew: () => void;
 }) {
-  const stages = ["parse", "review", "knowledge", "generate", "check", "done"];
-  const current = stages.indexOf(order.job?.stage || "parse");
+  const summaryOnly = order.productType === "summary";
+  const stages = summaryOnly
+    ? ["knowledge", "generate", "check", "done"]
+    : ["parse", "review", "knowledge", "generate", "check", "done"];
+  const current = stages.indexOf(
+    order.job?.stage || (summaryOnly ? "knowledge" : "parse"),
+  );
   const waiting = isKnowledgeWaiting(order);
   const working =
     ["paid", "processing", "waiting_knowledge"].includes(order.status) ||
@@ -1766,7 +1922,9 @@ function Processing({
         : order.status === "cancelled"
           ? "本次准备已取消"
           : working
-            ? "正在把经历，整理成好回答。"
+            ? summaryOnly
+              ? "正在整理项目面经汇总。"
+              : "正在把经历，整理成好回答。"
             : "本次准备需要处理";
   const description = waiting
     ? "正在整理该项目的面试资料，完成后会继续准备报告。"
@@ -1800,7 +1958,9 @@ function Processing({
       <Tag tone="green">
         {order.paymentStatus.startsWith("test_")
           ? "测试订单 · 不涉及真实扣款"
-          : "个人准备报告"}
+          : summaryOnly
+            ? "项目面经汇总"
+            : "个人准备报告"}
       </Tag>
       <h2>{title}</h2>
       <p className="muted" role="status">
@@ -1822,7 +1982,9 @@ function Processing({
                   i + 1
                 )}
               </span>
-              {stageText[stage]}
+              {summaryOnly && stage === "generate"
+                ? "整理面经汇总"
+                : stageText[stage]}
             </div>
           ))}
         </div>

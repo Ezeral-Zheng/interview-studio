@@ -1,5 +1,8 @@
 // Currency contract: Order.amount, Refund.amount and PublicSettings.price are CNY yuan (not cents).
+export type ProductType = "personalized" | "summary";
 export type Source = {
+  content?: string;
+  images?: PostImageText[];
   id: string;
   title: string;
   url: string;
@@ -7,7 +10,23 @@ export type Source = {
   type: string;
   publishedAt?: string;
 };
+export type PostImageText = {
+  index: number;
+  status: "complete" | "empty" | "failed" | "unavailable";
+  text?: string;
+};
+export type AnswerMode =
+  | "personal"
+  | "knowledge"
+  | "discussion"
+  | "debate"
+  | "mixed"
+  | "written";
 export type KnowledgeQuestion = {
+  support?: { sourceId: string; quote: string }[];
+  title?: string;
+  answerMode?: AnswerMode;
+  mode?: "oral" | "written";
   id: string;
   zh: string;
   en: string;
@@ -16,6 +35,9 @@ export type KnowledgeQuestion = {
   intent: string;
 };
 export type Programme = {
+  formatVersion?: 4;
+  interviewFlow?: InterviewFlow;
+  writtenExam?: WrittenExam;
   id: string;
   schoolId?: string;
   schoolAliases?: string[];
@@ -53,6 +75,13 @@ export type Material = {
   };
 };
 export type QuestionCard = {
+  knowledgeQuestionId?: string;
+  category?: string;
+  title?: string;
+  phase?: "oral" | "written";
+  answerMode?: AnswerMode;
+  originalQuestion?: string;
+  points?: { zh: string; en: string }[];
   id: string;
   zh: string;
   en: string;
@@ -71,6 +100,7 @@ export type InterviewFlow = {
   steps: {
     title: string;
     description: string;
+    support?: { sourceId: string; quote: string }[];
     preparation: string;
     basis: "invitation" | "history" | "unknown";
     sourceIds: string[];
@@ -79,6 +109,12 @@ export type InterviewFlow = {
   variations: string[];
 };
 export type Report = {
+  formatVersion?: 4;
+  documentPrefix?: string;
+  programmeLabel?: string;
+  writtenExam?: WrittenExam;
+  productType?: ProductType;
+  summaryQuestions?: KnowledgeQuestion[];
   id: string;
   version: number;
   title: string;
@@ -108,6 +144,28 @@ export type Report = {
   facts: { id: string; materialId: string; quote: string }[];
   checks: { name: string; passed: boolean; detail: string }[];
   model: string;
+};
+export type WrittenExam = {
+  confirmation?: { note: string; scope: string; confirmedAt: string };
+  status:
+    | "present"
+    | "absent"
+    | "not_reported_for_session"
+    | "conflicting"
+    | "unknown";
+  evidence: {
+    sourceId: string;
+    quote: string;
+    finding: "present" | "absent";
+    imageIndex?: number;
+  }[];
+  questions: {
+    id: string;
+    text: string;
+    sourceIds: string[];
+    completeness: "recall" | "partial";
+    locations?: { sourceId: string; imageIndex: number }[];
+  }[];
 };
 export type Job = {
   id: string;
@@ -144,6 +202,7 @@ export type Refund = {
   createdAt: string;
 };
 export type Order = {
+  productType?: ProductType;
   id: string;
   userId: string;
   programmeId: string;
@@ -189,6 +248,7 @@ export type PublicSettings = {
   emailDeliveryConfigured?: boolean;
   localEmailPreview?: boolean;
   price: number;
+  summaryPrice?: number;
   contact: string;
   serviceDescription: string;
   testPayments: boolean;

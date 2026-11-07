@@ -1,4 +1,4 @@
-import type { Material } from "./types";
+import type { Material, ProductType } from "./types";
 export const purchasableProgrammeStatuses = [
   "ready",
   "accepted",
@@ -38,9 +38,10 @@ export function checkoutMaterialIssue(
 export function checkoutIssue(
   materials: Material[],
   programmeStatus: string | undefined,
+  productType: ProductType = "personalized",
 ): CheckoutIssue | null {
   return (
-    checkoutMaterialIssue(materials) ||
+    (productType === "summary" ? null : checkoutMaterialIssue(materials)) ||
     (isProgrammePurchasable(programmeStatus)
       ? null
       : {

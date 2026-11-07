@@ -1,4 +1,5 @@
 "use client";
+import { CurrentReportView } from "./current-report";
 import { useState, useEffect } from "react";
 import {
   BookOpen,
@@ -13,6 +14,9 @@ import {
 } from "lucide-react";
 import { referencedSources } from "@/lib/post-links";
 import { PostLinks } from "./post-links";
+import { ProgrammeSummaryView } from "./programme-summary";
+import { WrittenExamSection } from "./written-exam";
+import { PostImageText } from "./post-image-text";
 import { reportInterviewFlow, flowBasisLabel } from "@/lib/interview-flow";
 import type { Report, QuestionCard, Source } from "@/lib/types";
 import { Button, Tag, Modal, External, Notice } from "./ui";
@@ -59,9 +63,26 @@ export function ReportView({
     ["overview", "准备总览"],
     ["core", `核心问答 ${report.core?.length || 0}`],
     ["extensions", `深入追问 ${report.extensions?.length || 0}`],
+    ["written", "笔试情况与题目"],
     ["sources", "来源依据"],
   ];
   const flow = reportInterviewFlow(report);
+  if (report.formatVersion === 4)
+    return (
+      <CurrentReportView
+        report={report}
+        orderId={orderId}
+        onFeedback={onFeedback}
+      />
+    );
+  if (report.productType === "summary")
+    return (
+      <ProgrammeSummaryView
+        report={report}
+        orderId={orderId}
+        onFeedback={onFeedback}
+      />
+    );
   return (
     <div className="report-view">
       <div className="report-cover">
@@ -272,6 +293,7 @@ export function ReportView({
           </aside>
         </div>
       )}
+      {tab === "written" && <WrittenExamSection report={report} />}
       {tab === "core" && (
         <div className="question-list">
           {report.core.map((q, i) => {
@@ -496,6 +518,7 @@ function SectionSources({ sources }: { sources: Source[] }) {
           </div>
           <h3>{s.title}</h3>
           <p>{s.excerpt}</p>
+          <PostImageText source={s} />
           <External href={s.url}>{s.url}</External>
         </article>
       ))}

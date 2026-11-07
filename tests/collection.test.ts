@@ -4,6 +4,232 @@ import assert from "node:assert/strict";
 import { setup, call, admin } from "./harness";
 import { Store } from "../lib/store";
 import { collectProgramme } from "../lib/collection";
+import { buildCollectionKeywords } from "../lib/collection-keyword";
+import type { Programme } from "../lib/types";
+
+test("collection always uses separate abbreviation-based 面经 and 面试 queries", () => {
+  const programme = {
+    school: "香港大学",
+    name: "Computer Science",
+    shortName: "CS",
+    aliases: [],
+  } as unknown as Programme;
+  assert.deepEqual(buildCollectionKeywords(programme), [
+    "HKUCS面经",
+    "HKUCS面试",
+  ]);
+});
+
+async function searchFixture() {
+  const { env, sql } = setup();
+  env.TIKHUB_API_KEY = "fake";
+  const store = new Store(env);
+  await store.init();
+  const programme: Programme = {
+    id: "search-top30",
+    school: "测试学校",
+    schoolAliases: ["TEST"],
+    name: "测试专业",
+    shortName: "TP",
+    aliases: [],
+    status: "pending",
+    version: 1,
+    updatedAt: "2026-11-06",
+    summary: "待采集",
+    sourceCount: 0,
+    questionCount: 0,
+  };
+  await store.programmeSave(programme);
+  return { store, programme, sql };
+}
+const noteId = (index: number) => index.toString(16).padStart(24, "0");
+function detailResponse(url: URL) {
+  return Response.json({
+    code: 200,
+    data: {
+      note_list: [
+        {
+          id: url.searchParams.get("note_id"),
+          title: "测试学校 测试专业 面经",
+          desc: "测试学校 测试专业面试：自我介绍，Why申请动机，项目经历和Python工具。",
+        },
+      ],
+    },
+  });
+}
+
+test("reads the first 30 results per query across pages, retaining separate cursors and deduplicating details", async () => {
+  const { store, programme, sql } = await searchFixture();
+  const searches: { keyword: string; page: number }[] = [];
+  const details: string[] = [];
+  const result = await collectProgramme(
+    store,
+    programme,
+    "test",
+    async (input) => {
+      const url = new URL(String(input));
+      if (!url.pathname.endsWith("search_notes")) {
+        details.push(url.searchParams.get("note_id")!);
+        return detailResponse(url);
+      }
+      const keyword = url.searchParams.get("keyword")!;
+      const page = Number(url.searchParams.get("page"));
+      searches.push({ keyword, page });
+      assert.equal(url.searchParams.get("sort_type"), "general");
+      if (page === 2) {
+        assert.equal(url.searchParams.get("search_id"), keyword + "-id");
+        assert.equal(
+          url.searchParams.get("search_session_id"),
+          keyword + "-session",
+        );
+      } else assert.equal(url.searchParams.has("search_id"), false);
+      const offset = keyword.endsWith("面经") ? 0 : 20;
+      return Response.json({
+        code: 200,
+        data: {
+          search_id: keyword + "-id",
+          search_session_id: keyword + "-session",
+          next_page: page + 1,
+          data: {
+            has_more: true,
+            items: Array.from({ length: 20 }, (_, i) => ({
+              note: {
+                id: noteId(offset + (page - 1) * 20 + i + 1),
+                title: "测试学校 测试专业 面经",
+              },
+            })),
+          },
+        },
+      });
+    },
+  );
+  assert.deepEqual(searches, [
+    { keyword: "TESTTP面经", page: 1 },
+    { keyword: "TESTTP面经", page: 2 },
+    { keyword: "TESTTP面试", page: 1 },
+    { keyword: "TESTTP面试", page: 2 },
+  ]);
+  assert.equal(details.length, 50);
+  assert.equal(new Set(details).size, 50);
+  assert.deepEqual(
+    details,
+    Array.from({ length: 50 }, (_, i) => noteId(i + 1)),
+  );
+  assert.equal(result.sourceCount, 50);
+  const record = JSON.parse(
+    String(
+      sql
+        .prepare("SELECT data FROM collections WHERE programme_id=?")
+        .get(programme.id)!.data,
+    ),
+  );
+  assert.equal(record.requests, 54);
+  assert.equal(record.candidateCount, 50);
+  assert.equal(record.detailCount, 50);
+  assert.deepEqual(
+    record.searches.map((s: any) => [s.results.length, s.stopReason]),
+    [
+      [30, "limit"],
+      [30, "limit"],
+    ],
+  );
+  assert.equal(record.searches[0].results[29].noteId, noteId(30));
+  assert.equal(record.searches[1].results[29].noteId, noteId(50));
+});
+
+test("two disjoint query results read all 60 unique details and never read rank 31", async () => {
+  const { store, programme } = await searchFixture();
+  const details: string[] = [];
+  let searches = 0;
+  await collectProgramme(store, programme, "test", async (input) => {
+    const url = new URL(String(input));
+    if (!url.pathname.endsWith("search_notes")) {
+      details.push(url.searchParams.get("note_id")!);
+      return detailResponse(url);
+    }
+    searches++;
+    const offset = url.searchParams.get("keyword")!.endsWith("面经") ? 0 : 100;
+    return Response.json({
+      code: 200,
+      data: {
+        items: Array.from({ length: 35 }, (_, i) => ({
+          id: noteId(offset + i + 1),
+          title: "测试学校 测试专业 面经",
+        })),
+      },
+    });
+  });
+  assert.equal(searches, 2);
+  assert.equal(details.length, 60);
+  assert.ok(!details.includes(noteId(31)) && !details.includes(noteId(131)));
+});
+
+test("an exhausted search keeps the actual count and an empty first keyword still runs the second", async () => {
+  const { store, programme, sql } = await searchFixture();
+  const searched: string[] = [];
+  let details = 0;
+  await collectProgramme(store, programme, "test", async (input) => {
+    const url = new URL(String(input));
+    if (!url.pathname.endsWith("search_notes")) {
+      details++;
+      return detailResponse(url);
+    }
+    const keyword = url.searchParams.get("keyword")!;
+    searched.push(keyword);
+    return Response.json({
+      code: 200,
+      data: {
+        has_more: false,
+        items: keyword.endsWith("面经")
+          ? []
+          : [{ id: noteId(1), title: "测试学校 测试专业 面试" }],
+      },
+    });
+  });
+  assert.deepEqual(searched, ["TESTTP面经", "TESTTP面试"]);
+  assert.equal(details, 1);
+  const record = JSON.parse(
+    String(
+      sql
+        .prepare("SELECT data FROM collections WHERE programme_id=?")
+        .get(programme.id)!.data,
+    ),
+  );
+  assert.deepEqual(
+    record.searches.map((s: any) => s.results.length),
+    [0, 1],
+  );
+});
+
+test("repeated pagination is bounded and cannot produce a ready library", async () => {
+  const { store, programme } = await searchFixture();
+  let searches = 0;
+  const result = await collectProgramme(
+    store,
+    programme,
+    "test",
+    async (input) => {
+      const url = new URL(String(input));
+      if (!url.pathname.endsWith("search_notes")) return detailResponse(url);
+      searches++;
+      return Response.json({
+        code: 200,
+        data: {
+          search_id: "id",
+          search_session_id: "session",
+          has_more: true,
+          items: Array.from({ length: 3 }, (_, i) => ({
+            id: noteId(i + 1),
+            title: "测试学校 测试专业 面经",
+          })),
+        },
+      });
+    },
+  );
+  assert.equal(searches, 4);
+  assert.equal(result.sourceCount, 3);
+  assert.equal(result.status, "needs_review");
+});
 test("existing research library never calls TikHub again", async () => {
   const { env } = setup(),
     store = new Store({ ...env, TIKHUB_API_KEY: "fake" });
@@ -34,6 +260,9 @@ test("unattributed sources remain insufficient after one bounded collection", as
       admin,
     )
   ).body.programme;
+  p.schoolAliases = ["TEST"];
+  p.shortName = "TP";
+  await store.programmeSave(p);
   let calls = 0;
   const ids = Array.from(
     { length: 8 },
@@ -63,7 +292,7 @@ test("unattributed sources remain insufficient after one bounded collection", as
     });
   }) as typeof fetch;
   const result = await collectProgramme(store, p, "admin", fetcher);
-  assert.equal(calls, 6);
+  assert.equal(calls, 10);
   assert.equal(result.sourceCount, 0);
   assert.equal(result.status, "insufficient");
   assert.ok(!JSON.stringify(result).includes("user@example.com"));
@@ -72,7 +301,7 @@ test("unattributed sources remain insufficient after one bounded collection", as
     () => collectProgramme(store, result, "admin", fetcher),
     /已有|已启动/,
   );
-  assert.equal(calls, 6);
+  assert.equal(calls, 10);
 });
 test("auto knowledge checks require explicit target attribution and at least three supported themes", async () => {
   const { assessCollectedKnowledge } = await import("../lib/collection");
@@ -135,6 +364,9 @@ test("programme edits are rejected atomically while first collection is running"
       admin,
     )
   ).body.programme;
+  p.schoolAliases = ["TEST"];
+  p.shortName = "TP";
+  await store.programmeSave(p);
   let entered: () => void = () => {},
     release: () => void = () => {};
   const started = new Promise<void>((r) => {

@@ -9,7 +9,49 @@ const id = z
   .max(200)
   .refine((value) => value.trim().length > 0, "Non-empty ID required");
 const ids = z.array(id);
+export const writtenExamSchema = z.object({
+  status: z.enum([
+    "present",
+    "absent",
+    "not_reported_for_session",
+    "conflicting",
+    "unknown",
+  ]),
+  confirmation: z
+    .object({ note: text, scope: text, confirmedAt: text })
+    .optional(),
+  evidence: z.array(
+    z.object({
+      sourceId: id,
+      quote: text,
+      finding: z.enum(["present", "absent"]),
+      imageIndex: z.number().int().positive().optional(),
+    }),
+  ),
+  questions: z.array(
+    z.object({
+      id,
+      text,
+      sourceIds: ids.min(1),
+      completeness: z.enum(["recall", "partial"]),
+      locations: z
+        .array(
+          z.object({ sourceId: id, imageIndex: z.number().int().positive() }),
+        )
+        .optional(),
+    }),
+  ),
+});
 const source = z.object({
+  images: z
+    .array(
+      z.object({
+        index: z.number().int().positive(),
+        status: z.enum(["complete", "empty", "failed", "unavailable"]),
+        text: text.optional(),
+      }),
+    )
+    .optional(),
   id,
   title: text,
   url: z
@@ -27,6 +69,15 @@ const source = z.object({
   publishedAt: z.string().optional(),
 });
 const question = z.object({
+  knowledgeQuestionId: id.optional(),
+  category: text.optional(),
+  title: text.optional(),
+  phase: z.enum(["oral", "written"]).optional(),
+  answerMode: z
+    .enum(["personal", "knowledge", "discussion", "debate", "mixed", "written"])
+    .optional(),
+  originalQuestion: text.optional(),
+  points: z.array(z.object({ zh: text, en: text })).optional(),
   id,
   zh: text,
   en: text,
@@ -38,10 +89,13 @@ const question = z.object({
   chinese: text,
   tips: z.array(text).min(1),
   sourceIds: ids,
-  evidence: ids.min(1),
+  evidence: ids,
 });
 export const reportSchema = z
   .object({
+    formatVersion: z.literal(4).optional(),
+    documentPrefix: text.optional(),
+    programmeLabel: text.optional(),
     id,
     version: z.number().int().positive(),
     title: text,
@@ -50,6 +104,7 @@ export const reportSchema = z
     createdAt: z.string().datetime({ offset: true }),
     knowledgeVersion: z.number().int().positive(),
     summary: text,
+    writtenExam: writtenExamSchema.optional(),
     priorities: z.array(text).min(1),
     overview: text,
     interviewFlow: z
@@ -73,19 +128,16 @@ export const reportSchema = z
     themes: z.array(z.object({ name: text, intent: text, avoid: text })).min(1),
     positioning: text,
     strengths: z.array(z.object({ title: text, evidence: text })).min(1),
-    core: z.array(question).min(8).max(12),
-    extensions: z
-      .array(
-        z.object({
-          zh: text,
-          en: text,
-          intent: text,
-          outline: z.array(text).min(1),
-          sourceIds: ids,
-        }),
-      )
-      .min(12)
-      .max(20),
+    core: z.array(question),
+    extensions: z.array(
+      z.object({
+        zh: text,
+        en: text,
+        intent: text,
+        outline: z.array(text).min(1),
+        sourceIds: ids,
+      }),
+    ),
     plan: z.array(z.object({ day: text, tasks: z.array(text).min(1) })).min(1),
     gaps: z.array(text),
     sources: z.array(source).min(1),
@@ -96,6 +148,27 @@ export const reportSchema = z
     model: text,
   })
   .superRefine((report, ctx) => {
+    if (
+      report.formatVersion !== 4 &&
+      (report.core.length < 8 ||
+        report.core.length > 12 ||
+        report.extensions.length < 12 ||
+        report.extensions.length > 20)
+    )
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["core"],
+        message: "Legacy question counts invalid",
+      });
+    if (
+      report.formatVersion === 4 &&
+      (!report.documentPrefix || !report.interviewFlow || !report.core.length)
+    )
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["formatVersion"],
+        message: "Complete current-format report required",
+      });
     for (const [name, items] of [
       ["core", report.core],
       ["sources", report.sources],

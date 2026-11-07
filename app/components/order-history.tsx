@@ -95,6 +95,12 @@ export function OrderHistory({
                   {fmt(o.updatedAt)}
                 </span>
                 <h3>{o.programmeName}</h3>
+                <small>
+                  {o.productType === "summary"
+                    ? "项目面经汇总"
+                    : "定制面试准备"}{" "}
+                  · ¥{o.amount.toFixed(2)}
+                </small>
               </div>
               <Status value={o.status} />
               <span aria-hidden="true">→</span>

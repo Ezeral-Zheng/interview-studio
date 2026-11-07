@@ -408,7 +408,7 @@ test("shared collection waiting defers without spending attempts and preserves i
     await drainWorkQueue(new Store(env), 1);
     assert.equal((await store.order(ids[0])).status, "delivered");
     assert.equal((await store.order(ids[1])).status, "delivered");
-    assert.equal(requests, 4);
+    assert.equal(requests, 5);
     const usages = sql
       .prepare(
         "SELECT order_id,cache_hit FROM knowledge_usage ORDER BY cache_hit",

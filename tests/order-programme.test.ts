@@ -97,7 +97,7 @@ test("no matching interview knowledge automatically refunds test payment; later 
         .get(id);
       assert.equal(payment!.status, "test_refunded");
     }
-    assert.equal(searches, 1);
+    assert.equal(searches, 2);
     assert.equal(sql.prepare("SELECT COUNT(*) n FROM refunds").get()!.n, 2);
   } finally {
     globalThis.fetch = original;
@@ -149,7 +149,7 @@ test("waiting orders are automatically refunded when the shared first collection
     const second = (await call(env, `/orders/${ids[1]}`)).body.order;
     assert.equal(second.status, "refunded");
     assert.equal(second.refunds.length, 1);
-    assert.equal(searches, 1);
+    assert.equal(searches, 2);
   } finally {
     release();
     globalThis.fetch = original;

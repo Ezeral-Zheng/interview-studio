@@ -153,13 +153,23 @@ export function PaymentCheckout({
   const isExpired = expired;
   const blocked =
     payment && ["closed", "needs_review", "refunded"].includes(payment.status);
-  const issue = checkoutIssue(order.materials, programmeStatus);
+  const issue = checkoutIssue(
+    order.materials,
+    programmeStatus,
+    order.productType,
+  );
   const ready =
     !issue && !unavailable && blockedMaterialVersion !== order.materialVersion;
   return (
     <>
-      <span className="eyebrow">YOUR PERSONAL PLAYBOOK</span>
-      <h3>单项目面试准备包</h3>
+      <span className="eyebrow">
+        {order.productType === "summary"
+          ? "PROGRAMME INTERVIEW SUMMARY"
+          : "YOUR PERSONAL PLAYBOOK"}
+      </span>
+      <h3>
+        {order.productType === "summary" ? "项目面经汇总" : "单项目面试准备包"}
+      </h3>
       <div className="price">
         <small>¥</small>
         {order.amount.toFixed(2)}
@@ -223,7 +233,9 @@ export function PaymentCheckout({
               <a href="/privacy" target="_blank" rel="noreferrer">
                 隐私说明
               </a>
-              ，确认目标项目和材料。
+              {order.productType === "summary"
+                ? "，确认购买所选项目的面经汇总。"
+                : "，确认目标项目和材料。"}
             </span>
           </label>
           {issue && <Notice error>{issue.message}</Notice>}
@@ -275,7 +287,9 @@ export function PaymentCheckout({
                   ? "正在确认…"
                   : payment?.status === "pending"
                     ? "继续前往支付宝"
-                    : "支付宝付款并解析材料"}
+                    : order.productType === "summary"
+                      ? "支付宝付款，获取面经汇总"
+                      : "支付宝付款并解析材料"}
               </Button>
             )}
           {methods.includes("test") && !payment && (
@@ -293,9 +307,11 @@ export function PaymentCheckout({
                 })
               }
             >
-              {order.fictional
-                ? "测试生成（不扣款）"
-                : "测试解析材料（不扣款）"}
+              {order.productType === "summary"
+                ? "测试获取面经汇总（不扣款）"
+                : order.fictional
+                  ? "测试生成（不扣款）"
+                  : "测试解析材料（不扣款）"}
             </Button>
           )}
         </>
@@ -319,7 +335,10 @@ export function PaymentCheckout({
         联系与退款说明
       </button>
       <p className="checkout-hint">
-        付款后先解析材料，待你核对正文后再生成报告。历史面经不保证覆盖本次问题，也不保证录取结果。
+        {order.productType === "summary"
+          ? "付款确认后整理并交付该项目的历史题目、考察意图和来源链接。无需上传材料，不含个人定制回答。"
+          : "付款后先解析材料，待你核对正文后再生成报告。"}
+        历史面经不保证覆盖本次问题，也不保证录取结果。
       </p>
     </>
   );

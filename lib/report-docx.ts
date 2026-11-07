@@ -1,7 +1,9 @@
 import { zipSync, strToU8 } from "fflate";
-import type { Report } from "./types";
+import { questionGroups } from "./document-format";
+import type { Report, QuestionCard } from "./types";
 import { referencedSources } from "./post-links";
 import { reportInterviewFlow, flowBasisLabel } from "./interview-flow";
+import { reportWrittenExam, writtenExamStatus } from "./written-exam";
 const xml = (value: string) =>
   value
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")
@@ -45,86 +47,221 @@ export function reportDocx(report: Report): Uint8Array {
       .map((source) => link("相关小红书帖子：" + source.title, source.url))
       .join("");
   const flow = reportInterviewFlow(report);
-  const body = [
-    p(report.title, "Title"),
-    p(report.summary),
-    p(
-      `报告版本 ${report.version} · 知识库版本 ${report.knowledgeVersion} · ${report.createdAt}${report.fictional ? " · 虚构样例" : ""}`,
-    ),
-    p("一、面试流程情况", "Heading1"),
-    p(flow.overview),
-    ...flow.steps.flatMap((step, index) => [
-      p(`${index + 1}. ${step.title}`, "Heading2"),
-      p("依据：" + flowBasisLabel[step.basis]),
-      p(step.description),
-      p("你可以准备：" + step.preparation),
-      ...(step.basis === "invitation" ? [p("依据材料：已提交的面试邀请")] : []),
-      sources(step.sourceIds),
+  const exam = reportWrittenExam(report);
+  const writtenBody = [
+    p("笔试情况与题目", "Heading1"),
+    p(writtenExamStatus[exam.status]),
+    ...exam.evidence.flatMap((e) => [
+      p((e.imageIndex ? `图片${e.imageIndex}：` : "") + e.quote),
+      sources([e.sourceId]),
     ]),
-    p("场次差异与未确认事项", "Heading2"),
-    ...flow.variations.map((item) => p("• " + item)),
-    p("优先练习", "Heading1"),
-    ...report.priorities.map((item) => p("• " + item)),
-    p("二、项目面经概览", "Heading1"),
-    p(report.overview),
-    ...report.themes.map((theme) =>
-      p(`${theme.name}：${theme.intent}\n避免：${theme.avoid}`),
-    ),
-    p("三、个人定位", "Heading1"),
-    p(report.positioning),
-    ...report.strengths.map((strength) =>
-      p(`${strength.title}：${strength.evidence}`),
-    ),
-    p("四、核心双语问答", "Heading1"),
-    ...report.core.flatMap((question) => [
-      p(question.zh, "Heading2"),
-      p(question.en),
-      p(`类型：${question.type} · 优先级：${question.priority}`),
-      p("考察意图：" + question.intent),
-      p("回答逻辑：" + question.logic.join(" → ")),
-      p("English script"),
-      p(question.english),
-      p("中文逐字稿"),
-      p(question.chinese),
-      ...question.tips.map((tip) => p("表达提示：" + tip)),
-      p("个人事实依据：" + question.evidence.join("；")),
-      sources(question.sourceIds),
-    ]),
-    p("五、扩展追问", "Heading1"),
-    ...report.extensions.flatMap((question) => [
-      p(question.zh, "Heading2"),
-      p(question.en),
-      p("考察意图：" + question.intent),
-      p("回答思路：" + question.outline.join(" → ")),
-      sources(question.sourceIds),
-    ]),
-    p("六、练习计划", "Heading1"),
-    ...report.plan.flatMap((day) => [
-      p(day.day, "Heading2"),
-      ...day.tasks.map((task) => p("• " + task)),
-    ]),
-    p("待核实与限制", "Heading1"),
-    ...report.gaps.map((gap) => p(gap)),
-    p("个人事实依据", "Heading1"),
-    ...report.facts.map((fact) =>
-      p(`${fact.id} / ${fact.materialId}：${fact.quote}`),
-    ),
-    p("检查记录", "Heading1"),
-    ...report.checks.map((check) =>
-      p(`${check.passed ? "通过" : "待核实"} · ${check.name}：${check.detail}`),
-    ),
-    p("来源列表", "Heading1"),
-    ...report.sources.flatMap((source) => [
+    ...exam.questions.flatMap((q, i) => [
+      p(`笔试题 ${i + 1}`, "Heading2"),
+      p(q.text),
+      ...(q.locations?.length
+        ? [
+            p(
+              "图片依据：" +
+                q.locations
+                  .map((l) => `${l.sourceId} 图片${l.imageIndex}`)
+                  .join("；"),
+            ),
+          ]
+        : []),
       p(
-        `${source.id} · ${source.title} · ${source.type}${source.publishedAt ? " · " + source.publishedAt : ""}`,
+        q.completeness === "partial"
+          ? "考点或不完整回忆，题目条件尚不完整。"
+          : "历史题目回忆；具体条件以原帖为准。",
       ),
-      p(source.excerpt),
-      link(source.title, source.url),
+      sources(q.sourceIds),
     ]),
-    p(
-      "历史原始链接可能失效，依据为已保存历史记录。报告不保证命中面试题或录取。",
-    ),
-  ].join("");
+    ...(exam.questions.length ? [] : [p("当前资料未保存可列出的笔试题干。")]),
+  ];
+  const pageBreak = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+  let bookmarkId = 0;
+  const bookmark = (name: string, title: string, style: string) =>
+    `<w:p><w:pPr><w:pStyle w:val="${style}"/><w:keepNext/></w:pPr><w:bookmarkStart w:id="${++bookmarkId}" w:name="${name}"/>${run(title)}<w:bookmarkEnd w:id="${bookmarkId}"/></w:p>`;
+  const groups = report.formatVersion === 4 ? questionGroups(report) : [];
+  const anchor = (name: string, title: string) =>
+    `<w:p><w:hyperlink w:anchor="${name}">${run(title)}</w:hyperlink></w:p>`;
+  const currentBody =
+    report.formatVersion === 4
+      ? [
+          p(report.programmeLabel ?? ""),
+          p(
+            report.productType === "summary" ? "面试总结" : "面试准备",
+            "Title",
+          ),
+          pageBreak,
+          p("目录", "Heading1"),
+          anchor("interview_flow", "面试流程"),
+          ...groups.flatMap((g, gi) => [
+            anchor("category_" + gi, g.title),
+            ...g.questions.map((q, qi) =>
+              anchor(`question_${gi}_${qi}`, `${qi + 1}. ${q.title ?? q.zh}`),
+            ),
+          ]),
+          pageBreak,
+          bookmark("interview_flow", "面试流程", "Heading1"),
+          p(flow.overview),
+          p("笔试情况：" + (exam.status === "present" ? "有笔试" : "无笔试")),
+          ...flow.steps.flatMap((s, i) => [
+            p(`${i + 1}. ${s.title}`, "Heading2"),
+            p(s.description),
+          ]),
+          ...flow.variations.map((v) => p(v)),
+          pageBreak,
+          ...groups.flatMap((g, gi) => [
+            bookmark("category_" + gi, g.title, "Heading1"),
+            ...g.questions.flatMap((q, qi) => {
+              const a = q as QuestionCard;
+              return [
+                bookmark(
+                  `question_${gi}_${qi}`,
+                  `${qi + 1}. ${q.title ?? q.zh}`,
+                  "Heading2",
+                ),
+                p(q.zh),
+                ...(q.en && q.en !== q.zh ? [p(q.en)] : []),
+                ...(report.productType === "summary"
+                  ? []
+                  : a.points?.length
+                    ? [
+                        p("论述思路", "Heading2"),
+                        ...a.points.map((v, i) => p(`${i + 1}. ${v.zh}`)),
+                        p("英文表达要点", "Heading2"),
+                        ...a.points.map((v, i) => p(`${i + 1}. ${v.en}`)),
+                      ]
+                    : [
+                        p(
+                          a.answerMode === "written"
+                            ? "解答 / Solution"
+                            : "英文回答",
+                          "Heading2",
+                        ),
+                        ...a.english.split(/\n+/).map((v) => p(v)),
+                        p("中文对照", "Heading2"),
+                        ...a.chinese.split(/\n+/).map((v) => p(v)),
+                      ]),
+              ];
+            }),
+          ]),
+        ].join("")
+      : null;
+  const body =
+    currentBody ??
+    (report.productType === "summary"
+      ? [
+          p(report.title, "Title"),
+          p(report.summary),
+          p(
+            `版本 ${report.version} · 知识库版本 ${report.knowledgeVersion} · ${report.createdAt}`,
+          ),
+          p("项目面经概览", "Heading1"),
+          p(report.overview),
+          p("历史题目与考察意图", "Heading1"),
+          ...(report.summaryQuestions ?? []).flatMap((q) => [
+            p(q.zh, "Heading2"),
+            p(q.en),
+            p("考察意图：" + q.intent),
+            sources(q.sourceIds),
+          ]),
+          ...writtenBody,
+          p("来源列表", "Heading1"),
+          ...report.sources.flatMap((s) => [
+            link(s.title, s.url),
+            p(`${s.publishedAt ?? ""} · ${s.type}`),
+            p(s.excerpt),
+          ]),
+          p("资料说明", "Heading1"),
+          ...report.gaps.map((g) => p(g)),
+        ]
+      : [
+          p(report.title, "Title"),
+          p(report.summary),
+          p(
+            `报告版本 ${report.version} · 知识库版本 ${report.knowledgeVersion} · ${report.createdAt}${report.fictional ? " · 虚构样例" : ""}`,
+          ),
+          p("一、面试流程情况", "Heading1"),
+          p(flow.overview),
+          ...flow.steps.flatMap((step, index) => [
+            p(`${index + 1}. ${step.title}`, "Heading2"),
+            p("依据：" + flowBasisLabel[step.basis]),
+            p(step.description),
+            p("你可以准备：" + step.preparation),
+            ...(step.basis === "invitation"
+              ? [p("依据材料：已提交的面试邀请")]
+              : []),
+            sources(step.sourceIds),
+          ]),
+          p("场次差异与未确认事项", "Heading2"),
+          ...flow.variations.map((item) => p("• " + item)),
+          p("优先练习", "Heading1"),
+          ...report.priorities.map((item) => p("• " + item)),
+          p("二、项目面经概览", "Heading1"),
+          p(report.overview),
+          ...report.themes.map((theme) =>
+            p(`${theme.name}：${theme.intent}\n避免：${theme.avoid}`),
+          ),
+          p("三、个人定位", "Heading1"),
+          p(report.positioning),
+          ...report.strengths.map((strength) =>
+            p(`${strength.title}：${strength.evidence}`),
+          ),
+          p("四、核心双语问答", "Heading1"),
+          ...report.core.flatMap((question) => [
+            p(question.zh, "Heading2"),
+            p(question.en),
+            p(`类型：${question.type} · 优先级：${question.priority}`),
+            p("考察意图：" + question.intent),
+            p("回答逻辑：" + question.logic.join(" → ")),
+            p("English script"),
+            p(question.english),
+            p("中文逐字稿"),
+            p(question.chinese),
+            ...question.tips.map((tip) => p("表达提示：" + tip)),
+            p("个人事实依据：" + question.evidence.join("；")),
+            sources(question.sourceIds),
+          ]),
+          p("五、扩展追问", "Heading1"),
+          ...report.extensions.flatMap((question) => [
+            p(question.zh, "Heading2"),
+            p(question.en),
+            p("考察意图：" + question.intent),
+            p("回答思路：" + question.outline.join(" → ")),
+            sources(question.sourceIds),
+          ]),
+          p("六、练习计划", "Heading1"),
+          ...report.plan.flatMap((day) => [
+            p(day.day, "Heading2"),
+            ...day.tasks.map((task) => p("• " + task)),
+          ]),
+          ...writtenBody,
+          p("待核实与限制", "Heading1"),
+          ...report.gaps.map((gap) => p(gap)),
+          p("个人事实依据", "Heading1"),
+          ...report.facts.map((fact) =>
+            p(`${fact.id} / ${fact.materialId}：${fact.quote}`),
+          ),
+          p("检查记录", "Heading1"),
+          ...report.checks.map((check) =>
+            p(
+              `${check.passed ? "通过" : "待核实"} · ${check.name}：${check.detail}`,
+            ),
+          ),
+          p("来源列表", "Heading1"),
+          ...report.sources.flatMap((source) => [
+            p(
+              `${source.id} · ${source.title} · ${source.type}${source.publishedAt ? " · " + source.publishedAt : ""}`,
+            ),
+            p(source.excerpt),
+            link(source.title, source.url),
+          ]),
+          p(
+            "历史原始链接可能失效，依据为已保存历史记录。报告不保证命中面试题或录取。",
+          ),
+        ]
+    ).join("");
   const declaration = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const content: Record<string, string> = {
     "[Content_Types].xml":

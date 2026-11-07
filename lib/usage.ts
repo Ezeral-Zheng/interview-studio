@@ -37,11 +37,12 @@ export async function reserveUsage(
   version: number,
   leaseToken: string,
   kind: "generate" | "audit",
+  versionBudget = 60000,
 ) {
   const callId = uid(),
     reservation = kind === "generate" ? 30000 : 15000;
   const result = await store.run(
-    "INSERT INTO usage_calls(id,job_id,order_id,version,kind,reserved_tokens,status,created_at) SELECT ?,jobs.id,orders.id,orders.material_version,?,?,'reserved',? FROM orders JOIN jobs ON jobs.order_id=orders.id AND jobs.version=orders.material_version WHERE orders.id=? AND orders.material_version=? AND orders.payment_status IN ('paid','test_paid') AND orders.status NOT IN ('refunding','refunded','cancelled') AND jobs.id=? AND jobs.status='running' AND json_extract(jobs.data,'$.leaseToken')=? AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id AND version=orders.material_version)+?<=60000 AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id)+?<=? AND COALESCE(json_extract(jobs.data,'$.leaseExpiresAt'),0)>CAST((julianday('now')-2440587.5)*86400000 AS INTEGER)",
+    "INSERT INTO usage_calls(id,job_id,order_id,version,kind,reserved_tokens,status,created_at) SELECT ?,jobs.id,orders.id,orders.material_version,?,?,'reserved',? FROM orders JOIN jobs ON jobs.order_id=orders.id AND jobs.version=orders.material_version WHERE orders.id=? AND orders.material_version=? AND orders.payment_status IN ('paid','test_paid') AND orders.status NOT IN ('refunding','refunded','cancelled') AND jobs.id=? AND jobs.status='running' AND json_extract(jobs.data,'$.leaseToken')=? AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id AND version=orders.material_version)+?<=? AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id)+?<=? AND COALESCE(json_extract(jobs.data,'$.leaseExpiresAt'),0)>CAST((julianday('now')-2440587.5)*86400000 AS INTEGER)",
     callId,
     kind,
     reservation,
@@ -51,6 +52,7 @@ export async function reserveUsage(
     jobId,
     leaseToken,
     reservation,
+    versionBudget,
     reservation,
     orderTokenBudget(store),
   );
@@ -114,9 +116,14 @@ export async function reconcileUsage(
     "SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) committed FROM usage_calls WHERE order_id=?",
     call.order_id,
   );
+  const budgetRow = await store.first<{ budget: number }>(
+    "SELECT COALESCE(json_extract(data,'$.versionTokenBudget'),60000) budget FROM jobs WHERE id=?",
+    call.job_id,
+  );
   if (
     (total?.committed || 0) > orderTokenBudget(store) ||
-    (await usageTotals(store, call.order_id, call.version)).committed > 60000
+    (await usageTotals(store, call.order_id, call.version)).committed >
+      (budgetRow?.budget ?? 60000)
   )
     throw new ApiError(
       422,

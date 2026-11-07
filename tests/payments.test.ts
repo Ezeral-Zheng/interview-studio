@@ -65,6 +65,38 @@ async function checkout(h: ReturnType<typeof configured>, device = "desktop") {
   assert.equal(res.status, 200, JSON.stringify(res.body));
   return res.body;
 }
+test("Alipay summary checkout needs no personal materials or generation model and uses its signed price", async () => {
+  const h = configured();
+  delete h.env.DEEPSEEK_API_KEY;
+  const o = (
+    await call(h.env, "/orders", "POST", {
+      programmeId: "afa",
+      productType: "summary",
+    })
+  ).body.order;
+  const result = await call(h.env, `/orders/${o.id}/pay`, "POST", {
+    provider: "alipay",
+    device: "desktop",
+    idempotencyKey: "summary-live-test",
+  });
+  assert.equal(result.status, 200, JSON.stringify(result.body));
+  assert.equal(result.body.payment.amount, 19.9);
+  assert.equal(result.body.order.paymentStatus, "unpaid");
+  const pending: Promise<unknown>[] = [];
+  const response = await notification(
+    h,
+    result.body.payment,
+    { total_amount: "19.90" },
+    false,
+    (p) => pending.push(p),
+  );
+  assert.equal(await response.text(), "success");
+  await Promise.all(pending);
+  const delivered = (await call(h.env, `/orders/${o.id}`)).body.order;
+  assert.equal(delivered.status, "delivered");
+  assert.equal(delivered.report.productType, "summary");
+  assert.equal(delivered.materials.length, 0);
+});
 async function notification(
   h: ReturnType<typeof configured>,
   payment: any,

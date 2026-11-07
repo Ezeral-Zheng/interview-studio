@@ -79,6 +79,7 @@ export function Admin() {
     ),
     [settings, setSettings] = useState({
       price: 199,
+      summaryPrice: 19.9,
       contact: "",
       serviceDescription: "",
       model: "deepseek-flash",
@@ -103,7 +104,11 @@ export function Admin() {
         setBootstrap(b);
         if (b.user?.isAdmin) {
           const r = await reload();
-          setSettings({ ...r.settings, apiKey: "" });
+          setSettings({
+            ...r.settings,
+            summaryPrice: r.settings.summaryPrice ?? 19.9,
+            apiKey: "",
+          });
         }
       })
       .catch((e) => setError(e.message));
@@ -533,7 +538,11 @@ export function Admin() {
                                 <span>
                                   <strong>{o.programmeName}</strong>
                                   <small>
-                                    {o.school} · {fmt(o.createdAt)}
+                                    {o.school} ·{" "}
+                                    {o.productType === "summary"
+                                      ? "项目面经汇总"
+                                      : "定制面试准备"}{" "}
+                                    · {fmt(o.createdAt)}
                                   </small>
                                 </span>
                                 <Status value={o.status} />
@@ -728,7 +737,12 @@ export function Admin() {
                               </td>
                               <td>
                                 <strong>{o.programmeName}</strong>
-                                <small>{o.school}</small>
+                                <small>
+                                  {o.school} ·{" "}
+                                  {o.productType === "summary"
+                                    ? "项目面经汇总"
+                                    : "定制面试准备"}
+                                </small>
                               </td>
                               <td className="mono">{o.userId.slice(0, 15)}</td>
                               <td>
@@ -1046,7 +1060,7 @@ export function Admin() {
                       <section className="paper">
                         <h3>价格与服务说明</h3>
                         <label className="field">
-                          单项目售价（元）
+                          定制准备单项目售价（元）
                           <input
                             type="number"
                             min="1"
@@ -1057,6 +1071,24 @@ export function Admin() {
                               setSettings({
                                 ...settings,
                                 price:
+                                  Math.round(Number(e.target.value) * 100) /
+                                  100,
+                              })
+                            }
+                          />
+                        </label>
+                        <label className="field">
+                          面经汇总单项目售价（元）
+                          <input
+                            type="number"
+                            min="1"
+                            max="9999"
+                            step="0.01"
+                            value={settings.summaryPrice}
+                            onChange={(e) =>
+                              setSettings({
+                                ...settings,
+                                summaryPrice:
                                   Math.round(Number(e.target.value) * 100) /
                                   100,
                               })
@@ -1096,6 +1128,7 @@ export function Admin() {
                                 method: "PATCH",
                                 body: JSON.stringify({
                                   price: settings.price,
+                                  summaryPrice: settings.summaryPrice,
                                   contact: settings.contact,
                                   serviceDescription:
                                     settings.serviceDescription,
@@ -1152,7 +1185,11 @@ export function Admin() {
             setLoginOpen(false);
             if (b.user?.isAdmin) {
               const r = await reload();
-              setSettings({ ...r.settings, apiKey: "" });
+              setSettings({
+                ...r.settings,
+                summaryPrice: r.settings.summaryPrice ?? 19.9,
+                apiKey: "",
+              });
             }
           }}
         />
@@ -1259,6 +1296,115 @@ export function Admin() {
             <p className="small-copy">
               已入库项目直接复用。资料变更保存新版本；已有报告继续引用原版本。
             </p>
+            {!!programme.sources?.length && (
+              <div className="paper mt">
+                <h3>文档交付格式</h3>
+                <p className="small-copy">
+                  目录 → 一页面试流程 →
+                  按实际题型分类。总结包含全部历史题；准备版逐题提供双语回答。来源、ID与核验记录仅在后台保存。
+                </p>
+                <div className="flex-actions">
+                  <Button
+                    variant="secondary"
+                    disabled={busy}
+                    onClick={() =>
+                      act(async () => {
+                        const r = await post<{ programme: Programme }>(
+                          `/admin/programmes/${programme.id}/curate`,
+                        );
+                        setProgramme(r.programme);
+                        await reload();
+                        setSuccess(
+                          "已用现有帖子重新整理并保存新版本，未重新采集",
+                        );
+                      })
+                    }
+                  >
+                    用现有资料整理题型与流程
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    disabled={busy}
+                    onClick={() =>
+                      saveProgramme({
+                        formatVersion: 4,
+                        writtenExam: {
+                          status: "absent",
+                          questions: [],
+                          evidence: [],
+                          confirmation: {
+                            note: "管理员明确确认本项目无笔试",
+                            scope: programme.school + " " + programme.name,
+                            confirmedAt: new Date().toISOString(),
+                          },
+                        },
+                      })
+                    }
+                  >
+                    我已核实本项目无笔试
+                  </Button>
+                </div>
+                <details>
+                  <summary>核对面试流程与笔试记录</summary>
+                  <label className="field">
+                    面试流程 JSON
+                    <textarea
+                      key={programme.id + programme.version + "flow"}
+                      defaultValue={JSON.stringify(
+                        programme.interviewFlow ?? {},
+                        null,
+                        2,
+                      )}
+                      rows={12}
+                      onBlur={(e) => {
+                        try {
+                          setProgramme({
+                            ...programme,
+                            interviewFlow: JSON.parse(e.target.value),
+                          });
+                        } catch {
+                          setError("流程JSON格式无效");
+                        }
+                      }}
+                    />
+                  </label>
+                  <label className="field">
+                    笔试记录 JSON
+                    <textarea
+                      key={programme.id + programme.version + "exam"}
+                      defaultValue={JSON.stringify(
+                        programme.writtenExam ?? {},
+                        null,
+                        2,
+                      )}
+                      rows={8}
+                      onBlur={(e) => {
+                        try {
+                          setProgramme({
+                            ...programme,
+                            writtenExam: JSON.parse(e.target.value),
+                          });
+                        } catch {
+                          setError("笔试JSON格式无效");
+                        }
+                      }}
+                    />
+                  </label>
+                  <Button
+                    disabled={busy}
+                    onClick={() =>
+                      saveProgramme({
+                        formatVersion: 4,
+                        interviewFlow: programme.interviewFlow,
+                        writtenExam: programme.writtenExam,
+                      })
+                    }
+                  >
+                    保存核验后的流程与笔试记录
+                  </Button>
+                </details>
+              </div>
+            )}
             <SectionTitle
               title={`整理题目 · ${programme.questions?.length || 0}`}
               action={

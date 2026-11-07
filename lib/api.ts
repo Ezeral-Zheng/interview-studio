@@ -2,8 +2,15 @@ import { sandboxPayment } from "./alipay-sandbox";
 import { alipayConfigured } from "./alipay";
 import { assertCheckoutEligibility, checkoutEligibilitySql } from "./checkout";
 import { operationsReadiness, cacheMetrics } from "./readiness";
+import { currentReportHtml } from "./report-print";
+import { documentFilename, assertDeliveryKnowledge } from "./document-format";
 import { reportDocx } from "./report-docx";
 import { reportInterviewFlow, flowBasisLabel } from "./interview-flow";
+import {
+  reportWrittenExam,
+  writtenExamStatus,
+  programmeWrittenExam,
+} from "./written-exam";
 import { authorizeMaintenance, runMaintenance } from "./maintenance";
 import {
   authMode,
@@ -32,6 +39,7 @@ import {
   escapeHtml,
 } from "./core";
 import { sampleMaterials, makeSampleReport } from "./sample";
+import { makeProgrammeSummary } from "./programme-summary";
 import { encryptSecret } from "./crypto";
 import { testProvider } from "./model";
 import { processOrder } from "./process";
@@ -359,6 +367,7 @@ async function upload(store: Store, o: Order, req: Request) {
 }
 
 function printReport(report: Report) {
+  if (report.formatVersion === 4) return currentReportHtml(report);
   const h = escapeHtml;
   const links = (ids: string[]) => {
     const sources = referencedSources(report.sources, ids);
@@ -366,6 +375,10 @@ function printReport(report: Report) {
       ? `<div class="post-links"><b>相关小红书帖子</b><ul>${sources.map((s) => `<li><a href="${h(s.url)}" target="_blank" rel="noreferrer">${h(s.title)}</a><br><a href="${h(s.url)}" target="_blank" rel="noreferrer">${h(s.url)}</a></li>`).join("")}</ul></div>`
       : "<p>个人／延伸练习，无对应历史帖子。</p>";
   };
+  const exam = reportWrittenExam(report);
+  const writtenHtml = `<h2>笔试情况与题目</h2><p>${h(writtenExamStatus[exam.status])}</p>${exam.evidence.map((e) => `<p>${h((e.imageIndex ? `图片${e.imageIndex}：` : "") + e.quote)}</p>${links([e.sourceId])}`).join("")}${exam.questions.map((q, i) => `<article><h3>笔试题 ${i + 1}</h3><p>${h(q.text)}</p>${q.locations?.length ? `<p>图片依据：${q.locations.map((l) => `${h(l.sourceId)} 图片${l.imageIndex}`).join("；")}</p>` : ""}<p>${q.completeness === "partial" ? "考点或不完整回忆，题目条件尚不完整。" : "历史题目回忆；具体条件以原帖为准。"}</p>${links(q.sourceIds)}</article>`).join("")}${exam.questions.length ? "" : "<p>当前资料未保存可列出的笔试题干。</p>"}`;
+  if (report.productType === "summary")
+    return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${h(report.title)}</title><style>body{font:15px/1.7 system-ui;max-width:850px;margin:40px auto}article{break-inside:avoid;border-top:1px solid #ccc}a{overflow-wrap:anywhere}@media print{button{display:none}@page{size:A4;margin:18mm}}</style></head><body><button onclick="window.print()">打印 / 另存为 PDF</button><h1>${h(report.title)}</h1><p>${h(report.summary)}</p><p>版本 ${report.version} · 知识库版本 ${report.knowledgeVersion}</p><h2>项目面经概览</h2><p>${h(report.overview)}</p><h2>历史题目与考察意图</h2>${(report.summaryQuestions ?? []).map((q) => `<article><h3>${h(q.zh)}</h3><p>${h(q.en)}</p><p><b>考察意图：</b>${h(q.intent)}</p>${links(q.sourceIds)}</article>`).join("")}${writtenHtml}<h2>来源列表</h2>${report.sources.map((s) => `<article><h3>${h(s.title)}</h3><p>${h(s.publishedAt ?? "")} · ${h(s.type)}</p><p>${h(s.excerpt)}</p><a href="${h(s.url)}">${h(s.url)}</a></article>`).join("")}<h2>资料说明</h2>${report.gaps.map((g) => `<p>${h(g)}</p>`).join("")}</body></html>`;
   const cards = report.core
     .map(
       (q) =>
@@ -374,7 +387,7 @@ function printReport(report: Report) {
     .join("");
   const flow = reportInterviewFlow(report);
   const flowHtml = `<h2>一、面试流程情况</h2><p>${h(flow.overview)}</p>${flow.steps.map((step, index) => `<article><h3>${index + 1}. ${h(step.title)}</h3><p>依据：${h(flowBasisLabel[step.basis])}</p><p>${h(step.description)}</p><p>你可以准备：${h(step.preparation)}</p>${step.basis === "invitation" ? "<p>依据材料：已提交的面试邀请</p>" : ""}${step.sourceIds.length ? links(step.sourceIds) : ""}</article>`).join("")}<h3>场次差异与未确认事项</h3>${flow.variations.map((item) => `<p>${h(item)}</p>`).join("")}`;
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${h(report.title)}</title><style>body{font:15px/1.7 system-ui,sans-serif;max-width:850px;margin:40px auto;color:#152b28}h1,h2,h3{line-height:1.35}article{break-inside:avoid;border-top:1px solid #ccd8d4;padding:12px 0}button{padding:10px 16px}p{white-space:pre-line}a{overflow-wrap:anywhere}.post-links li{margin:8px 0;break-inside:avoid}@media print{button{display:none}body{margin:0;max-width:none}@page{size:A4;margin:18mm}}</style></head><body><button onclick="window.print()">打印 / 另存为 PDF</button><h1>${h(report.title)}</h1><p>${h(report.summary)}</p><p>版本 ${report.version} · ${h(report.createdAt)} · 知识库版本 ${report.knowledgeVersion}</p><h2>优先练习</h2><ol>${report.priorities.map((x) => `<li>${h(x)}</li>`).join("")}</ol>${flowHtml}<h2>二、项目面经概览</h2><p>${h(report.overview)}</p>${report.themes.map((t) => `<p><b>${h(t.name)}</b>：${h(t.intent)}；${h(t.avoid)}</p>`).join("")}<h2>三、个人定位</h2><p>${h(report.positioning)}</p>${report.strengths.map((s) => `<p><b>${h(s.title)}</b>：${h(s.evidence)}</p>`).join("")}<h2>四、核心双语问答</h2>${cards}<h2>五、扩展追问</h2>${report.extensions.map((q) => `<article><h3>${h(q.zh)}</h3><p>${h(q.en)}</p><p>${h(q.intent)}</p><p>${h(q.outline.join(" → "))}</p>${links(q.sourceIds)}</article>`).join("")}<h2>六、练习计划</h2>${report.plan.map((p) => `<p><b>${h(p.day)}</b>：${h(p.tasks.join("；"))}</p>`).join("")}<h2>待核实与限制</h2>${report.gaps.map((g) => `<p>${h(g)}</p>`).join("")}<h2>来源与个人事实依据</h2>${report.sources.map((s) => `<p>${h(s.id)} · ${h(s.title)} · ${h(s.type)}<br>${h(s.excerpt)}<br><a href="${h(s.url)}">${h(s.url)}</a></p>`).join("")}${report.facts.map((f) => `<p>${h(f.id)} / ${h(f.materialId)}：${h(f.quote)}</p>`).join("")}<p>历史原始链接可能失效，依据为已保存历史记录。报告不保证命中面试题或录取。</p></body></html>`;
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${h(report.title)}</title><style>body{font:15px/1.7 system-ui,sans-serif;max-width:850px;margin:40px auto;color:#152b28}h1,h2,h3{line-height:1.35}article{break-inside:avoid;border-top:1px solid #ccd8d4;padding:12px 0}button{padding:10px 16px}p{white-space:pre-line}a{overflow-wrap:anywhere}.post-links li{margin:8px 0;break-inside:avoid}@media print{button{display:none}body{margin:0;max-width:none}@page{size:A4;margin:18mm}}</style></head><body><button onclick="window.print()">打印 / 另存为 PDF</button><h1>${h(report.title)}</h1><p>${h(report.summary)}</p><p>版本 ${report.version} · ${h(report.createdAt)} · 知识库版本 ${report.knowledgeVersion}</p><h2>优先练习</h2><ol>${report.priorities.map((x) => `<li>${h(x)}</li>`).join("")}</ol>${flowHtml}<h2>二、项目面经概览</h2><p>${h(report.overview)}</p>${report.themes.map((t) => `<p><b>${h(t.name)}</b>：${h(t.intent)}；${h(t.avoid)}</p>`).join("")}<h2>三、个人定位</h2><p>${h(report.positioning)}</p>${report.strengths.map((s) => `<p><b>${h(s.title)}</b>：${h(s.evidence)}</p>`).join("")}<h2>四、核心双语问答</h2>${cards}<h2>五、扩展追问</h2>${report.extensions.map((q) => `<article><h3>${h(q.zh)}</h3><p>${h(q.en)}</p><p>${h(q.intent)}</p><p>${h(q.outline.join(" → "))}</p>${links(q.sourceIds)}</article>`).join("")}<h2>六、练习计划</h2>${report.plan.map((p) => `<p><b>${h(p.day)}</b>：${h(p.tasks.join("；"))}</p>`).join("")}${writtenHtml}<h2>待核实与限制</h2>${report.gaps.map((g) => `<p>${h(g)}</p>`).join("")}<h2>来源与个人事实依据</h2>${report.sources.map((s) => `<p>${h(s.id)} · ${h(s.title)} · ${h(s.type)}<br>${h(s.excerpt)}<br><a href="${h(s.url)}">${h(s.url)}</a></p>`).join("")}${report.facts.map((f) => `<p>${h(f.id)} / ${h(f.materialId)}：${h(f.quote)}</p>`).join("")}<p>历史原始链接可能失效，依据为已保存历史记录。报告不保证命中面试题或录取。</p></body></html>`;
 }
 export async function handleApi(
   request: Request,
@@ -473,7 +486,10 @@ export async function handleApi(
           "SAMPLE_KNOWLEDGE_UNAVAILABLE",
           "Sample programme knowledge is not yet available",
         );
-      const report = makeSampleReport(programme);
+      const report =
+        programme.formatVersion === 4
+          ? makeProgrammeSummary(programme, 1)
+          : makeSampleReport(programme);
       return response({ report });
     }
     if (path[0] === "admin" && path[1] === "activate" && method === "POST") {
@@ -534,10 +550,21 @@ export async function handleApi(
       if (path.length === 1 && method === "GET")
         return response(await store.orderHistory(u.id, url.searchParams));
       if (path.length === 1 && method === "POST") {
-        const b = await body(request),
-          p = await resolveOrderProgramme(store, b);
+        const b = await body(request);
+        if (
+          b.productType !== undefined &&
+          b.productType !== "personalized" &&
+          b.productType !== "summary"
+        )
+          throw new ApiError(
+            400,
+            "INVALID_PRODUCT_TYPE",
+            "请选择有效的服务类型",
+          );
+        const p = await resolveOrderProgramme(store, b);
         const s = await store.settings();
         const o: Order = {
+          productType: b.productType || "personalized",
           id: uid(),
           userId: u.id,
           programmeId: p.id,
@@ -545,7 +572,8 @@ export async function handleApi(
           programmeName: p.name,
           status: "draft",
           paymentStatus: "unpaid",
-          amount: s.price,
+          amount:
+            b.productType === "summary" ? (s.summaryPrice ?? 19.9) : s.price,
           testMode: true,
           fictional: false,
           createdAt: now(),
@@ -561,6 +589,22 @@ export async function handleApi(
         ["export", "export.docx"].includes(path[2]) &&
         method === "GET";
       const o = await store.order(path[1], adminExport ? undefined : u.id);
+      if (
+        o.productType === "summary" &&
+        method !== "GET" &&
+        [
+          "materials",
+          "sample-materials",
+          "material-review",
+          "material-preview",
+          "revise",
+        ].includes(path[2])
+      )
+        throw new ApiError(
+          409,
+          "SUMMARY_MATERIALS_UNSUPPORTED",
+          "项目面经汇总无需提交个人材料",
+        );
       if (adminExport) {
         requirePaid(o);
         await store.audit(u.id, "export_paid_report", o.id);
@@ -817,7 +861,7 @@ export async function handleApi(
       }
       if (path[2] === "process" && method === "POST") {
         requirePaid(o);
-        await submitMaterials(store, o);
+        if (o.productType !== "summary") await submitMaterials(store, o);
         await runProcess(store, o.id, retain);
         return response({ order: await store.order(o.id) });
       }
@@ -855,7 +899,9 @@ export async function handleApi(
               "Content-Disposition":
                 "attachment; filename*=UTF-8''" +
                 encodeURIComponent(
-                  report.title + "-v" + report.version + ".docx",
+                  report.formatVersion === 4
+                    ? documentFilename(report, "docx")
+                    : report.title + "-v" + report.version + ".docx",
                 ),
               "Cache-Control": "private, no-store",
               "X-Content-Type-Options": "nosniff",
@@ -1057,10 +1103,28 @@ async function adminApi(
     const p = await store.programme(path[1]);
     if (path.length === 2 && method === "GET")
       return response({ programme: p });
+    if (path.length === 3 && path[2] === "curate" && method === "POST") {
+      const { curateKnowledge } = await import("./knowledge-curation");
+      const next = await curateKnowledge(store, p);
+      next.version = p.version + 1;
+      next.updatedAt = now();
+      await store.programmePatch(next, p.version);
+      await store.audit(
+        user.id,
+        "curate_existing_knowledge",
+        next.id + ":" + next.version,
+      );
+      return response({ programme: next });
+    }
     if (path.length === 2 && method === "PATCH") {
       const b = await body(request);
       if (b.summary !== undefined)
         p.summary = required(b.summary, "资料概述", 3000);
+      if (b.writtenExam !== undefined)
+        p.writtenExam = b.writtenExam as Programme["writtenExam"];
+      if (b.interviewFlow !== undefined)
+        p.interviewFlow = b.interviewFlow as Programme["interviewFlow"];
+      if (b.formatVersion === 4) p.formatVersion = 4;
       if (b.sources !== undefined) p.sources = b.sources as Source[];
       if (b.questions !== undefined)
         p.questions = b.questions as KnowledgeQuestion[];
@@ -1080,6 +1144,7 @@ async function adminApi(
         p.questions = next.questions;
       }
       checkSources(p.sources ?? [], p.questions ?? []);
+      programmeWrittenExam(p);
       if (b.status !== undefined) {
         if (
           ![
@@ -1116,6 +1181,8 @@ async function adminApi(
             "KNOWLEDGE_INCOMPLETE",
             "来源与题目完整后才能开放购买",
           );
+        if (b.status === "ready" && p.formatVersion === 4)
+          assertDeliveryKnowledge(p);
         p.status = String(b.status);
       }
       p.version++;
@@ -1139,15 +1206,16 @@ async function adminApi(
   if (path[0] === "settings" && path.length === 1 && method === "PATCH") {
     const b = await body(request),
       s = await store.settings();
-    if (b.price !== undefined) {
+    for (const key of ["price", "summaryPrice"] as const) {
+      if (b[key] === undefined) continue;
       if (
-        typeof b.price !== "number" ||
-        !Number.isFinite(b.price) ||
-        b.price < 1 ||
-        b.price > 9999
+        typeof b[key] !== "number" ||
+        !Number.isFinite(b[key]) ||
+        b[key] < 1 ||
+        b[key] > 9999
       )
         throw new ApiError(400, "INVALID_PRICE", "价格须介于1与9999元之间");
-      s.price = Math.round(b.price * 100) / 100;
+      s[key] = Math.round(b[key] * 100) / 100;
     }
     if (b.contact !== undefined)
       s.contact = required(b.contact, "联系方式", 300);

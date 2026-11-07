@@ -10,6 +10,10 @@ import { parseMaterial } from "./parser";
 import { parseWithBaidu, usesBaidu, type StoredMaterial } from "./baidu-parser";
 import { generateReport, auditReport } from "./model";
 import { makeSampleReport } from "./sample";
+import { knowledgeQuestions } from "./document-format";
+import { attachWrittenExam } from "./written-exam";
+import { ensureCurrentKnowledge } from "./knowledge-curation";
+import { makeProgrammeSummary } from "./programme-summary";
 import { refundUnavailableKnowledge } from "./knowledge-refund";
 import type { Job, Material, Report } from "./types";
 import {
@@ -21,7 +25,11 @@ import {
 } from "./usage";
 import { assertWorkLease, enqueueWork, type WorkLease } from "./work-queue";
 import { reviewableParseError } from "./material-review";
-type RuntimeJob = Job & { leaseToken?: string; leaseExpiresAt?: number };
+type RuntimeJob = Job & {
+  versionTokenBudget?: number;
+  leaseToken?: string;
+  leaseExpiresAt?: number;
+};
 export async function ensureJob(store: Store, id: string) {
   const o = await store.order(id);
   assertProcessable(o);
@@ -29,7 +37,7 @@ export async function ensureJob(store: Store, id: string) {
   const j: Job = {
     id: uid(),
     orderId: id,
-    stage: "parse",
+    stage: o.productType === "summary" ? "knowledge" : "parse",
     status: "pending",
     attempts: 0,
     createdAt: now(),
@@ -206,6 +214,7 @@ export async function processOrder(
       version,
     );
   }
+  let versionTokenBudget = 60000;
   function providerAccounting(kind: "generate" | "audit") {
     let callId: string | undefined;
     return {
@@ -218,6 +227,7 @@ export async function processOrder(
           version,
           job.leaseToken!,
           kind,
+          versionTokenBudget,
         );
       },
       record: async (amount: number) => {
@@ -233,155 +243,162 @@ export async function processOrder(
   }
 
   try {
-    await stage("parse", "付款已确认，开始读取私人资料");
-    const materialRows = await store.all<{
-      id: string;
-      object_key: string;
-      data: string;
-      parsed_text: string | null;
-    }>("SELECT * FROM materials WHERE order_id=?", id);
+    const summaryOnly = initial.productType === "summary";
     const materials: Material[] = [];
-    for (const row of materialRows) {
-      await fence();
-      const m: StoredMaterial = JSON.parse(row.data);
-      if (m.expiredAt)
-        throw new ApiError(
-          422,
-          "MATERIAL_EXPIRED",
-          "原材料已按保留期限清理，请删除已过期材料并重新上传后恢复处理",
-        );
-      let text = row.parsed_text;
-      if (!text && (initial.fictional || !m.review)) {
-        if (!store.env.BUCKET)
-          throw new ApiError(503, "STORAGE_UNAVAILABLE", "私人文件存储未配置");
-        const object = await store.env.BUCKET.get(row.object_key);
-        if (!object)
+    if (!summaryOnly) {
+      await stage("parse", "付款已确认，开始读取私人资料");
+      const materialRows = await store.all<{
+        id: string;
+        object_key: string;
+        data: string;
+        parsed_text: string | null;
+      }>("SELECT * FROM materials WHERE order_id=?", id);
+      for (const row of materialRows) {
+        await fence();
+        const m: StoredMaterial = JSON.parse(row.data);
+        if (m.expiredAt)
           throw new ApiError(
             422,
-            "MATERIAL_MISSING",
-            "原材料已丢失，请重新上传",
+            "MATERIAL_EXPIRED",
+            "原材料已按保留期限清理，请删除已过期材料并重新上传后恢复处理",
           );
-        const bytes = new Uint8Array(await object.arrayBuffer());
-        const minimumLength =
-          m.kind === "invitation" || m.kind === "extra" ? 1 : 30;
-        try {
-          if (!initial.fictional && usesBaidu(m.name, store.env)) {
-            if (
-              m.documentParse?.status === "pending" &&
-              Date.now() - m.documentParse.submittedAt > 86400000
-            )
-              throw new ApiError(
-                422,
-                "DOCUMENT_PARSE_TIMEOUT",
-                "文档解析已等待超过24小时，已暂停自动轮询，请运营者核查原任务或重新上传可读材料",
-              );
-            const result = await parseWithBaidu({
-              env: store.env,
-              bytes,
-              name: m.name,
-              sourceKey: row.object_key,
-              state: m.documentParse,
-              fence,
-              saveState: async (state) => {
-                await fence();
-                m.documentParse = state;
-                const saved = await store.run(
-                  "UPDATE materials SET data=? WHERE id=? AND EXISTS(SELECT 1 FROM orders WHERE id=? AND material_version=? AND status='processing') AND EXISTS(SELECT 1 FROM jobs WHERE id=? AND status='running' AND json_extract(data,'$.leaseToken')=?)",
-                  JSON.stringify(m),
-                  m.id,
-                  id,
-                  version,
-                  job.id,
-                  job.leaseToken,
+        let text = row.parsed_text;
+        if (!text && (initial.fictional || !m.review)) {
+          if (!store.env.BUCKET)
+            throw new ApiError(
+              503,
+              "STORAGE_UNAVAILABLE",
+              "私人文件存储未配置",
+            );
+          const object = await store.env.BUCKET.get(row.object_key);
+          if (!object)
+            throw new ApiError(
+              422,
+              "MATERIAL_MISSING",
+              "原材料已丢失，请重新上传",
+            );
+          const bytes = new Uint8Array(await object.arrayBuffer());
+          const minimumLength =
+            m.kind === "invitation" || m.kind === "extra" ? 1 : 30;
+          try {
+            if (!initial.fictional && usesBaidu(m.name, store.env)) {
+              if (
+                m.documentParse?.status === "pending" &&
+                Date.now() - m.documentParse.submittedAt > 86400000
+              )
+                throw new ApiError(
+                  422,
+                  "DOCUMENT_PARSE_TIMEOUT",
+                  "文档解析已等待超过24小时，已暂停自动轮询，请运营者核查原任务或重新上传可读材料",
                 );
-                if (!saved.meta.changes)
-                  throw new ApiError(
-                    409,
-                    "STALE_INPUT",
-                    "材料已更新，本次解析结果不会使用",
+              const result = await parseWithBaidu({
+                env: store.env,
+                bytes,
+                name: m.name,
+                sourceKey: row.object_key,
+                state: m.documentParse,
+                fence,
+                saveState: async (state) => {
+                  await fence();
+                  m.documentParse = state;
+                  const saved = await store.run(
+                    "UPDATE materials SET data=? WHERE id=? AND EXISTS(SELECT 1 FROM orders WHERE id=? AND material_version=? AND status='processing') AND EXISTS(SELECT 1 FROM jobs WHERE id=? AND status='running' AND json_extract(data,'$.leaseToken')=?)",
+                    JSON.stringify(m),
+                    m.id,
+                    id,
+                    version,
+                    job.id,
+                    job.leaseToken,
                   );
-              },
-            });
-            text = result.text;
+                  if (!saved.meta.changes)
+                    throw new ApiError(
+                      409,
+                      "STALE_INPUT",
+                      "材料已更新，本次解析结果不会使用",
+                    );
+                },
+              });
+              text = result.text;
+              m.review = {
+                status: "pending",
+                source: "parsed",
+                emptyPages: result.emptyPages,
+                pageCount: result.pageCount,
+                warnings: result.emptyPages.length
+                  ? [
+                      `第 ${result.emptyPages.join("、")} 页未识别出文字，请核对是否空白或有遗漏。`,
+                    ]
+                  : [],
+              };
+            } else {
+              text = await parseMaterial(
+                bytes,
+                m.name,
+                m.type,
+                initial.fictional ? minimumLength : 1,
+              );
+            }
+          } catch (error) {
+            if (
+              initial.fictional ||
+              !(error instanceof ApiError) ||
+              !reviewableParseError(error.code) ||
+              error.code === "DOCUMENT_PARSE_WAITING"
+            )
+              throw error;
+            text = "";
             m.review = {
               status: "pending",
+              warnings: [error.message],
+              errorCode: error.code,
               source: "parsed",
-              emptyPages: result.emptyPages,
-              pageCount: result.pageCount,
-              warnings: result.emptyPages.length
-                ? [
-                    `第 ${result.emptyPages.join("、")} 页未识别出文字，请核对是否空白或有遗漏。`,
-                  ]
-                : [],
             };
-          } else {
-            text = await parseMaterial(
-              bytes,
-              m.name,
-              m.type,
-              initial.fictional ? minimumLength : 1,
-            );
           }
-        } catch (error) {
-          if (
-            initial.fictional ||
-            !(error instanceof ApiError) ||
-            !reviewableParseError(error.code) ||
-            error.code === "DOCUMENT_PARSE_WAITING"
-          )
-            throw error;
-          text = "";
-          m.review = {
-            status: "pending",
-            warnings: [error.message],
-            errorCode: error.code,
-            source: "parsed",
-          };
+          await fence();
+          m.parsed = Boolean(text);
+          await store.run(
+            "UPDATE materials SET parsed_text=?,data=? WHERE id=?",
+            text,
+            JSON.stringify(m),
+            m.id,
+          );
         }
-        await fence();
-        m.parsed = Boolean(text);
-        await store.run(
-          "UPDATE materials SET parsed_text=?,data=? WHERE id=?",
-          text,
-          JSON.stringify(m),
-          m.id,
+        if (!initial.fictional && !m.review) {
+          m.review = { status: "pending", warnings: [], source: "parsed" };
+          await fence();
+          await store.run(
+            "UPDATE materials SET data=? WHERE id=?",
+            JSON.stringify(m),
+            m.id,
+          );
+        }
+        const modelMaterial = { ...m, text: text || "" };
+        delete modelMaterial.documentParse;
+        materials.push(modelMaterial);
+      }
+      if (
+        !initial.fictional &&
+        materials.some((m) => m.review?.status !== "confirmed")
+      ) {
+        await stage("review", "材料解析结果已准备，请学生核对、补充或替换正文");
+        throw new ApiError(
+          422,
+          "MATERIAL_REVIEW_REQUIRED",
+          "请核对每份材料的解析正文，确认后继续准备报告",
         );
       }
-      if (!initial.fictional && !m.review) {
-        m.review = { status: "pending", warnings: [], source: "parsed" };
-        await fence();
-        await store.run(
-          "UPDATE materials SET data=? WHERE id=?",
-          JSON.stringify(m),
-          m.id,
+      if (
+        !materials.some((m) => m.kind === "ps") ||
+        !materials.some((m) => m.kind === "cv")
+      )
+        throw new ApiError(
+          422,
+          "CORE_MATERIALS_REQUIRED",
+          "请补交PS和CV后恢复；不会静默降级为通用报告",
         );
-      }
-      const modelMaterial = { ...m, text: text || "" };
-      delete modelMaterial.documentParse;
-      materials.push(modelMaterial);
     }
-    if (
-      !initial.fictional &&
-      materials.some((m) => m.review?.status !== "confirmed")
-    ) {
-      await stage("review", "材料解析结果已准备，请学生核对、补充或替换正文");
-      throw new ApiError(
-        422,
-        "MATERIAL_REVIEW_REQUIRED",
-        "请核对每份材料的解析正文，确认后继续准备报告",
-      );
-    }
-    if (
-      !materials.some((m) => m.kind === "ps") ||
-      !materials.some((m) => m.kind === "cv")
-    )
-      throw new ApiError(
-        422,
-        "CORE_MATERIALS_REQUIRED",
-        "请补交PS和CV后恢复；不会静默降级为通用报告",
-      );
     await stage("knowledge", "读取已入库专业历史资料；不自动重复采集");
-    const programme = await ensureKnowledge(
+    let programme = await ensureKnowledge(
       store,
       initial.programmeId,
       initial.userId,
@@ -397,6 +414,12 @@ export async function processOrder(
         "KNOWLEDGE_NOT_READY",
         "该专业资料尚未达到交付条件，请联系运营者完善或申请退款",
       );
+    if (!initial.fictional && store.env.REPORT_FORMAT_VERSION === "4")
+      programme = await ensureCurrentKnowledge(store, programme);
+    if (programme.formatVersion === 4)
+      versionTokenBudget = orderTokenBudget(store);
+    job.versionTokenBudget = versionTokenBudget;
+    await saveOwned();
     await fence();
     const collection = await store.first<{ data: string }>(
       "SELECT data FROM collections WHERE programme_id=?",
@@ -416,12 +439,16 @@ export async function processOrder(
     );
     await stage(
       "generate",
-      initial.fictional
-        ? "生成明确标注的虚构样例"
-        : "根据私人材料与历史资料生成双语报告",
+      summaryOnly
+        ? "整理项目历史面经汇总与来源快照"
+        : initial.fictional
+          ? "生成明确标注的虚构样例"
+          : "根据私人材料与历史资料生成双语报告",
     );
     let report: Report;
-    if (initial.fictional) {
+    if (summaryOnly) {
+      report = makeProgrammeSummary(programme, version);
+    } else if (initial.fictional) {
       if (materials.some((m) => !m.name.startsWith("虚构学生-")))
         throw new ApiError(
           409,
@@ -439,12 +466,28 @@ export async function processOrder(
         "",
         accounting.record,
         accounting.start,
+        { accountingFactory: () => providerAccounting("generate") },
       );
       report = result.report;
     }
-    await stage("check", "检查结构、来源、原文事实和双语关键数字");
-    let checks = checkReport(report, programme.id, materials);
-    if (!initial.fictional && checks.every((c) => c.passed)) {
+    report = attachWrittenExam(report, programme);
+    await stage(
+      "check",
+      summaryOnly
+        ? "检查项目面经题目与来源对应关系"
+        : "检查结构、来源、原文事实和双语关键数字",
+    );
+    let checks = summaryOnly
+      ? report.checks
+      : checkReport(
+          report,
+          programme.id,
+          materials,
+          report.formatVersion === 4
+            ? knowledgeQuestions(programme)
+            : undefined,
+        );
+    if (!summaryOnly && !initial.fictional && checks.every((c) => c.passed)) {
       const auditAccounting = providerAccounting("audit");
       const audit = await auditReport(
         store,
@@ -461,8 +504,11 @@ export async function processOrder(
         detail: audit.detail,
       });
     }
-    if (checks.some((c) => !c.passed) && !initial.fictional) {
-      if ((await usageTotals(store, id, version)).committed > 30000)
+    if (!summaryOnly && checks.some((c) => !c.passed) && !initial.fictional) {
+      if (
+        (await usageTotals(store, id, version)).committed >
+        versionTokenBudget - 30000
+      )
         throw new ApiError(
           422,
           "TOKEN_BUDGET",
@@ -477,9 +523,15 @@ export async function processOrder(
         JSON.stringify(checks.filter((c) => !c.passed)),
         correctionAccounting.record,
         correctionAccounting.start,
+        { accountingFactory: () => providerAccounting("generate") },
       );
       report = correction.report;
-      checks = checkReport(report, programme.id, materials);
+      checks = checkReport(
+        report,
+        programme.id,
+        materials,
+        report.formatVersion === 4 ? knowledgeQuestions(programme) : undefined,
+      );
       if (checks.every((c) => c.passed)) {
         const correctedAuditAccounting = providerAccounting("audit");
         const audit = await auditReport(
@@ -498,7 +550,7 @@ export async function processOrder(
         });
       }
     }
-    if ((await usageTotals(store, id, version)).committed > 60000)
+    if ((await usageTotals(store, id, version)).committed > versionTokenBudget)
       throw new ApiError(
         422,
         "TOKEN_BUDGET",
@@ -526,7 +578,9 @@ export async function processOrder(
       : "";
     const workParams = workLease ? [workLease.token] : [];
     const predicate =
-      "id=? AND material_version=? AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled') AND COALESCE(json_extract(orders.data,'$.awaitingMaterials'),0)=0 AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND jobs.status='running' AND json_extract(jobs.data,'$.leaseToken')=?) AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id AND version=orders.material_version)<=60000 AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id)<=? AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND COALESCE(json_extract(jobs.data,'$.leaseExpiresAt'),0)>CAST((julianday('now')-2440587.5)*86400000 AS INTEGER))" +
+      "id=? AND material_version=? AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled') AND COALESCE(json_extract(orders.data,'$.awaitingMaterials'),0)=0 AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND jobs.status='running' AND json_extract(jobs.data,'$.leaseToken')=?) AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id AND version=orders.material_version)<=" +
+      versionTokenBudget +
+      " AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id)<=? AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND COALESCE(json_extract(jobs.data,'$.leaseExpiresAt'),0)>CAST((julianday('now')-2440587.5)*86400000 AS INTEGER))" +
       workPredicate;
     const completedJob = {
       ...job,

@@ -4644,3 +4644,31 @@ td .text-link {
     min-width: 0;
   }
 }
+
+.service-options { border: 0; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; }
+.service-options legend { font-weight: 600; margin-bottom: 12px; }
+.service-option { display: flex; align-items: center; gap: 12px; padding: 18px; border: 1px solid #dce3df; border-radius: 12px; cursor: pointer; }
+.service-option.selected { border-color: #286457; background: #f0f6f2; }
+.service-option input { accent-color: #286457; flex-shrink: 0; }
+.service-option span { flex: 1; }
+.service-option strong, .service-option small { display: block; }
+.service-option small { margin-top: 6px; color: #64736d; line-height: 1.6; }
+.service-option b { white-space: nowrap; }
+.summary-checkout { max-width: 680px; margin: 0 auto; }
+.summary-question { padding: 20px 0; border-bottom: 1px solid #e2e7e3; }
+.summary-question:last-child { border-bottom: 0; }
+.summary-question h3 { margin-top: 12px; }
+
+/* Current document format: a concise flow followed by dynamically grouped questions. */
+.current-report [id] { scroll-margin-top: 90px; }
+.report-contents ol { padding-left: 22px; }
+.report-contents > ol { display: grid; gap: 14px; }
+.report-contents ol ol { margin-top: 8px; display: grid; gap: 6px; }
+.report-contents a { color: var(--green, #244e42); text-decoration: none; }
+.current-question { padding: 24px 0; border-top: 1px solid #d7dfe5; }
+.current-question:first-of-type { border-top: 0; }
+.current-question h3 { margin: 0 0 12px; }
+.current-question h4 { margin: 20px 0 8px; font-size: 14px; }
+.current-question .answer-copy { white-space: pre-line; line-height: 1.8; }
+.current-question .english-question { color: #707986; line-height: 1.6; }
+.current-question details { margin-top: 16px; color: #707986; font-size: 13px; }

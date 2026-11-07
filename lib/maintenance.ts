@@ -92,7 +92,7 @@ export async function expireMaterials(store: Store, limit = 50) {
   return expired;
 }
 export async function expireCollections(store: Store) {
-  // Six calls, each bounded at 25s. A ten-minute claim is irrecoverably stalled, never recrawled.
+  // A ten-minute claim is stalled; retain billed calls and require review instead of recrawling.
   const rows = await store.all<{ programme_id: string }>(
     "SELECT programme_id FROM collections WHERE status='running' AND COALESCE(json_extract(data,'$.startedAt'),'')<? LIMIT 20",
     new Date(Date.now() - 600000).toISOString(),

@@ -1,0 +1,1425 @@
+{
+  "formatVersion": 4,
+  "id": "afa",
+  "schoolId": "the-hong-kong-polytechnic-university",
+  "school": "香港理工大学",
+  "name": "MSc in Accounting and Finance Analytics",
+  "shortName": "PolyU · AFA",
+  "aliases": [
+    "港理工",
+    "理大",
+    "AFA",
+    "会计及金融分析"
+  ],
+  "status": "ready",
+  "sourceCount": 32,
+  "questionCount": 83,
+  "summary": "围绕申请动机、职业规划、经历、编程与财会基础展开的历史面试问题。",
+  "updatedAt": "2026-11-06T14:04:10.000Z",
+  "version": 2,
+  "sources": [
+    {
+      "id": "xhs-6757a343000000000600cb0a",
+      "title": "12月10号上午九点半afa面试",
+      "url": "https://www.xiaohongshu.com/explore/6757a343000000000600cb0a",
+      "excerpt": "1.展示id card\n2.自我介绍\n3.你最喜欢的课程\n4.围绕课程问问题（比如我说我喜欢财务会计，她就问我了balance sheet和income statement是啥关系，我英语不会答这么复杂的问题hhh，就随便说了几句）\n5.看你学过编程课程，你学过哪些编程课程，学了些什么（我主要介绍了Python）\n6.为什么选择afa\n7.看你还申请了港理pa，pa给你啥消息了吗\n8.你有啥问题吗\n（我问了afa可以豁免hkcpa吗，他",
+      "content": "1.展示id card\n2.自我介绍\n3.你最喜欢的课程\n4.围绕课程问问题（比如我说我喜欢财务会计，她就问我了balance sheet和income statement是啥关系，我英语不会答这么复杂的问题hhh，就随便说了几句）\n5.看你学过编程课程，你学过哪些编程课程，学了些什么（我主要介绍了Python）\n6.为什么选择afa\n7.看你还申请了港理pa，pa给你啥消息了吗\n8.你有啥问题吗\n（我问了afa可以豁免hkcpa吗，他们说不能哈哈哈，但夸了这是个好问题\n\t\n面试官是一男一女，都很温柔，口音很好（也可能是我是广州人粤式英语听着耳顺（bushi\n#面经[话题]# #港理[话题]# #polyu[话题]# #afa[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-6777581e000000000800c577",
+      "title": "Polyu AFA面经🙏🏻🙏🏻🙏🏻攒人品版",
+      "url": "https://www.xiaohongshu.com/explore/6777581e000000000800c577",
+      "excerpt": "1.简单自我介绍\n2.着重问了我的一段实习经历，运用的指标方法和研究的对象\n3.有没有编程的经历\n是一个女老师和男老师，看上去都心情不好的样子，凶凶的[哭惹R][皱眉R][皱眉R]主要是女老师提问题\n求求让我成为香港留子吧啊啊啊啊啊啊[合十R][合十R][合十R]\n#面经[话题]# #25fall[话题]# #留子[话题]# #polyu[话题]# #好运来[话题]#",
+      "content": "1.简单自我介绍\n2.着重问了我的一段实习经历，运用的指标方法和研究的对象\n3.有没有编程的经历\n是一个女老师和男老师，看上去都心情不好的样子，凶凶的[哭惹R][皱眉R][皱眉R]主要是女老师提问题\n求求让我成为香港留子吧啊啊啊啊啊啊[合十R][合十R][合十R]\n#面经[话题]# #25fall[话题]# #留子[话题]# #polyu[话题]# #好运来[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-67aacc2b0000000029039692",
+      "title": "AFA面经 攒个人品（已offer）",
+      "url": "https://www.xiaohongshu.com/explore/67aacc2b0000000029039692",
+      "excerpt": "半小时前刚面完，全程15min，比预期要长一些\n给接下来的朋友们一些参考\n两个男面试官 看上去像一个RA和一个教授\n\t\n🔶常规问题\n1. 自我介绍\n2. 职业规划\n3.为什么选这个项目（因为我本科金融 经历也和金融强相关）\n4.多个项目录取如何选择\n\t\n🔷非常规简历深挖\n还没面试的家人们千万注意，揣摩一下面试官对你简历的兴趣点，最好是结合一下会计的专业应用[笑哭R]\n我准备的深挖点，一个都没问到，可能太偏金融了\n\t\n1.注意简历里的非常",
+      "content": "半小时前刚面完，全程15min，比预期要长一些\n给接下来的朋友们一些参考\n两个男面试官 看上去像一个RA和一个教授\n\t\n🔶常规问题\n1. 自我介绍\n2. 职业规划\n3.为什么选这个项目（因为我本科金融 经历也和金融强相关）\n4.多个项目录取如何选择\n\t\n🔷非常规简历深挖\n还没面试的家人们千万注意，揣摩一下面试官对你简历的兴趣点，最好是结合一下会计的专业应用[笑哭R]\n我准备的深挖点，一个都没问到，可能太偏金融了\n\t\n1.注意简历里的非常见证书\n三年前我跟着家里人一起考了个证 叫 数据治理工程师，还算个很新鲜的领域，没啥人听过，问我这是个什么证\n2.简历里写了sql的优先准备一下sql的问题，比如sql的常见命令有哪些\n面完问了一下会计的朋友，sql和Excel用的还算比较多，Python和Stata用的少，他抓着我问sql，但是我主要准备了Python和Stata[笑哭R]\n3.Stata用了什么命令（？）\n这个问题我其实没太明白，他说问的不是模型，是处理数据的命令？\n\t\n常规问题答的都还行，挖cv的部分确实有在意料之外，磕磕巴巴答完了，还是尽量挖掘一下自己简历的特色，多准备几个比较边角的问题，这部分确实也是自己没怎么准备到啦，希望能有零点浪漫[自拍R]\n整体面下来发现整个项目非常会计，如果有得幸福n选1，可能真的需要想一想了\n#面经[话题]# #polyu面试[话题]# #港理工afa[话题]# #港理工面试[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-67b7efe6000000000903a352",
+      "title": "PolyU AFA 2.21面经（已ofr）",
+      "url": "https://www.xiaohongshu.com/explore/67b7efe6000000000903a352",
+      "excerpt": "1.briefly introduce yourself（没要求时间）\n2.why afa？afa能怎么样帮助你？\n3.career plan\n4.实习中用过什么分析技能（记不清了 反正就是答VLOOKUP或者Python的那种问题）\n5.有申请其他专业orHK的学校吗\n6.有ofr吗\n7.哪个专业是第一选择\n8.反问\n\t\n两个女老师都好温柔好温柔好喜欢…但不适应温柔的我pardon了两次[微笑R]再求一次零点浪漫[合十R]\n\t\n#面经",
+      "content": "1.briefly introduce yourself（没要求时间）\n2.why afa？afa能怎么样帮助你？\n3.career plan\n4.实习中用过什么分析技能（记不清了 反正就是答VLOOKUP或者Python的那种问题）\n5.有申请其他专业orHK的学校吗\n6.有ofr吗\n7.哪个专业是第一选择\n8.反问\n\t\n两个女老师都好温柔好温柔好喜欢…但不适应温柔的我pardon了两次[微笑R]再求一次零点浪漫[合十R]\n\t\n#面经[话题]#  #香港理工大学[话题]# #港理工afa[话题]# #分享面经攒人品[话题]#\n\t\n【tl：9.29投-2.12面邀-2.21面当晚🔒-2.23零点收ofr】\n【bg问题就先不回了】",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-67be912a0000000009038d17",
+      "title": "港理工afa面经（已offer版）",
+      "url": "https://www.xiaohongshu.com/explore/67be912a0000000009038d17",
+      "excerpt": "2.26号\n女老师问的一些基础性问题：\n1，简短自我介绍\n2，描述一下你的三段实习经历\n3，未来的职业规划\n\t\n换了个男老师问专业相关问题：\n4，问我为啥计量经济学考那么低\n5，反问（我说能豁免hkicpa吗）\n\t\ntl：第一轮卡ddl交的，2.11收到面试邀请，2.26面试，2.27🔒系统，3.1零点offer\n\t\n两个老师都是中国人，也很温柔。\n我的本科是经济学，所以可能专业性问题比较少🥹，总共8分钟结束，期待一个零点浪漫🌹\n#面经",
+      "content": "2.26号\n女老师问的一些基础性问题：\n1，简短自我介绍\n2，描述一下你的三段实习经历\n3，未来的职业规划\n\t\n换了个男老师问专业相关问题：\n4，问我为啥计量经济学考那么低\n5，反问（我说能豁免hkicpa吗）\n\t\ntl：第一轮卡ddl交的，2.11收到面试邀请，2.26面试，2.27🔒系统，3.1零点offer\n\t\n两个老师都是中国人，也很温柔。\n我的本科是经济学，所以可能专业性问题比较少🥹，总共8分钟结束，期待一个零点浪漫🌹\n#面经[话题]# #港理工[话题]# #polyu[话题]# #afa[话题]# #港理工afa[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-67c1345d00000000290251ad",
+      "title": "25.02.28 polyu afa 面经",
+      "url": "https://www.xiaohongshu.com/explore/67c1345d00000000290251ad",
+      "excerpt": "刚刚面了polyu afa感觉有点害怕\n是两位男老师，我以为是两个人坐一起给我面试，没想到他们并不是坐一起的\n1⃣️ 展示身份证和自我介绍\n2⃣️在实习中学到了什么\n3⃣️未来职业规划\n4⃣️因为我职业规划提到想先去四大做审计，所以问我有没有考虑考证比如acca和hkicpa这种\n——然后换另一位面试官来问——\n5⃣️因为看到我cv有辅修，就问我是不是有这个degree\n6⃣️看我有修个课叫财务大数据分析，问我这门课学到了什么\n7⃣️看",
+      "content": "刚刚面了polyu afa感觉有点害怕\n是两位男老师，我以为是两个人坐一起给我面试，没想到他们并不是坐一起的\n1⃣️ 展示身份证和自我介绍\n2⃣️在实习中学到了什么\n3⃣️未来职业规划\n4⃣️因为我职业规划提到想先去四大做审计，所以问我有没有考虑考证比如acca和hkicpa这种\n——然后换另一位面试官来问——\n5⃣️因为看到我cv有辅修，就问我是不是有这个degree\n6⃣️看我有修个课叫财务大数据分析，问我这门课学到了什么\n7⃣️看我有参加个比赛，就问我我这个比赛做了什么\n8⃣️反问\nend\n#面经[话题]# #polyu[话题]# #afa[话题]# #香港硕士申请[话题]# #会计硕士[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-67c143e6000000002903e12e",
+      "title": "港理afa2.28面经攒人品🙏🏻（已offer）",
+      "url": "https://www.xiaohongshu.com/explore/67c143e6000000002903e12e",
+      "excerpt": "是两位男教授面试，一位负责提问基本信息，一位专门问与数据分析相关的问题，第二位老师的语速比较快不太容易听清[笑哭R]但是老师都很和蔼有个问题给我重述了\n下面是我被问到的问题：\n自我介绍+为什么选择这个项目\n你有什么计划吗？\n你会选择在内地工作还是香港工作？\n你有学过程序设计吗，比如python？\n香港学校有很多与数据分析相关的会计类课程，你有申请其他学校当前这类课程吗，你会怎么选呢？\n你还有什么问题吗？\n----------------",
+      "content": "是两位男教授面试，一位负责提问基本信息，一位专门问与数据分析相关的问题，第二位老师的语速比较快不太容易听清[笑哭R]但是老师都很和蔼有个问题给我重述了\n下面是我被问到的问题：\n自我介绍+为什么选择这个项目\n你有什么计划吗？\n你会选择在内地工作还是香港工作？\n你有学过程序设计吗，比如python？\n香港学校有很多与数据分析相关的会计类课程，你有申请其他学校当前这类课程吗，你会怎么选呢？\n你还有什么问题吗？\n------------------------\n终于也感受到了来自坡梨的零点浪漫\ntl大家可以参考：2.28面试-3.4锁--3.5零点offer\n#港理afa面经[话题]# #港理工AFA面试[话题]# #polyu面试[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-68107106000000002301c875",
+      "title": "港理工AFA4.29面经（反套路）",
+      "url": "https://www.xiaohongshu.com/explore/68107106000000002301c875",
+      "excerpt": "标题党了2.24申请 4.16接的面试邀约（可能是考研的同学上岸了把offer给放了）\n1.查看身份证\n2.看我考了acca问我接下来是否会考cpa（原先预设会有自我介绍结果这次没有直接问问题\n3.career-planning(问及我是否会在香港工作\n4.为什么选择PolyU的AFA\n5.会用什么编程语言\n6.谈一谈big data\n7.ask back\n题目基本跟之前准备过的差不多 但直接略过自我介绍有点意外哈哈 后面才开始进入状态",
+      "content": "标题党了2.24申请 4.16接的面试邀约（可能是考研的同学上岸了把offer给放了）\n1.查看身份证\n2.看我考了acca问我接下来是否会考cpa（原先预设会有自我介绍结果这次没有直接问问题\n3.career-planning(问及我是否会在香港工作\n4.为什么选择PolyU的AFA\n5.会用什么编程语言\n6.谈一谈big data\n7.ask back\n题目基本跟之前准备过的差不多 但直接略过自我介绍有点意外哈哈 后面才开始进入状态\n关于acc面试或者面试的tips可以看之前发过的帖子\n#香港理工大学[话题]##25fall[话题]##AFA[话题]# #会计金融与分析[话题]# #面经[话题]# #面试[话题]# #研究生申请[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-68ccc23e0000000013035524",
+      "title": "10.16 PolyU offer+1 附9.19AFA新鲜面经",
+      "url": "https://www.xiaohongshu.com/explore/68ccc23e0000000013035524",
+      "excerpt": "两个面试官姐姐都很好但我太紧张了眼神乱飘\n1.ID\n2.self-intro\n3.career plan\n4.afa能怎么帮助你的career plan\n然后换了另外一个面试官姐姐\n5.我的专业细分是Energy Finance，这个和其他Finance有什么不同\n6.有没有听说过ESG（我回答有之后就没了）\n7.毕业论文有什么想法\n最开始还没听懂毕业论文，又让她解释了一下\n8.反问，我问了有没有实习\n\t\n好紧张好紧张第4个问题以为是问",
+      "content": "两个面试官姐姐都很好但我太紧张了眼神乱飘\n1.ID\n2.self-intro\n3.career plan\n4.afa能怎么帮助你的career plan\n然后换了另外一个面试官姐姐\n5.我的专业细分是Energy Finance，这个和其他Finance有什么不同\n6.有没有听说过ESG（我回答有之后就没了）\n7.毕业论文有什么想法\n最开始还没听懂毕业论文，又让她解释了一下\n8.反问，我问了有没有实习\n\t\n好紧张好紧张第4个问题以为是问我why project\n也没有问我代码什么的，我害怕我露馅准备了很多，结果没想到是其他地方露馅了\n求你了PolyU\n\t\n10.16更新：polyu我们喜欢你\n补个tl：8.2 投递-8.5 abc-9.4面邀-9.19面-10.14锁-10.16 ofr\n#港理工[话题]##afa[话题]##面经[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-68d4afb3000000001301a169",
+      "title": "港理AFA 奇怪的面经（有offer了）",
+      "url": "https://www.xiaohongshu.com/explore/68d4afb3000000001301a169",
+      "excerpt": "我看xhs的大家一般都面了10分钟左右，但是我五分钟就结束了我觉得真的好奇怪啊[哭惹R] 有可能凉凉了\n1.展示身份证\n2.两分钟以内的自我介绍\n3.一个男的professor问我有没有学过Python等软件 我说没有\n然后他又接着问有没有用这些软件做过类似的分析 我继续道歉说没有\n4.还是这个男professor问 我在这个世界上最喜欢的城市是什么（很神奇）\n5.换了一个女professor 问我想从AFA中学到什么或者收获什么\n然后",
+      "content": "我看xhs的大家一般都面了10分钟左右，但是我五分钟就结束了我觉得真的好奇怪啊[哭惹R] 有可能凉凉了\n1.展示身份证\n2.两分钟以内的自我介绍\n3.一个男的professor问我有没有学过Python等软件 我说没有\n然后他又接着问有没有用这些软件做过类似的分析 我继续道歉说没有\n4.还是这个男professor问 我在这个世界上最喜欢的城市是什么（很神奇）\n5.换了一个女professor 问我想从AFA中学到什么或者收获什么\n然后就没了\n总体来说老师都是很和蔼的，语速其实有点快，但能听得懂，听不懂就sorry。\n以及我这真的面的太快了 是不是要🈚了[捂脸R]\n后续：发offer了，养了我八百年的鱼\n#申请季[话题]# #面经[话题]# #港理afa面经[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-68d60d85000000001300fbe4",
+      "title": "面经分享（攒人品版）",
+      "url": "https://www.xiaohongshu.com/explore/68d60d85000000001300fbe4",
+      "excerpt": "9.25早上面试，提前了二十几分钟开始\n第一位面试官（男）：\nself introduction\n问了CV里实习用到的系统以及工具\n会用什么工具（Python？Excel？）\n第二位面试官（女）：\n你未来十年的职业规划是什么？\n没有反问环节，直接结束，面了大概五分钟左右\n\t\n想问问家人们结尾没有正向反馈是默拒的意思吗😭\n#港理工[话题]# #港理工面试[话题]# #港理工afa[话题]#",
+      "content": "9.25早上面试，提前了二十几分钟开始\n第一位面试官（男）：\nself introduction\n问了CV里实习用到的系统以及工具\n会用什么工具（Python？Excel？）\n第二位面试官（女）：\n你未来十年的职业规划是什么？\n没有反问环节，直接结束，面了大概五分钟左右\n\t\n想问问家人们结尾没有正向反馈是默拒的意思吗😭\n#港理工[话题]# #港理工面试[话题]# #港理工afa[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-68e71e8c000000000703bdfc",
+      "title": "PolyU AFA面试repo",
+      "url": "https://www.xiaohongshu.com/explore/68e71e8c000000000703bdfc",
+      "excerpt": "全程都很nice，很友好的面试官，主面试官姓wang，是一位女老师，旁听也是女老师。\n一开始让我简单介绍自己后来问我为什么想来hk？\n我说离家近，她问我家乡后，知道我是安徽人，说安徽也不近，我说比新西兰离家近很多。\n后来问我有没有去过hk？我说小时候陪父母去过3天出差。\n再就是问我有没有学过coding/你为啥不去四大（我说四大老加班）/问我职业规划，我说Google，小米啥的大公司/why大公司？（发展空间多，有人给我指导，工资高）/",
+      "content": "全程都很nice，很友好的面试官，主面试官姓wang，是一位女老师，旁听也是女老师。\n一开始让我简单介绍自己后来问我为什么想来hk？\n我说离家近，她问我家乡后，知道我是安徽人，说安徽也不近，我说比新西兰离家近很多。\n后来问我有没有去过hk？我说小时候陪父母去过3天出差。\n再就是问我有没有学过coding/你为啥不去四大（我说四大老加班）/问我职业规划，我说Google，小米啥的大公司/why大公司？（发展空间多，有人给我指导，工资高）/她说大公司也经常加班哈哈，不过工资确实高呢哈哈，我说奥克兰华为楼就经常大晚上加班呢。大家都在哈哈……#面经[话题]# #面试[话题]# #留学生求职[话题]#\n整体非常轻松，比科大轻松，没问我去不去别的大学，有没有offer，也不刁难我。#留学生实习[话题]#\n不知道能不能面上哈哈哈～\n需要tl和bg请另行dd#申请季[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-68e7312f00000000040011b1",
+      "title": "港理工AFA面经10.9",
+      "url": "https://www.xiaohongshu.com/explore/68e7312f00000000040011b1",
+      "excerpt": "1.简单介绍\n2.用Python做了什么项目？怎么使用Python？（因为我自我介绍的时候说我参加了Python的课程）\n3.长期职业规划\n4.你现在有什么计划？（本人处于毕业在家状态）\n5.如果你被录取了，你觉得你可以给我们项目带来什么？\n6.反问\n啊啊啊啊🆘两位特别特别好的姐姐非常的友善，而且全程都是微笑点头！！一点都不会打断人！！超级好，救命，神仙面试官[抽泣R]希望这次能有好结果！希望港理工早日给我offer\nps：bg双非90",
+      "content": "1.简单介绍\n2.用Python做了什么项目？怎么使用Python？（因为我自我介绍的时候说我参加了Python的课程）\n3.长期职业规划\n4.你现在有什么计划？（本人处于毕业在家状态）\n5.如果你被录取了，你觉得你可以给我们项目带来什么？\n6.反问\n啊啊啊啊🆘两位特别特别好的姐姐非常的友善，而且全程都是微笑点头！！一点都不会打断人！！超级好，救命，神仙面试官[抽泣R]希望这次能有好结果！希望港理工早日给我offer\nps：bg双非90，三段实习经历，两科比赛\n#面经[话题]# #港理工AFA面试[话题]# #polyu[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-690b056c0000000004010f3e",
+      "title": "港理工PA，AFA，Acc三面三中",
+      "url": "https://www.xiaohongshu.com/explore/690b056c0000000004010f3e",
+      "excerpt": "PA\n1.自我介绍\n2.motivation to apply this program\n3.三个accounting program区别\n4.我的audit intern experience\n一共7分钟 问题很genaral,没有深挖\n\t\nAFA\n1.自我介绍\n2.你本科最喜欢的课是什么 我说了data analysis on business 我怀疑是不是因为说了这个他后面两个就都问我data相关\n3.如果给你一个财报，你怎么分析",
+      "content": "PA\n1.自我介绍\n2.motivation to apply this program\n3.三个accounting program区别\n4.我的audit intern experience\n一共7分钟 问题很genaral,没有深挖\n\t\nAFA\n1.自我介绍\n2.你本科最喜欢的课是什么 我说了data analysis on business 我怀疑是不是因为说了这个他后面两个就都问我data相关\n3.如果给你一个财报，你怎么分析 我说先用会计知识，再用SPSS分析 follow up 细问SPSS怎么看\n4.你有什么关于数据分析的经历 我说了都是在学校里上课做project,做系统，说了做那个成绩分析系统 他follow up用什么语言 就我说C语言然后就又重复了一下我做成绩分析系统\n\t\nAcc\n1.自我介绍\n2.depriciation是什么\n3.如果一个公司不做depreciation会发生什么\n4.你实习经历中最印象深刻的一段\n5.你的PS中提到了给被审计公司收集负面新闻，你是怎么做的\n6.用了哪些socoial media\n#26Fall[话题]# #港五[话题]# #港理工[话题]# #港理工面试[话题]# #polyu[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-690b0c07000000000700e5fb",
+      "title": "攒人品帖子",
+      "url": "https://www.xiaohongshu.com/explore/690b0c07000000000700e5fb",
+      "excerpt": "介绍你自己\n你有做过leader吗\n你会一些计算机语言吗\n你去过其他国家吗\n能具体说一下，你为什么选择AFA\n为什么要选择poly\n希望大家面试顺利哦！\n顺带提一嘴🥹\n我提前10分钟点进了链接，等待主持人通过\n因为想着是可以对着我自己练一下\n结果过了半分钟，我念着自我介绍时主持人给我通过了\n非常懵啊小姐姐！\n所以大家如果没准备好别随便进去🥹\n二编：前两天没观察，今天去看了下状态，锁系统了！是好现象吗！🥹\n#面经[话题]# #攒人品攒人品",
+      "content": "介绍你自己\n你有做过leader吗\n你会一些计算机语言吗\n你去过其他国家吗\n能具体说一下，你为什么选择AFA\n为什么要选择poly\n希望大家面试顺利哦！\n顺带提一嘴🥹\n我提前10分钟点进了链接，等待主持人通过\n因为想着是可以对着我自己练一下\n结果过了半分钟，我念着自我介绍时主持人给我通过了\n非常懵啊小姐姐！\n所以大家如果没准备好别随便进去🥹\n二编：前两天没观察，今天去看了下状态，锁系统了！是好现象吗！🥹\n#面经[话题]# #攒人品攒人品攒人品[话题]#  #港理工[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-691581b8000000000402bd9b",
+      "title": "polyu afa 11.7面经（已offer版）",
+      "url": "https://www.xiaohongshu.com/explore/691581b8000000000402bd9b",
+      "excerpt": "1.自我介绍（我带到了我未来的职业规划）\n2.为什么选择afa\n3.本科学习会计 你觉得未来ai在未来你所在行业的作用\n4.比赛里都做了什么学到了什么（我提到了用python做了什么）\n5.比赛关于什么的\n6.比赛的主题是什么\n反问\n整体大概进行了十分钟\n没想到会这么快！7号面的昨天十一点五十九分收到的offer\n希望对后续面试的姐妹们有用！",
+      "content": "1.自我介绍（我带到了我未来的职业规划）\n2.为什么选择afa\n3.本科学习会计 你觉得未来ai在未来你所在行业的作用\n4.比赛里都做了什么学到了什么（我提到了用python做了什么）\n5.比赛关于什么的\n6.比赛的主题是什么\n反问\n整体大概进行了十分钟\n没想到会这么快！7号面的昨天十一点五十九分收到的offer\n希望对后续面试的姐妹们有用！",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-691c206b000000000d00f7f4",
+      "title": "Poly U AFA面经 攒人品～（offer✓）",
+      "url": "https://www.xiaohongshu.com/explore/691c206b000000000d00f7f4",
+      "excerpt": "提前15分钟进去的会场，但是准点才开始哈哈一点没提前[扯脸H]\n检查ID后 两个面试官轮流问（一男一女，女老师看起来像大陆人哈哈）语速适中，而且发音挺标准的，听的很清楚[喝奶茶R]\n\t\n自我介绍\n中外合办项目，实地去过澳洲上课吗？\n实习经历-详细介绍一下\n未来职业规划？\n实习中用没用到coding？\n将来coding可以怎样更好的帮助你的future career\nask back\n\t\n大概就是这些啦～祝大家都能顺利收到offer[派对",
+      "content": "提前15分钟进去的会场，但是准点才开始哈哈一点没提前[扯脸H]\n检查ID后 两个面试官轮流问（一男一女，女老师看起来像大陆人哈哈）语速适中，而且发音挺标准的，听的很清楚[喝奶茶R]\n\t\n自我介绍\n中外合办项目，实地去过澳洲上课吗？\n实习经历-详细介绍一下\n未来职业规划？\n实习中用没用到coding？\n将来coding可以怎样更好的帮助你的future career\nask back\n\t\n大概就是这些啦～祝大家都能顺利收到offer[派对R]\n#面经[话题]# #英文面试[话题]# #offer[话题]##polyu[话题]##港理工afa[话题]# #面试问题[话题]# #香港留學[话题]# #香港理工大学[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-6927b37f000000001e00635b",
+      "title": "PolyU AFA student interview account",
+      "url": "https://www.xiaohongshu.com/explore/6927b37f000000001e00635b",
+      "excerpt": "polyu afa面经\n凉凉的…\n1:show id\n2:自我介绍\n3:问我毕业论文怎么进行的数据分析 在哪找数据\n4:还是毕业论文：得出什么结论\n5:反问\n全程六分钟感觉没救了[哭惹R]#香港理工大学[话题]# #afa[话题]# #面试[话题]##香港留学[话题]##polyu[话题]# #港硕[话题]# #面经[话题]#",
+      "content": "polyu afa面经\n凉凉的…\n1:show id\n2:自我介绍\n3:问我毕业论文怎么进行的数据分析 在哪找数据\n4:还是毕业论文：得出什么结论\n5:反问\n全程六分钟感觉没救了[哭惹R]#香港理工大学[话题]# #afa[话题]# #面试[话题]##香港留学[话题]##polyu[话题]# #港硕[话题]# #面经[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-692bc06e000000001b02425f",
+      "title": "港理工11.28 afa面经（已offer版）",
+      "url": "https://www.xiaohongshu.com/explore/692bc06e000000001b02425f",
+      "excerpt": "bg：211会计本  GPA：85.6分（16/88） 雅思6.5 多段省级商赛奖   一篇论文 四段实习 一年半工作经验\ntl：10.15申请-11.28面试-11.29下offer（速度相当惊人😦）\n天老爷港理工下offer速度太快了，昨天面试第二天就零点浪漫啦\n面经：\n1.自我介绍\n2.why afa\n3.我录取你，你能带给我们专业什么优势\n4.有什么数据分析项目经历？\n5.any questions?\n两位女面试官，一位招生官（",
+      "content": "bg：211会计本  GPA：85.6分（16/88） 雅思6.5 多段省级商赛奖   一篇论文 四段实习 一年半工作经验\ntl：10.15申请-11.28面试-11.29下offer（速度相当惊人😦）\n天老爷港理工下offer速度太快了，昨天面试第二天就零点浪漫啦\n面经：\n1.自我介绍\n2.why afa\n3.我录取你，你能带给我们专业什么优势\n4.有什么数据分析项目经历？\n5.any questions?\n两位女面试官，一位招生官（友好）一位专业课老师（严肃）\n总体问的很简单且节奏快，数据分析经历也没有仔细q我～#offer[话题]# 希望对大家有用#面经[话题]# #研究生申请[话题]# #申请季[话题]# #offer[话题]##港理工[话题]# #港理工AFA面试[话题]# #港理工afa[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-692d4366000000001e029ab2",
+      "title": "10.10港理工afa面经（已offer",
+      "url": "https://www.xiaohongshu.com/explore/692d4366000000001e029ab2",
+      "excerpt": "补一条面经分享帖\n一个女老师和一个男老师，两位老师都很温和！讲话也慢慢的\n1.自我介绍\n2.why AFA\n3.favorite class\n4.我们的项目可以如何帮到你\n5.反问\n\t\ntl：9.16递交——9.26面邀——10.10面试——11.18锁系统——11.19零点offer\n#面经[话题]# #留学申请季[话题]# #留学offer[话题]# #申请季[话题]# 晒晒我的offer #港理工[话题]#",
+      "content": "补一条面经分享帖\n一个女老师和一个男老师，两位老师都很温和！讲话也慢慢的\n1.自我介绍\n2.why AFA\n3.favorite class\n4.我们的项目可以如何帮到你\n5.反问\n\t\ntl：9.16递交——9.26面邀——10.10面试——11.18锁系统——11.19零点offer\n#面经[话题]# #留学申请季[话题]# #留学offer[话题]# #申请季[话题]# 晒晒我的offer #港理工[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-692e5679000000000d03ff60",
+      "title": "2025.12.2polyu afa面经（攒人品版）",
+      "url": "https://www.xiaohongshu.com/explore/692e5679000000000d03ff60",
+      "excerpt": "面试官一男一女（人都很好，挺亲切的）\n1.brief introduction\n2.why hk？why afa？\n3.描述其中一段实习经历？从中学到了什么？\n4.python主要用了哪些库？（因为我3里面的回答有提到用python）\n换一个面试官继续提问\n5.这个项目和fin那些有什么不同？\n6.反问\n然后第一个面试官小姐姐又想到一个问题\n7.有没有international experience\n\t\n面试差不多就是10min，基本准",
+      "content": "面试官一男一女（人都很好，挺亲切的）\n1.brief introduction\n2.why hk？why afa？\n3.描述其中一段实习经历？从中学到了什么？\n4.python主要用了哪些库？（因为我3里面的回答有提到用python）\n换一个面试官继续提问\n5.这个项目和fin那些有什么不同？\n6.反问\n然后第一个面试官小姐姐又想到一个问题\n7.有没有international experience\n\t\n面试差不多就是10min，基本准点开始！\n\t\nTL：10.15投递-11.21面邀-12.2面试-12.3锁-12.5offer\n\t\n希望有零点的浪漫🌹#afa[话题]# #港理工网申[话题]# #港五[话题]# #Polyu[话题]# #港理工申请[话题]# #英文面试[话题]# #diy留学申请[话题]# #港理工面试[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-692e6d79000000001e016a51",
+      "title": "12.2香港理工大学zoom面试",
+      "url": "https://www.xiaohongshu.com/explore/692e6d79000000001e016a51",
+      "excerpt": "两个面试官一男一女\n(年龄都在40岁左右，女士比较和善，男士有点严肃，女面试官主要Python，男面试官一直在深挖CV里面的经历，感觉要求介绍都挺具体的)\n1.自我介绍\n2.Python使用\n3.cv里面为什么没有提到国泰君安\n4.你参与的ssci论文第一段写了什么\n5.提问\n#香港理工大学[话题]# #港理afa面经[话题]# #港硕申请[话题]# #polyu面试[话题]#",
+      "content": "两个面试官一男一女\n(年龄都在40岁左右，女士比较和善，男士有点严肃，女面试官主要Python，男面试官一直在深挖CV里面的经历，感觉要求介绍都挺具体的)\n1.自我介绍\n2.Python使用\n3.cv里面为什么没有提到国泰君安\n4.你参与的ssci论文第一段写了什么\n5.提问\n#香港理工大学[话题]# #港理afa面经[话题]# #港硕申请[话题]# #polyu面试[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-695383d6000000002203ac1e",
+      "title": "港理AFA 超晚但解压的面经（已offer）",
+      "url": "https://www.xiaohongshu.com/explore/695383d6000000002203ac1e",
+      "excerpt": "一、timeline\n9.5申请-9.29收到面试通知-10.10面试-11.19offer\nbtw：看人家没几天就下offer真的很焦虑啊，我一度以为被默拒，完全没想到竟然在一个月后大赦天下把我从冷宫里捞出来，感谢polyu\n\t\n二、面试\n我是正常面试时间，10分钟左右，问题都是在其他帖子里展示过的常规问题\n问题记录\n女老师\n1.展示身份证\n超绝小马虎蛋，准备好所有问题就是没准备身份证，给老师展示了电子版身份证，两位老师说不行，看过我",
+      "content": "一、timeline\n9.5申请-9.29收到面试通知-10.10面试-11.19offer\nbtw：看人家没几天就下offer真的很焦虑啊，我一度以为被默拒，完全没想到竟然在一个月后大赦天下把我从冷宫里捞出来，感谢polyu\n\t\n二、面试\n我是正常面试时间，10分钟左右，问题都是在其他帖子里展示过的常规问题\n问题记录\n女老师\n1.展示身份证\n超绝小马虎蛋，准备好所有问题就是没准备身份证，给老师展示了电子版身份证，两位老师说不行，看过我的学生证后还是决定让我继续面，感谢两位老师，大家千万别忘记拿实体身份证啊\n2.自我介绍\n3.为什么选择 polyU\n4.未来的职业发展\n5.编程问题\n这个问题第一次没听懂，又问了老师一遍，老师解释后同时给出几个例子我才听懂是编程的问题，我回答了一些本科课程使用python的经历\n男老师\n6.ai与会计的关系\n7.反问环节\n顺着想在香港就业说下去，问了老师当时做出在香港就业的考虑，老师明显有点懵，先跟我解释面试时间有限随后简明扼要地回答了我的问题，想给两位老师点赞\n\t\n三、总结\n大家都会有学上的，别太焦虑，别贬低自己，相信一切都是最好的安排#港硕[话题]# #硕士留学[话题]# #香港理工大学[话题]# #polyu[话题]# #留学[话题]# #留学offer[话题]# #港理工[话题]# #26fall[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-6969cf8c0000000022021e8c",
+      "title": "港理工afa面试",
+      "url": "https://www.xiaohongshu.com/explore/6969cf8c0000000022021e8c",
+      "excerpt": "1自我介绍\n2职业规划\n3提到职业规划是当财务分析咨询，问什么公司需要\n4和项目相关的成就，可以是学术上的或者实习上的\n5没有反问直接让我离开会议了，我一开始还懵了一下\n整体面了七分钟，两个老师提问，希望帮到有需要的人",
+      "content": "1自我介绍\n2职业规划\n3提到职业规划是当财务分析咨询，问什么公司需要\n4和项目相关的成就，可以是学术上的或者实习上的\n5没有反问直接让我离开会议了，我一开始还懵了一下\n整体面了七分钟，两个老师提问，希望帮到有需要的人",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-69eae82700000000200387ec",
+      "title": "4.24 polyu afa面经（已offer）",
+      "url": "https://www.xiaohongshu.com/explore/69eae82700000000200387ec",
+      "excerpt": "笑死 申请季的一个面试 写个面经\n1. briefly introduction\n2. why still polyu not others（因为本科polyu\n3. career plan？（我说可能读phd prof说这个项目不是phd导向是就业导向\n4. final year project怎么做的？（intro提到\n5. fyp怎么分工的 （intro提到\n\t\n另外一位老师\n1. study aboard？（我说no因为我gap",
+      "content": "笑死 申请季的一个面试 写个面经\n1. briefly introduction\n2. why still polyu not others（因为本科polyu\n3. career plan？（我说可能读phd prof说这个项目不是phd导向是就业导向\n4. final year project怎么做的？（intro提到\n5. fyp怎么分工的 （intro提到\n\t\n另外一位老师\n1. study aboard？（我说no因为我gap了去实习 如果exchange会延毕）\n2. any leadership？ （简单回答了我组织摄影俱乐部",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-69ef43b0000000001a0376b1",
+      "title": "港理工会计及金融分析面经",
+      "url": "https://www.xiaohongshu.com/explore/69ef43b0000000001a0376b1",
+      "excerpt": "求问26Fall港理工4.24会计及金融分析一起面试的友友们offer情况[扶墙R]\n我的面试十分钟没有问到acc/fin的专业知识，基本问的都是sql、python、ai和领导力，考察的基础但是蛮细的，比如快速说出几个python常用库\n上周五面完目前还没offer，大家有offer的嘛[皱眉R]#香港理工大学[话题]##港理工[话题]##会计及金融分析[话题]##afa[话题]#",
+      "content": "求问26Fall港理工4.24会计及金融分析一起面试的友友们offer情况[扶墙R]\n我的面试十分钟没有问到acc/fin的专业知识，基本问的都是sql、python、ai和领导力，考察的基础但是蛮细的，比如快速说出几个python常用库\n上周五面完目前还没offer，大家有offer的嘛[皱眉R]#香港理工大学[话题]##港理工[话题]##会计及金融分析[话题]##afa[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-6ac5975a0000000018015396",
+      "title": "港理offer已来！！",
+      "url": "https://www.xiaohongshu.com/explore/6ac5975a0000000018015396",
+      "excerpt": "acc（10.5面试-10.28offer）：\n两个很和蔼的教授～先检查了id card，然后是做一个简短的自我介绍\n第一位提问：\n1.看到我还申请了pa和afa，你觉得哪个项目和你最匹配\n2.怎么平衡实习和学校里的课程\n第二位提问：\n1.平常怎么学英语的感觉你的口语很好[害羞R]\n2.更喜欢小组合作还是单独完成\n最后是一个反问，教授也非常仔细的回答啦～总体感觉氛围很轻松也不压力，回答完一个问题会说great\nafa（10.15面试-1",
+      "content": "acc（10.5面试-10.28offer）：\n两个很和蔼的教授～先检查了id card，然后是做一个简短的自我介绍\n第一位提问：\n1.看到我还申请了pa和afa，你觉得哪个项目和你最匹配\n2.怎么平衡实习和学校里的课程\n第二位提问：\n1.平常怎么学英语的感觉你的口语很好[害羞R]\n2.更喜欢小组合作还是单独完成\n最后是一个反问，教授也非常仔细的回答啦～总体感觉氛围很轻松也不压力，回答完一个问题会说great\nafa（10.15面试-10.23 offer）：\n也是两位面试官\n首先是一个brief introduction\n第一位提问：\n1.在科研项目中主要做了什么？用到什么工具？研究了什么？\n2.根据之前回答的追问\n3.三个accounting项目想去afa的占比有多大\n4.ideal career path\n第二位提问：\n1.向longterm career goal努力的过程中现在有遇到什么困难吗\n2.ai对会计的影响\n3.ai的风险\n4.反问\n整体氛围比较轻松，稍微有点卡壳面试官也不会打断，会耐心听完[害羞R][害羞R]\n[赞R][赞R]#24h新鲜面经[话题]# #面经[话题]# #港[话题]#硕 #会计[话题]# #港理工[话题]# #polyu[话题]##afa[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-6ac49f1f000000001500b861",
+      "title": "polyu afa下offer啦！",
+      "url": "https://www.xiaohongshu.com/explore/6ac49f1f000000001500b861",
+      "excerpt": "9.21申-10.2下面-10.13面-10.23 23:59下offer！\n1.自我介绍（why afa没有具体问）\n2.5-10年career plan\n3.选修课想选哪个\n4.商赛经历\n5.why hk\n还是谢谢大家，祝大家一切顺利🥹🥹🥹\n#ployu[话题]# #港理工[话题]# #会计金融[话题]# #面经[话题]# #港硕[话题]##商科[话题]#",
+      "content": "9.21申-10.2下面-10.13面-10.23 23:59下offer！\n1.自我介绍（why afa没有具体问）\n2.5-10年career plan\n3.选修课想选哪个\n4.商赛经历\n5.why hk\n还是谢谢大家，祝大家一切顺利🥹🥹🥹\n#ployu[话题]# #港理工[话题]# #会计金融[话题]# #面经[话题]# #港硕[话题]##商科[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-67775025000000000b014bbe",
+      "title": "是谁港理工afa面试迟到3min",
+      "url": "https://www.xiaohongshu.com/explore/67775025000000000b014bbe",
+      "excerpt": "是我。。因为在实习，并且没有抢到会议室，所以在一个相对安静但是网络巨差的地方，我迟到了3min\n进去之后就问了我3个问题不知道为啥还问了8min\n一个自我介绍，一个实习深挖，一个反问\n谁能有我搞笑呢？我自己流量卡信号不好，我还用了别的卡产生了一大笔套餐外流量。。。。\n\t\n好的很\n#面试迟到[话题]# #凉经[话题]#",
+      "content": "是我。。因为在实习，并且没有抢到会议室，所以在一个相对安静但是网络巨差的地方，我迟到了3min\n进去之后就问了我3个问题不知道为啥还问了8min\n一个自我介绍，一个实习深挖，一个反问\n谁能有我搞笑呢？我自己流量卡信号不好，我还用了别的卡产生了一大笔套餐外流量。。。。\n\t\n好的很\n#面试迟到[话题]# #凉经[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-67c7ded700000000280297df",
+      "title": "PolyU AFA student interview account",
+      "url": "https://www.xiaohongshu.com/explore/67c7ded700000000280297df",
+      "excerpt": "3.5港理工AFA面试问题\n1.说说工作经历\n2.为什么一直这个公司实习，学到了什么？\n3.为什么工作了之后又申请研究生？\n4.近3-5年的career plan\n5.选了三个专业更想去哪一个\n6.反问\n没有自我介绍，有点small talk的感觉，挺casual的。\n不打算去了，没怎么准备，就当练口语了。\n\t\n面试的问题主要还是基于CV和PS，一定要把这两个复习好，关键的地方背一背，基本没问题。\n港理工好像蛮重视实习和工作经验的（或者",
+      "content": "3.5港理工AFA面试问题\n1.说说工作经历\n2.为什么一直这个公司实习，学到了什么？\n3.为什么工作了之后又申请研究生？\n4.近3-5年的career plan\n5.选了三个专业更想去哪一个\n6.反问\n没有自我介绍，有点small talk的感觉，挺casual的。\n不打算去了，没怎么准备，就当练口语了。\n\t\n面试的问题主要还是基于CV和PS，一定要把这两个复习好，关键的地方背一背，基本没问题。\n港理工好像蛮重视实习和工作经验的（或者可能是我个人的情况），所以可以重点关注一下。\n因为我是拿之前ACC的问题模版回答，然后那个老师说感觉你好像比较想做审计，那这个AFA是你的第一选择吗（大概是这个意思），我很诚实地告诉她，如果PA，ACC，AFA的offer都收到了我大概率会选择前两个胜过AFA（1.课程比较难；2.不感兴趣），老师点头了，果然真诚就是必杀技吗[笑哭R]\n#港硕申请[话题]# #港硕[话题]# #PolyU[话题]# #英文面试[话题]# #面经[话题]# #香港理工大学[话题]##面试问题[话题]#  #AFA[话题]# #会计[话题]##金融[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-692803c8000000000d03bd42",
+      "title": "抓马面试经过",
+      "url": "https://www.xiaohongshu.com/explore/692803c8000000000d03bd42",
+      "excerpt": "因为我没有改名所以系统一直找不到我，等了半小时才忍不住打电话问，对方给我改了名字，但是我还是没明白到底在哪改（还没面的小伙伴注意一下）不知道是不是指p2-3这样操作\n面试经过如下：\n1.忽然就进房间了，两个教授都在（不是全屏，可以切小一点，但是不建议看稿子，还是临场发挥的好）因为晚了快半小时，教授还问我什么情况，我就只好苦笑道歉说系统找不到我\n2.展示身份证\n3.自我介绍\n4.第一个教授：科技尤其是ai对我们这个领域的影响（我没好好准备",
+      "content": "因为我没有改名所以系统一直找不到我，等了半小时才忍不住打电话问，对方给我改了名字，但是我还是没明白到底在哪改（还没面的小伙伴注意一下）不知道是不是指p2-3这样操作\n面试经过如下：\n1.忽然就进房间了，两个教授都在（不是全屏，可以切小一点，但是不建议看稿子，还是临场发挥的好）因为晚了快半小时，教授还问我什么情况，我就只好苦笑道歉说系统找不到我\n2.展示身份证\n3.自我介绍\n4.第一个教授：科技尤其是ai对我们这个领域的影响（我没好好准备这个，但是语无伦次地答了一大段）\n5.然后换另一个教授，他问了我的一门课程smart finance教了什么，我就紧急列举了一些模型和算法，他点点头。\n6.还是这位教授，让我讲一下我的一篇论文，但是我才反应过来，我答了另一篇论文。嘴比脑子快\n7.反问\n#香港留学[话题]# #26fall[话题]# #polyu[话题]# #港理工[话题]# #面经[话题]# #afa[话题]#",
+      "type": "已核验学生亲历分享"
+    },
+    {
+      "id": "xhs-681054d400000000230153d0",
+      "title": "港理工的AFA专业面试结束了",
+      "url": "https://www.xiaohongshu.com/explore/681054d400000000230153d0",
+      "excerpt": "真的是紧张完了，提前四十分钟进去等，竟然都忘了拿身份证了。赶紧从房间跑到门口柜里子拿，太抱歉了，让两位面试官老师看着我跑进跑出的。等我坐下后，其中一个男老师看着我的简历问学历的问题，因为我本科是工科，又有金融学辅修专业的学位，就省略了自我介绍部分，直接开始问问题。之后又问为什么选择这个专业，未来的职业规划，有没有学过计算机相关的知识，还有因为我的工作经验时间很长，另一个女老师问了我在工作中最大的成就是什么。整个过程十分钟左右。有社死又紧",
+      "content": "真的是紧张完了，提前四十分钟进去等，竟然都忘了拿身份证了。赶紧从房间跑到门口柜里子拿，太抱歉了，让两位面试官老师看着我跑进跑出的。等我坐下后，其中一个男老师看着我的简历问学历的问题，因为我本科是工科，又有金融学辅修专业的学位，就省略了自我介绍部分，直接开始问问题。之后又问为什么选择这个专业，未来的职业规划，有没有学过计算机相关的知识，还有因为我的工作经验时间很长，另一个女老师问了我在工作中最大的成就是什么。整个过程十分钟左右。有社死又紧张地结束了。坐等邮件吧，希望是好消息。#我的留学故事[话题]# #雅思备考[话题]# #港理工[话题]# #AFA[话题]#  #会计与金融分析专业#港硕面试[话题]#",
+      "type": "已核验学生亲历分享"
+    }
+  ],
+  "questions": [
+    {
+      "id": "category-introduction-motivation-q1",
+      "title": "简短自我介绍",
+      "zh": "请简要介绍你自己。",
+      "en": "Could you briefly introduce yourself?",
+      "theme": "自我介绍与申请动机",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6757a343000000000600cb0a",
+        "xhs-6ac5975a0000000018015396",
+        "xhs-67775025000000000b014bbe"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-introduction-motivation-q2",
+      "title": "两分钟以内的自我介绍",
+      "zh": "请在两分钟以内完成自我介绍。",
+      "en": "Please introduce yourself in no more than two minutes.",
+      "theme": "自我介绍与申请动机",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68d4afb3000000001301a169"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-introduction-motivation-q3",
+      "title": "为什么选择AFA",
+      "zh": "为什么选择会计及金融分析（AFA）项目？",
+      "en": "Why do you want to study Accounting and Finance Analytics?",
+      "theme": "自我介绍与申请动机",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6757a343000000000600cb0a",
+        "xhs-690b0c07000000000700e5fb",
+        "xhs-691581b8000000000402bd9b"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-introduction-motivation-q4",
+      "title": "为什么选择香港理工大学",
+      "zh": "为什么选择香港理工大学？",
+      "en": "Why have you chosen The Hong Kong Polytechnic University?",
+      "theme": "自我介绍与申请动机",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-690b0c07000000000700e5fb",
+        "xhs-695383d6000000002203ac1e"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-introduction-motivation-q5",
+      "title": "为什么到香港学习",
+      "zh": "为什么希望到香港学习？",
+      "en": "Why would you like to study in Hong Kong?",
+      "theme": "自我介绍与申请动机",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68e71e8c000000000703bdfc",
+        "xhs-692e5679000000000d03ff60",
+        "xhs-6ac49f1f000000001500b861"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-introduction-motivation-q6",
+      "title": "本校毕业后继续选择PolyU",
+      "zh": "你已经在香港理工大学完成本科，为什么仍然选择PolyU，而不是其他学校？",
+      "en": "You completed your undergraduate degree at PolyU. Why choose PolyU again?",
+      "theme": "自我介绍与申请动机",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-69eae82700000000200387ec"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-introduction-motivation-q7",
+      "title": "工作后再读研究生",
+      "zh": "为什么在工作之后又决定申请研究生？",
+      "en": "Why apply for postgraduate study after working?",
+      "theme": "自我介绍与申请动机",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67c7ded700000000280297df"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-programme-choice-q1",
+      "title": "希望从AFA获得什么",
+      "zh": "你希望从AFA项目中学到什么，或获得什么？",
+      "en": "What do you hope to gain from AFA?",
+      "theme": "项目理解与申请选择",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68d4afb3000000001301a169",
+        "xhs-692d4366000000001e029ab2"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-programme-choice-q2",
+      "title": "AFA如何支持职业目标",
+      "zh": "AFA项目能够怎样帮助你实现职业规划？",
+      "en": "How could AFA help you achieve your career goals?",
+      "theme": "项目理解与申请选择",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68ccc23e0000000013035524",
+        "xhs-67b7efe6000000000903a352"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-programme-choice-q3",
+      "title": "你能为项目带来什么",
+      "zh": "如果你被录取，你能为AFA项目带来什么优势或贡献？",
+      "en": "What could you contribute to the AFA programme?",
+      "theme": "项目理解与申请选择",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68e7312f00000000040011b1",
+        "xhs-692bc06e000000001b02425f"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-programme-choice-q4",
+      "title": "AFA与金融项目的区别",
+      "zh": "你认为AFA与金融类硕士项目有什么不同？",
+      "en": "How does AFA differ from a general finance master's programme?",
+      "theme": "项目理解与申请选择",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-692e5679000000000d03ff60"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-programme-choice-q5",
+      "title": "其他申请与录取情况",
+      "zh": "你还申请了哪些学校或专业？目前是否已经获得录取？",
+      "en": "Which other programmes have you applied to, and have you received any offers?",
+      "theme": "项目理解与申请选择",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67b7efe6000000000903a352",
+        "xhs-67b7efe6000000000903a352"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-programme-choice-q6",
+      "title": "多个项目录取时如何选择",
+      "zh": "如果同时获得多个项目的录取，你会如何选择？哪个项目是你的第一选择？",
+      "en": "How would you choose between several offers? Which programme is your first choice?",
+      "theme": "项目理解与申请选择",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67aacc2b0000000029039692",
+        "xhs-67b7efe6000000000903a352",
+        "xhs-67c7ded700000000280297df"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-programme-choice-q7",
+      "title": "同类会计数据分析项目的选择",
+      "zh": "香港有不少与数据分析相关的会计类项目。你是否申请了其他学校的同类项目？你会如何选择？",
+      "en": "Have you applied to similar accounting analytics programmes, and how would you choose?",
+      "theme": "项目理解与申请选择",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67c143e6000000002903e12e"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-programme-choice-q8",
+      "title": "AFA的申请优先级",
+      "zh": "在你申请的三个会计类项目中，你有多大意愿选择AFA？",
+      "en": "How strongly would you prefer AFA among your three accounting applications?",
+      "theme": "项目理解与申请选择",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6ac5975a0000000018015396"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-programme-choice-q9",
+      "title": "PA申请进度",
+      "zh": "你还申请了PolyU的PA项目，目前是否收到该项目的消息？",
+      "en": "Have you received any updates from the PolyU PA programme you also applied to?",
+      "theme": "项目理解与申请选择",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6757a343000000000600cb0a"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-programme-choice-q10",
+      "title": "感兴趣的选修方向",
+      "zh": "如果入读AFA，你想选择哪一门选修课？",
+      "en": "Which elective would you be interested in taking?",
+      "theme": "项目理解与申请选择",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6ac49f1f000000001500b861"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-career-q1",
+      "title": "未来职业规划",
+      "zh": "你未来的职业规划是什么？",
+      "en": "What are your career plans?",
+      "theme": "职业规划与发展路径",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67b7efe6000000000903a352",
+        "xhs-691c206b000000000d00f7f4",
+        "xhs-681054d400000000230153d0"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-career-q2",
+      "title": "未来三至五年的规划",
+      "zh": "请介绍你未来三至五年的职业规划。",
+      "en": "What would you like to achieve over the next three to five years?",
+      "theme": "职业规划与发展路径",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67c7ded700000000280297df"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-career-q3",
+      "title": "未来五至十年的规划",
+      "zh": "请介绍你未来五至十年的职业规划。",
+      "en": "What is your five-to-ten-year career plan?",
+      "theme": "职业规划与发展路径",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6ac49f1f000000001500b861"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-career-q4",
+      "title": "未来十年的规划",
+      "zh": "你未来十年的职业规划是什么？",
+      "en": "Where would you like to be professionally in ten years?",
+      "theme": "职业规划与发展路径",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68d60d85000000001300fbe4"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-career-q5",
+      "title": "香港与内地的就业选择",
+      "zh": "毕业后，你会选择在香港还是内地工作？",
+      "en": "Would you prefer to work in Hong Kong or mainland China after graduation?",
+      "theme": "职业规划与发展路径",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67c143e6000000002903e12e",
+        "xhs-68107106000000002301c875"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-career-q6",
+      "title": "为什么不选择四大",
+      "zh": "为什么你不考虑到四大会计师事务所工作？",
+      "en": "Why are you not considering a Big Four accounting firm?",
+      "theme": "职业规划与发展路径",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68e71e8c000000000703bdfc"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-career-q7",
+      "title": "为什么选择大公司",
+      "zh": "为什么希望到大公司工作？",
+      "en": "Why would you be interested in working for a large organisation?",
+      "theme": "职业规划与发展路径",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68e71e8c000000000703bdfc"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-career-q8",
+      "title": "财务分析咨询岗位的需求方",
+      "zh": "你提到希望从事财务分析咨询，哪些公司需要这类岗位或服务？",
+      "en": "Which businesses need financial analysis or risk consulting services?",
+      "theme": "职业规划与发展路径",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6969cf8c0000000022021e8c"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-career-q9",
+      "title": "实现长期目标的困难",
+      "zh": "在朝长期职业目标努力的过程中，你目前遇到了哪些困难？",
+      "en": "What challenges do you need to overcome to reach your long-term goal?",
+      "theme": "职业规划与发展路径",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6ac5975a0000000018015396"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-career-q10",
+      "title": "审计职业目标与专业证书",
+      "zh": "你希望先进入四大从事审计，是否考虑考取ACCA、HKICPA等专业资格？",
+      "en": "You hope to start in Big Four audit. Have you considered ACCA or HKICPA?",
+      "theme": "职业规划与发展路径",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67c1345d00000000290251ad"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-career-q11",
+      "title": "取得ACCA后的考证计划",
+      "zh": "你已经考过ACCA，接下来是否打算考CPA？",
+      "en": "After completing ACCA, do you plan to take CPA?",
+      "theme": "职业规划与发展路径",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68107106000000002301c875"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-career-q12",
+      "title": "毕业后的当前计划",
+      "zh": "你目前已经毕业，现在有什么计划？",
+      "en": "What are your current plans after graduation?",
+      "theme": "职业规划与发展路径",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68e7312f00000000040011b1"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-internship-q1",
+      "title": "介绍实习或工作经历",
+      "zh": "请介绍你的实习或工作经历。",
+      "en": "Could you describe your internship experience?",
+      "theme": "实习、工作与个人成果",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-691c206b000000000d00f7f4",
+        "xhs-67c7ded700000000280297df",
+        "xhs-67775025000000000b014bbe"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-internship-q2",
+      "title": "三段实习经历",
+      "zh": "请介绍你的三段实习经历。",
+      "en": "Could you walk us through your three internships?",
+      "theme": "实习、工作与个人成果",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67be912a0000000009038d17"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-internship-q3",
+      "title": "实习中的研究对象与方法",
+      "zh": "在你提到的这段实习中，研究对象是什么？使用了哪些指标和方法？",
+      "en": "What information did you work with in your internship, and how did you analyse it?",
+      "theme": "实习、工作与个人成果",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6777581e000000000800c577"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-internship-q4",
+      "title": "实习中的学习与收获",
+      "zh": "你在这段实习中学到了什么？",
+      "en": "What did you learn from your internship?",
+      "theme": "实习、工作与个人成果",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67c1345d00000000290251ad",
+        "xhs-692e5679000000000d03ff60"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-internship-q5",
+      "title": "持续在同一公司的原因",
+      "zh": "为什么一直在这家公司实习？你从中学到了什么？",
+      "en": "Why have you continued interning at the same company, and what have you learnt?",
+      "theme": "实习、工作与个人成果",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67c7ded700000000280297df"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-internship-q6",
+      "title": "实习使用的系统与工具",
+      "zh": "你在简历所列的实习中使用了哪些系统和工具？",
+      "en": "Which systems and tools did you use during your internships?",
+      "theme": "实习、工作与个人成果",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68d60d85000000001300fbe4"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-internship-q7",
+      "title": "实习中的数据分析技能",
+      "zh": "你在实习中使用过哪些数据分析技能或工具？",
+      "en": "What data analysis skills did you apply in your internships?",
+      "theme": "实习、工作与个人成果",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67b7efe6000000000903a352"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-internship-q8",
+      "title": "与项目相关的个人成就",
+      "zh": "请介绍一项与AFA项目相关的成就，可以来自学术或实习经历。",
+      "en": "What achievement best demonstrates your suitability for AFA?",
+      "theme": "实习、工作与个人成果",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6969cf8c0000000022021e8c"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-internship-q9",
+      "title": "工作中的最大成就",
+      "zh": "你在工作中取得的最大成就是什么？",
+      "en": "What are you most proud of from your internship work?",
+      "theme": "实习、工作与个人成果",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-681054d400000000230153d0"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-internship-q10",
+      "title": "简历中的经历遗漏",
+      "zh": "为什么你的简历中没有列出刚才提到的那段实习？",
+      "en": "Why was the internship you mentioned not included in your CV?",
+      "theme": "实习、工作与个人成果",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-692e6d79000000001e016a51"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-research-team-q1",
+      "title": "科研任务、工具与研究对象",
+      "zh": "你在科研项目中主要做了什么？研究的内容是什么？使用了哪些工具？",
+      "en": "What did you do in your research, what did you study, and which tools did you use?",
+      "theme": "科研、竞赛与团队协作",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6ac5975a0000000018015396"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-research-team-q2",
+      "title": "毕业论文的数据与分析方法",
+      "zh": "你的毕业论文是怎样进行数据分析的？数据从哪里获取？",
+      "en": "What data and methods did you use in your graduation thesis?",
+      "theme": "科研、竞赛与团队协作",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6927b37f000000001e00635b"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-research-team-q3",
+      "title": "毕业论文的结论",
+      "zh": "你的毕业论文得出了什么结论？",
+      "en": "What did your graduation thesis conclude?",
+      "theme": "科研、竞赛与团队协作",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6927b37f000000001e00635b"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-research-team-q4",
+      "title": "参与论文的第一段内容",
+      "zh": "你参与的那篇SSCI论文，第一段写了什么？",
+      "en": "What did the first paragraph of the SSCI paper you contributed to say?",
+      "theme": "科研、竞赛与团队协作",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-692e6d79000000001e016a51"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-research-team-q5",
+      "title": "介绍论文研究",
+      "zh": "请介绍你的一篇论文。",
+      "en": "Could you introduce one of your papers?",
+      "theme": "科研、竞赛与团队协作",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-692803c8000000000d03bd42"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-research-team-q6",
+      "title": "毕业论文的研究设想",
+      "zh": "你对毕业论文有什么想法？",
+      "en": "What would you like to investigate in your graduation research?",
+      "theme": "科研、竞赛与团队协作",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68ccc23e0000000013035524"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-research-team-q7",
+      "title": "FYP的研究做法",
+      "zh": "你的毕业项目（FYP）是怎样开展的？",
+      "en": "How did you carry out your final-year project?",
+      "theme": "科研、竞赛与团队协作",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-69eae82700000000200387ec"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-research-team-q8",
+      "title": "FYP的团队分工",
+      "zh": "你的毕业项目（FYP）中，团队是如何分工的？",
+      "en": "How was the work divided in your final-year project?",
+      "theme": "科研、竞赛与团队协作",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-69eae82700000000200387ec"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-research-team-q9",
+      "title": "竞赛经历与个人收获",
+      "zh": "你在比赛中做了什么，又学到了什么？",
+      "en": "What did you do in a competition, and what did you learn?",
+      "theme": "科研、竞赛与团队协作",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67c1345d00000000290251ad",
+        "xhs-691581b8000000000402bd9b",
+        "xhs-6ac49f1f000000001500b861"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-research-team-q10",
+      "title": "比赛主题",
+      "zh": "你参加的比赛是关于什么的？主题是什么？",
+      "en": "What was the theme of the financial competition you entered?",
+      "theme": "科研、竞赛与团队协作",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-691581b8000000000402bd9b",
+        "xhs-691581b8000000000402bd9b"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-research-team-q11",
+      "title": "领导与组织经历",
+      "zh": "你是否有担任负责人或组织者的经历？",
+      "en": "Can you give an example of leadership or organisation?",
+      "theme": "科研、竞赛与团队协作",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-690b0c07000000000700e5fb",
+        "xhs-69eae82700000000200387ec"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q1",
+      "title": "编程与计算机学习经历",
+      "zh": "你是否学过编程或计算机相关知识？学过哪些编程课程，学习了什么内容？",
+      "en": "What programming or computing knowledge have you studied?",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6757a343000000000600cb0a",
+        "xhs-67c143e6000000002903e12e",
+        "xhs-681054d400000000230153d0",
+        "xhs-68e71e8c000000000703bdfc"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q2",
+      "title": "使用过的编程语言",
+      "zh": "你会使用哪些编程语言？",
+      "en": "Which programming languages can you use?",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68107106000000002301c875",
+        "xhs-690b0c07000000000700e5fb"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q3",
+      "title": "Python及分析软件的使用经历",
+      "zh": "你是否学过Python等软件？是否使用这些软件做过分析？",
+      "en": "Have you used Python or similar software for analysis?",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68d4afb3000000001301a169",
+        "xhs-68d4afb3000000001301a169"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q4",
+      "title": "Python或Excel工具能力",
+      "zh": "你会使用哪些工具，例如Python或Excel？",
+      "en": "Which tools can you use, such as Python or Excel?",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68d60d85000000001300fbe4"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q5",
+      "title": "Python项目与具体用法",
+      "zh": "你用Python做过什么项目？在项目中具体怎样使用Python？",
+      "en": "Tell us about a Python project and how you used it.",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68e7312f00000000040011b1"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q6",
+      "title": "使用过的Python库",
+      "zh": "你主要使用过哪些Python库？",
+      "en": "Which Python libraries have you used, and what are they for?",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-692e5679000000000d03ff60"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q7",
+      "title": "快速列举Python常用库",
+      "zh": "请快速说出几个Python常用库。",
+      "en": "Could you quickly name several common Python libraries?",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-69ef43b0000000001a0376b1"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q8",
+      "title": "SQL常见命令",
+      "zh": "SQL中常见的命令有哪些？",
+      "en": "What are some common SQL commands or clauses?",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67aacc2b0000000029039692"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q9",
+      "title": "Stata的数据处理命令",
+      "zh": "你在Stata中使用过哪些处理数据的命令？",
+      "en": "Which Stata commands have you used for data preparation?",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67aacc2b0000000029039692",
+        "xhs-67aacc2b0000000029039692"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q10",
+      "title": "SPSS分析财报的方法",
+      "zh": "你提到会使用SPSS分析财报，具体会怎样分析？",
+      "en": "How have you used SPSS to analyse financial statements?",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-690b056c0000000004010f3e"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q11",
+      "title": "数据分析项目与实现语言",
+      "zh": "你做过哪些数据分析项目？项目使用了什么编程语言？",
+      "en": "What data analysis projects have you completed, and which tools did you use?",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-690b056c0000000004010f3e",
+        "xhs-690b056c0000000004010f3e",
+        "xhs-692bc06e000000001b02425f"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q12",
+      "title": "实习中的编程应用",
+      "zh": "你在实习中是否用到了编程？",
+      "en": "Did you use programming during your internships?",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-691c206b000000000d00f7f4"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-coding-q13",
+      "title": "编程对未来职业的帮助",
+      "zh": "编程能力可以怎样帮助你未来的职业发展？",
+      "en": "How could programming help your future career?",
+      "theme": "编程工具与数据分析",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-691c206b000000000d00f7f4"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-accounting-industry-q1",
+      "title": "资产负债表与利润表的关系",
+      "zh": "资产负债表（balance sheet）与利润表（income statement）之间是什么关系？",
+      "en": "How are the balance sheet and income statement connected?",
+      "theme": "财会基础与行业认知",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6757a343000000000600cb0a"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-accounting-industry-q2",
+      "title": "如何分析一份财务报表",
+      "zh": "如果给你一份财务报表，你会怎样分析？",
+      "en": "How would you analyse a set of financial statements?",
+      "theme": "财会基础与行业认知",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-690b056c0000000004010f3e"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-accounting-industry-q3",
+      "title": "大数据的理解",
+      "zh": "请谈谈你对大数据（big data）的理解。",
+      "en": "What does big data mean to you?",
+      "theme": "财会基础与行业认知",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68107106000000002301c875"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-accounting-industry-q4",
+      "title": "ESG认知",
+      "zh": "你是否了解ESG？",
+      "en": "What is ESG, and how does it relate to financial analysis?",
+      "theme": "财会基础与行业认知",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68ccc23e0000000013035524"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-accounting-industry-q5",
+      "title": "AI与会计行业",
+      "zh": "你认为AI与会计有什么关系？未来会对会计行业产生什么影响？",
+      "en": "How do you think AI will affect the accounting profession?",
+      "theme": "财会基础与行业认知",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-691581b8000000000402bd9b",
+        "xhs-695383d6000000002203ac1e",
+        "xhs-6ac5975a0000000018015396"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-accounting-industry-q6",
+      "title": "AI在本领域的影响",
+      "zh": "你认为科技，尤其是AI，会怎样影响你所在的领域？",
+      "en": "How might AI change financial risk analysis or due diligence?",
+      "theme": "财会基础与行业认知",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-692803c8000000000d03bd42"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-accounting-industry-q7",
+      "title": "AI的风险",
+      "zh": "你认为AI可能带来哪些风险？",
+      "en": "What risks could AI create in financial work?",
+      "theme": "财会基础与行业认知",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6ac5975a0000000018015396"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-academic-international-q1",
+      "title": "最喜欢的本科课程",
+      "zh": "你在本科阶段最喜欢哪一门课程？",
+      "en": "What was your favourite undergraduate course?",
+      "theme": "学术背景与国际经历",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6757a343000000000600cb0a",
+        "xhs-690b056c0000000004010f3e",
+        "xhs-692d4366000000001e029ab2"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-academic-international-q2",
+      "title": "财务大数据分析课程所学",
+      "zh": "你在财务大数据分析课程中学到了什么？",
+      "en": "What did you learn in your financial big-data analysis course?",
+      "theme": "学术背景与国际经历",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67c1345d00000000290251ad"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-academic-international-q3",
+      "title": "Smart Finance课程内容",
+      "zh": "你的Smart Finance课程主要教授了什么内容？",
+      "en": "What did your Smart Finance course cover?",
+      "theme": "学术背景与国际经历",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-692803c8000000000d03bd42"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-academic-international-q4",
+      "title": "能源金融与其他金融方向的区别",
+      "zh": "你的专业方向是能源金融（Energy Finance），它与其他金融方向有什么不同？",
+      "en": "How does your Energy Finance specialism differ from other finance fields?",
+      "theme": "学术背景与国际经历",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68ccc23e0000000013035524"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-academic-international-q5",
+      "title": "计量经济学成绩",
+      "zh": "为什么你的计量经济学成绩偏低？",
+      "en": "Why was your econometrics grade relatively low?",
+      "theme": "学术背景与国际经历",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67be912a0000000009038d17"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-academic-international-q6",
+      "title": "辅修学位情况",
+      "zh": "你在简历中列出了辅修经历，是否获得了相应学位？",
+      "en": "Did you obtain a degree for the minor listed in your CV?",
+      "theme": "学术背景与国际经历",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67c1345d00000000290251ad"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-academic-international-q7",
+      "title": "数据治理工程师证书",
+      "zh": "你简历中的数据治理工程师证书是什么？",
+      "en": "What is the data governance engineer certificate on your CV?",
+      "theme": "学术背景与国际经历",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-67aacc2b0000000029039692",
+        "xhs-67aacc2b0000000029039692"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-academic-international-q8",
+      "title": "海外与国际经历",
+      "zh": "你是否有海外学习或其他国际经历？",
+      "en": "What international or cross-cultural learning experience do you have?",
+      "theme": "学术背景与国际经历",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-690b0c07000000000700e5fb",
+        "xhs-692e5679000000000d03ff60",
+        "xhs-69eae82700000000200387ec"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-academic-international-q9",
+      "title": "中外合作项目的赴海外经历",
+      "zh": "你就读中外合作项目期间，是否实际到澳大利亚上过课？",
+      "en": "Did the joint programme involve studying physically in Australia?",
+      "theme": "学术背景与国际经历",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-691c206b000000000d00f7f4"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-academic-international-q10",
+      "title": "曾经到访香港的经历",
+      "zh": "你以前是否到过香港？",
+      "en": "Have you visited Hong Kong before?",
+      "theme": "学术背景与国际经历",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68e71e8c000000000703bdfc"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-academic-international-q11",
+      "title": "家乡与赴港动机的追问",
+      "zh": "你的家乡在哪里？",
+      "en": "Where are you from?",
+      "theme": "学术背景与国际经历",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68e71e8c000000000703bdfc"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-academic-international-q12",
+      "title": "最喜欢的城市",
+      "zh": "世界上你最喜欢的城市是哪一座？",
+      "en": "What is your favourite city in the world?",
+      "theme": "学术背景与国际经历",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-68d4afb3000000001301a169"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    },
+    {
+      "id": "category-ask-back-q1",
+      "title": "向面试官提问",
+      "zh": "你还有什么问题想问我们？",
+      "en": "Do you have any questions for us?",
+      "theme": "反问环节",
+      "mode": "oral",
+      "sourceIds": [
+        "xhs-6757a343000000000600cb0a",
+        "xhs-67b7efe6000000000903a352",
+        "xhs-692e5679000000000d03ff60",
+        "xhs-692bc06e000000001b02425f"
+      ],
+      "intent": "历史亲历面经整理；结合实际背景回应问题"
+    }
+  ],
+  "interviewFlow": {
+    "overview": "AFA的历史面经中，常见安排是英语Zoom个人面试，由两位考官轮流提问，记录的面试时长约5至15分钟。问题围绕申请动机、职业规划与个人经历展开，并可能追问编程工具和财会基础。",
+    "steps": [
+      {
+        "title": "候场与身份核验",
+        "description": "按邀请进入Zoom候场室，使用要求的显示名，等待获准入场后核验身份证件。面经中有使用英文全名及出示实体身份证件的要求。",
+        "preparation": "",
+        "basis": "history",
+        "sourceIds": [
+          "xhs-68e71e8c000000000703bdfc",
+          "xhs-695383d6000000002203ac1e",
+          "xhs-68d4afb3000000001301a169",
+          "xhs-68107106000000002301c875",
+          "xhs-67aacc2b0000000029039692",
+          "xhs-692e5679000000000d03ff60",
+          "xhs-68d60d85000000001300fbe4",
+          "xhs-690b056c0000000004010f3e",
+          "xhs-6969cf8c0000000022021e8c"
+        ],
+        "materialIds": []
+      },
+      {
+        "title": "简短自我介绍",
+        "description": "概括教育背景和代表经历。有的场次要求两分钟以内，部分场次会省略自我介绍，直接进入提问。",
+        "preparation": "",
+        "basis": "history",
+        "sourceIds": [
+          "xhs-68e71e8c000000000703bdfc",
+          "xhs-695383d6000000002203ac1e",
+          "xhs-68d4afb3000000001301a169",
+          "xhs-68107106000000002301c875",
+          "xhs-67aacc2b0000000029039692",
+          "xhs-692e5679000000000d03ff60",
+          "xhs-68d60d85000000001300fbe4",
+          "xhs-690b056c0000000004010f3e",
+          "xhs-6969cf8c0000000022021e8c"
+        ],
+        "materialIds": []
+      },
+      {
+        "title": "申请动机与职业规划",
+        "description": "常见问题包括为什么选择AFA、PolyU或香港，以及职业目标、项目如何支持个人发展和其他申请的选择。",
+        "preparation": "",
+        "basis": "history",
+        "sourceIds": [
+          "xhs-68e71e8c000000000703bdfc",
+          "xhs-695383d6000000002203ac1e",
+          "xhs-68d4afb3000000001301a169",
+          "xhs-68107106000000002301c875",
+          "xhs-67aacc2b0000000029039692",
+          "xhs-692e5679000000000d03ff60",
+          "xhs-68d60d85000000001300fbe4",
+          "xhs-690b056c0000000004010f3e",
+          "xhs-6969cf8c0000000022021e8c"
+        ],
+        "materialIds": []
+      },
+      {
+        "title": "个人经历与专业追问",
+        "description": "结合简历和申请材料追问实习、论文、竞赛及个人工作，也可能涉及Python库、SQL/Stata操作、财报分析或AI与会计的关系。两位考官可能切换提问。",
+        "preparation": "",
+        "basis": "history",
+        "sourceIds": [
+          "xhs-68e71e8c000000000703bdfc",
+          "xhs-695383d6000000002203ac1e",
+          "xhs-68d4afb3000000001301a169",
+          "xhs-68107106000000002301c875",
+          "xhs-67aacc2b0000000029039692",
+          "xhs-692e5679000000000d03ff60",
+          "xhs-68d60d85000000001300fbe4",
+          "xhs-690b056c0000000004010f3e",
+          "xhs-6969cf8c0000000022021e8c"
+        ],
+        "materialIds": []
+      },
+      {
+        "title": "反问与结束",
+        "description": "设有反问的场次，考官会询问学生是否还有问题；也有场次在问答后直接结束，不设反问。",
+        "preparation": "",
+        "basis": "history",
+        "sourceIds": [
+          "xhs-68e71e8c000000000703bdfc",
+          "xhs-695383d6000000002203ac1e",
+          "xhs-68d4afb3000000001301a169",
+          "xhs-68107106000000002301c875",
+          "xhs-67aacc2b0000000029039692",
+          "xhs-692e5679000000000d03ff60",
+          "xhs-68d60d85000000001300fbe4",
+          "xhs-690b056c0000000004010f3e",
+          "xhs-6969cf8c0000000022021e8c"
+        ],
+        "materialIds": []
+      }
+    ],
+    "variations": [
+      "提问顺序和侧重点会随学生背景、考官及场次变化，可按上述常见环节理解整场面试。"
+    ]
+  },
+  "writtenExam": {
+    "status": "absent",
+    "evidence": [],
+    "questions": [],
+    "confirmation": {
+      "note": "委托者明确确认：已确认无笔试",
+      "scope": "本次PolyU AFA面试总结适用范围",
+      "confirmedAt": "2026-11-06"
+    }
+  }
+}

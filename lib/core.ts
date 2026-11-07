@@ -1,4 +1,5 @@
-import type { Material } from "./types";
+import type { Material, KnowledgeQuestion, Report } from "./types";
+import { checkCurrentReport } from "./document-format";
 import { reportSchema, schemaIssuePaths } from "./report-schema";
 export class ApiError extends Error {
   status: number;
@@ -55,6 +56,7 @@ export function checkReport(
   input: unknown,
   programmeId: string,
   materials: Material[],
+  expectedQuestions?: KnowledgeQuestion[],
 ) {
   const parsed = reportSchema.safeParse(input);
   if (!parsed.success)
@@ -66,6 +68,13 @@ export function checkReport(
       },
     ];
   const r = parsed.data;
+  if (r.formatVersion === 4)
+    return checkCurrentReport(
+      r as Report,
+      programmeId,
+      materials,
+      expectedQuestions,
+    );
   const core = Array.isArray(r.core) ? r.core : [],
     ext = Array.isArray(r.extensions) ? r.extensions : [],
     sources = Array.isArray(r.sources) ? r.sources : [],
@@ -116,6 +125,15 @@ export function checkReport(
       "目标项目",
       r.programmeId === programmeId,
       "报告固定目标专业与资料版本",
+    ),
+    check(
+      "笔试来源",
+      !r.writtenExam ||
+        (r.writtenExam.evidence.every((e) => ids.has(e.sourceId)) &&
+          r.writtenExam.questions.every((q) =>
+            q.sourceIds.every((id) => ids.has(id)),
+          )),
+      "笔试判断与全部历史题目必须引用报告中的有效来源",
     ),
     check(
       "完整问答数量",

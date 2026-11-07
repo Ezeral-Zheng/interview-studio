@@ -144,7 +144,10 @@ export async function createAlipayPayment(
   if (order.paymentStatus !== "unpaid" || order.status !== "draft")
     throw new ApiError(409, "PAYMENT_STATE_CONFLICT", "当前订单不可发起付款");
   const programme = await assertCheckoutEligibility(store, order);
-  if (!(await store.settings()).providerConfigured)
+  if (
+    order.productType !== "summary" &&
+    !(await store.settings()).providerConfigured
+  )
     throw new ApiError(
       503,
       "SERVICE_UNCONFIGURED",
