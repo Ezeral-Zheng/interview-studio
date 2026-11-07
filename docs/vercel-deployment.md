@@ -32,7 +32,7 @@ Cron每分钟检查持久任务。发布前应核实Cloudflare套餐的CPU与Cro
 
 阿里云注册域名后可以按Vercel实际给出的DNS记录绑定站点并启用HTTPS。注册商不改变服务器所在地；Vercel仍为境外托管，不能因此承诺大陆稳定访问。收费运营应采用符合商业用途的Vercel套餐，Hobby仅限官方允许的个人非商业使用。
 
-本次已确认Vercel连接能读取账号，但目标工作区写入要求额外授权；Cloudflare OAuth未完成正常登录且等待超时。账号授权完成前不能发布，不能把构建成功称为已部署。
+Vercel工作区授权已生效，已创建 `interview-studio` 项目（`prj_0Yt1sO41qS8oO8SYAdMBnzzzjyAh`），构建运行时固定为已验证的Node22。当前Vercel的GitHub连接尚不能访问此私有仓库；首次部署可使用受控源文件上传，自动Git部署另需该仓库的读取授权。Cloudflare OAuth仍未完成正常登录，后台存储与公网接口尚未发布。项目创建及构建成功不等于网站已上线。
 
 参考：
 
