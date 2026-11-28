@@ -3,6 +3,7 @@ import {
   text,
   integer,
   uniqueIndex,
+  index,
   primaryKey,
 } from "drizzle-orm/sqlite-core";
 export const programmes = sqliteTable("programmes", {
@@ -235,3 +236,35 @@ export const maintenanceState = sqliteTable("maintenance_state", {
   id: text("id").primaryKey(),
   data: text("data").notNull(),
 });
+export const postImageLeases = sqliteTable("post_image_leases", {
+  imageKey: text("image_key").primaryKey(),
+  token: text("token").notNull(),
+  leaseUntil: integer("lease_until").notNull(),
+});
+export const collectionRuns = sqliteTable("collection_runs", {
+  id: text("id").primaryKey(),
+  programmeId: text("programme_id").notNull(),
+  status: text("status").notNull(),
+  createdAt: text("created_at").notNull(),
+  data: text("data").notNull(),
+}, (t) => [index("collection_runs_programme").on(t.programmeId)]);
+export const collectionRequests = sqliteTable(
+  "collection_requests",
+  {
+    id: text("id").primaryKey(),
+    runId: text("run_id").notNull(),
+    sequence: integer("sequence").notNull(),
+    status: text("status").notNull(),
+    data: text("data").notNull(),
+  },
+  (t) => [uniqueIndex("collection_requests_sequence").on(t.runId, t.sequence)],
+);
+export const collectionPosts = sqliteTable(
+  "collection_posts",
+  {
+    runId: text("run_id").notNull(),
+    noteId: text("note_id").notNull(),
+    data: text("data").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.runId, t.noteId] })],
+);

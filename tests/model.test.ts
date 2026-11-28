@@ -27,10 +27,10 @@ test("model-assisted check rejects semantic fabrication even when JSON is struct
     });
   }) as typeof fetch;
   const result = await auditReport(store, {} as any, {} as any, [], fetcher);
-  assert.equal(called, 1);
+  assert.equal(called, 2);
   assert.equal(result.passed, false);
   assert.match(result.detail, /管理职责/);
-  assert.equal(result.tokens, 120);
+  assert.equal(result.tokens, 240);
 });
 test("malformed model audit fails closed", async () => {
   const fetcher = (async () =>

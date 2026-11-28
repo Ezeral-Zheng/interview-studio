@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { setup } from "./harness";
-import { readPostImages } from "../lib/post-images";
+import { readPostImages, resumePostImages } from "../lib/post-images";
 import { Store } from "../lib/store";
 import { collectProgramme } from "../lib/collection";
 import type { Programme } from "../lib/types";
@@ -66,6 +66,161 @@ test("unsafe or unsupported image URLs never reach the network", async () => {
   });
   assert.equal(calls, 0);
   assert.ok(result.every((i) => i.status === "unavailable"));
+});
+
+test("all images are processed and cached without a batch deadline", async () => {
+  const { env, objects } = setup();
+  let downloads = 0,
+    ocr = 0;
+  const options = {
+    env,
+    noteId: "1234567890abcdef12345678",
+    fence: async () => {},
+    fetcher: (async () => {
+      downloads++;
+      return new Response(new Uint8Array([1]), {
+        headers: { "content-type": "image/png" },
+      });
+    }) as typeof fetch,
+    parse: async () => {
+      ocr++;
+      return "真实面试问题";
+    },
+  };
+  const first = await readPostImages({
+    ...options,
+    note: { images_list: [{ url: "https://sns-i11.rednotecdn.com/original" }] },
+  });
+  assert.equal(first[0].status, "complete");
+  assert.equal(downloads, 1);
+  assert.ok(objects.has("post-ocr/1234567890abcdef12345678/manifest.json"));
+  const resumed = await resumePostImages(options);
+  assert.equal(resumed[0].text, "真实面试问题");
+  await resumePostImages(options);
+  assert.equal(downloads, 1);
+  assert.equal(ocr, 1);
+});
+
+test("an explicit resume retries only failed images and preserves completed OCR", async () => {
+  const { env } = setup();
+  let fail = true;
+  const indices: number[] = [];
+  const options = {
+    env,
+    noteId: "1234567890abcdef12345678",
+    fence: async () => {},
+    fetcher: (async () =>
+      new Response(new Uint8Array([1]), {
+        headers: { "content-type": "image/png" },
+      })) as typeof fetch,
+    parse: async (_bytes: Uint8Array, index: number) => {
+      indices.push(index);
+      if (index === 2 && fail) throw Error("transient");
+      return "已核对原图";
+    },
+  };
+  await readPostImages({
+    ...options,
+    note: {
+      images_list: [
+        { url: "https://sns-i11.rednotecdn.com/1" },
+        { url: "https://sns-i11.rednotecdn.com/2" },
+      ],
+    },
+  });
+  fail = false;
+  const resumed = await resumePostImages({ ...options, forceRetry: true });
+  assert.deepEqual(indices, [1, 2, 2]);
+  assert.ok(resumed.every((image) => image.status === "complete"));
+});
+
+test("two independent callers cannot submit the same cached image twice", async () => {
+  const { env } = setup();
+  let started!: () => void,
+    release!: () => void,
+    calls = 0;
+  const entered = new Promise<void>((r) => {
+    started = r;
+  });
+  const blocked = new Promise<void>((r) => {
+    release = r;
+  });
+  const options = {
+    env,
+    noteId: "1234567890abcdef12345678",
+    note: {
+      images_list: [{ url: "https://sns-i11.rednotecdn.com/same-image" }],
+    },
+    fence: async () => {},
+    parse: async () => {
+      calls++;
+      started();
+      await blocked;
+      return "共享图片";
+    },
+    fetcher: (async () =>
+      new Response(new Uint8Array([1]), {
+        headers: { "content-type": "image/png" },
+      })) as typeof fetch,
+  };
+  const first = readPostImages(options);
+  await entered;
+  const second = readPostImages(options);
+  await new Promise<void>((r) => setTimeout(r, 20));
+  release();
+  const results = await Promise.all([first, second]);
+  assert.equal(calls, 1);
+  assert.ok(results.some((r) => r[0].status === "pending"));
+});
+
+test("legacy OCR checkpoints with a task ID resume without a URL manifest", async () => {
+  const { env } = setup();
+  env.BAIDU_OCR_API_KEY = "legacy-task-key";
+  env.BAIDU_OCR_SECRET_KEY = "fake-secret";
+  await env.BUCKET.put(
+    "post-ocr/1234567890abcdef12345678/1.state.json",
+    JSON.stringify({
+      provider: "baidu-paddle-vl",
+      status: "pending",
+      taskId: "legacy-task",
+      submittedAt: Date.now() - 10000,
+      nextPollAt: 0,
+    }),
+  );
+  const original = globalThis.fetch;
+  let queries = 0;
+  globalThis.fetch = async (input) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/oauth/2.0/token")
+      return Response.json({ access_token: "fake-token", expires_in: 3600 });
+    if (url.pathname.endsWith("/query")) {
+      queries++;
+      return Response.json({
+        result: {
+          task_id: "legacy-task",
+          status: "success",
+          parse_result_url: "https://test.bj.bcebos.com/result",
+        },
+      });
+    }
+    if (url.hostname === "test.bj.bcebos.com")
+      return Response.json({
+        pages: [{ page_num: 0, text: "旧任务识别结果", layouts: [] }],
+      });
+    throw Error("No download or resubmission allowed");
+  };
+  try {
+    const result = await resumePostImages({
+      env,
+      noteId: "1234567890abcdef12345678",
+      expectedCount: 1,
+      fence: async () => {},
+    });
+    assert.equal(result[0].text, "旧任务识别结果");
+    assert.equal(queries, 1);
+  } finally {
+    globalThis.fetch = original;
+  }
 });
 
 test("unread post images cannot be declared a ready library or insufficient evidence", async () => {

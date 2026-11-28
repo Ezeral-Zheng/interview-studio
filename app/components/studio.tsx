@@ -41,6 +41,11 @@ import {
   stageText,
 } from "./ui";
 import { ReportView } from "./report";
+import { studentErrorMessage, studentRefundNote } from "@/lib/student-copy";
+import {
+  isProgrammeUnavailable,
+  programmeUnavailableMessage,
+} from "@/lib/programme-availability";
 import { EmailLogin } from "./email-login";
 import { PaymentCheckout } from "./payment-checkout";
 import { OrderHistory } from "./order-history";
@@ -64,6 +69,7 @@ import { FounderProfile } from "./founder-profile";
 import {
   programmeOptionsForSchool,
   findCatalogueEntry,
+  normalizeProgrammeTitle,
 } from "@/lib/programme-catalogue";
 import { InvitationInput, SavedInvitationInput } from "./invitation-input";
 import {
@@ -99,6 +105,8 @@ export function Studio() {
     [confirmOpen, setConfirmOpen] = useState(false),
     [submitting, setSubmitting] = useState(false),
     [processingRequest, setProcessingRequest] = useState(false);
+  const [unavailableNotice, setUnavailableNotice] = useState("");
+  const [dismissedUnavailable, setDismissedUnavailable] = useState("");
   const [loginOpen, setLoginOpen] = useState(false),
     [loginIntent, setLoginIntent] = useState<"confirm" | "order" | null>(null),
     [resumeId, setResumeId] = useState(""),
@@ -121,6 +129,8 @@ export function Studio() {
     setOrder(null);
     setResumeId("");
     setSample(null);
+    setUnavailableNotice("");
+    setDismissedUnavailable("");
     setModal(null);
     setConfirmOpen(false);
     setLoginOpen(false);
@@ -243,8 +253,13 @@ export function Studio() {
     try {
       await fn(token);
     } catch (e) {
-      if (token.isCurrent() && !(e instanceof StaleRequestError))
-        setError((e as Error).message);
+      if (token.isCurrent() && !(e instanceof StaleRequestError)) {
+        if (e instanceof RequestError && e.code === "PROGRAMME_UNAVAILABLE") {
+          setConfirmOpen(false);
+          setUnavailableNotice(e.message);
+          reload().catch(() => {});
+        } else setError((e as Error).message);
+      }
     } finally {
       if (token.isCurrent()) setBusy(false);
     }
@@ -268,6 +283,8 @@ export function Studio() {
       history.replaceState(null, "", "/studio?order=" + o.id);
     });
   const start = (id?: string) => {
+    setDismissedUnavailable("");
+    setUnavailableNotice("");
     if (id) setSelected(id);
     setPage("new");
     setOrder(null);
@@ -449,6 +466,10 @@ export function Studio() {
   };
   const requestConfirm = () => {
     try {
+      if (isProgrammeUnavailable(activeProgramme)) {
+        setUnavailableNotice(programmeUnavailableMessage());
+        return;
+      }
       if (
         !targetValid ||
         (productType !== "summary" &&
@@ -504,12 +525,41 @@ export function Studio() {
     activeSchool,
   );
   const activeOption = schoolProgrammes.find((p) => p.id === selected);
-  const activeProgramme = resolveProgramme(
-    data?.programmes ?? [],
-    activeSchool,
-    selected,
-    customProgramme,
-  );
+  const activeProgramme =
+    resolveProgramme(
+      data?.programmes ?? [],
+      activeSchool,
+      selected,
+      customProgramme,
+    ) ??
+    (data?.programmes ?? []).find(
+      (p) =>
+        activeSchool &&
+        matchesProgrammeSchool(p, activeSchool) &&
+        normalizeProgrammeTitle(p.name) ===
+          normalizeProgrammeTitle(
+            activeOption?.name || findCatalogueEntry(selected)?.name || "",
+          ),
+    );
+  const selectedUnavailable = isProgrammeUnavailable(activeProgramme);
+  const selectedUnavailableMessage = programmeUnavailableMessage();
+  const unavailableSelectionKey =
+    selected +
+    ":" +
+    (activeProgramme?.unavailability?.checkedAt ||
+      activeProgramme?.status ||
+      "");
+  const displayedUnavailableNotice =
+    unavailableNotice ||
+    (page === "new" &&
+    selectedUnavailable &&
+    dismissedUnavailable !== unavailableSelectionKey
+      ? selectedUnavailableMessage
+      : "");
+  const dismissUnavailable = () => {
+    setUnavailableNotice("");
+    setDismissedUnavailable(unavailableSelectionKey);
+  };
   const targetName =
     activeProgramme?.name ||
     activeOption?.name ||
@@ -616,7 +666,7 @@ export function Studio() {
           )}
         </nav>
         {data?.settings.alipayEnvironment === "sandbox" && (
-          <Notice>当前为沙箱联调环境，支付宝测试不扣除真实款项。</Notice>
+          <Notice>当前为测试环境，不会扣除真实款项。</Notice>
         )}
         {error && (
           <Notice error>
@@ -639,7 +689,7 @@ export function Studio() {
               <h2>只想了解项目往年怎么面？</h2>
               <p className="body-copy">
                 选择「项目面经汇总」，无需上传个人材料。先了解面试流程，再按实际题型阅读历史问题和相关帖子来源，支持
-                Word 下载和打印 / 另存 PDF。¥
+                Word 和 PDF 下载。¥
                 {(data.settings.summaryPrice ?? 19.9).toFixed(2)} / 项目。
               </p>
               <Button
@@ -808,6 +858,8 @@ export function Studio() {
                     setSchoolId(school?.id || "");
                     setSelected("");
                     setCustomProgramme("");
+                    setUnavailableNotice("");
+                    setDismissedUnavailable("");
                   }
                 }}
               />
@@ -815,10 +867,17 @@ export function Studio() {
                 key={schoolId}
                 options={schoolProgrammes}
                 value={selected}
-                onChange={setSelected}
+                onChange={(id) => {
+                  setSelected(id);
+                  setUnavailableNotice("");
+                  setDismissedUnavailable("");
+                }}
                 disabled={busy}
                 hasSchool={Boolean(activeSchool)}
               />
+              {selectedUnavailable && (
+                <Notice error>{selectedUnavailableMessage}</Notice>
+              )}
               {selected === "other" && (
                 <label className="field custom-programme-field">
                   专业完整名称
@@ -826,7 +885,10 @@ export function Studio() {
                     value={customProgramme}
                     maxLength={200}
                     disabled={busy}
-                    onChange={(e) => setCustomProgramme(e.target.value)}
+                    onChange={(e) => {
+                      setCustomProgramme(e.target.value);
+                      setDismissedUnavailable("");
+                    }}
                     placeholder="例如：MSc in Business Analytics，以申请项目全称为准"
                   />
                 </label>
@@ -907,13 +969,15 @@ export function Studio() {
                     ¥{servicePrice.toFixed(2)} <span>/ 项目</span>
                   </strong>
                   {data.settings.alipayEnvironment === "sandbox" && (
-                    <small>支付宝沙箱联调，不扣除真实款项</small>
+                    <small>测试付款，不会扣除真实款项</small>
                   )}
                   {data.settings.paymentMode === "test" && (
                     <small>仅测试生成，不会扣款</small>
                   )}
                 </div>
-                {data.settings.authMode === "site" && !data.user ? (
+                {selectedUnavailable ? (
+                  <Button disabled>该专业暂不支持购买</Button>
+                ) : data.settings.authMode === "site" && !data.user ? (
                   <a className="btn btn-primary" href={loginHref} target="_top">
                     登录并继续
                   </a>
@@ -962,7 +1026,7 @@ export function Studio() {
                     })
                   }
                 >
-                  重试读取
+                  重新加载
                 </button>
               </Notice>
             )}
@@ -1290,7 +1354,11 @@ export function Studio() {
                         <Notice error>
                           {order.job.errorCode === "MATERIAL_EXPIRED"
                             ? "部分材料已过保存期限，请删除过期材料后重新上传。"
-                            : order.job.error}
+                            : studentErrorMessage(
+                                order.job.errorCode,
+                                order.job.error,
+                                422,
+                              )}
                         </Notice>
                       )}
                     </div>
@@ -1325,7 +1393,7 @@ export function Studio() {
                               setModal("refund");
                             }}
                           >
-                            联系运营者
+                            联系客服
                           </button>
                         </>
                       ) : (
@@ -1435,7 +1503,7 @@ export function Studio() {
                   <div key={r.id}>
                     <Status value={r.status} />
                     <p>{r.reason}</p>
-                    {r.note && <p>{r.note}</p>}
+                    {studentRefundNote(r) && <p>{studentRefundNote(r)}</p>}
                     <small>
                       {fmt(r.createdAt)}
                       {order.paymentStatus.startsWith("test_")
@@ -1487,40 +1555,51 @@ export function Studio() {
         </a>
         {data?.user?.isAdmin && <a href="/admin">管理后台</a>}
       </footer>
-      {confirmOpen && data && (
-        <Modal
-          title={
-            productType === "summary" ? "确认项目面经汇总" : "确认项目与材料"
-          }
-          error={error}
-          onClose={() => setConfirmOpen(false)}
-        >
-          <div className="confirm-programme">
-            <span>{activeSchool?.nameZh}</span>
-            <h3>{targetName}</h3>
-            <p>
-              {productType === "summary"
-                ? "项目面经汇总，无需材料"
-                : `${drafts.length + (invitationText.trim() ? 1 : 0)} 份材料`}{" "}
-              · ¥{servicePrice.toFixed(2)} / 项目
-            </p>
-          </div>
-          <p className="body-copy">
-            {productType === "summary"
-              ? "确认后进入付款选择。付款确认后整理该项目的面经概览、历史题目、考察意图和来源链接，可从「我的报告」查看。不含个人材料分析与定制回答。"
-              : "确认后保存订单与材料，并进入付款选择。付款后先解析材料，待你核对正文后再生成报告，报告可从「我的报告」查看。"}
-          </p>
+      {displayedUnavailableNotice && (
+        <Modal title="该专业暂不支持购买" onClose={dismissUnavailable}>
+          <p className="body-copy">{displayedUnavailableNotice}</p>
           <div className="modal-actions">
-            <Button variant="secondary" onClick={() => setConfirmOpen(false)}>
-              返回修改
-            </Button>
-            <Button disabled={busy} onClick={create}>
-              确认并进入付款
-              <ArrowRight size={16} />
-            </Button>
+            <Button onClick={dismissUnavailable}>我知道了</Button>
           </div>
         </Modal>
       )}
+      {confirmOpen &&
+        data &&
+        !selectedUnavailable &&
+        !displayedUnavailableNotice && (
+          <Modal
+            title={
+              productType === "summary" ? "确认项目面经汇总" : "确认项目与材料"
+            }
+            error={error}
+            onClose={() => setConfirmOpen(false)}
+          >
+            <div className="confirm-programme">
+              <span>{activeSchool?.nameZh}</span>
+              <h3>{targetName}</h3>
+              <p>
+                {productType === "summary"
+                  ? "项目面经汇总，无需材料"
+                  : `${drafts.length + (invitationText.trim() ? 1 : 0)} 份材料`}{" "}
+                · ¥{servicePrice.toFixed(2)} / 项目
+              </p>
+            </div>
+            <p className="body-copy">
+              {productType === "summary"
+                ? "确认后进入付款选择。付款确认后整理该项目的面经概览、历史题目、考察意图和来源链接，可从「我的报告」查看。不含个人材料分析与定制回答。"
+                : "确认后保存订单与材料，并进入付款选择。付款后先解析材料，待你核对正文后再生成报告，报告可从「我的报告」查看。"}
+            </p>
+            <div className="modal-actions">
+              <Button variant="secondary" onClick={() => setConfirmOpen(false)}>
+                返回修改
+              </Button>
+              <Button disabled={busy} onClick={create}>
+                确认并进入付款
+                <ArrowRight size={16} />
+              </Button>
+            </div>
+          </Modal>
+        )}
       {loginOpen && data && data.settings.authMode !== "site" && (
         <EmailLogin
           settings={data.settings}
@@ -1556,7 +1635,7 @@ export function Studio() {
             modal === "feedback"
               ? "反馈与纠错"
               : modal === "refund"
-                ? "联系运营者 / 申请退款"
+                ? "联系客服 / 申请退款"
                 : modal === "delete"
                   ? order?.productType === "summary"
                     ? "删除面经汇总报告"
@@ -1605,10 +1684,10 @@ export function Studio() {
               <Notice>
                 项目面经汇总无需上传材料，付款后整理交付；定制准备在付款后先解析材料，核对正文后生成报告。历史面经不保证覆盖本次问题。
               </Notice>
-              <h3 className="mt">联系运营者</h3>
+              <h3 className="mt">联系客服</h3>
               <p className="body-copy">
-                {data?.settings.contact ||
-                  "可登录后从订单提交反馈，运营者在后台处理。"}
+                {data?.settings.contact?.replace(/运营者/g, "客服") ||
+                  "登录后可从订单提交问题，我们会尽快处理。"}
               </p>
               <p className="small-copy">
                 未收录的学校或专业可以在下方登记。请填写项目全称，不必选择申请季。
@@ -1632,7 +1711,7 @@ export function Studio() {
                     });
                     token.assertCurrent();
                     setModal(null);
-                    setMessage("需求已登记，运营者可以在后台查看");
+                    setMessage("需求已提交，我们会尽快处理。");
                   })
                 }
               >
@@ -1643,12 +1722,12 @@ export function Studio() {
             <>
               <p className="small-copy">
                 {modal === "refund"
-                  ? "说明订单问题或退款原因，由运营者联系处理。提交申请不代表退款已经完成。"
-                  : "描述需要纠正的事实、题目或表达，运营者可以关联本订单查看并回复。"}
+                  ? "请说明退款原因。提交后可在订单中查看进度，退款到账以支付渠道确认为准。"
+                  : "请说明需要纠正的事实、题目或表达，处理结果会显示在订单中。"}
               </p>
               {data?.settings.contact && (
                 <p className="contact-line">
-                  联系方式：{data.settings.contact}
+                  联系方式：{data.settings.contact.replace(/运营者/g, "客服")}
                 </p>
               )}
               <label className="field">
@@ -1680,7 +1759,7 @@ export function Studio() {
                     setModal(null);
                     setMessage(
                       modal === "refund"
-                        ? "申请已提交，等待运营者处理"
+                        ? "申请已提交，可在订单中查看处理进度。"
                         : "反馈已提交，处理结果会显示在订单中",
                     );
                   })
@@ -1931,26 +2010,26 @@ function Processing({
             ? summaryOnly
               ? "正在整理项目面经汇总。"
               : "正在把经历，整理成好回答。"
-            : "本次准备需要处理";
+            : "报告暂未完成";
   const description = waiting
     ? "正在整理该项目的面试资料，完成后会继续准备报告。"
     : refunding
       ? latestRefund?.status === "failed"
-        ? "退款尚未成功，请联系运营者核对。准备工作已暂停。"
+        ? "退款尚未成功，请联系客服核对。准备工作已暂停。"
         : latestRefund?.status === "processing"
           ? "退款仍在支付渠道处理中，尚未确认退回。准备工作已暂停。"
-          : "运营者正在核对付款或退款申请。提交申请不代表退款已完成，准备工作已暂停。"
+          : "退款申请正在处理，到账后会更新订单状态。"
       : order.status === "refunded"
         ? order.paymentStatus === "test_refunded"
           ? "测试退款已完成，未发生真实资金收退。"
           : "支付渠道已确认退款。"
         : order.status === "cancelled"
-          ? "如有未确认的付款，请联系运营者核对。"
+          ? "如有未确认的付款，请联系客服核对。"
           : working
             ? "可以离开页面，稍后从「我的报告」查看。"
             : canRetryOrder(order)
-              ? "暂未完成报告，可重试本次准备，或联系运营者。"
-              : "需要运营者核对后继续，请通过订单说明问题。";
+              ? "暂未完成报告，可重新生成，或联系客服。"
+              : "暂时无法继续准备，请通过订单联系客服。";
   return (
     <section className="paper processing-paper">
       <div className="processing-illustration">
@@ -2000,10 +2079,10 @@ function Processing({
           {["TOKEN_BUDGET", "ORDER_TOKEN_BUDGET", "RETRY_BUDGET"].includes(
             order.job.errorCode,
           )
-            ? "本次准备已达到处理限额，请联系运营者核对后续安排。"
+            ? "报告暂时无法完成，请联系客服处理。"
             : order.job.errorCode.includes("KNOWLEDGE")
-              ? "项目面经资料尚需运营者核对，不能继续准备报告。"
-              : "本次报告暂未通过准备或检查，请联系运营者核对具体原因。"}
+              ? "该专业的面经暂时无法完成准备，请联系客服处理订单。"
+              : "报告暂时无法完成，请稍后重试或联系客服。"}
         </Notice>
       )}
       <div className="flex-actions center">
@@ -2013,7 +2092,7 @@ function Processing({
         </Button>
         {canRetryOrder(order) && (
           <Button disabled={busy} onClick={onRetry}>
-            重试本次准备
+            重新生成
           </Button>
         )}
         {canRecoverMaterialPreview(order) && (
@@ -2022,7 +2101,7 @@ function Processing({
           </Button>
         )}
         <Button variant="ghost" onClick={onContact}>
-          联系运营者
+          联系客服
         </Button>
         {terminal && <Button onClick={onNew}>新建准备</Button>}
       </div>

@@ -1,5 +1,6 @@
 import { Store, now } from "./store";
 import { ApiError } from "./core";
+import { assertProgrammeAvailable } from "./programme-availability";
 import {
   schoolCatalogue,
   normalizeSchoolText,
@@ -13,6 +14,12 @@ import {
   normalizeProgrammeTitle,
 } from "./programme-catalogue";
 import { officialAbbreviationsForProgramme } from "./programme-abbreviations";
+import {
+  HKU_CS_KNOWLEDGE_NAME,
+  hkuCsSelectionName,
+  isHkuCsName,
+  isHkuCsProgramme,
+} from "./shared-knowledge";
 const genericDegree = /^(msc|ma|mba|meng|ms|phd|mres|mphil)$/i;
 // These audited streams only confirm the parent abbreviation, never their own identity.
 // Source: data/programme-catalogues/abbreviations/hk-sg-audit.json.
@@ -87,6 +94,7 @@ export async function resolveOrderProgramme(
     });
   }
   let p: Programme;
+  let selectedName: string | undefined;
   if (input.programmeId && input.programmeId !== "other") {
     if (typeof input.programmeId !== "string" || input.programmeId.length > 100)
       throw new ApiError(400, "INVALID_PROGRAMME", "专业选择无效");
@@ -149,6 +157,11 @@ export async function resolveOrderProgramme(
         ? aliasMatches[0]
         : undefined);
     if (catalogue) name = catalogue.name;
+    const sharedCs = isHkuCsName(school.id, name);
+    if (sharedCs) {
+      selectedName = hkuCsSelectionName(name);
+      name = HKU_CS_KNOWLEDGE_NAME;
+    }
     const canonicalKey = normalizeProgrammeTitle(name);
     const mapped = await store.first<{ programme_id: string }>(
       "SELECT programme_id FROM programme_keys WHERE school_id=? AND canonical_key=?",
@@ -159,7 +172,8 @@ export async function resolveOrderProgramme(
     const matches = programmes.filter(
       (p) =>
         matchesProgrammeSchool(p, school) &&
-        (normalizeProgrammeTitle(p.name) === canonicalKey ||
+        ((sharedCs && isHkuCsProgramme(p)) ||
+          normalizeProgrammeTitle(p.name) === canonicalKey ||
           (!genericDegree.test(canonicalKey) &&
             !entries.some(
               (entry) =>
@@ -184,9 +198,36 @@ export async function resolveOrderProgramme(
           Number(b.status === "ready") - Number(a.status === "ready") ||
           a.id.localeCompare(b.id),
       );
-    const existing = mapped
+    const attemptedScopes = new Set(
+      sharedCs && matches.length
+        ? (await store.all<{ programme_id: string }>(
+            "SELECT programme_id FROM collections WHERE programme_id IN (" +
+              matches.map(() => "?").join(",") + ")",
+            ...matches.map((candidate) => candidate.id),
+          )).map((row) => row.programme_id)
+        : [],
+    );
+    const preferred = sharedCs
+        ? matches.sort((a, b) =>
+            Number(b.status === "ready") - Number(a.status === "ready") ||
+            Number(!!b.sources?.length) - Number(!!a.sources?.length) ||
+            Number(attemptedScopes.has(b.id)) - Number(attemptedScopes.has(a.id)) ||
+            Number(normalizeProgrammeTitle(b.name) === canonicalKey) -
+              Number(normalizeProgrammeTitle(a.name) === canonicalKey) ||
+            a.id.localeCompare(b.id),
+          )[0]
+        : fullMatches[0] || (matches.length === 1 ? matches[0] : undefined);
+    const mappedProgramme = mapped
       ? await store.programme(mapped.programme_id)
-      : fullMatches[0] || (matches.length === 1 ? matches[0] : undefined);
+      : undefined;
+    const hasKnowledgeOrAttempt = (candidate: Programme) =>
+      candidate.status === "ready" || !!candidate.sources?.length ||
+      attemptedScopes.has(candidate.id);
+    const existing = mappedProgramme &&
+      (!sharedCs || hasKnowledgeOrAttempt(mappedProgramme) ||
+        !preferred || !hasKnowledgeOrAttempt(preferred))
+      ? mappedProgramme
+      : preferred;
     if (existing) p = existing;
     else {
       const digest = new Uint8Array(
@@ -205,8 +246,12 @@ export async function resolveOrderProgramme(
         schoolId: school.id,
         school: school.nameZh,
         name,
-        shortName: catalogue ? confirmedAliases(catalogue)[0] || name : name,
-        aliases: catalogue ? confirmedAliases(catalogue) : [],
+        shortName: sharedCs
+          ? "CS"
+          : catalogue ? confirmedAliases(catalogue)[0] || name : name,
+        aliases: sharedCs
+          ? ["CS", "CompSc", "Computer Science"]
+          : catalogue ? confirmedAliases(catalogue) : [],
         schoolAliases: [school.name],
         status: "accepted",
         sourceCount: 0,
@@ -236,6 +281,13 @@ export async function resolveOrderProgramme(
       canonicalKey,
       p.id,
     );
+    if (sharedCs && mapped && mapped.programme_id !== p.id) {
+      // Repoint only an untouched empty mapping; a concurrent collection wins.
+      await store.run(
+        "UPDATE programme_keys SET programme_id=? WHERE school_id=? AND canonical_key=? AND programme_id=? AND NOT EXISTS(SELECT 1 FROM collections WHERE programme_id=programme_keys.programme_id) AND EXISTS(SELECT 1 FROM programmes WHERE id=programme_keys.programme_id AND json_extract(data,'$.status')<>'ready' AND COALESCE(json_array_length(data,'$.sources'),0)=0)",
+        p.id, school.id, canonicalKey, mapped.programme_id,
+      );
+    }
     const canonical = await store.first<{ programme_id: string }>(
       "SELECT programme_id FROM programme_keys WHERE school_id=? AND canonical_key=?",
       school.id,
@@ -243,6 +295,7 @@ export async function resolveOrderProgramme(
     );
     p = await store.programme(canonical!.programme_id);
   }
+  assertProgrammeAvailable(p);
   if (
     p.status === "pending" &&
     !p.sources?.length &&
@@ -270,5 +323,6 @@ export async function resolveOrderProgramme(
       "PROGRAMME_NOT_READY",
       "该项目暂时停止接单，请联系运营者",
     );
-  return p;
+  // The ID addresses shared knowledge; the order still records the chosen track.
+  return selectedName ? { ...p, name: selectedName } : p;
 }

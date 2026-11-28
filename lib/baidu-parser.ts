@@ -1,4 +1,5 @@
 import { ApiError } from "./core";
+import { deleteGenerationArtifacts } from "./generation-artifacts";
 import type { RuntimeEnv } from "./store";
 import type { Material } from "./types";
 
@@ -24,9 +25,13 @@ export const parseResultKey = (sourceKey: string) => sourceKey + ".parsed.json";
 export async function deleteMaterialObjects(env: RuntimeEnv, key: string) {
   await env.BUCKET?.delete(key);
   await env.BUCKET?.delete(parseResultKey(key));
+  const orderId = /^private\/[^/]+\/([^/]+)\/[^/]+$/.exec(key)?.[1];
+  if (orderId) await deleteGenerationArtifacts(env, orderId);
 }
 let tokenCache: { key: string; token: string; expiresAt: number } | undefined;
-let tokenRequest: { key: string; promise: Promise<string> } | undefined;
+let tokenRequest:
+  | { key: string; fetcher: typeof fetch; promise: Promise<string> }
+  | undefined;
 async function readJson(response: Response, maxBytes = MAX_RESULT_BYTES) {
   if (!response.ok)
     throw new ApiError(
@@ -82,13 +87,17 @@ async function readJson(response: Response, maxBytes = MAX_RESULT_BYTES) {
     );
   }
 }
-async function fetchJson(url: string, init?: RequestInit, maxBytes?: number) {
+async function fetchJson(
+  url: string,
+  init?: RequestInit,
+  maxBytes?: number,
+  fetcher: typeof fetch = fetch,
+) {
   try {
     return await readJson(
-      await fetch(url, {
+      await fetcher(url, {
         ...init,
         redirect: "manual",
-        signal: AbortSignal.timeout(20000),
       }),
       maxBytes,
     );
@@ -102,7 +111,10 @@ async function fetchJson(url: string, init?: RequestInit, maxBytes?: number) {
     );
   }
 }
-export async function baiduAccessToken(env: RuntimeEnv): Promise<string> {
+export async function baiduAccessToken(
+  env: RuntimeEnv,
+  fetcher: typeof fetch = fetch,
+): Promise<string> {
   if (!baiduConfigured(env))
     throw new ApiError(
       503,
@@ -112,7 +124,10 @@ export async function baiduAccessToken(env: RuntimeEnv): Promise<string> {
   const key = env.BAIDU_OCR_API_KEY + ":" + env.BAIDU_OCR_SECRET_KEY;
   if (tokenCache?.key === key && tokenCache.expiresAt > Date.now())
     return tokenCache.token;
-  if (tokenRequest?.key === key) return tokenRequest.promise;
+  // In-flight requests can only share the same cancellation scope. Completed
+  // tokens remain shared; cancelling one order must not cancel another's auth.
+  if (tokenRequest?.key === key && tokenRequest.fetcher === fetcher)
+    return tokenRequest.promise;
   const promise = (async () => {
     const credentials = new URLSearchParams({
       grant_type: "client_credentials",
@@ -123,6 +138,7 @@ export async function baiduAccessToken(env: RuntimeEnv): Promise<string> {
       API + "/oauth/2.0/token",
       { method: "POST", body: credentials },
       128 * 1024,
+      fetcher,
     );
     if (
       typeof data.access_token !== "string" ||
@@ -142,7 +158,7 @@ export async function baiduAccessToken(env: RuntimeEnv): Promise<string> {
     };
     return data.access_token;
   })();
-  tokenRequest = { key, promise };
+  tokenRequest = { key, fetcher, promise };
   try {
     return await promise;
   } finally {
@@ -278,6 +294,7 @@ export async function parseWithBaidu({
   state,
   saveState,
   fence,
+  fetcher = fetch,
 }: {
   env: RuntimeEnv;
   bytes: Uint8Array;
@@ -286,6 +303,7 @@ export async function parseWithBaidu({
   state?: BaiduParseState;
   saveState: (state: BaiduParseState) => Promise<void>;
   fence: () => Promise<unknown>;
+  fetcher?: typeof fetch;
 }): Promise<{
   text: string;
   state: BaiduParseState;
@@ -325,7 +343,7 @@ export async function parseWithBaidu({
       "DOCUMENT_PARSE_WAITING",
       "正在读取申请材料，请稍候",
     );
-  const token = await baiduAccessToken(env);
+  const token = await baiduAccessToken(env, fetcher);
   await fence();
   if (!state?.taskId) {
     state = {
@@ -349,6 +367,7 @@ export async function parseWithBaidu({
       API + TASK + "?access_token=" + encodeURIComponent(token),
       { method: "POST", body },
       128 * 1024,
+      fetcher,
     );
     // A definite rejection is safe to retry. Network/invalid responses preserve the submission marker.
     if (data.error_code) {
@@ -382,6 +401,7 @@ export async function parseWithBaidu({
     API + TASK + "/query?access_token=" + encodeURIComponent(token),
     { method: "POST", body: new URLSearchParams({ task_id: state.taskId! }) },
     128 * 1024,
+    fetcher,
   );
   providerError(data);
   const result = object(data.result);
@@ -411,7 +431,12 @@ export async function parseWithBaidu({
       "BAIDU_RESPONSE_INVALID",
       "文档解析服务返回异常，请重试",
     );
-  const parsed = await fetchJson(resultUrl(result.parse_result_url));
+  const parsed = await fetchJson(
+    resultUrl(result.parse_result_url),
+    undefined,
+    undefined,
+    fetcher,
+  );
   const preview = inspectBaiduResult(parsed);
   await fence();
   await env.BUCKET.put(parseResultKey(sourceKey), JSON.stringify(parsed));

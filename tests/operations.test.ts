@@ -161,7 +161,6 @@ test("DOCX export is a genuine sourced bilingual OpenXML document, owner scoped 
     order.report!.core[0].english,
     order.report!.core[0].chinese,
     "六、练习计划",
-    "检查记录",
     order.report!.extensions[0].intent,
   ])
     assert.ok(
@@ -172,6 +171,8 @@ test("DOCX export is a genuine sourced bilingual OpenXML document, owner scoped 
           .replaceAll(">", "&gt;"),
       ),
     );
+  assert.ok(!document.includes("检查记录"));
+  assert.ok(!document.includes("知识库版本"));
   assert.match(document, /<w:hyperlink/);
   assert.ok(rels.includes("xiaohongshu.com"));
   assert.equal(
@@ -327,7 +328,7 @@ test("shared parent abbreviations and degree labels cannot merge catalogue strea
     ),
   );
 });
-test("shared collection waiting defers without spending attempts and preserves initiating usage on retry", async () => {
+test("shared collection waiting preserves attempts and refunds both orders when too few questions are found", async () => {
   const { env, sql } = setup();
   env.BACKGROUND_PROCESSING = "true";
   env.TIKHUB_API_KEY = "fake-only";
@@ -406,19 +407,16 @@ test("shared collection waiting defers without spending attempts and preserves i
       ids[1],
     );
     await drainWorkQueue(new Store(env), 1);
-    assert.equal((await store.order(ids[0])).status, "delivered");
-    assert.equal((await store.order(ids[1])).status, "delivered");
+    assert.equal((await store.order(ids[0])).status, "refunded");
+    assert.equal((await store.order(ids[1])).status, "refunded");
     assert.equal(requests, 5);
     const usages = sql
       .prepare(
         "SELECT order_id,cache_hit FROM knowledge_usage ORDER BY cache_hit",
       )
       .all();
-    assert.equal(usages.length, 2);
-    assert.equal(usages[0].order_id, ids[0]);
-    assert.equal(usages[0].cache_hit, 0);
-    assert.equal(usages[1].order_id, ids[1]);
-    assert.equal(usages[1].cache_hit, 1);
+    assert.equal(usages.length, 0);
+    assert.equal(sql.prepare("SELECT COUNT(*) n FROM refunds").get()!.n, 2);
   } finally {
     release();
     globalThis.fetch = original;
@@ -453,6 +451,11 @@ test("expired collection claims retain billed request count and cannot publish a
   await started;
   await store.run(
     "UPDATE collections SET data=json_set(data,'$.startedAt','2020-01-01T00:00:00.000Z') WHERE programme_id=?",
+    programme,
+  );
+  assert.equal(await expireCollections(store), 0); // A live heartbeat outlives the old total-duration cap.
+  await store.run(
+    "UPDATE collections SET data=json_set(data,'$.heartbeatAt','2020-01-01T00:00:00.000Z') WHERE programme_id=?",
     programme,
   );
   assert.equal(await expireCollections(store), 1);
@@ -1087,12 +1090,6 @@ test("explicit material submission durably restores a held cancelled outbox befo
 
 for (const scenario of [
   {
-    status: "failed",
-    attempts: 3,
-    errorCode: "PROCESS_FAILED",
-    code: "RETRY_BUDGET",
-  },
-  {
     status: "cancelled",
     attempts: 1,
     errorCode: "PROCESS_FAILED",
@@ -1141,7 +1138,7 @@ for (const scenario of [
     );
   });
 
-test("completion cannot promote failed work when another tab exhausts its attempts before the batch", async () => {
+test("completion resumes failed work even when another tab increases its diagnostic attempts", async () => {
   const { env, store, id, sql } = await paidFixture();
   const job = await ensureJob(store, id);
   await store.jobSave({
@@ -1174,13 +1171,15 @@ test("completion cannot promote failed work when another tab exhausts its attemp
   };
   const result = await call(env, `/orders/${id}/process`, "POST", {});
   assert.equal(intercepted, true);
-  assert.equal(result.status, 409);
-  assert.equal((await store.order(id)).status, "failed");
-  assert.equal((await store.order(id)).job!.attempts, 3);
+  assert.equal(result.status, 200);
+  await drainWorkQueue(store);
+  const current = await store.order(id);
+  assert.equal(current.status, "delivered");
+  assert.equal(current.job!.attempts, 4);
   assert.equal(
     sql.prepare("SELECT status FROM work_queue WHERE order_id=?").get(id)!
       .status,
-    "blocked",
+    "done",
   );
 });
 

@@ -5,6 +5,7 @@ import { PostLinks } from "./post-links";
 import { Button, Tag } from "./ui";
 import { WrittenExamSection } from "./written-exam";
 import { PostImageText } from "./post-image-text";
+import { studentReportOverview, studentSourceType } from "@/lib/student-copy";
 
 export function ProgrammeSummaryView({
   report,
@@ -43,11 +44,10 @@ export function ProgrammeSummaryView({
               </a>
               <a
                 className="btn btn-secondary"
-                href={`/api/orders/${orderId}/export?version=${report.version}`}
-                target="_blank"
-                rel="noreferrer"
+                href={`/api/orders/${orderId}/export.pdf?version=${report.version}`}
+                download
               >
-                打印 / 另存 PDF
+                下载 PDF
               </a>
             </>
           )}
@@ -55,7 +55,7 @@ export function ProgrammeSummaryView({
       </div>
       <section className="paper">
         <h2>项目面经概览</h2>
-        <p className="body-copy">{report.overview}</p>
+        <p className="body-copy">{studentReportOverview(report)}</p>
       </section>
       <section className="paper mt">
         <h2>历史题目与考察意图</h2>
@@ -82,7 +82,7 @@ export function ProgrammeSummaryView({
         {report.sources.map((s) => (
           <article className="summary-question" key={s.id}>
             <p className="small-copy">
-              {s.publishedAt || "日期未记录"} · {s.type}
+              {s.publishedAt || "日期未记录"} · {studentSourceType(s.type)}
             </p>
             <p className="body-copy">{s.excerpt}</p>
             <PostImageText source={s} />
@@ -97,10 +97,7 @@ export function ProgrammeSummaryView({
             {gap}
           </p>
         ))}
-        <p className="small-copy">
-          知识库版本 {report.knowledgeVersion} · 交付于{" "}
-          {report.createdAt.slice(0, 10)}
-        </p>
+        <p className="small-copy">交付于 {report.createdAt.slice(0, 10)}</p>
       </section>
     </div>
   );

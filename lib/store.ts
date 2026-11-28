@@ -137,7 +137,7 @@ export class Store {
       ...{
         price: 99,
         summaryPrice: 19.9,
-        contact: "请通过订单反馈联系运营者",
+        contact: "请通过订单反馈联系我们",
         serviceDescription:
           "面向一个学生、一个具体专业的双语面试准备包。面试流程、完整历史题目，以及结合真实背景的逐题双语回答与讨论思路。",
         testPayments: this.env.TEST_PAYMENTS_ENABLED === "true",

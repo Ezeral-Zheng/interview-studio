@@ -131,7 +131,7 @@ function provider(beforeFirstDetail?: () => Promise<void>) {
   }) as typeof fetch;
   return { calls, fetcher };
 }
-test("two accepted-project paid orders share one first collection and receive reports after owner confirmation", async () => {
+test("two accepted-project paid orders share one first collection and are refunded when it yields only four questions", async () => {
   const { env, sql, ids, programme } = await acceptedOrders(),
     mock = provider(),
     original = globalThis.fetch;
@@ -152,13 +152,13 @@ test("two accepted-project paid orders share one first collection and receive re
       assert.equal(result.status, 200);
       assert.equal(
         result.body.order.status,
-        "delivered",
+        "refunded",
         result.body.order.job?.error,
       );
-      assert.equal(result.body.order.report.core.length, 8);
-      assert.equal(result.body.order.report.fictional, false);
+      assert.equal(result.body.order.report, undefined);
+      assert.equal(result.body.order.refunds[0].amount, 99);
     }
-    assert.deepEqual(mock.calls, { searches: 2, details: 5, generations: 2 });
+    assert.deepEqual(mock.calls, { searches: 2, details: 5, generations: 0 });
     assert.equal(
       (sql.prepare("SELECT COUNT(*) n FROM collections").get() as any).n,
       1,
@@ -172,7 +172,7 @@ test("two accepted-project paid orders share one first collection and receive re
         admin,
       )
     ).body.programme;
-    assert.equal(result.status, "ready");
+    assert.equal(result.status, "unavailable");
     assert.match(result.summary, /不代表.*人数|不同来源/);
     assert.equal(
       (
@@ -190,7 +190,7 @@ test("two accepted-project paid orders share one first collection and receive re
     globalThis.fetch = original;
   }
 });
-test("first collection completion drains five paid orders after all bounded waits expire", async () => {
+test("insufficient first collection refunds five paid orders after all bounded waits expire", async () => {
   const { env, ids, identities } = await acceptedOrders(5),
     original = globalThis.fetch;
   let started: () => void = () => {},
@@ -234,15 +234,15 @@ test("first collection completion drains five paid orders after all bounded wait
       assert.equal(result.body.order.job.attempts, 0);
     }
     release();
-    assert.equal((await first).body.order.status, "delivered");
+    assert.equal((await first).body.order.status, "refunded");
     for (let i = 1; i < ids.length; i++) {
       const resumed = (
         await call(env, `/orders/${ids[i]}`, "GET", undefined, identities[i])
       ).body.order;
-      assert.equal(resumed.status, "delivered");
-      assert.equal(resumed.job.attempts, 1);
+      assert.equal(resumed.status, "refunded");
+      assert.equal(resumed.job.status, "cancelled");
     }
-    assert.deepEqual(mock.calls, { searches: 2, details: 5, generations: 5 });
+    assert.deepEqual(mock.calls, { searches: 2, details: 5, generations: 0 });
   } finally {
     release();
     globalThis.fetch = original;

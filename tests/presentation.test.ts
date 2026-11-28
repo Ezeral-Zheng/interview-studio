@@ -102,7 +102,7 @@ test("expired unpaid intents are not treated as settled payment", () => {
   );
 });
 
-test("retry is limited to recoverable failures within the existing attempt budget", () => {
+test("retry remains available for recoverable failures regardless of attempts", () => {
   const failed = {
     status: "failed",
     paymentStatus: "paid",
@@ -114,13 +114,12 @@ test("retry is limited to recoverable failures within the existing attempt budge
   } as Order;
   assert.equal(canRetryOrder(failed), true);
   assert.equal(
-    canRetryOrder({ ...failed, job: { ...failed.job!, attempts: 3 } }),
-    false,
+    canRetryOrder({ ...failed, job: { ...failed.job!, attempts: 30 } }),
+    true,
   );
   for (const code of [
     "TOKEN_BUDGET",
     "ORDER_TOKEN_BUDGET",
-    "RETRY_BUDGET",
     "MODEL_NOT_CONFIGURED",
     "UNKNOWN",
   ]) {

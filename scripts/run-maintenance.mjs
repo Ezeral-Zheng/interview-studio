@@ -36,12 +36,12 @@ export function maintenanceOptions(args, env = process.env) {
     token: env.MAINTENANCE_TOKEN,
   };
 }
-export async function maintenanceRequest(options, fetcher = fetch) {
+export async function maintenanceRequest(options, fetcher = fetch, signal) {
   const response = await fetcher(options.url, {
     method: "POST",
     headers: { Authorization: "Bearer " + options.token },
     redirect: "error",
-    signal: AbortSignal.timeout(650000),
+    signal,
   });
   if (!response.ok)
     throw new Error("Maintenance returned HTTP " + response.status);
@@ -50,18 +50,20 @@ export async function maintenanceRequest(options, fetcher = fetch) {
 }
 async function main() {
   const options = maintenanceOptions(process.argv.slice(2));
+  const controller = new AbortController();
   let stopped = false;
-  process.on("SIGINT", () => {
+  const stop = () => {
     stopped = true;
-  });
-  process.on("SIGTERM", () => {
-    stopped = true;
-  });
+    controller.abort();
+  };
+  process.on("SIGINT", stop);
+  process.on("SIGTERM", stop);
   while (!stopped) {
     try {
-      await maintenanceRequest(options);
+      await maintenanceRequest(options, fetch, controller.signal);
       console.info(new Date().toISOString() + " maintenance complete");
     } catch {
+      if (stopped) break;
       console.error(
         new Date().toISOString() +
           " maintenance failed; inspect protected readiness",

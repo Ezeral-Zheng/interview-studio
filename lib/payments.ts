@@ -1,6 +1,7 @@
 import { enqueueStatement } from "./work-queue";
 import { assertCheckoutEligibility, checkoutEligibilitySql } from "./checkout";
 import { ApiError } from "./core";
+import { isProgrammeUnavailable } from "./programme-availability";
 import { Store, uid, now } from "./store";
 import type { Order, Payment, Refund } from "./types";
 import {
@@ -308,6 +309,18 @@ async function recordTrade(
   ];
   statements.push(enqueueStatement(store, p.order_id));
   const result = await store.db.batch(statements);
+  if (success) {
+    const order = await store.json<Order>("orders", p.order_id);
+    if (order) {
+      const programme = await store.programme(order.programmeId);
+      if (isProgrammeUnavailable(programme)) {
+        const { refundUnavailableProgrammeOrders } = await import(
+          "./knowledge-refund"
+        );
+        await refundUnavailableProgrammeOrders(store, programme);
+      }
+    }
+  }
   return Boolean(result[2].meta.changes);
 }
 export async function receiveAlipayWebhook(store: Store, request: Request) {

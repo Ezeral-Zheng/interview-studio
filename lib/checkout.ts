@@ -2,6 +2,8 @@ import { ApiError } from "./core";
 import type { Store } from "./store";
 import type { Order } from "./types";
 import { assertSummaryKnowledge } from "./programme-summary";
+import { assertProgrammeAvailable } from "./programme-availability";
+import { knowledgePreparationIssues } from "./knowledge-preparation";
 import {
   checkoutMaterialIssue,
   isProgrammePurchasable,
@@ -19,6 +21,7 @@ export async function assertCheckoutEligibility(store: Store, order: Order) {
       : checkoutMaterialIssue(order.materials);
   if (issue) throw new ApiError(409, issue.code, issue.message);
   const programme = await store.programme(order.programmeId);
+  assertProgrammeAvailable(programme);
   if (!isProgrammePurchasable(programme.status))
     throw new ApiError(
       409,
@@ -27,5 +30,24 @@ export async function assertCheckoutEligibility(store: Store, order: Order) {
     );
   if (order.productType === "summary" && programme.status === "ready")
     assertSummaryKnowledge(programme);
+  if (
+    order.productType === "summary" &&
+    !order.fictional &&
+    store.env.REPORT_FORMAT_VERSION === "4"
+  ) {
+    const issues = knowledgePreparationIssues(
+      programme,
+      (await store.settings()).providerConfigured,
+    );
+    const unread =
+      programme.status !== "ready" &&
+      issues.find((i) => i.code === "KNOWLEDGE_READ_INCOMPLETE");
+    if (unread) throw new ApiError(409, "PROGRAMME_NOT_READY", unread.message);
+    const missingService = issues.find(
+      (i) => i.code === "KNOWLEDGE_SERVICE_UNCONFIGURED",
+    );
+    if (missingService)
+      throw new ApiError(503, missingService.code, missingService.message);
+  }
   return programme;
 }

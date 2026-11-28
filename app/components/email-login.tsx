@@ -52,7 +52,7 @@ export function EmailLogin({
         使用同一个邮箱找回订单与报告。验证码有效期为 10 分钟。
       </p>
       {!settings.emailDeliveryConfigured && !settings.localEmailPreview && (
-        <Notice error>登录邮件尚未配置，请联系运营者。</Notice>
+        <Notice error>邮箱登录暂不可用，请稍后重试或联系客服。</Notice>
       )}
       <form
         onSubmit={(e) => {

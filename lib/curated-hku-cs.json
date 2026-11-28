@@ -1,0 +1,3683 @@
+{
+  "id": "target-5d29f897894f3c729736049b9311a6c0f8f3a265fd9027a40ef023af6420e58a",
+  "schoolId": "the-university-of-hong-kong",
+  "school": "香港大学",
+  "name": "Master of Science in Computer Science - General Stream",
+  "shortName": "CS",
+  "aliases": [
+    "CS",
+    "MSc CS",
+    "Computer Science",
+    "MSc in Computer Science - General Stream"
+  ],
+  "schoolAliases": [
+    "HKU",
+    "The University of Hong Kong"
+  ],
+  "status": "ready",
+  "formatVersion": 4,
+  "questionMinimumPolicy": 1,
+  "version": 1,
+  "updatedAt": "2026-11-07T06:58:09.517949+00:00",
+  "sourceCount": 31,
+  "questionCount": 116,
+  "summary": "按实际题型整理香港大学计算机科学的历史笔试与面试问题，涵盖个人问答、小组讨论和分组辩论。",
+  "sources": [
+    {
+      "id": "xhs-69f70eda0000000038036255",
+      "title": "港大 上海5.3 cs笔面",
+      "url": "https://www.xiaohongshu.com/explore/69f70eda0000000038036255",
+      "excerpt": "编程考了罗马数字转换\n选择有概率论，数据结构后进先出是什么，求导积分，oop的static定义，还有分析code的输出\n面试问了使用的ai，最复杂的不依赖ai的编程，最后是关于ai对教育影响的讨论，两人一组，本来要互相提问但时间不够作罢了\n（如果有什么问题或者想要资料的话也可以私我",
+      "content": "编程考了罗马数字转换\n选择有概率论，数据结构后进先出是什么，求导积分，oop的static定义，还有分析code的输出\n面试问了使用的ai，最复杂的不依赖ai的编程，最后是关于ai对教育影响的讨论，两人一组，本来要互相提问但时间不够作罢了\n（如果有什么问题或者想要资料的话也可以私我",
+      "type": "自述亲历",
+      "publishedAt": "2026-05-03",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "昋港\nTAYUNIVERSITYOF HO.NG KONG"
+        }
+      ]
+    },
+    {
+      "id": "xhs-692bd25c000000001f00647d",
+      "title": "11.30北京港大cs笔面经",
+      "url": "https://www.xiaohongshu.com/explore/692bd25c000000001f00647d",
+      "excerpt": "笔试\n\t\n1.深度搜索的时间复杂度，\n2. 2进制转10进制，\n3. memory allocation 定义错误的是\n4.集合定义，\n5.贝叶斯得病率，真阳率99，得病率0.01，求阳的得病率\n6.三角函数二阶导\n7.等差数列求和\n8.两个代码题\n9. 5P3用阶乘表示\n好像忘了一个，11选择1代码题\n代码：数字转罗马字符\n\t\n面试：今天面试官是chow老师，他第一次面。人挺和蔼，面试流程也很常规，他说他不喜欢在面试的时候再问代码题\n",
+      "content": "笔试\n\t\n1.深度搜索的时间复杂度，\n2. 2进制转10进制，\n3. memory allocation 定义错误的是\n4.集合定义，\n5.贝叶斯得病率，真阳率99，得病率0.01，求阳的得病率\n6.三角函数二阶导\n7.等差数列求和\n8.两个代码题\n9. 5P3用阶乘表示\n好像忘了一个，11选择1代码题\n代码：数字转罗马字符\n\t\n面试：今天面试官是chow老师，他第一次面。人挺和蔼，面试流程也很常规，他说他不喜欢在面试的时候再问代码题\n流程：自我介绍——辩论：是否要禁止小学生使用ai chatbox\n双方先讨论，正方发言，反方提问，正方回答；反方发言，正方提问，反方回答\n正反方各一半人，发言同学自己举手\n结果会在2-3礼拜内出。\n\t\n结束以后提问环节，我问了上海校区的问题，面试官说没有“上海项目”，必须先从cs录取才能选上海stream，可以去上海几个礼拜/一学期这样。（具体上海fellowship的介绍可以看我主页总结，今年只能去1学期，不可以选半学期了）\n——\n之后收到了2封邮件，第一封是邀请报名ai➕decentralization stream（就是新开的那个stream）；第二封邀请参加上海fellowship （我猜测就是类似25级一样，可以选择去上海学习最多1学期）。我报名了第二个邮件，之后会再写反馈内容[吧唧R]截止今日未收到正式offer\n——\n第二封邮件确实是参加上海fellowship的邀请邮件，如果没有报名，学校也可能会再发邮件邀请参加（筛选制，不是所有人都会收到）。填写了第二封邮件以后还会有正式确认环节，之后开学也可以退出",
+      "type": "自述亲历",
+      "publishedAt": "2025-11-30",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "11.30港大\ncS笔面"
+        }
+      ]
+    },
+    {
+      "id": "xhs-69f71f2d000000003502414b",
+      "title": "港大cs 2026.5.3笔面经",
+      "url": "https://www.xiaohongshu.com/explore/69f71f2d000000003502414b",
+      "excerpt": "我们这组是先面试后笔试，6个人面试没有自我介绍，面试官一个个按顺序提问。会根据你的cv和ps，挑一些细节的地方问，例如看到你cv里写了某个实习做了某些工作，问你在做某某工作（我是cve复现）遇到了哪些困难怎么解决的，使用了什么工具，你的科研/工作过程。然后是小组讨论，给了一个情境：你们是一个创业公司的员工，已经有了一个系统但这个系统结构很差有很多耦合，现在有个新合同要求加三个新功能，然后把我们6人分成两组，A组方案是重写整个系统（6～7",
+      "content": "我们这组是先面试后笔试，6个人面试没有自我介绍，面试官一个个按顺序提问。会根据你的cv和ps，挑一些细节的地方问，例如看到你cv里写了某个实习做了某些工作，问你在做某某工作（我是cve复现）遇到了哪些困难怎么解决的，使用了什么工具，你的科研/工作过程。然后是小组讨论，给了一个情境：你们是一个创业公司的员工，已经有了一个系统但这个系统结构很差有很多耦合，现在有个新合同要求加三个新功能，然后把我们6人分成两组，A组方案是重写整个系统（6～7个月，可能完不成）然后再加新功能（几天），B组方案是只重构部分代码同时加新功能，先给10分钟组内讨论，然后10分钟辩论。情境是面试官全英文口述的很长，后面讨论的时候面试官看有些人记不住就把情境搞给我们所有人看了。辩论每个人都说了话，但最后举手表决还是三对三没有结果。讨论和辩论必须全英文，面试官很nice没有压力\n笔试部分\n十一道选择，一道手写代码\ncs相关知识例如DFS时间复杂度\n数学知识例如标准差和方差\n定积分，求导\n概率论\n伪代码求输出\n最后一道题是手写代码十进制数转成罗马数字，比较难写\n--------------------------------\n5.11收到了教授的AI&Web3方向推研",
+      "type": "自述亲历",
+      "publishedAt": "2026-05-03",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "香港\n人學\nTHE UNIVERSITY OF HONG KONG"
+        },
+        {
+          "index": 2,
+          "status": "complete",
+          "text": "计算与数据科学学險\n点"
+        },
+        {
+          "index": 3,
+          "status": "complete",
+          "text": "11\n12\nGroup No.：\nTest Seat No.："
+        }
+      ]
+    },
+    {
+      "id": "xhs-69fab2f4000000001b021477",
+      "title": "港大cs 5.2上海面经",
+      "url": "https://www.xiaohongshu.com/explore/69fab2f4000000001b021477",
+      "excerpt": "流程：\n先面后笔\n面：\n面试官是alan老师，很放松。\n一共50分钟左右。\n开始40分钟，会对着每个人的cv/ps轮流提问，有general的问题，比方说项目遇到的问题时间；也有specific的问题，比方说项目中某个组件的输入输出。\n之后会有10分钟的辩论，我们的topic是医院场景，一边是三个小模型，另一边是一个大模型，先开展组内讨论，然后开始辩论。\n笔：\n选择：求导，积分，override定义，概率，集合，伪代码判断输出\ncodi",
+      "content": "流程：\n先面后笔\n面：\n面试官是alan老师，很放松。\n一共50分钟左右。\n开始40分钟，会对着每个人的cv/ps轮流提问，有general的问题，比方说项目遇到的问题时间；也有specific的问题，比方说项目中某个组件的输入输出。\n之后会有10分钟的辩论，我们的topic是医院场景，一边是三个小模型，另一边是一个大模型，先开展组内讨论，然后开始辩论。\n笔：\n选择：求导，积分，override定义，概率，集合，伪代码判断输出\ncoding：有障碍的二维数组路径问题\n\t\n请问大家alan老师通过率怎么样呀",
+      "type": "自述亲历",
+      "publishedAt": "2026-05-06",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "香港大字\n算与数据科学学院"
+        },
+        {
+          "index": 2,
+          "status": "empty"
+        },
+        {
+          "index": 3,
+          "status": "complete",
+          "text": "香港大學\nTHE UNAZDRS EAYOFEHONGKONG"
+        },
+        {
+          "index": 4,
+          "status": "complete",
+          "text": "SCHOOL OF\nCOMPUTING &\nDATA SCIENCE\nThe University of Hong Kong\n香港大學\n計算與數據科學學院\nThe University of Hong Kong\nSchool of Computing and Data Science\nMSc Programme Admission Interview\nBuilding 6"
+        }
+      ]
+    },
+    {
+      "id": "xhs-692c6b6d000000001b027237",
+      "title": "HKU cs笔面11.30北京攒人品",
+      "url": "https://www.xiaohongshu.com/explore/692c6b6d000000001b027237",
+      "excerpt": "笔试：\nDFS时间复杂度\n二进制转十进制\nmemory allocation相关\n集合元素概念考察\n二阶导\n贝叶斯公式\n排列组合基础题\n两道给伪代码求结果\n1. 判断偶数\n2. 判断质数\n手写代码：1 5 10 50 100这样的数字给了对应字母，输入一个小于4000的数，输出对应字母组合(字母代表的数字加起来等于输入值)\n\t\n面试：\n上午最后一场，面试官是prof.choi，人很和善\n自我介绍部分专注于为什么选择cs master(与",
+      "content": "笔试：\nDFS时间复杂度\n二进制转十进制\nmemory allocation相关\n集合元素概念考察\n二阶导\n贝叶斯公式\n排列组合基础题\n两道给伪代码求结果\n1. 判断偶数\n2. 判断质数\n手写代码：1 5 10 50 100这样的数字给了对应字母，输入一个小于4000的数，输出对应字母组合(字母代表的数字加起来等于输入值)\n\t\n面试：\n上午最后一场，面试官是prof.choi，人很和善\n自我介绍部分专注于为什么选择cs master(与hku无关)\n\t\n没有代码问题，设定了一个场景：假如你是腾讯员工向ceo提案，未来五到十年应该在哪些方向发力？面试11个人分为两组先讨论5-6分钟，选一个代表发言，对面组每人提一个问题，自己组每人回答一个。\n\t\n场景问题结束后Choi介绍了上海DeltaX和要开的新stream AI x Web3，希望大家考虑一下。\n\t\n反问环节说每年总录取率15%-20%，大概两到三周推研\n\t\n更新：12.19推研，感谢Prof.Choi\n二更：3.12offer，港大太搞了\n三更：3.31[汗颜R]这集有点4f了\n#面经[话题]# #hku[话题]# #cs[话题]# #想拉屎[话题]# #人生第一个offer[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2025-12-01",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "•"
+        }
+      ]
+    },
+    {
+      "id": "xhs-692c1764000000001f0057fa",
+      "title": "11.30上海场 HKU CS笔面经历",
+      "url": "https://www.xiaohongshu.com/explore/692c1764000000001f0057fa",
+      "excerpt": "【笔试】\n笔试考的不难但是考的很杂，除了每年必考题以外，计算机相关知识最好扫一遍，留个心眼，有印象的话，其实选项错的挺明显\n另外最好练习一下看英文的题目，主播有gre数学的基础所以稍微好一点\n\t\n选择题\n1.n个顶点 e条边的dfs的时间复杂度\n2.memory allocation的概念题\n3.贝叶斯公式 经典的阳性检测问题（阳且患病的概率）\n4.集合关系问题（属于符号和包含符号）\n5.二进制转十进制\n6.求二阶导\n7.i从0-8 1",
+      "content": "【笔试】\n笔试考的不难但是考的很杂，除了每年必考题以外，计算机相关知识最好扫一遍，留个心眼，有印象的话，其实选项错的挺明显\n另外最好练习一下看英文的题目，主播有gre数学的基础所以稍微好一点\n\t\n选择题\n1.n个顶点 e条边的dfs的时间复杂度\n2.memory allocation的概念题\n3.贝叶斯公式 经典的阳性检测问题（阳且患病的概率）\n4.集合关系问题（属于符号和包含符号）\n5.二进制转十进制\n6.求二阶导\n7.i从0-8 1+（-1）^i 求和\n8.1-5不重复用 排出多少种3位数\n9.中位数21 众数19 问加入24以后 中位数怎么变\n10 11两道编程题目 一题是区间内偶数之和 一题是判断是否是素数 复习完代码题这种应该都秒杀\n\t\n编程题：把数字转化成罗马字母，第一次见这么长的题，英语理解起来有点费劲[笑哭R][笑哭R]\n\t\n【面试】\n面试官是dr.alan 和我们说xhs上全是往年题 所以今年换题目了[笑哭R]\n1.一分钟计时自我介绍 alan会在介绍完毕后针对你的自我介绍提问\n2.分小组讨论问题：n个骰子，每个骰子m面，求使得所有骰子和为x的情况数\n3.反问\n\t\n#申请季[话题]# #群面[话题]# #HKU[话题]# #CS[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2025-11-30",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "柺明\n物漣\nSCHOOL OF\nCOMPUTING &\nDATA SCIENCE\nThe University of Hong Kong\nThe University of Hong Kong School\nof Computing and Data Science\nMaster Programmes Admission\nTests and Interviews\nMeeting Room 7\nHR LE2201w"
+        }
+      ]
+    },
+    {
+      "id": "xhs-696b61bf000000000e03ef45",
+      "title": "HKU CS 1.17 上海下午场回忆录",
+      "url": "https://www.xiaohongshu.com/explore/696b61bf000000000e03ef45",
+      "excerpt": "🕒 时间安排\n· 面试50 分钟\n· 笔试 45 分钟\n---\n👨‍🏫 面试环节\n· 面试官：Luo 教授，语气温和，说他也是第一次面试。表示小红书的经验帖子太多，他更希望大家自由发挥！\n· 自我介绍：要求简洁，限时 1 分钟（教授掐表计时）。\n· 核心话题：AI\n· 提到AI能想到的词汇\n· 在用AI 时我们“失去”了什么\n· 为何依然选择使用 AI\n· 我们应该如何应对 AI 的发展\n最后反问环节：向教授提问！\n—-\n📝笔试环节\n1",
+      "content": "🕒 时间安排\n· 面试50 分钟\n· 笔试 45 分钟\n---\n👨‍🏫 面试环节\n· 面试官：Luo 教授，语气温和，说他也是第一次面试。表示小红书的经验帖子太多，他更希望大家自由发挥！\n· 自我介绍：要求简洁，限时 1 分钟（教授掐表计时）。\n· 核心话题：AI\n· 提到AI能想到的词汇\n· 在用AI 时我们“失去”了什么\n· 为何依然选择使用 AI\n· 我们应该如何应对 AI 的发展\n最后反问环节：向教授提问！\n—-\n📝笔试环节\n11道选择+1道代码\n选择题：\n概念，关系型数据库性质\n排序时间复杂度\n积分\n数列\n概率两道\n读代码写结果两道\n\t\n代码题：\n经典的课程表问题📚\n给一堆先修关系比如(0,1)意思是要修0必须先修1\n给定课程总数和先修序列\n让你判断能不能合理排课\n#香港大学[话题]#\n#计算机[话题]#\n#香港大海上海笔面[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2026-01-17",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "HKU"
+        },
+        {
+          "index": 2,
+          "status": "complete",
+          "text": "SCHOOL OF\nCOMPUTING&\nDATA SCIENCE\nThe University of Hong Kong"
+        },
+        {
+          "index": 3,
+          "status": "complete",
+          "text": "香\n港大\n计算与数据科学学險"
+        }
+      ]
+    },
+    {
+      "id": "xhs-696cdba2000000000b01386d",
+      "title": "1.18 hku cs上海笔面考完攒人品",
+      "url": "https://www.xiaohongshu.com/explore/696cdba2000000000b01386d",
+      "excerpt": "先面试再笔试\n11:00-11:50面试，面试官Han kai人很nice温和，一分钟自我介绍然后每个人说3个ai cs ds的keywords然后基于此选定了healthcare agent作为topic，分为两个小组，每个小组4人每人负责一个part来presentation，结束后双方QA，整个过程很轻松，不过同组碰到了同为zju的两位校友感觉压力有点大[笑哭R]\n\t\n12:00-12:45笔试\n考了时间复杂度、encapsula",
+      "content": "先面试再笔试\n11:00-11:50面试，面试官Han kai人很nice温和，一分钟自我介绍然后每个人说3个ai cs ds的keywords然后基于此选定了healthcare agent作为topic，分为两个小组，每个小组4人每人负责一个part来presentation，结束后双方QA，整个过程很轻松，不过同组碰到了同为zju的两位校友感觉压力有点大[笑哭R]\n\t\n12:00-12:45笔试\n考了时间复杂度、encapsulate在面向对象编程的应用、unsigned integer概念，然后几道数学题都很简单，读程序题两道第二道是栈，大题考了input[10,2]输出能组合的最大整数210，我的理解是全排列的变种[笑哭R]不知道对不对，写是很快写完了\n#香港留学[话题]# #港大[话题]# #申请季[话题]# #cs[话题]# #hkucs[话题]# #笔面经[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2026-01-18",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "香\n港大\n学\n达算与数据科学学院"
+        }
+      ]
+    },
+    {
+      "id": "xhs-69217cad000000001f00a901",
+      "title": "HKU CS 11.22深圳场笔面（回忆版）",
+      "url": "https://www.xiaohongshu.com/explore/69217cad000000001f00a901",
+      "excerpt": "HKU CS 11.22深圳上午十点场，笔试11选择+1编程\n两道伪代码，看输入求输出\n两道概率论，都是古典概型\n两道关于内存和内存泄露的判断题，选择选项中正确/错误的说法，很简单\n求二次导\n积分：x^2/√(x^2+1)\n一道根据描述选择对应的排序算法（可以多看看常见排序算法，考两场了\n剩下两道忘了，应该都挺简单\n编程题时间转换，12小时制转24小时制（应该是原题，可以多看看往年原题）\n面试2点半，Dr.Chen Yi（xhs没刷到过",
+      "content": "HKU CS 11.22深圳上午十点场，笔试11选择+1编程\n两道伪代码，看输入求输出\n两道概率论，都是古典概型\n两道关于内存和内存泄露的判断题，选择选项中正确/错误的说法，很简单\n求二次导\n积分：x^2/√(x^2+1)\n一道根据描述选择对应的排序算法（可以多看看常见排序算法，考两场了\n剩下两道忘了，应该都挺简单\n编程题时间转换，12小时制转24小时制（应该是原题，可以多看看往年原题）\n面试2点半，Dr.Chen Yi（xhs没刷到过这位老师的面经），人很好，会引导你回答问题然后提问，流程是自我介绍（她告诉你介绍些什么），未来career规划（希望我们说的大一点远一点），然后是针对前面我们回答的内容挑她感兴趣的来提问，无代码题无上午笔试题无反问\n个人感觉老师对游戏和robot相关话题比较感兴趣，对ai话题兴趣一般。\n发笔面经攒功德\n#hku[话题]# #hkucs[话题]# #hku面试[话题]# #hku面经[话题]# #cs[话题]# #26fall[话题]# #26fall香港[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2025-11-22",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "HKU CS11.22\n深圳场笔面\n（回忆版）\n可\n一o"
+        }
+      ]
+    },
+    {
+      "id": "xhs-69655d4d0000000022009e26",
+      "title": "26fall hkucs笔面经分享",
+      "url": "https://www.xiaohongshu.com/explore/69655d4d0000000022009e26",
+      "excerpt": "第二批，1.11上午深圳场\n笔试：\n今年应该都是11选择题+1个编程题，45分钟\n选择题会有概念题，考了面向对象的四个特质\n然后导数，积分，概率论各一题\n两个伪代码判断结果\n一个贪心算法\n剩下有思维题，就是数学找规律新定义那种\n\t\n编程题考的是O（n）时间复杂度处理字符串，\n要求最长的只包含两个不同字母的子串\n\t\n应该是用滑动窗口能做出来\n\t\n面试：\n\t\n教授是S.M.Yiu，\n非常轻松的氛围，\n交流一些大家都有话说的问题，\n并且没有刁",
+      "content": "第二批，1.11上午深圳场\n笔试：\n今年应该都是11选择题+1个编程题，45分钟\n选择题会有概念题，考了面向对象的四个特质\n然后导数，积分，概率论各一题\n两个伪代码判断结果\n一个贪心算法\n剩下有思维题，就是数学找规律新定义那种\n\t\n编程题考的是O（n）时间复杂度处理字符串，\n要求最长的只包含两个不同字母的子串\n\t\n应该是用滑动窗口能做出来\n\t\n面试：\n\t\n教授是S.M.Yiu，\n非常轻松的氛围，\n交流一些大家都有话说的问题，\n并且没有刁难\n\t\n没有自我介绍\n1.先是问了之前笔试考得怎么样，\n你认为笔试最难的一题是什么，\n然后他会指导每个人重新做一遍你认为最难的题，\n\t\n2.问了O（n）时间复杂度具体怎么理解怎么解释\n\t\n3.每个人纸上写一道斐波那契算法\n然后和他交流\n\t\n4.why HK\n\t\n5.反问\n\t\n然后面试就结束啦，\n第二批预计录取会比一批少，\n但还是有机会的，\n期待有一个好结果吧\n#hkucs[话题]# #面试[话题]# #笔试[话题]# #面经[话题]# #26fall[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2026-01-13",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "Jasmine\n茉莉厅\nSCHOOL OF\nCOMPUTING &\nDATA SCIENCE\nThe University of Hong Kong\nThe University of Hong Kong\nSchool of Computing and Data Science\nMaster Programmes\n7/F Room Jasmine"
+        }
+      ]
+    },
+    {
+      "id": "xhs-6a02c8c8000000003601a528",
+      "title": "hku csgeneral 4.23-5.3-5.11",
+      "url": "https://www.xiaohongshu.com/explore/6a02c8c8000000003601a528",
+      "excerpt": "手里有滑铁卢的Meng ECE\n好纠结想去国外工作几年 不知道选哪个\n回顾一下hku的笔面\nbg 某不知名211中外合办cs 3段intern 均分86 一个国三俩省二 一个专利\n5.3上午面试g7 个人面主要是实习经历和你认为你遇到最难的问题是什么（就随便讲讲就行 感觉就是看连贯度 我很顺 随便说了两句就下一位了 别的磕巴的会多问几句 可能他们没讲明白）\n然后小组讨论 辩论赛：医院选择通用大模型还是三个小模型的pipline\n也很简单",
+      "content": "手里有滑铁卢的Meng ECE\n好纠结想去国外工作几年 不知道选哪个\n回顾一下hku的笔面\nbg 某不知名211中外合办cs 3段intern 均分86 一个国三俩省二 一个专利\n5.3上午面试g7 个人面主要是实习经历和你认为你遇到最难的问题是什么（就随便讲讲就行 感觉就是看连贯度 我很顺 随便说了两句就下一位了 别的磕巴的会多问几句 可能他们没讲明白）\n然后小组讨论 辩论赛：医院选择通用大模型还是三个小模型的pipline\n也很简单吧 就讲讲你对这两种模式的理解 我分到用一个大模型 就讲讲知识库建设 检索系统的优化才是本质巴拉巴拉 提了点rag。最后还讲了点hardness模型训练的成果，巴拉巴拉吧啦\n对面辩方口语有点磕 最后急的我都想帮他们讲了[汗颜R]\n\t\n笔试就那样吧 算法题双指针我知道大概怎么写 但是太久没手写了就随便写了几句就放那了\n选择题就是命题理解 简单概率 还有一点微积分和一点oop\n总体感觉挺轻松的 就是没吃饭有点饿 考完差点低血糖了[偷笑R][偷笑R][偷笑R]",
+      "type": "自述亲历",
+      "publishedAt": "2026-05-12",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "Thank you for your application to the MSc in Computer Science programme of the University of Hong Kong （HKU）.\nOn behalf of the admissions committee, l am delighted to inform you that we are recommending you to the University for an offer of admission to the Al & Decentralized Technologies Stream of the MSs\nin Computer Science programme, together with the prestigious Delta X Fellowship for the 2026-27 academic year.\nEntitled Delta X Fellowship （2026-27 Academic Year）\nAs a distinctive feature of the Al & Decentralized Technologies stream, admitted students will be entitled to the 2026-27 Delta X Fellowship in Semester 1, offering an immersive academic experience at\nthe CDS Shanghai teaching site, together with complimentary student accommodation, a one-off allowance of RMB 25,000, and a one-off travel subsidy of RMB 3,000. By comparison, the Delta X\nFellowship is not an automatic entitlement for students enrolled in other MSc in Computer Science streams.\nPlease note that admission to the Al & Decentralized Technologies Stream is offered in conjunction with the Delta X Fellowship.\nTuition Fee in 2026-27：\nFor the 2026-27 academic year, the tuition fees and admission deposit for the MSc in Computer Science programme, pending final University confirmation, are as follows：\nAl & Decentralized Technologies Stream：\nLocal Fulltime students：\nNon-local Full-time students：\nComposition Fees\nHK$275,000\nHK$375,000\nAdmission Deposit\nHK$137,500\nHK$187,500\nGeneral Stream / Financial Computing Stream / Cyber Security Stream / Multimedia Computing Stream：\nLocal Full-time students：\nNon-local Full-time students：\nComposition Fees\nHK$240,000\nHK$334,800\nAdmission Deposit\nHK$120,000\nHKS167,400\nThe School is seeking approval to offer an entrance scholarship to students in the Al & Decentralized Technologies Stream, with the aim of offsetting the tuition fee difference relative to the other streams\nsuch that admitted students will not pay more than those in the other streams. Further details will be shared once the necessary approvals have been obtained.\nWhile this communication represents a positive recommendation from the Admissions Committee, the official offer letter will be issued only after the approval by the School and verification by the\nUniversity Registry. In the meantime, please confirm by email by May 14, 2026, whether you intend to accept or decline the admission offer in conjunction with the Delta X Fellowship once the\nofficial offer is issued.\nFor replies and enquiries regarding this recommendation or subsequent admission procedures, please contact Miss Jess Leung at [邮箱省略]>.\nWe look forward to the possibility of welcoming you to the HKU community."
+        }
+      ]
+    },
+    {
+      "id": "xhs-695bbe4300000000220305e9",
+      "title": "香港大学 计算机CS 面试经验",
+      "url": "https://www.xiaohongshu.com/explore/695bbe4300000000220305e9",
+      "excerpt": "⏺️面试形式：\n群面\n1️⃣自我介绍，老师会随机提问\n2️⃣小组讨论\n会问很多关于笔试题目的回顾\n\t\n💯面试问题：\n1.在统计课上学了什么(我本科cs，有上一门统计分析的选修课，应该是看着成绩单问的)\n2.在人工智能课上学了什么，做了什么课程作业\n3.做了什么和ds有关的项目\n4.问了在某一段实习里主要干了什么\n5.对所选方向或其他方向的看法\n6.介绍大学期间最满意的一门课程\n7.你觉得未来十年很有前景的科技\n8.n个骰子，每个骰子m面",
+      "content": "⏺️面试形式：\n群面\n1️⃣自我介绍，老师会随机提问\n2️⃣小组讨论\n会问很多关于笔试题目的回顾\n\t\n💯面试问题：\n1.在统计课上学了什么(我本科cs，有上一门统计分析的选修课，应该是看着成绩单问的)\n2.在人工智能课上学了什么，做了什么课程作业\n3.做了什么和ds有关的项目\n4.问了在某一段实习里主要干了什么\n5.对所选方向或其他方向的看法\n6.介绍大学期间最满意的一门课程\n7.你觉得未来十年很有前景的科技\n8.n个骰子，每个骰子m面，求使得所有骰子和为x的情况数\n9.四舍五入变成七舍八入会对中国GDP有什么影响\n10.请问两位已经工作了的先生为什么要回来重新上学？如果你们没有被录取怎么办？\n11.有这样一道题，我们有 9 个硬币和一个天枰，9 个中有一个是假的硬币，比别的轻一点，怎么用最少的称重次数找到那枚假的硬币呢？请写在纸上，我一个一个来看你们的答案\n12.你最喜欢的专业课是什么？好的，请问你在这个专业课里学到了什么？好的请详细介绍一下你学到的这个技术 or 概念？\n13.为什么选择香港？为什么选HKU？为什么是CS项目？\n14.工作经历、项目经验、具体角色\n15.计算机科学的研究兴趣\n16.最有挑战性的项目是什么？如何克服困难？学到了什么？\n17.是否要禁止小学生使用ai chatbox\n\t\n篇幅有限，更多面试题库欢迎滴滴~\n⚠️⚠️注意千万别套模板，只会死记硬背！一定要结合面试官的问题针对性回答！\n❤️更多学校和专业的面试题库，欢迎滴滴学姐领取哦！👩🏻‍🎓\n\t\n#留学生[话题]# #留学[话题]# #香港留学[话题]# #面经[话题]# #面试辅导[话题]# #计算机科学[话题]# #研究生申请[话题]# #硕士留学[话题]# #留学申请季[话题]# #cs[话题]#",
+      "type": "第三方题单汇编（含引流）",
+      "publishedAt": "2026-01-10",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "＜备忘录\n港大 计算机 面试分享\n◎面试形式：\n群面\n①自我介绍，老师会随机提问\n②小组讨论\n会问很多关于笔试题目的回顾\n12 面试问题：\n1.在统计课上学了什么（我本科cs，有上一门统计分析的选修课，\n应该是看着成绩单问的）\n2.在人工智能课上学了什么，做了什么课程作业\n3.做了什么和ds有关的项目\n4.问了在某一段实习里主要干了什么\n5.对所选方向或其他方向的看法\n6.介绍大学期间最满意的一门课程\n7.你觉得未来十年很有前景的科技\n8.n个骰子，每个骰子m面，求使得所有骰子和为x的情况数\n9.四舍五入变成七舍八入会对中国GDP有什么影响\n10.请问两位已经工作了的先生为什么要回来重新上学？如果你们\n没有被录取怎么办？"
+        },
+        {
+          "index": 2,
+          "status": "complete",
+          "text": "＜备忘录\n1 面试问题：\n11.有这样一道题，我们有9个硬币和一个天秤，9个中\n有一个是假的硬币，比别的轻一点，怎么用最少的称重\n次数找到那枚假的硬币呢？请写在纸上，我一个一个来\n看你们的答案\n12.你最喜欢的专业课是什么？好的，请问你在这个专业\n课里学到了什么？好的请详细介绍一下你学到的这个技\n术or概念？\n13.为什么选择香港？为什么选HKU？为什么是CS项目？\n14.工作经历、项目经验、具体角色\n15.计算机科学的研究兴趣\n16.最有挑战性的项目是什么？如何克服困难？学到了什\n么？\n17.是否要禁止小学生使用ai chatbox\n篇幅有限，更多面试题库欢迎滴滴~\nA 1注意千万别套模板，只会死记硬背！一定要结合面\n试官的问题针对性回答！\n• 更多学校和专业的面试题库，欢迎滴滴学姐领取哦！"
+        }
+      ]
+    },
+    {
+      "id": "xhs-696cb6d50000000022021403",
+      "title": "港大CS 1.18笔面",
+      "url": "https://www.xiaohongshu.com/explore/696cb6d50000000022021403",
+      "excerpt": "9：00-9：45笔试\n选择：\n平衡二叉树时间复杂度 O（n）；封装定义；无符号整型变量定义 零和正数；二次函数 y=（x-2）^2性质；计算男女生随机抽取概率；计算金币银币抽取概率；中间3题不记得了；基础代码代入 +-+-加就行；树中序遍历代码求输出；\n编程：\n拆分十位数到全部是个位的，然后降序sort再转为string\n——————————————————\n3：30-4：30面试 Prof.Chow\n和善但开火车点名）\n面试三个环节",
+      "content": "9：00-9：45笔试\n选择：\n平衡二叉树时间复杂度 O（n）；封装定义；无符号整型变量定义 零和正数；二次函数 y=（x-2）^2性质；计算男女生随机抽取概率；计算金币银币抽取概率；中间3题不记得了；基础代码代入 +-+-加就行；树中序遍历代码求输出；\n编程：\n拆分十位数到全部是个位的，然后降序sort再转为string\n——————————————————\n3：30-4：30面试 Prof.Chow\n和善但开火车点名）\n面试三个环节\n1）自我介绍\n2）辩论 regulation of AI\n3）反向QA\n#港大[话题]##hku[话题]##cs[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2026-01-18",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "10\n11\n12\n8F : Spa、Fitness Center\nHair Salon、 and Pools\n8楼：水疗、健身中心、美发及泳池\n7\nJasmine•Orchid\nFunction Rooms\n業莉厅、\n玉兰厅\n6\nHotel Reception\nFOO\nYi Bar & Lounge\nMATSUYI\n酒店前台\n馥\n逸廊\n松逸\n3\nFour Seasons Ballroom\nAnnex 1&2\nZhuo Yue Xuan\n四季宴会厅\n附厅 1&2\n卓®轩\nAmtval Lobby\n現真太童"
+        },
+        {
+          "index": 2,
+          "status": "empty"
+        },
+        {
+          "index": 3,
+          "status": "empty"
+        },
+        {
+          "index": 4,
+          "status": "empty"
+        }
+      ]
+    },
+    {
+      "id": "xhs-696df9a8000000000e03e4ca",
+      "title": "港大 cs 第二批笔面2026.1.18上海场回忆版",
+      "url": "https://www.xiaohongshu.com/explore/696df9a8000000000e03e4ca",
+      "excerpt": "笔试（11 个选择+1 个算法题，45mins，上海场没有钟，自己记得带手表，最后 15mins 和 5mins 会有考试结束时间提示）\n1. 平衡二叉树问插入删除的时间复杂度\n2. 以下选项符合 oop 规则的是什么\n3. unsigned int 的定义\n4. y=（x-2）^2 与 y=x^2 的联系，向右平移 2 个单位\n5. 30 个学生 18 男 12 女，求选 3 个学生，2 个男生 1 个女生的概率\n6. 3 个抽屉，一",
+      "content": "笔试（11 个选择+1 个算法题，45mins，上海场没有钟，自己记得带手表，最后 15mins 和 5mins 会有考试结束时间提示）\n1. 平衡二叉树问插入删除的时间复杂度\n2. 以下选项符合 oop 规则的是什么\n3. unsigned int 的定义\n4. y=（x-2）^2 与 y=x^2 的联系，向右平移 2 个单位\n5. 30 个学生 18 男 12 女，求选 3 个学生，2 个男生 1 个女生的概率\n6. 3 个抽屉，一个抽屉装 2 金，一个抽屉装 1 金 1 银，一个抽屉装 2 银，选一个抽屉，拿一个物品，已知拿到的是银，问此时抽屉里剩下的物品是金的概率\n7. 简单求导\n8. 简单求不定积分\n9. 求输出，给一个数组，下标 i 为偶数就 sum+=nums［i］\n下标 i 为奇数就\nsum-=nums［i］\n10.求最后输出，一个关于树与栈的题目\n还有2个选择题回忆不起来了，但是都很简单\n算法题：给一个数组，如“10，2”，求数字排列组合出的最大值，这里是 210\n面试（50mins）：\n1. 自我介绍 1min，超过面试官会打断\n2. 每人给 3个关于 ai cs ds 的关键词\n3. 根据大家给的关键词选主题，我们选了 ai 对人类智慧的影响，好处与坏处，对未来 5 年内 ai 发展的展望，大家有 5mins 讨论，然后一人说一点，然后小组之间相互提问\n4. 提问面试官一些想问的问题（不会影响最终面试官对你的评价）#港大[话题]##港大笔面[话题]##上海[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2026-01-19",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "港\n计\n算\n与\n大学\n据科学学院\nCDS-1\n1-己\nE HKU"
+        },
+        {
+          "index": 2,
+          "status": "complete",
+          "text": "THE URIYSRSI！\n朗读\n粉物\nSCHOOL OF\nCOMPUTING &\nDATA SCIENCE\nTe Univereiy of Weng Kemg"
+        },
+        {
+          "index": 3,
+          "status": "complete",
+          "text": "香港大學\nTHE UNIVERSITY OF HONG KONG"
+        }
+      ]
+    },
+    {
+      "id": "xhs-67552efb000000000600ec2a",
+      "title": "25fall Hku cs(MSc) 笔面经",
+      "url": "https://www.xiaohongshu.com/explore/67552efb000000000600ec2a",
+      "excerpt": "12.7 上海场\n笔试：\n1.编程：输入一个数字序列，输出后一个数字比前一个数字大的数字个数。送分题，写过代码都能做出来\n2.判断下列是否为命题\n3.数学归纳法证明若干数的平方和等于给出的多项式\n4.求二阶导数，求积分\n5.条件概率：两个event A和B，给出PA和PA｜B非，P A非｜B；求PA｜B和PA非｜B非\n\t\n面经：\n1.自我介绍\n2.小组讨论：leetcode 887，鸡蛋掉落\n教授一直强调只看重大家的交流能力，能否得出正",
+      "content": "12.7 上海场\n笔试：\n1.编程：输入一个数字序列，输出后一个数字比前一个数字大的数字个数。送分题，写过代码都能做出来\n2.判断下列是否为命题\n3.数学归纳法证明若干数的平方和等于给出的多项式\n4.求二阶导数，求积分\n5.条件概率：两个event A和B，给出PA和PA｜B非，P A非｜B；求PA｜B和PA非｜B非\n\t\n面经：\n1.自我介绍\n2.小组讨论：leetcode 887，鸡蛋掉落\n教授一直强调只看重大家的交流能力，能否得出正确结果并不重要。由于大家讨论用了较长的时间，最后也没有叫人上去展示。\n其他信息：负责面试的是Prof. Ting，相当和蔼，交流无压力，在结束时说因为往年有发现简历造假的情况，所以今年offer会比较慢，要4-5周。希望大家不要着急，静候佳音。\n总体来说笔面试难度较低，大家不需要有太大的压力\n\t\n后续：12.23推研[赞R]#hku[话题]# #25fall[话题]# #cs[话题]# #msc[话题]# #master[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2024-12-08",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "SHOUL OY\nCOMPUTING &\nDATA SCIENCE\nme kalest ofKowgNow\nThe University of Hong Kong\nSchool of Computing and Data Science\nMSc Programme Admission Interview\nMSc（CS）\nECOM>\nicoM\n7 December 2024\nMeeting Room 28384"
+        },
+        {
+          "index": 2,
+          "status": "complete",
+          "text": "中国\nCHINAP\n喬咖啡合\n限时优蛊\n20元/杯\n口冰源续匠\n反恐請英！\n原饭召\n睡克召\n飽 5！\n不是哥们\n五投看上海\n舞始行动！\nGQ!E5！\n海 A分"
+        },
+        {
+          "index": 3,
+          "status": "empty"
+        },
+        {
+          "index": 4,
+          "status": "complete",
+          "text": "Vmpelessa"
+        },
+        {
+          "index": 5,
+          "status": "empty"
+        }
+      ]
+    },
+    {
+      "id": "xhs-69226e48000000001b02008d",
+      "title": "hku cs 11.23 场笔试",
+      "url": "https://www.xiaohongshu.com/explore/69226e48000000001b02008d",
+      "excerpt": "热乎刚考完的笔试，9:00-9:45 场。\n和 16 号还有 22 号场题型一样，10 道选择题和 1 道编程题。\n考了插入排序最坏情况时间复杂度\n技术题考 static 变量的 property，还有 garbage collection 的概念，abstract classes和 interface 的概念\n\t\n两道概率题，一道考条件概率，还有一道应该就是简单的乘法吧[失望R]（这个不太清楚）\n\t\n选择题考了一个伪代码和一段 pyt",
+      "content": "热乎刚考完的笔试，9:00-9:45 场。\n和 16 号还有 22 号场题型一样，10 道选择题和 1 道编程题。\n考了插入排序最坏情况时间复杂度\n技术题考 static 变量的 property，还有 garbage collection 的概念，abstract classes和 interface 的概念\n\t\n两道概率题，一道考条件概率，还有一道应该就是简单的乘法吧[失望R]（这个不太清楚）\n\t\n选择题考了一个伪代码和一段 python，给 input 求 output。\n\t\n编程题听我朋友说是 25fall 原题，考的是 string triangle，第一行 print 两次原 string，后面每一行掐头去尾。\n面试官是 dr.yiu，应该是一个新面试官。没有自我介绍，一直在问各个人技术问题和职业规划之类的。prof 出了一道 puzzle， 然后让学生出了 puzzle，解答了一下也没有讲答案。反问环节后就结束了。\n#hku[话题]# #hkucs面试[话题]# #hkucs笔试[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2025-11-23",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "26\n21\n18\n28\n25\n20\n1\n7\n1\n12\n8F :Spa. Fiiness Center\nHair Salon. and Pools\n包：水疗.健身中心、莫发及苏施\nJasmine• Orchid\nFunction Rooms\n菜消厅\n五兰厅\nHotel Reception\n100\nYiBer & Lounge\nMATSUYI\n酒店前台\nFour Seasons Balroom\nAnnex 152\nZhuo Yue Nuuan\n凯擎塞金厅\n9后102\npsiveal Laiiat"
+        },
+        {
+          "index": 2,
+          "status": "empty"
+        },
+        {
+          "index": 3,
+          "status": "complete",
+          "text": "lasmine\n茉莉厅\nSCHOOL OF\nCOMPUTING &\nDATA SCIENCE\nThe University of Hong Kong\nThe University of Hong Kong\nSchool of Computing and Data Science\nMaster Programmes\n7/F Jasmine"
+        }
+      ]
+    },
+    {
+      "id": "xhs-678b23020000000016033348",
+      "title": "25Fall hku cs 1.18 深圳",
+      "url": "https://www.xiaohongshu.com/explore/678b23020000000016033348",
+      "excerpt": "笔试：\n1. 输入n，和一串序列，输出改序列的所有组合方式\ninput:3 123\noutput:123 132 213 231 312 321\ninput: 3 abc\noutput: abc acb back bca cab cba\n2. p个处理器，n个任务，每个任务的时间是t_j，每个处理器只能处理一个任务，求如何安排任务，让总的处理时间最小\n3.有8L水，有一个5L桶和一个3L桶，如何通过倒一些桶里的水或者倒全部水，测量出4L",
+      "content": "笔试：\n1. 输入n，和一串序列，输出改序列的所有组合方式\ninput:3 123\noutput:123 132 213 231 312 321\ninput: 3 abc\noutput: abc acb back bca cab cba\n2. p个处理器，n个任务，每个任务的时间是t_j，每个处理器只能处理一个任务，求如何安排任务，让总的处理时间最小\n3.有8L水，有一个5L桶和一个3L桶，如何通过倒一些桶里的水或者倒全部水，测量出4L\n4. 特别简单的求极值和求积分\n5. 贝叶斯概率题。在传输过程中，传输0的时间是2/3，传输1的时间是1/3. 接收0的成功率是0.9，失败率是0.1（失败会接收1），接收1的成功率是0.8，失败率是0.2（失败会接收成0），问在已经知道接收成0的情况下，传输0的概率是多少。ps:具体的概率忘了，题目是这样。\n\t\n面试是Ting\n1.自我介绍2分钟\n2.讨论题目\n3.反问\n\t\nTing说不喜欢提前知道答案（用了disgusting这个词），没有探索答案的过程。\n\t\n大概2-3周出结果，也可能4-5周",
+      "type": "自述亲历",
+      "publishedAt": "2025-01-18",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "67\n73\n79\n74\n80"
+        }
+      ]
+    },
+    {
+      "id": "xhs-69633a45000000001a02895a",
+      "title": "深圳港大cs笔试面试",
+      "url": "https://www.xiaohongshu.com/explore/69633a45000000001a02895a",
+      "excerpt": "接上集 雅思一个月前更新到6.5了 此贴来提供一些个人tip\n\t\n笔试大概内容：\n第一题面向对象的特征不包含：递归\n第三题好像是贪心算法\n后面有高数二次求导和分部积分法 反三角积分\n两道伪代码\n一道编程题没写完\n\t\n面试：chenyi教授 人漂亮温和 说英文清晰 更像是把问题抛出去 让同学们讨论互相回答 没有很专业技术型 更多是ai未来发展和伦理考量\n可惜教授不是视觉方向 是网络安全方向#面经[话题]# #攒人品[话题]#",
+      "content": "接上集 雅思一个月前更新到6.5了 此贴来提供一些个人tip\n\t\n笔试大概内容：\n第一题面向对象的特征不包含：递归\n第三题好像是贪心算法\n后面有高数二次求导和分部积分法 反三角积分\n两道伪代码\n一道编程题没写完\n\t\n面试：chenyi教授 人漂亮温和 说英文清晰 更像是把问题抛出去 让同学们讨论互相回答 没有很专业技术型 更多是ai未来发展和伦理考量\n可惜教授不是视觉方向 是网络安全方向#面经[话题]# #攒人品[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2026-01-11",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "SHENZHEN\n深堋\n炸含\n2HEM\n倒\n胾邸店寨\n0臻丮厩兵糜歟"
+        }
+      ]
+    },
+    {
+      "id": "xhs-696b5f91000000001a0306c9",
+      "title": "26.1.17 Hku cs msc笔面试",
+      "url": "https://www.xiaohongshu.com/explore/696b5f91000000001a0306c9",
+      "excerpt": "面试官Prof.HanKai，很nice\n首先1min自我介绍，会根据介绍询问你一些关心的小问题（例如你从好远的地方来呀，花了多久？你这篇论文是几作？）\n然后每人举例3个感兴趣的词汇，根据词汇给出话题，我们最初是web coding（经评论区指正是vibe coding）但是大家不太了解网站相关就换成了ai-assisted coding了（可见面试官的体贴[皱眉R]）\n小组讨论5min，1min陈述，可以单人总结也可以每人总结一段。要",
+      "content": "面试官Prof.HanKai，很nice\n首先1min自我介绍，会根据介绍询问你一些关心的小问题（例如你从好远的地方来呀，花了多久？你这篇论文是几作？）\n然后每人举例3个感兴趣的词汇，根据词汇给出话题，我们最初是web coding（经评论区指正是vibe coding）但是大家不太了解网站相关就换成了ai-assisted coding了（可见面试官的体贴[皱眉R]）\n小组讨论5min，1min陈述，可以单人总结也可以每人总结一段。要求总结当下背景，好处坏处，未来发展\n接下来开始对组提问与回答，有点类似辩论的攻防，不过节奏很轻松，我用塑料英语问答对面大佬用流利口语回答[微笑R]\n笔试：\n印象比较深刻的题目：数据库基础特性，一个人得病概率（阳性检出概率为a，阴性检出概率为b，得病概率为c，求这个人检出但阴性的概率），右偏分布的特点（中位数平均数大小比较）\n编程题是给定若干个[a,b]数组，若想上a课则必须先上b课，求有无矛盾（例如1,2和2,1在一起就有矛盾）\n祝大家笔面顺利[赞R]#hku[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2026-01-17",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "26.1.17 HKu\ncs msc笔面\n试\n面试官Prof.HanKai，很nice\n首先1min自我介绍，会根据介绍询问你一些关心的\n小问题（例如你从好远的地方来呀，花了多久？你\n这篇论文是几作？）\n然后每人举例3个感兴趣的词汇，根据词汇给出话\n题，我们最初是web coding但是大家不太了解网\n站相关就换成了ai assist coding了（可见面试官\n的体贴\n6）"
+        },
+        {
+          "index": 2,
+          "status": "complete",
+          "text": "小组讨论5min，1min陈述，可以单人总结也可以\n每人总结一段。要求总结当下背景，好处坏处，未\n来发展\n接下来开始对组提问与回答，有点类似辩论的攻\n防，不过节奏很轻松，我用塑料英语问答对面大佬\n用流利口语回答茵\n笔试：\n印象比较深刻的题目：数据库基础特性，一个人得\n病概率（阳性检出概率为a，阴性检出概率为b，得\n病概率为C，求这个人检出但阴性的概率），右偏\n分布的特点（中位数平均数大小比较）\n编程题是给定若干个［a，b］数组，若想上a课则必须\n先上b课，求有无矛盾（例如1,2和2，1在一起就有\n矛盾）\n祝大家笔面顺利6"
+        }
+      ]
+    },
+    {
+      "id": "xhs-696e7f29000000002203b0ab",
+      "title": "无标题（正文：港大CS笔试1.18号上海场编程题）",
+      "url": "https://www.xiaohongshu.com/explore/696e7f29000000002203b0ab",
+      "excerpt": "港大cs笔试\n1.18号上海场\n编程题\n\t\n考场上想简单了，转成0-10的浮点数，利用哈希表存放位数。\n对转换后的个位数排序，按大到小的顺序，依次乘上位数string累加。\n\t\n考场上观察示例2的input=[3，30，34，5，9]\n排序后[9，5，3.4，3]\n哈希表map:\n（注:哈希值从小到大排序，如30和3的拼接最大是330)\n键  9    5   3.4       3\n值  [1] [1] [10] [1，10]\n\t\n但",
+      "content": "港大cs笔试\n1.18号上海场\n编程题\n\t\n考场上想简单了，转成0-10的浮点数，利用哈希表存放位数。\n对转换后的个位数排序，按大到小的顺序，依次乘上位数string累加。\n\t\n考场上观察示例2的input=[3，30，34，5，9]\n排序后[9，5，3.4，3]\n哈希表map:\n（注:哈希值从小到大排序，如30和3的拼接最大是330)\n键  9    5   3.4       3\n值  [1] [1] [10] [1，10]\n\t\n但是实际上43和4的拼接是443最大，我的流程出来应该是434。\n不得不服这个标答，两个数直接拼接的最大值顺序一定是全局相对顺序。如[4 43 ……]\n443＞434，最终答案一定是…4…43…，而不是…43…4…\n#c语言学习[话题]# #面试题[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2026-01-20",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "港大cs笔试\n1.18号上海场\n编程题"
+        },
+        {
+          "index": 2,
+          "status": "complete",
+          "text": "2:16\n<\n题目详情\n×99119 口89%\n…\n题解\n179.最大数\n相关企业 6\n提交记录\n中等\n661,204 提交\n276,917 通过\n给定一组非负整数nums，重新排列每个数的顺序（每个数\n不可拆分）使之组成一个最大的整数。\n注意：输出结果可能非常大，所以你需要返回一个字符串而\n不是整数。\n示例 1：\n输入：\n输出：\nnums = ［10,2］\n\"210\"\n示例 2：\n输入：\nnums = ［3,30,34,5,9］\n输出：\n\"'9534330\"\n提示：\n• 1 <= nums. length <= 100\n•\n② <= nums ［i］ <= 109\n山\n1.4k\nQ\n1249\n提醒关闭\n收藏\n>"
+        },
+        {
+          "index": 3,
+          "status": "complete",
+          "text": "2:15\n<\n最大数\n力扣官方题解\n2021-04-11 未知归属地\n字符串\nC\nC++\nJavaScript\n90%\n官方\n2 关注\nGo\nJava\n方法一：排序\n思路与算法\n要想组成最大的整数，一种直观的想法是把数值大的数\n放在高位。于是我们可以比较输入数组的每个元素的最\n高位，最高位相同的时候比较次高位，以此类推，完成\n排序，然后把它们拼接起来。这种排序方式对于输入数\n组 没有相同数字开头 的时候是有效的，例如\n［45,56,81,76,123］。\n下面考虑输入数组 有相同数字开头 的情况，例如［4,42）\n和 ［4,45。\n•对于［4,42），比较 442>424，需要把4放在前面；\n•对于14.45，比较445<454，需要把45 放在前面。\n因此我们需要比较两个数不同的拼接顺序的结果，进而\n决定它们在结果中的排列顺序。\n由于需要拼接以后才能决定两个数在结果中的先后顺\n序，N个数就有N！种拼接的可能，我们是不是需要先\n得到 心个数的全排列以后，再选出最大的呢？答案是没\n有必要。上述排序规则满足传递性，两个元素比较就可\n以确定它们在排序以后的相对位置关系。下面证明这种\n排序规则的必要性和充分性。\n证明\n160\n460\n427\n说点什么吧…"
+        },
+        {
+          "index": 4,
+          "status": "complete",
+          "text": "2:45\n×⅝11%9 口85%\n<\n最大数\n证明\n定义一种非负整数集合上的二元运算，记作 由，它表示\n将两个数拼接后的结果。\n具体地，我们令s（z）表示大于非负整数：的最小的十的\n整次幂（即当 >0时S（z）=10L0sioa）+l，特别地，\ns（0）=10），那么 ④ = ×s（g））+ 。显然这样的运算不\n满足交换律，但是满足结合律。\n然后我们定义一个非负整数集合上的二元关系，记作\n9。当一个数：排在数前面更优时（即\nx④ ≥V④z），我们认为cO！。\n我们知道，一个序列要能够正确地自定义排序，需要这\n种排序规则满足传递性（如果o06且60c则a0c）和完\n全性（即aol或b0a 必满足其一）。只要证明了传递性\n和完全性，即可证明该排序规则的必要性，完全性很容\n易证明，传递性证明如下：\n由 a9b 且 6ec 可知：\n1. axs（b）+6≥6xs（a）+a\n2. 6×s（c）+c2cxsb）+6\n移项整理得：\n1. ax （s（b） - 1） ≥6×（s（a） -1）\n2. b×（s（c）- 1）≥C×（s（b）-1）\n两式的左右两边均非负，因此田两式相乘可得：\na×b× （s（b）-1）×（s（c）-1）≥6xcx （s（a） -1） × （s（b） -1）\n不等式两边都有。，根据•是否为。分类讨论：\n1.当b=0时：将 =0代入00c可知：c2c×10，\n即c=0；\n。当c=0时，有ax s（c）+c≥cxs（a）+a，恰符合\naoc的定义。\n2.当6>0时：6×（s（b） 1））>0；\n•不等式两边同时除以bx（s（b） 1）），化简得：\nax（S（c） - 1）≥c×（s（a）-1），恰符合aoc的定义。\n综上，有abc。\n最后我们证明该排序规则的充分性：假设存在一个最优\n序列不满足该排序规则，那么必然存在至少一对相邻数\n字。与b，我们将。与0交换后新序列的值必然增加，\n与假设矛盾。因此，满足该排序规则是该序列最优的充\n分条件。\nA 160\n1 460\nC 427\n说点什么吧."
+        },
+        {
+          "index": 5,
+          "status": "complete",
+          "text": "2:15\n2 登0\n①90%\nclass Solution t\npubLic：\nstring LargestNumber（vector<int> &nums）｛\nsort（nums.begin（），nums.endC），［］（const int &x, const int &y） ｛\nreturn to_string（x） + to_string（y） > to_string（y） + to_string（x）；\n｝）；\nif （nums［0］ =0）｛\nreturn \"0\"；\nstring ret；\nfor （int &x ：nums）｛\nret += to_string（X）；\n｝\nreturn ret；\n｝\n；"
+        }
+      ]
+    },
+    {
+      "id": "xhs-69566ccd000000001d03f7a4",
+      "title": "港大元旦发面试！hku cs 线下笔试攻略",
+      "url": "https://www.xiaohongshu.com/explore/69566ccd000000001d03f7a4",
+      "excerpt": "今天我们的学员斩获港大CS面试\n🎈学生背景\n杭州电子科技大学，均分90，雅思7，2段实习，本科计算机\n\t\n🎈面试流程\n线下选择 上海，深圳，北京\nPart 1：笔试部分\n主要考察数学基础、逻辑思维和算法能力\n1. 插入算法Insertion Sort 最差情况时间复杂度，算法名字有给\n2. 关于抽象类和接口的说法正确的是，多继承多接口正不正确之类的\n3. 关于GC的作用说法正确的是\n4. 等比数列 j从0到8，求和3^j-2^j\n5. ",
+      "content": "今天我们的学员斩获港大CS面试\n🎈学生背景\n杭州电子科技大学，均分90，雅思7，2段实习，本科计算机\n\t\n🎈面试流程\n线下选择 上海，深圳，北京\nPart 1：笔试部分\n主要考察数学基础、逻辑思维和算法能力\n1. 插入算法Insertion Sort 最差情况时间复杂度，算法名字有给\n2. 关于抽象类和接口的说法正确的是，多继承多接口正不正确之类的\n3. 关于GC的作用说法正确的是\n4. 等比数列 j从0到8，求和3^j-2^j\n5. 概率论 色盲 给出男的 女的概率，某个国家男女有多少概率，求这个国家男色盲的概率\n6.手套问题： 计算如何确保能拿到一双颜色相同的手套\n7.饼干问题： 10堆饼干的概率计算\n8.进阶版：如果是40堆饼干，最少称几次能找出假饼干？（考察二分法和信息论思维）\nPart 2：面试部分（重点！）\n1️⃣自我介绍\n2️⃣为什么来港大，为什么选择\n3️⃣两人小组讨论题目-考验团队协作和英语表达能力\n题目是股票交易，求两次交易的最大利润\n给定天平,如何快速12个球找出质量不同\n中国5年内能否出现全球Top 10的企业\n反问\n\t\n✅ 必做事项：\n多练习笔试题目，面试多用英文模拟\n了解HKU CS的特色：课程设置、研究方向、师资力量\n准备\"Why HKU\"：结合自己的背景和职业规划\n笔试考的是基础，面试看的是综合素质\n\t\n#香港大学[话题]# #港大CS[话题]# #计算机留学[话题]# #留學申請[话题]# #计算机专业[话题]# #面试经验[话题]# #HKU[话题]#",
+      "type": "机构案例及题单汇编",
+      "publishedAt": "2026-01-01",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "Invitation for a...\nF回：\n26.fall香港大常CS\n面试经验\nThank you for your application to HKU MSc\nin Computer Science programme.\nMScCS\nWe would like to invite you to an admission\ntest and a face-to-face interview in Bejing /\nShanghai / Shenzhen. While the details of\nthe interview are |\nbeing confirmed, we\nwould appreciate if you could let us know\nwhether you will be able to attend the test\nand interview or not.\n接offer\nPlease complete the form belov\nJanuary 2,2026：\n[链接省略]\n3WVQ7vh8G"
+        },
+        {
+          "index": 2,
+          "status": "complete",
+          "text": "逐梦致远 页士申请20：（7）込\n17:30\n•••\n< Invtation 1or a.|\nwiang Chengxiao （App. Noi：\nin Computer Science programme\nwe would like to mvnte vou to an acmnission\nest and a face-to-fnce inteniew in Bciine\nianghai / Shenzhen While the detaisc\nPicaise complete the form below by_5PM.\nPiease consider your choice clearly before\nsubmission. And please suomit the fomm\noniy ONcE. Any duphcate applicatiors w！\nD\n老师这是要面试了么\n17:35\n陈老师（Ivan）本硕留学求职规划\n对的，对的，好惊喜，你先填一下\n那个表格吧\n好的\n陈老师（Ivan）本硕留学求职规划\n然后回复一下邮件。I cinfirm To\naccept this interview\n陈老师（Ivan）本硕留学求职规划\n后面他会来进一步通知的"
+        }
+      ]
+    },
+    {
+      "id": "xhs-69226d79000000001e02355d",
+      "title": "hku 港大 cs 线下笔试真题",
+      "url": "https://www.xiaohongshu.com/explore/69226d79000000001e02355d",
+      "excerpt": "hku 港大 cs 11.23 深圳上午场 笔经（回忆版）\nps: 目前出自用版备考资料，🐟格陵兰鲨鱼\n11.23 9:00 深圳 hku cs 笔试\n1. 插入算法Insertion Sort 最差情况时间复杂度，算法名字有给\n2. 关于抽象类和接口的说法正确的是，多继承多接口正不正确之类的\n3. 关于GC的作用说法正确的是\n4. 等比数列 j从0到8，求和3^j-2^j\n5. 概率论 色盲 给出男的 女的概率，某个国家男女有多少概率",
+      "content": "hku 港大 cs 11.23 深圳上午场 笔经（回忆版）\nps: 目前出自用版备考资料，🐟格陵兰鲨鱼\n11.23 9:00 深圳 hku cs 笔试\n1. 插入算法Insertion Sort 最差情况时间复杂度，算法名字有给\n2. 关于抽象类和接口的说法正确的是，多继承多接口正不正确之类的\n3. 关于GC的作用说法正确的是\n4. 等比数列 j从0到8，求和3^j-2^j\n5. 概率论 色盲 给出男的 女的概率，某个国家男女有多少概率，求这个国家男色盲的概率\n6. 概率论 历年真题 三个柜子取金币 求取的是金的盒子里的是银的概率\n7. 代码题 过滤数组最大最小值 求output\n8. 代码题 数组能被7整除的为1其他为0\n9. 中位数是21，众数是19，求加入24后数列的中位数变成什么 选项选跟21比大还是小还是大于等于\n10. static在面向对象编程中的含义\n11. 1-1/2sinx求二阶导\n\t\n编程题\nhappy 输出 happyyppah 历年真题\n\t\n面试\ndr.choi 非常好的教授，先是介绍了面试是为了看我们交流的水平，更注重讨论的过程。然后每人一分钟自我介绍，然后分两人小组讨论题目，题目是股票交易，给出一个数组包含n天股票的价格，一次交易前上一次交易需已完成，求两次交易的最大利润。讨论了很久都没讨论出啥，但是应该更注重讨论的过程吧。choi教授还会控场，确保每个同学都有机会发言，超级和蔼的老师[赞R]\n\t\n发笔面攒功德，求好运[doge][doge][doge]\n\t\ntl更新：\n25.10.17提交-25.11.8面邀-25.11.23深圳笔面-25.12.19推研\n\t\n历年真题，笔面辅导可私了解[doge][doge][doge]\n\t\n#香港留學[话题]# #港大[话题]# #hku[话题]# #留学[话题]#",
+      "type": "自述亲历（含推广）",
+      "publishedAt": "2025-11-23",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "hkucs 11.23\n深圳上午场\n笔经\n（回忆版）\nSCHOOL"
+        },
+        {
+          "index": 2,
+          "status": "complete",
+          "text": "11.23 9:00 深圳 hku cs 笔\n试（回忆版）\n1. 插入算法Insertion Sort 最差情况时间复杂\n度，算法名字有给\n2. 关于抽象类和接口的说法正确的是，多继\n承多接口正不正确之类的\n3. 关于GC的作用说法正确的是\n4. 等比数列j从O到8，求和3^i-2^j\n5. 概率论 色盲 给出男的 女的概率，某个国家\n男女有多少概率，求这个国家男色盲的概率\n6. 概率论 历年真题 三个柜子取金币 求取的是\n金的盒子里的是银的概率\n7. 代码题 过滤最大最小值 求output\n8. 代码题 数组能被7整除的为1其他为0\n9. 中位数是21，众数是19，求加入24后数列\n的中位数变成什么 选项选跟21比大还是小还\n是大于等于\n10. static在面向对象编程中的含义\n11. 1-1/2sinx 求二次导\n编程题\nhappy 输出 happyyppah 历年真题"
+        }
+      ]
+    },
+    {
+      "id": "xhs-69229a81000000001e02e5ce",
+      "title": "hku 26fall cs 11.23深圳场面经",
+      "url": "https://www.xiaohongshu.com/explore/69229a81000000001e02e5ce",
+      "excerpt": "老师人很好，一上来就说，上堂面试比较的压力，所以这堂面试比较轻松一点\n\t\n1.自我介绍，每个人有三分钟时间，老师先限定了一些关键词：\nyour name/major/university/project/internship/future plan\n￼（自我介绍过程会被随机打断，老师可能会根据你的介绍问你一些具体的问题，但没有技术细节，都是很友好的很宽泛的大问题￼）\n\t\n2.  然后说讨论一些人工智能的问题，具体记不太清了，比如ai在生",
+      "content": "老师人很好，一上来就说，上堂面试比较的压力，所以这堂面试比较轻松一点\n\t\n1.自我介绍，每个人有三分钟时间，老师先限定了一些关键词：\nyour name/major/university/project/internship/future plan\n￼（自我介绍过程会被随机打断，老师可能会根据你的介绍问你一些具体的问题，但没有技术细节，都是很友好的很宽泛的大问题￼）\n\t\n2.  然后说讨论一些人工智能的问题，具体记不太清了，比如ai在生活中的应用，ai的upper bound以及lower bound，ai的disadvantage（然后根据大家的回答引出来了ai的emotional support）\n\t\n￼不过提问比较随机，大多是根据大家的回答往下引入的的，可以多听听其他人的回答，也许下一个问题就是在某个同学的回答上引申￼\n\t\n一场特别愉快的面试体验[萌萌哒R]",
+      "type": "自述亲历",
+      "publishedAt": "2025-11-23",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "Jasmine\n茉莉厅\n•\nSCHOOL OF\nCOMPUTING&\nDATA SCIENCE\nThe University of Hong Kong\nThe University of Hong Kong\nSchool of Computing and Data Science\nMaster Programmes\n7/F Jasmine"
+        }
+      ]
+    },
+    {
+      "id": "xhs-692cf0a9000000001f00eb1c",
+      "title": "hku cs 11.30北京场笔面经分享（已offer）",
+      "url": "https://www.xiaohongshu.com/explore/692cf0a9000000001f00eb1c",
+      "excerpt": "来发笔面经攒攒人品🙏\n\t\n笔试部分11选择+1算法，时长45min：\n1题，DFS时间复杂度，没复习到但凭记忆选对了\n2题，判断元素属于集合/集合包含于集合，选哪个是对的\n3题，二进制00110100转十进制\n4题，关于动态内存的说法，选错的，错误选项是一个地方可以被delete两次以保证删得干净，正确选项不记得了\n5题，贝叶斯，经典的算感染率\n6题，n=0到8，求∑（1+（-1）ⁿ）\n7题，中位数21，众数19，问加进去一个24，中位",
+      "content": "来发笔面经攒攒人品🙏\n\t\n笔试部分11选择+1算法，时长45min：\n1题，DFS时间复杂度，没复习到但凭记忆选对了\n2题，判断元素属于集合/集合包含于集合，选哪个是对的\n3题，二进制00110100转十进制\n4题，关于动态内存的说法，选错的，错误选项是一个地方可以被delete两次以保证删得干净，正确选项不记得了\n5题，贝叶斯，经典的算感染率\n6题，n=0到8，求∑（1+（-1）ⁿ）\n7题，中位数21，众数19，问加进去一个24，中位数会怎么变\n8题，求xsinx+cosx的二阶导\n9题，排列组合（当时我直接算出结果了但公式死也推不出来，直接挨个选项算看哪个结果和我一样\n10题，给了伪代码，算[4，8]之间偶数的和\n11题，给了判断素数算法的伪代码，让判断一个list里的数哪个是素数哪个不是\n算法题，给了罗马数字的表达规则，让写一个程序把4000以内的十进制数字转为罗马数字，用c/c++/java/python\n\t\n我是在下午的场次面试，面试时间40分钟，但后面我们问问题+他回答大概又过了十分钟。面试官是Han Kai，感觉他面到下午也累了，也特别想下班[笑哭R]\n上来让每个人做一分钟自我介绍，我说了可能有一分半吧，他没打断我但在我说完之后吐槽了一下我说了好久；\n然后问大家算法题感受如何，我说我们在生活中不用罗马数字所以不太熟悉，当场理解并写出转换算法确实有点难，其他人也吐槽了一些，然后就是问我们有没有别的解法；有人说可以用字典枚举暴力解决，有人说一通if else解决，我说了一个可以用list解决；\n接下来给我们分组，每组3个人，每个组题不一样，让我们思考+讨论，我们组的题是给n个骰子，每个骰子m面，问怎么扔能让和为x；我说的是递归，但我最后也总结说我的方法可以列出所有情况但比较浪费时间，或许我的组员有更好的方法，然后让另外两个人讲了别的思路（这个教授要求每个人都说，我就只说了递归的思路，给同组的人留了点哈哈）\n\t\n不知道这次面试是不是按学校分组，我们组有另一个和我同校同专业的同学，还有另外两个人也是同校同专业。最后问问题的时候，有人问面试和笔试哪个更重要一些，面试官说同等重要，他们会综合考虑，笔试发挥不好也没关系；有人问上海那个stream的情况，面试官说12月会开放申请，需要单独申请，但各个stream在录了之后好像也可以换；有人问能不能进组搞科研，面试官说一年硕课业压力很大，应该没时间去弄科研\n\t\n12.19：已推研\n2026.3.5：已offer\n#面经[话题]# #群面[话题]# #hkucs笔试[话题]# #hkucs面试[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2025-12-01",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "hku cs\n11.30北京场\n笔面经"
+        }
+      ]
+    },
+    {
+      "id": "xhs-6753be3700000000060176cc",
+      "title": "港大cs笔面经武汉12.7",
+      "url": "https://www.xiaohongshu.com/explore/6753be3700000000060176cc",
+      "excerpt": "1.计数数组中增序数对(只考虑两两相邻的)\n2.5句话中不是命题的\na.what a beautiful day\nb.this is a pen\nc.don't step on the grass\nd.是命题但是忘记了\ne. 一个命令(忘记了)\n3.数学归纳法推n的平方求和结果为n(n+1)(2n+1)/6\n4.\na求导(比较简单)\nb.积分(x+2)^3/(1+x^2)没搞出来\n5.条件概率，有一个地方70%的飞船会不见，在找回来的飞",
+      "content": "1.计数数组中增序数对(只考虑两两相邻的)\n2.5句话中不是命题的\na.what a beautiful day\nb.this is a pen\nc.don't step on the grass\nd.是命题但是忘记了\ne. 一个命令(忘记了)\n3.数学归纳法推n的平方求和结果为n(n+1)(2n+1)/6\n4.\na求导(比较简单)\nb.积分(x+2)^3/(1+x^2)没搞出来\n5.条件概率，有一个地方70%的飞船会不见，在找回来的飞船中，90%有locator，在没找回来的飞船中，60%没有locator(具体数字可能不对)，计算两个条件概率，比较简单\n\t\n面试5个人都是92bg，四男一女，chow教授面试\n1.自我介绍，前一个人好强准备的，我没怎么准备临场说的，连我的专业都没说\n2.问有没有感觉哪里难，都说微积分不会，教授说不应该啊，很basic，还说我们这学了就忘，那我们港大教的课程你们是不是也会这样。\n3.问代码感觉怎么样，很简单，除了有一个哥们看错题意做成求所有有序上升数对了。\n4.然后问我们命题哪些是哪些不是为什么。\n5.最后一个条件概率感觉怎么样，说还好，然后具体问哪个是条件，事件是什么，英语根本记不住说不出来\n6.然后问我们对哪些课程感兴趣，我没看，然后有个哥们说了一个课程教授说不知道，然后还有一个哥们说了他的研究领域，他说他都不知道自己研究这个，学校网站该更新了。然后问我，我就说我希望能提升自己代码能力然后再读完硕士之后找工作。结果他直接说，那为什么不直接找工作，还要浪费这个钱。还给我推荐了另一个项目。\n好了这下烂完了。\n然后就接着问别的同学知不知道课程设置感兴趣什么，别人的回答我也没咋听，想着怎么补救。\n然后差不多就结束了。最后他还在跟我推荐另一个项目。。。应该是无了\n#港大[话题]##cs[话题]##面经[话题]##笔试[话题]# #武汉[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2024-12-07",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "港大cs笔面\n经武汉12.7"
+        }
+      ]
+    },
+    {
+      "id": "xhs-692bb7a8000000001b024d3a",
+      "title": "HKU CS 11.30 北京早10:00 interview 面经",
+      "url": "https://www.xiaohongshu.com/explore/692bb7a8000000001b024d3a",
+      "excerpt": "是prof. Han Kai\n教授人很好很随和\n\t\n先例行自我介绍，每个人一分钟，但是超过一分钟好像也行，时间太长教授会打断\n\t\n然后询问早上笔试，大伙觉得最后一道编程题难，教授依次问思路，问在卷子上写了多少\n\t\n然后讨论，我们当时有八个人，分了四组，先讨论五分钟（需要用英语讨论），然后每个组讲讲思路，也会问另外一个组员有没有补充或者不同的想法\n\t\n反问环节\n\t\n具体讨论的问题：有n个骰子，每个骰子有m面，点数是1-m。输入一个总点数x",
+      "content": "是prof. Han Kai\n教授人很好很随和\n\t\n先例行自我介绍，每个人一分钟，但是超过一分钟好像也行，时间太长教授会打断\n\t\n然后询问早上笔试，大伙觉得最后一道编程题难，教授依次问思路，问在卷子上写了多少\n\t\n然后讨论，我们当时有八个人，分了四组，先讨论五分钟（需要用英语讨论），然后每个组讲讲思路，也会问另外一个组员有没有补充或者不同的想法\n\t\n反问环节\n\t\n具体讨论的问题：有n个骰子，每个骰子有m面，点数是1-m。输入一个总点数x，问有多少种扔法\n\t\n------12.19------\n已推研\n#面经[话题]# #群面[话题]# #英文面试[话题]# #面试问题[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2025-11-30",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "Text Note\nHKU CS 11.30\n早interview\n面经"
+        }
+      ]
+    },
+    {
+      "id": "xhs-6944fc20000000001e00d8cb",
+      "title": "hku cs 11.30北京笔面经",
+      "url": "https://www.xiaohongshu.com/explore/6944fc20000000001e00d8cb",
+      "excerpt": "[种草R]【笔试-选择】\n1.深度优先搜索DFS的时间复杂度\n2.2进制转10进制\n3.内存泄漏概念\n4.集合定义\n5.贝叶斯概率题（跟往年考点一样）\n6.三角函数二阶导\n7.等差数列求和1+(-1)^i, i从0到8\n8.一组数众数19，中位数21，加入一个24，中位数怎么变化\n9.伪代码求结果判断偶数\n10.伪代码求结果判断质数\n[种草R]【笔试-编程】\n数字转罗马字符\n[种草R]【面试】\n面试官是chow老师，他是今年的新面试官，",
+      "content": "[种草R]【笔试-选择】\n1.深度优先搜索DFS的时间复杂度\n2.2进制转10进制\n3.内存泄漏概念\n4.集合定义\n5.贝叶斯概率题（跟往年考点一样）\n6.三角函数二阶导\n7.等差数列求和1+(-1)^i, i从0到8\n8.一组数众数19，中位数21，加入一个24，中位数怎么变化\n9.伪代码求结果判断偶数\n10.伪代码求结果判断质数\n[种草R]【笔试-编程】\n数字转罗马字符\n[种草R]【面试】\n面试官是chow老师，他是今年的新面试官，人很和善。\n[薯券R]流程：\n①自我介绍1min，到时间会打断\n②辩论：是否要禁止小学生使用ai chatbox\n双方小组内6min讨论-正方代表1min发言-反方五人轮流提问-正方轮流回答-反方代表1min发言-正方五人轮流提问-反方轮流回答\n（轮流指的是任意人可提问/回答，但必须提问&回答至少一次，chow会主动Q没说的同学）\n结果会在2-3礼拜内出\n[种草R]【建议】\n①笔试：熟悉往年题目，知识点差不多，编程题的算法思路跟往年题目中的很类似\n②面试：今年的流程比较固定，北京两天的都是自我介绍＋辩论/讨论，注意克服紧张，我也感受到同组同学比较强势难发言，适当时机可以接过论点继续扩展，大胆说就行，主要展现出交流的状态。相信自己，mo问题！[拳头R]\n③总结：今年港大继续扩招，从第一批看手比较“松”，编程题和临场发挥可能占据更大比重，我个人是复习了5天（日均6h），整理了十来页的考点，总之熟悉好往年题目大概就没问题。\n#申请季[话题]# #研究生申请[话题]# #港大cs[话题]# #硕士留学[话题]##港大[话题]# #计算机申请[话题]# #留学申请指南[话题]# #申请季[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2025-12-19",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "hku cs 11.30\n北京笔面经\n：Tote'-"
+        }
+      ]
+    },
+    {
+      "id": "xhs-69a76f47000000001b01e425",
+      "title": "HKU-CS 面经！",
+      "url": "https://www.xiaohongshu.com/explore/69a76f47000000001b01e425",
+      "excerpt": "HKU-CS面经\n⏰时间：11.22深圳12:00\n👩‍💻人数：9人（一人未出席）\n👨‍🏫面试官：yiu 教授\n🧭时长：40分钟左右\n\t\n问题包括但不限于：\n1.今天的笔试题难不难，难的话那一部分难\n2.觉得自己今天的笔试题能考80分吗，因为80分是他筛选的标准\n3.为什么选择hk/hku\n4.ranking多少\n5.拿到offer一定会来吗\n6.还有没有其他问题\n\t\n第1,2个问题对每个人都追问了\n第一个问题有的同学说memory l",
+      "content": "HKU-CS面经\n⏰时间：11.22深圳12:00\n👩‍💻人数：9人（一人未出席）\n👨‍🏫面试官：yiu 教授\n🧭时长：40分钟左右\n\t\n问题包括但不限于：\n1.今天的笔试题难不难，难的话那一部分难\n2.觉得自己今天的笔试题能考80分吗，因为80分是他筛选的标准\n3.为什么选择hk/hku\n4.ranking多少\n5.拿到offer一定会来吗\n6.还有没有其他问题\n\t\n第1,2个问题对每个人都追问了\n第一个问题有的同学说memory leak那道题难，教授追问：你学过xxx课吗，你应该会这个，感觉是对着简历针对性提问的。说微积分难的教授也会追问这哪里难，跟基础啊\n第三个问题有同学说是因为香港国际化社会，教授反问：那为什么不去别的国家，岂不是更国际化\n\t\n面试时间比想象的短，感觉重点是英文表达流畅一点，真诚的说出自己的想法，表现的自信一点\n教授语速较慢，感觉也挺有耐心的\n要做好准备自己想好的答案和前面同学说的是一样的，因为是按序号顺序发言的\n#hkucs[话题]# #hku[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2026-03-04",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "HKU-CS 面经\n时间：11.22深圳12:00\n全人数：9人（一人未出席）\n面试官：yiu 教授\n⑦时长：40分钟左右\n问题包括但不限于：\n1.今天的笔试题难不难，难的话那一部分\n难\n2.觉得自己今天的笔试题能考80分吗，因\n为80分是他筛选的标准\n3.为什么选择hk/hku\n4.ranking多少\n5.拿到offer一定会来吗\n6.还有没有其他问题"
+        },
+        {
+          "index": 2,
+          "status": "complete",
+          "text": "第1,2个问题对每个人都追问了\n第一个问题有的同学说 memory leak那道\n题难，教授追问：你学过xxx课吗，你应\n该会这个，感觉是对着简历针对性提问\n的。说微积分难的教授也会追问这哪里\n难，跟基础啊\n第三个问题有同学说是因为香港国际化社\n会，教授反问：那为什么不去别的国家，\n岂不是更国际化\n面试时间比想象的短，感觉重点是英文表\n达流畅一点，真诚的说出自己的想法，表\n现的自信一点\n教授语速较慢，感觉也挺有耐心的\n要做好准备自己想好的答案和前面同学说\n的是一样的，因为是按序号顺序发言的"
+        }
+      ]
+    },
+    {
+      "id": "xhs-692a572a000000000d037091",
+      "title": "11.29 hku cs上海笔试场回忆",
+      "url": "https://www.xiaohongshu.com/explore/692a572a000000000d037091",
+      "excerpt": "11道选择题 1道编程题 45min\n\t\n1.sql语言移除重复rows\n2.递归\n3.重写overriding\n4.4000个细胞每年增长50%，三年后移除2000个，再过两年还有多少细胞\n5.骰子一面蓝一面红其余黑，问第六次才出现一次黑面的概率\n6.60，62，68，70，75，加一个72后，mean和median的变化\n7.1-1/2sinx的二阶导\n8.x^2/（x^3-3）^2的积分\n9.哪个是命题\n10.一个程序代码，给定输",
+      "content": "11道选择题 1道编程题 45min\n\t\n1.sql语言移除重复rows\n2.递归\n3.重写overriding\n4.4000个细胞每年增长50%，三年后移除2000个，再过两年还有多少细胞\n5.骰子一面蓝一面红其余黑，问第六次才出现一次黑面的概率\n6.60，62，68，70，75，加一个72后，mean和median的变化\n7.1-1/2sinx的二阶导\n8.x^2/（x^3-3）^2的积分\n9.哪个是命题\n10.一个程序代码，给定输入问输出（代码是下一个最大排序next_permutation）\n忘了一道选择题\n\t\n12.编程题：给定数组nums和一个target，问哪三个数字的和最接近target，复杂度要求faster than O(n^3)\n答案用sort+双指针，力扣热题\n#hku[话题]# #cs[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2025-11-29",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "Table\nGroupMa: CS.f\nGagse:CS-T\nTest Seat No：\nTest Seat No：：\nJJW MARRIOTT"
+        }
+      ]
+    },
+    {
+      "id": "xhs-6739e30c000000001b0287e7",
+      "title": "25fall港大11.17 CS笔面经（已offer）",
+      "url": "https://www.xiaohongshu.com/explore/6739e30c000000001b0287e7",
+      "excerpt": "更新：有需要往年题汇总的uu可以来找我，无偿[害羞R][害羞R]\nTL：11.10面邀 → 11.17面 → 12.10推研 → 12.31offer（ting组全推研啦）\n🙏🏻笔试复习范围在p2\n今天笔面认识的朋友们都特别好[皱眉R]\n\t\nprof.ting人特别特别好！会给很多积极反馈🥹\nting在开场时明确说明不在意我们的答案是否最佳，而是考察我们的英语组织表达能力\n1️⃣流程一：每个人自我介绍2min\n2️⃣流程二：面试者分为两",
+      "content": "更新：有需要往年题汇总的uu可以来找我，无偿[害羞R][害羞R]\nTL：11.10面邀 → 11.17面 → 12.10推研 → 12.31offer（ting组全推研啦）\n🙏🏻笔试复习范围在p2\n今天笔面认识的朋友们都特别好[皱眉R]\n\t\nprof.ting人特别特别好！会给很多积极反馈🥹\nting在开场时明确说明不在意我们的答案是否最佳，而是考察我们的英语组织表达能力\n1️⃣流程一：每个人自我介绍2min\n2️⃣流程二：面试者分为两个小组，讨论笔试题Q3，每个小组选一个代表介绍解题方法。介绍完成之后还可以举手回答自己的方法。我们小组有个男生起来写了个更常规的解法也被表扬了。\n其他面试组也有不分组的，每个人介绍自己的方法（可以重复介绍前面同学写的）。\nting将我们每个组都夸了一遍，说对我们的表现很惊喜。接着详细说明了他自己的解法，说得由浅入深很好懂！\n最后没有反问环节，说了今年offer可能下得晚，应该没说到推研时间（可能是我没听清）\n\t\n#香港大学[话题]# #25fall[话题]# #香港留学申请[话题]# #港大cs[话题]# #hkucs[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2024-11-17",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "郁金香厅I\nTULIP\nSCHOOL OF\nCOMPUTING &\nDATA SCIENCE\nThe Unbersly of Hons Kong\nThe University of Hong Kong\nSchool of Computing and Data Science\nMSc Programme Admission Interview\nMSc（CS）\nCCOMC\nicom\nPe Uiveaiky offkog Kaog\n23 November 2024\n4/F Tulip Room"
+        },
+        {
+          "index": 2,
+          "status": "complete",
+          "text": "笔试复习\n• 微积分：微分、不定积分和定积分（经典\n式十凑积分法）、求导（二阶导）、分部积\n分法\n• 概率论：古典概型、条件概率、贝叶斯、\n二项分布、正态分布\n• 线代：没复习（往年考过矩阵求逆）\n• 编程：把往年编程题基本做了一遍\n• 算法：看了很基础的动态规划十回溯递\n归\n笔试\nQ1编程 输出后一个数字比前一个数字小\n的次数\nQ2 数学归纳法证明\nQ3动态规划双蛋问题 不要求写代码只用写思\n路\nQ4 求二阶导、定积分\nQ5证明事件不独立"
+        },
+        {
+          "index": 3,
+          "status": "complete",
+          "text": "面试\nprof.ting人特别特别好！会给很多积极反馈\nting在开场时明确说明不在意我们的答案是否\n最佳，而是考察我们的英语组织表达能力\n流程一：每个人自我介绍2min\n流程二：面试者分为两个小组，讨论笔试题\nQ3，每个小组选一个代表介绍解题方法。介\n绍完成之后还可以举手回答自己的方法。我们\n组有个男生起来写了个更常规的解法也被表扬\n了。\n其他面试组也有不分组的，每个人介绍自己的\n方法（可以重复介绍前面同学写的）。\nting将我们每个组都夸了一遍，说对我们的表\n现很惊喜。接着详细说明了他自己的解法，说\n得由浅入深很好懂！\n最后没有反问环节，说了今年offer可能下得\n晚，应该没说到推研时间（可能是我没听清）"
+        }
+      ]
+    },
+    {
+      "id": "xhs-696b1ea8000000002202cc72",
+      "title": "hkucs 1.17上海笔面经（已推研）",
+      "url": "https://www.xiaohongshu.com/explore/696b1ea8000000002202cc72",
+      "excerpt": "据说为了防止面经所以这次调整为先面后笔（感觉面试的话题比较随机）\n面试：\n1min自我介绍\n谈谈multimedia未来的发展\nai会取代人类么\n在个人学习和学校教育下如何避免ai的过度依赖\n教授很nice，想让我们有好心情参加面试，基本上提问也是顺着大家的说法来提问\n笔试：\n选择：\n贪心算法特点\nmemory概念\n两个概率题\n身高中位数\n二次导\n三角函数积分\n布尔值判断\n一个看程序题，和树有关（直接代入递归）\n算法题：\n求字符串各子串",
+      "content": "据说为了防止面经所以这次调整为先面后笔（感觉面试的话题比较随机）\n面试：\n1min自我介绍\n谈谈multimedia未来的发展\nai会取代人类么\n在个人学习和学校教育下如何避免ai的过度依赖\n教授很nice，想让我们有好心情参加面试，基本上提问也是顺着大家的说法来提问\n笔试：\n选择：\n贪心算法特点\nmemory概念\n两个概率题\n身高中位数\n二次导\n三角函数积分\n布尔值判断\n一个看程序题，和树有关（直接代入递归）\n算法题：\n求字符串各子串元音总数\n\t\n2.6二编\n已推研\n#hku[话题]# #hkucs[话题]# #hkucs面试[话题]# #hkucs笔试[话题]#",
+      "type": "自述亲历",
+      "publishedAt": "2026-01-17",
+      "images": [
+        {
+          "index": 1,
+          "status": "complete",
+          "text": "学\n香\n大\n港\n真与敬据科学\n学"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "hku-cs-q001",
+      "title": "插入排序的复杂度",
+      "zh": "插入排序（Insertion Sort）在最坏情况下的时间复杂度是多少？",
+      "en": "插入排序（Insertion Sort）在最坏情况下的时间复杂度是多少？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-69226d79000000001e02355d",
+        "xhs-69226e48000000001b02008d",
+        "xhs-69566ccd000000001d03f7a4"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69226d79000000001e02355d",
+          "quote": "Insertion Sort"
+        },
+        {
+          "sourceId": "xhs-69226e48000000001b02008d",
+          "quote": "插入排序最坏"
+        },
+        {
+          "sourceId": "xhs-69566ccd000000001d03f7a4",
+          "quote": "Insertion Sort"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q002",
+      "title": "抽象类与接口",
+      "zh": "抽象类与接口有什么区别？涉及多继承和实现多个接口时，应如何区分相关概念？",
+      "en": "抽象类与接口有什么区别？涉及多继承和实现多个接口时，应如何区分相关概念？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-69226d79000000001e02355d",
+        "xhs-69226e48000000001b02008d",
+        "xhs-69566ccd000000001d03f7a4"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69226d79000000001e02355d",
+          "quote": "抽象类和接口"
+        },
+        {
+          "sourceId": "xhs-69226e48000000001b02008d",
+          "quote": "abstract classes"
+        },
+        {
+          "sourceId": "xhs-69566ccd000000001d03f7a4",
+          "quote": "抽象类和接口"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q003",
+      "title": "垃圾回收",
+      "zh": "垃圾回收（Garbage Collection）的作用是什么？",
+      "en": "垃圾回收（Garbage Collection）的作用是什么？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-69226d79000000001e02355d",
+        "xhs-69226e48000000001b02008d",
+        "xhs-69566ccd000000001d03f7a4"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69226d79000000001e02355d",
+          "quote": "GC的作用"
+        },
+        {
+          "sourceId": "xhs-69226e48000000001b02008d",
+          "quote": "garbage collection"
+        },
+        {
+          "sourceId": "xhs-69566ccd000000001d03f7a4",
+          "quote": "GC的作用"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q004",
+      "title": "static 的含义",
+      "zh": "static 在面向对象编程中表示什么？",
+      "en": "static 在面向对象编程中表示什么？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-69226d79000000001e02355d",
+        "xhs-69f70eda0000000038036255",
+        "xhs-69226e48000000001b02008d"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69226d79000000001e02355d",
+          "quote": "static在面向对象"
+        },
+        {
+          "sourceId": "xhs-69f70eda0000000038036255",
+          "quote": "static"
+        },
+        {
+          "sourceId": "xhs-69226e48000000001b02008d",
+          "quote": "static 变量"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q005",
+      "title": "内存泄漏",
+      "zh": "什么是内存泄漏？如何判断有关内存管理和内存泄漏的说法是否正确？",
+      "en": "什么是内存泄漏？如何判断有关内存管理和内存泄漏的说法是否正确？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-69217cad000000001f00a901",
+        "xhs-6944fc20000000001e00d8cb"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69217cad000000001f00a901",
+          "quote": "内存和内存泄露"
+        },
+        {
+          "sourceId": "xhs-6944fc20000000001e00d8cb",
+          "quote": "内存泄漏概念"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q006",
+      "title": "平衡二叉树的操作复杂度",
+      "zh": "平衡二叉树的插入和删除操作，其时间复杂度分别是多少？",
+      "en": "平衡二叉树的插入和删除操作，其时间复杂度分别是多少？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-696df9a8000000000e03e4ca"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696df9a8000000000e03e4ca",
+          "quote": "插入删除"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q007",
+      "title": "面向对象的基本规则",
+      "zh": "面向对象编程遵循哪些基本原则？",
+      "en": "面向对象编程遵循哪些基本原则？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-696df9a8000000000e03e4ca"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696df9a8000000000e03e4ca",
+          "quote": "oop 规则"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q008",
+      "title": "无符号整数",
+      "zh": "unsigned int 是什么类型？它与有符号整数有什么区别？",
+      "en": "unsigned int 是什么类型？它与有符号整数有什么区别？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-696df9a8000000000e03e4ca",
+        "xhs-696cb6d50000000022021403"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696df9a8000000000e03e4ca",
+          "quote": "unsigned int"
+        },
+        {
+          "sourceId": "xhs-696cb6d50000000022021403",
+          "quote": "无符号整型变量定义"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q009",
+      "title": "集合的基本概念",
+      "zh": "元素属于集合与集合之间的包含关系有什么区别？",
+      "en": "元素属于集合与集合之间的包含关系有什么区别？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-6944fc20000000001e00d8cb",
+        "xhs-692c1764000000001f0057fa",
+        "xhs-692cf0a9000000001f00eb1c"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6944fc20000000001e00d8cb",
+          "quote": "集合定义"
+        },
+        {
+          "sourceId": "xhs-692c1764000000001f0057fa",
+          "quote": "属于符号"
+        },
+        {
+          "sourceId": "xhs-692cf0a9000000001f00eb1c",
+          "quote": "元素属于集合"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q010",
+      "title": "等比数列求和",
+      "zh": "计算 j 从 0 到 8 时，3^j - 2^j 的总和。",
+      "en": "计算 j 从 0 到 8 时，3^j - 2^j 的总和。",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-69226d79000000001e02355d",
+        "xhs-69566ccd000000001d03f7a4"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69226d79000000001e02355d",
+          "quote": "3^j-2^j"
+        },
+        {
+          "sourceId": "xhs-69566ccd000000001d03f7a4",
+          "quote": "3^j-2^j"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q011",
+      "title": "交错求和",
+      "zh": "计算 i 从 0 到 8 时，1 + (-1)^i 的总和。",
+      "en": "计算 i 从 0 到 8 时，1 + (-1)^i 的总和。",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-6944fc20000000001e00d8cb",
+        "xhs-692c1764000000001f0057fa",
+        "xhs-692cf0a9000000001f00eb1c"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6944fc20000000001e00d8cb",
+          "quote": "1+(-1)^i"
+        },
+        {
+          "sourceId": "xhs-692c1764000000001f0057fa",
+          "quote": "i从0-8"
+        },
+        {
+          "sourceId": "xhs-692cf0a9000000001f00eb1c",
+          "quote": "n=0到8"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q012",
+      "title": "二次函数的平移",
+      "zh": "与 y = x² 相比，y = (x - 2)² 的图像发生了怎样的平移？",
+      "en": "与 y = x² 相比，y = (x - 2)² 的图像发生了怎样的平移？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-696df9a8000000000e03e4ca"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696df9a8000000000e03e4ca",
+          "quote": "y=（x-2）^2"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q013",
+      "title": "抽样概率",
+      "zh": "30 名学生中有 18 名男生、12 名女生。随机选出 3 人，选到 2 名男生、1 名女生的概率是多少？",
+      "en": "30 名学生中有 18 名男生、12 名女生。随机选出 3 人，选到 2 名男生、1 名女生的概率是多少？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-696df9a8000000000e03e4ca"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696df9a8000000000e03e4ca",
+          "quote": "18 男 12 女"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q014",
+      "title": "加入新数据后的中位数",
+      "zh": "一组数据的中位数为 21、众数为 19。加入一个数 24 后，新中位数与 21 相比可能怎样变化？",
+      "en": "一组数据的中位数为 21、众数为 19。加入一个数 24 后，新中位数与 21 相比可能怎样变化？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-69226d79000000001e02355d",
+        "xhs-6944fc20000000001e00d8cb",
+        "xhs-692c1764000000001f0057fa",
+        "xhs-692cf0a9000000001f00eb1c"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69226d79000000001e02355d",
+          "quote": "中位数是21"
+        },
+        {
+          "sourceId": "xhs-6944fc20000000001e00d8cb",
+          "quote": "众数19"
+        },
+        {
+          "sourceId": "xhs-692c1764000000001f0057fa",
+          "quote": "中位数21"
+        },
+        {
+          "sourceId": "xhs-692cf0a9000000001f00eb1c",
+          "quote": "中位数21"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q015",
+      "title": "右偏分布",
+      "zh": "右偏分布中，均值和中位数通常是什么大小关系？",
+      "en": "右偏分布中，均值和中位数通常是什么大小关系？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-696b5f91000000001a0306c9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b5f91000000001a0306c9",
+          "quote": "右偏分布的特点"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q016",
+      "title": "细胞数量变化",
+      "zh": "初始有 4000 个细胞，每年增长 50%。3 年后移除 2000 个细胞，再按原增长率增长 2 年，此时共有多少个细胞？",
+      "en": "初始有 4000 个细胞，每年增长 50%。3 年后移除 2000 个细胞，再按原增长率增长 2 年，此时共有多少个细胞？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-692a572a000000000d037091"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692a572a000000000d037091",
+          "quote": "4000个细胞"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q017",
+      "title": "均值与中位数的变化",
+      "zh": "一组数据为 60、62、68、70、75。加入 72 后，均值和中位数分别如何变化？",
+      "en": "一组数据为 60、62、68、70、75。加入 72 后，均值和中位数分别如何变化？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-692a572a000000000d037091"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692a572a000000000d037091",
+          "quote": "60，62，68，70，75"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q018",
+      "title": "后进先出的数据结构",
+      "zh": "哪种数据结构具有后进先出（Last In, First Out）的特征？",
+      "en": "哪种数据结构具有后进先出（Last In, First Out）的特征？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-69f70eda0000000038036255"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69f70eda0000000038036255",
+          "quote": "后进先出"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q019",
+      "title": "深度优先搜索的复杂度",
+      "zh": "对于有 n 个顶点、e 条边的图，深度优先搜索（DFS）的时间复杂度如何分析？",
+      "en": "对于有 n 个顶点、e 条边的图，深度优先搜索（DFS）的时间复杂度如何分析？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-692bd25c000000001f00647d",
+        "xhs-69f71f2d000000003502414b",
+        "xhs-692c6b6d000000001b027237",
+        "xhs-692cf0a9000000001f00eb1c",
+        "xhs-6944fc20000000001e00d8cb",
+        "xhs-692c1764000000001f0057fa"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692bd25c000000001f00647d",
+          "quote": "深度搜索"
+        },
+        {
+          "sourceId": "xhs-69f71f2d000000003502414b",
+          "quote": "DFS时间复杂度"
+        },
+        {
+          "sourceId": "xhs-692c6b6d000000001b027237",
+          "quote": "DFS时间复杂度"
+        },
+        {
+          "sourceId": "xhs-692cf0a9000000001f00eb1c",
+          "quote": "DFS时间复杂度"
+        },
+        {
+          "sourceId": "xhs-6944fc20000000001e00d8cb",
+          "quote": "DFS的时间复杂度"
+        },
+        {
+          "sourceId": "xhs-692c1764000000001f0057fa",
+          "quote": "n个顶点"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q020",
+      "title": "内存分配",
+      "zh": "什么是内存分配（Memory Allocation）？",
+      "en": "什么是内存分配（Memory Allocation）？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-692bd25c000000001f00647d",
+        "xhs-692c6b6d000000001b027237",
+        "xhs-692c1764000000001f0057fa"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692bd25c000000001f00647d",
+          "quote": "allocation"
+        },
+        {
+          "sourceId": "xhs-692c6b6d000000001b027237",
+          "quote": "memory allocation"
+        },
+        {
+          "sourceId": "xhs-692c1764000000001f0057fa",
+          "quote": "allocation"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q021",
+      "title": "重写的含义",
+      "zh": "面向对象编程中的重写（Overriding）是什么意思？",
+      "en": "面向对象编程中的重写（Overriding）是什么意思？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-69fab2f4000000001b021477",
+        "xhs-692a572a000000000d037091"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69fab2f4000000001b021477",
+          "quote": "override定义"
+        },
+        {
+          "sourceId": "xhs-692a572a000000000d037091",
+          "quote": "重写overriding"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q022",
+      "title": "封装的含义",
+      "zh": "面向对象编程中的封装（Encapsulation）是什么意思？",
+      "en": "面向对象编程中的封装（Encapsulation）是什么意思？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-696cb6d50000000022021403"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696cb6d50000000022021403",
+          "quote": "封装定义"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q023",
+      "title": "二进制转十进制",
+      "zh": "将二进制数 00110100 转换为十进制数。",
+      "en": "将二进制数 00110100 转换为十进制数。",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-692cf0a9000000001f00eb1c"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692cf0a9000000001f00eb1c",
+          "quote": "00110100"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q024",
+      "title": "排列数的阶乘表示",
+      "zh": "将排列数 5P3 写成阶乘的形式。",
+      "en": "将排列数 5P3 写成阶乘的形式。",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-692bd25c000000001f00647d"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692bd25c000000001f00647d",
+          "quote": "5P3"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q025",
+      "title": "无重复三位数计数",
+      "zh": "从数字 1、2、3、4、5 中选取不重复的数字，可以组成多少个三位数？",
+      "en": "从数字 1、2、3、4、5 中选取不重复的数字，可以组成多少个三位数？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-692c1764000000001f0057fa"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692c1764000000001f0057fa",
+          "quote": "1-5不重复"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q026",
+      "title": "重复释放动态内存",
+      "zh": "“对同一块动态内存执行两次 delete 可以确保删除干净”，这一说法是否正确？",
+      "en": "“对同一块动态内存执行两次 delete 可以确保删除干净”，这一说法是否正确？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-692cf0a9000000001f00eb1c"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692cf0a9000000001f00eb1c",
+          "quote": "delete两次"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q027",
+      "title": "二阶导数",
+      "zh": "求 f(x) = x sin(x) + cos(x) 的二阶导数。",
+      "en": "求 f(x) = x sin(x) + cos(x) 的二阶导数。",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-692cf0a9000000001f00eb1c"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692cf0a9000000001f00eb1c",
+          "quote": "xsinx+cosx"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q028",
+      "title": "SQL 中的重复行",
+      "zh": "在 SQL 中，如何移除重复行？",
+      "en": "在 SQL 中，如何移除重复行？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-692a572a000000000d037091"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692a572a000000000d037091",
+          "quote": "sql语言移除重复rows"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q029",
+      "title": "面向对象的特征",
+      "zh": "面向对象编程有哪些基本特征？递归是否属于面向对象编程的特征？",
+      "en": "面向对象编程有哪些基本特征？递归是否属于面向对象编程的特征？",
+      "theme": "选择题",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-69633a45000000001a02895a"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69633a45000000001a02895a",
+          "quote": "面向对象的特征"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q031",
+      "title": "命题判断",
+      "zh": "判断下列语句是否为命题：\n（1）What a beautiful day!\n（2）This is a pen.\n（3）Don't step on the grass.",
+      "en": "判断下列语句是否为命题：\n（1）What a beautiful day!\n（2）This is a pen.\n（3）Don't step on the grass.",
+      "theme": "大题：数学与逻辑",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-6753be3700000000060176cc"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6753be3700000000060176cc",
+          "quote": "what a beautiful day"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q032",
+      "title": "平方和的数学归纳法证明",
+      "zh": "用数学归纳法证明：\n1² + 2² + … + n² = n(n + 1)(2n + 1) / 6。",
+      "en": "用数学归纳法证明：\n1² + 2² + … + n² = n(n + 1)(2n + 1) / 6。",
+      "theme": "大题：数学与逻辑",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-6753be3700000000060176cc"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6753be3700000000060176cc",
+          "quote": "n(n+1)(2n+1)/6"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q033",
+      "title": "量水问题",
+      "zh": "已有 8L 水，另有一个 5L 桶和一个 3L 桶。通过倒出部分水或全部水，如何量出 4L 水？",
+      "en": "已有 8L 水，另有一个 5L 桶和一个 3L 桶。通过倒出部分水或全部水，如何量出 4L 水？",
+      "theme": "大题：数学与逻辑",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-678b23020000000016033348"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-678b23020000000016033348",
+          "quote": "有8L水"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q034",
+      "title": "由已知概率求条件概率",
+      "zh": "对于事件 A、B，已知 P(A)、P(A|非B)、P(非A|B)，如何求 P(A|B) 和 P(非A|非B)？",
+      "en": "对于事件 A、B，已知 P(A)、P(A|非B)、P(非A|B)，如何求 P(A|B) 和 P(非A|非B)？",
+      "theme": "大题：数学与逻辑",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-67552efb000000000600ec2a"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-67552efb000000000600ec2a",
+          "quote": "PA｜B非"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q035",
+      "title": "相邻递增数对计数",
+      "zh": "输入一个数字序列，统计后一项大于前一项的相邻数对数量。只比较相邻两项。",
+      "en": "输入一个数字序列，统计后一项大于前一项的相邻数对数量。只比较相邻两项。",
+      "theme": "大题：编程与算法",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-67552efb000000000600ec2a",
+        "xhs-6753be3700000000060176cc"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-67552efb000000000600ec2a",
+          "quote": "后一个数字比前一个数字大"
+        },
+        {
+          "sourceId": "xhs-6753be3700000000060176cc",
+          "quote": "只考虑两两相邻"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q036",
+      "title": "输出全部排列",
+      "zh": "输入 n 和一个长度为 n 的序列，输出该序列的所有排列。\n例如：n = 3，序列为 123，输出 123、132、213、231、312、321。",
+      "en": "输入 n 和一个长度为 n 的序列，输出该序列的所有排列。\n例如：n = 3，序列为 123，输出 123、132、213、231、312、321。",
+      "theme": "大题：编程与算法",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-678b23020000000016033348"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-678b23020000000016033348",
+          "quote": "输入n，和一串序列"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q037",
+      "title": "12 小时制转换为 24 小时制",
+      "zh": "编写程序，将 12 小时制时间转换为 24 小时制时间。",
+      "en": "编写程序，将 12 小时制时间转换为 24 小时制时间。",
+      "theme": "大题：编程与算法",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-69217cad000000001f00a901"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69217cad000000001f00a901",
+          "quote": "12小时制转24小时制"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q038",
+      "title": "两种不同字符的最长子串",
+      "zh": "给定一个字符串，求只包含两种不同字符的最长子串。要求时间复杂度为 O(n)。",
+      "en": "给定一个字符串，求只包含两种不同字符的最长子串。要求时间复杂度为 O(n)。",
+      "theme": "大题：编程与算法",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-69655d4d0000000022009e26"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69655d4d0000000022009e26",
+          "quote": "只包含两个不同字母"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q039",
+      "title": "课程先修关系",
+      "zh": "给定若干 [a, b] 关系，表示修课程 a 之前必须先修课程 b。判断这些先修关系是否存在矛盾。\n例如，[1, 2] 与 [2, 1] 同时存在时构成循环依赖。",
+      "en": "给定若干 [a, b] 关系，表示修课程 a 之前必须先修课程 b。判断这些先修关系是否存在矛盾。\n例如，[1, 2] 与 [2, 1] 同时存在时构成循环依赖。",
+      "theme": "大题：编程与算法",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-696b5f91000000001a0306c9",
+        "xhs-696b61bf000000000e03ef45"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b5f91000000001a0306c9",
+          "quote": "有无矛盾"
+        },
+        {
+          "sourceId": "xhs-696b61bf000000000e03ef45",
+          "quote": "课程总数"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q040",
+      "title": "拼接最大整数",
+      "zh": "给定一个整数数组，调整数组元素的顺序，将它们拼接成最大的整数。\n例如，[10, 2] 可以拼接成 210。",
+      "en": "给定一个整数数组，调整数组元素的顺序，将它们拼接成最大的整数。\n例如，[10, 2] 可以拼接成 210。",
+      "theme": "大题：编程与算法",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-696df9a8000000000e03e4ca",
+        "xhs-696cdba2000000000b01386d",
+        "xhs-696e7f29000000002203b0ab"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696df9a8000000000e03e4ca",
+          "quote": "求数字排列组合出的最大值"
+        },
+        {
+          "sourceId": "xhs-696cdba2000000000b01386d",
+          "quote": "input[10,2]"
+        },
+        {
+          "sourceId": "xhs-696e7f29000000002203b0ab",
+          "quote": "考场上观察示例2"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q041",
+      "title": "十进制数转罗马数字",
+      "zh": "编写程序，将十进制整数转换为罗马数字。",
+      "en": "编写程序，将十进制整数转换为罗马数字。",
+      "theme": "大题：编程与算法",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-6944fc20000000001e00d8cb",
+        "xhs-692bd25c000000001f00647d",
+        "xhs-69f71f2d000000003502414b",
+        "xhs-692c1764000000001f0057fa"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6944fc20000000001e00d8cb",
+          "quote": "数字转罗马字符"
+        },
+        {
+          "sourceId": "xhs-692bd25c000000001f00647d",
+          "quote": "数字转罗马字符"
+        },
+        {
+          "sourceId": "xhs-69f71f2d000000003502414b",
+          "quote": "十进制数转成罗马数字"
+        },
+        {
+          "sourceId": "xhs-692c1764000000001f0057fa",
+          "quote": "把数字转化成罗马字母"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q042",
+      "title": "三数之和最接近目标值",
+      "zh": "给定数组 nums 和目标值 target，选择三个数，使它们的和最接近 target。要求时间复杂度优于 O(n³)。",
+      "en": "给定数组 nums 和目标值 target，选择三个数，使它们的和最接近 target。要求时间复杂度优于 O(n³)。",
+      "theme": "大题：编程与算法",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-692a572a000000000d037091"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692a572a000000000d037091",
+          "quote": "最接近target"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q043",
+      "title": "相邻递减数对计数",
+      "zh": "输入一个数字序列，统计后一项小于前一项的相邻数对数量。只比较相邻两项。",
+      "en": "输入一个数字序列，统计后一项小于前一项的相邻数对数量。只比较相邻两项。",
+      "theme": "大题：编程与算法",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-6739e30c000000001b0287e7"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6739e30c000000001b0287e7",
+          "quote": "比前一个数字小"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q044",
+      "title": "全部子串中的元音总数",
+      "zh": "给定一个字符串，计算它的所有子串中元音出现次数的总和。",
+      "en": "给定一个字符串，计算它的所有子串中元音出现次数的总和。",
+      "theme": "大题：编程与算法",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-696b1ea8000000002202cc72"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b1ea8000000002202cc72",
+          "quote": "各子串元音总数"
+        }
+      ],
+      "intent": "完成题目要求的推导或实现"
+    },
+    {
+      "id": "hku-cs-q045",
+      "title": "一分钟自我介绍",
+      "zh": "请在 1 分钟内完成自我介绍。",
+      "en": "Introduce yourself in 1 minute.",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-696df9a8000000000e03e4ca",
+        "xhs-696b5f91000000001a0306c9",
+        "xhs-69226d79000000001e02355d",
+        "xhs-6944fc20000000001e00d8cb",
+        "xhs-692c1764000000001f0057fa",
+        "xhs-696b61bf000000000e03ef45",
+        "xhs-696cdba2000000000b01386d",
+        "xhs-692cf0a9000000001f00eb1c",
+        "xhs-692bb7a8000000001b024d3a",
+        "xhs-696b1ea8000000002202cc72"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696df9a8000000000e03e4ca",
+          "quote": "自我介绍 1min"
+        },
+        {
+          "sourceId": "xhs-696b5f91000000001a0306c9",
+          "quote": "1min自我介绍"
+        },
+        {
+          "sourceId": "xhs-69226d79000000001e02355d",
+          "quote": "每人一分钟自我介绍"
+        },
+        {
+          "sourceId": "xhs-6944fc20000000001e00d8cb",
+          "quote": "自我介绍1min"
+        },
+        {
+          "sourceId": "xhs-692c1764000000001f0057fa",
+          "quote": "一分钟计时自我介绍"
+        },
+        {
+          "sourceId": "xhs-696b61bf000000000e03ef45",
+          "quote": "限时 1 分钟"
+        },
+        {
+          "sourceId": "xhs-696cdba2000000000b01386d",
+          "quote": "一分钟自我介绍"
+        },
+        {
+          "sourceId": "xhs-692cf0a9000000001f00eb1c",
+          "quote": "一分钟自我介绍"
+        },
+        {
+          "sourceId": "xhs-692bb7a8000000001b024d3a",
+          "quote": "每个人一分钟"
+        },
+        {
+          "sourceId": "xhs-696b1ea8000000002202cc72",
+          "quote": "1min自我介绍"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q046",
+      "title": "两分钟自我介绍",
+      "zh": "请在 2 分钟内完成自我介绍。",
+      "en": "Introduce yourself in 2 minutes.",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-678b23020000000016033348",
+        "xhs-6739e30c000000001b0287e7"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-678b23020000000016033348",
+          "quote": "自我介绍2分钟"
+        },
+        {
+          "sourceId": "xhs-6739e30c000000001b0287e7",
+          "quote": "每个人自我介绍2min"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q047",
+      "title": "论文作者排序",
+      "zh": "你在论文中的作者排序是怎样的？",
+      "en": "What is your position in the authorship order of your paper?",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-696b5f91000000001a0306c9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b5f91000000001a0306c9",
+          "quote": "论文是几作"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q048",
+      "title": "自我介绍",
+      "zh": "请作自我介绍。",
+      "en": "Please introduce yourself.",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-692bd25c000000001f00647d",
+        "xhs-69217cad000000001f00a901",
+        "xhs-696cb6d50000000022021403",
+        "xhs-67552efb000000000600ec2a",
+        "xhs-69566ccd000000001d03f7a4",
+        "xhs-6753be3700000000060176cc"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692bd25c000000001f00647d",
+          "quote": "流程：自我介绍"
+        },
+        {
+          "sourceId": "xhs-69217cad000000001f00a901",
+          "quote": "自我介绍（她告诉你介绍些什么）"
+        },
+        {
+          "sourceId": "xhs-696cb6d50000000022021403",
+          "quote": "1）自我介绍"
+        },
+        {
+          "sourceId": "xhs-67552efb000000000600ec2a",
+          "quote": "1.自我介绍"
+        },
+        {
+          "sourceId": "xhs-69566ccd000000001d03f7a4",
+          "quote": "1️⃣自我介绍"
+        },
+        {
+          "sourceId": "xhs-6753be3700000000060176cc",
+          "quote": "1.自我介绍"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q049",
+      "title": "三分钟自我介绍",
+      "zh": "请在 3 分钟内，围绕姓名、本科专业、学校、项目、实习和未来规划作自我介绍。",
+      "en": "In 3 minutes, introduce your name, undergraduate subject and university, projects, internships, and future plans.",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-69229a81000000001e02e5ce"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69229a81000000001e02e5ce",
+          "quote": "your name/major"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q050",
+      "title": "项目中的困难与解决过程",
+      "zh": "请结合简历或个人陈述中的科研、实习或工作经历，说明遇到了哪些困难、如何解决、使用了什么工具，以及具体工作过程。",
+      "en": "Using research, internship, or work experience from your CV or personal statement, explain the difficulties you encountered, how you solved them, the tools you used, and your working process.",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-69f71f2d000000003502414b"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69f71f2d000000003502414b",
+          "quote": "遇到了哪些困难"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q051",
+      "title": "项目组件的输入输出",
+      "zh": "你在项目中使用的某个组件，其输入和输出分别是什么？",
+      "en": "What are the inputs and outputs of a component you used in your project?",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-69fab2f4000000001b021477"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69fab2f4000000001b021477",
+          "quote": "组件的输入输出"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q052",
+      "title": "实习与最难问题",
+      "zh": "请介绍你的实习经历。实习中遇到的最难问题是什么？",
+      "en": "Describe your internship experience. What was the most difficult problem you encountered?",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-6a02c8c8000000003601a528"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6a02c8c8000000003601a528",
+          "quote": "遇到最难的问题"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q053",
+      "title": "实习具体职责",
+      "zh": "在这段实习中，你主要负责哪些工作？",
+      "en": "What specific responsibilities did you have during this internship?",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "实习里主要干了什么"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q054",
+      "title": "项目中的个人角色",
+      "zh": "请介绍你的工作或项目经历，并说明你承担的具体角色。",
+      "en": "Describe your work or project experience and explain your individual role.",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "具体角色"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q055",
+      "title": "最有挑战的项目",
+      "zh": "你做过的最有挑战的项目是什么？如何克服困难？从中学到了什么？",
+      "en": "What was your most challenging project? How did you overcome the difficulties, and what did you learn?",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "最有挑战性的项目"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q056",
+      "title": "数据科学项目",
+      "zh": "你做过哪些与数据科学有关的项目？",
+      "en": "What data science projects have you worked on?",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "ds有关的项目"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q057",
+      "title": "不依赖 AI 的编程经历",
+      "zh": "你做过的最复杂、且不依赖 AI 的编程任务是什么？",
+      "en": "What was the most complex programming task you completed without relying on AI?",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-69f70eda0000000038036255"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69f70eda0000000038036255",
+          "quote": "最复杂的不依赖ai"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q058",
+      "title": "使用过的 AI 工具",
+      "zh": "你使用过哪些 AI 工具？",
+      "en": "Which AI tools have you used?",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-69f70eda0000000038036255"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69f70eda0000000038036255",
+          "quote": "使用的ai"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q059",
+      "title": "来程交流",
+      "zh": "你从哪里来参加面试？路上花了多长时间？",
+      "en": "Where did you travel from for this interview, and how long did the journey take?",
+      "theme": "个人简答：自我介绍与经历",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-696b5f91000000001a0306c9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b5f91000000001a0306c9",
+          "quote": "论文是几作"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q060",
+      "title": "统计课的学习内容",
+      "zh": "你在统计课上学过什么？",
+      "en": "What did you learn in your statistics course?",
+      "theme": "个人简答：课程与专业基础",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "在统计课上学了什么"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q061",
+      "title": "人工智能课程与作业",
+      "zh": "你在人工智能课上学了什么？做过什么课程作业？",
+      "en": "What did you learn in your artificial intelligence course, and what coursework did you complete?",
+      "theme": "个人简答：课程与专业基础",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "在人工智能课上学了什么"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q062",
+      "title": "最满意的课程",
+      "zh": "大学期间，你最满意的一门课程是什么？",
+      "en": "Which university course were you most satisfied with?",
+      "theme": "个人简答：课程与专业基础",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "最满意的一门课程"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q063",
+      "title": "最喜欢的专业课与技术细节",
+      "zh": "你最喜欢哪门专业课？从中学到了什么？请详细介绍其中一项技术或概念。",
+      "en": "Which subject course did you enjoy most, and what did you learn? Explain one technical method or concept from it in detail.",
+      "theme": "个人简答：课程与专业基础",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "最喜欢的专业课"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q064",
+      "title": "学过相关课程吗",
+      "zh": "对于你认为较难的笔试内容，你此前是否学过相关课程？为什么仍然觉得困难？",
+      "en": "Have you studied material related to the written-test content you found difficult? Why did you still find it difficult?",
+      "theme": "个人简答：课程与专业基础",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-69a76f47000000001b01e425"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69a76f47000000001b01e425",
+          "quote": "你学过xxx课吗"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q065",
+      "title": "为什么选择香港",
+      "zh": "为什么选择到香港读书？",
+      "en": "Why do you want to study in Hong Kong?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-69655d4d0000000022009e26",
+        "xhs-695bbe4300000000220305e9",
+        "xhs-69a76f47000000001b01e425"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69655d4d0000000022009e26",
+          "quote": "why HK"
+        },
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "为什么选择香港"
+        },
+        {
+          "sourceId": "xhs-69a76f47000000001b01e425",
+          "quote": "为什么选择hk/hku"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q066",
+      "title": "长期职业规划",
+      "zh": "你的未来职业规划是什么？请谈谈更长远的目标。",
+      "en": "What are your future career plans, including your longer-term goals?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-69217cad000000001f00a901"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69217cad000000001f00a901",
+          "quote": "未来career规划"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q067",
+      "title": "感兴趣的课程",
+      "zh": "你对哪些课程感兴趣？",
+      "en": "Which courses interest you?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-6753be3700000000060176cc"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6753be3700000000060176cc",
+          "quote": "为什么不直接找工作"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q068",
+      "title": "为什么读研而不直接就业",
+      "zh": "如果你的目标是提升编程能力并找到工作，为什么不直接找工作，而要投入时间和费用读硕士？",
+      "en": "If your goal is to improve your programming skills and find a job, why invest time and money in a master's degree rather than seek employment directly?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-6753be3700000000060176cc"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6753be3700000000060176cc",
+          "quote": "为什么不直接找工作"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q069",
+      "title": "为什么读 CS 硕士",
+      "zh": "为什么选择攻读计算机科学硕士？",
+      "en": "Why do you want to pursue a master's degree in computer science?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-692c6b6d000000001b027237",
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692c6b6d000000001b027237",
+          "quote": "为什么选择cs master"
+        },
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "为什么选择香港"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q070",
+      "title": "为什么选择港大",
+      "zh": "为什么选择香港大学？",
+      "en": "Why have you chosen the University of Hong Kong?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9",
+        "xhs-69566ccd000000001d03f7a4",
+        "xhs-69a76f47000000001b01e425"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "为什么选择香港"
+        },
+        {
+          "sourceId": "xhs-69566ccd000000001d03f7a4",
+          "quote": "为什么来港大"
+        },
+        {
+          "sourceId": "xhs-69a76f47000000001b01e425",
+          "quote": "为什么选择hk/hku"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q071",
+      "title": "为什么不选择其他国家",
+      "zh": "如果你选择香港是因为其国际化环境，为什么不考虑其他国家？",
+      "en": "If you chose Hong Kong for its international environment, why are you not considering other countries?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-69a76f47000000001b01e425"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69a76f47000000001b01e425",
+          "quote": "为什么不去别的国家"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q072",
+      "title": "研究兴趣",
+      "zh": "你对计算机科学中的哪些研究问题或方向感兴趣？",
+      "en": "Which computer science research questions or areas interest you?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "研究兴趣"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q073",
+      "title": "对专业方向的看法",
+      "zh": "你如何看待自己选择的方向，以及其他相关方向？",
+      "en": "What is your view of your chosen specialisation and other related specialisations?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "所选方向或其他方向"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q074",
+      "title": "工作后为什么重新读书",
+      "zh": "已有工作经历后，为什么决定重新回到学校读书？",
+      "en": "Why have you decided to return to education after gaining work experience?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "为什么要回来重新上学"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q075",
+      "title": "未被录取的计划",
+      "zh": "如果没有被录取，你会怎么办？",
+      "en": "What will you do if you are not admitted?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "为什么要回来重新上学"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q076",
+      "title": "学业排名",
+      "zh": "你的学业排名是多少？",
+      "en": "What is your academic ranking?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-69a76f47000000001b01e425"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69a76f47000000001b01e425",
+          "quote": "ranking多少"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q077",
+      "title": "拿到录取后是否入读",
+      "zh": "如果拿到录取，你是否会来就读？",
+      "en": "If you receive an offer, will you enrol?",
+      "theme": "个人简答：申请动机与规划",
+      "mode": "oral",
+      "answerMode": "personal",
+      "sourceIds": [
+        "xhs-69a76f47000000001b01e425"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69a76f47000000001b01e425",
+          "quote": "拿到offer一定会来"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q078",
+      "title": "笔试难点与重做",
+      "zh": "你认为笔试最难的是哪道题？请重新讲解或完成这道题。",
+      "en": "Which written-test question did you find most difficult? Explain or solve it again.",
+      "theme": "个人简答：笔试复盘与技术讲解",
+      "mode": "oral",
+      "answerMode": "mixed",
+      "sourceIds": [
+        "xhs-69655d4d0000000022009e26",
+        "xhs-6753be3700000000060176cc"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69655d4d0000000022009e26",
+          "quote": "最难的一题"
+        },
+        {
+          "sourceId": "xhs-6753be3700000000060176cc",
+          "quote": "问有没有感觉哪里难"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q079",
+      "title": "解释 O(n)",
+      "zh": "你如何理解 O(n) 时间复杂度？请解释其含义。",
+      "en": "How do you understand O(n) time complexity? Explain what it means.",
+      "theme": "个人简答：笔试复盘与技术讲解",
+      "mode": "oral",
+      "answerMode": "knowledge",
+      "sourceIds": [
+        "xhs-69655d4d0000000022009e26"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69655d4d0000000022009e26",
+          "quote": "O（n）时间复杂度具体"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q080",
+      "title": "纸上写斐波那契算法",
+      "zh": "请在纸上写出计算斐波那契数列的算法，并说明思路。",
+      "en": "Write an algorithm for computing the Fibonacci sequence on paper and explain your approach.",
+      "theme": "个人简答：笔试复盘与技术讲解",
+      "mode": "oral",
+      "answerMode": "knowledge",
+      "sourceIds": [
+        "xhs-69655d4d0000000022009e26"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69655d4d0000000022009e26",
+          "quote": "纸上写一道斐波那契"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q081",
+      "title": "基础知识遗忘后的追问",
+      "zh": "为什么学过的基础微积分知识会遗忘？进入硕士课程后，如何避免类似情况？",
+      "en": "Why have you forgotten basic calculus that you previously studied? How would you avoid the same problem during your master's studies?",
+      "theme": "个人简答：笔试复盘与技术讲解",
+      "mode": "oral",
+      "answerMode": "mixed",
+      "sourceIds": [
+        "xhs-6753be3700000000060176cc"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6753be3700000000060176cc",
+          "quote": "问有没有感觉哪里难"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q082",
+      "title": "解释命题判断",
+      "zh": "请解释笔试中的语句哪些是命题、哪些不是，并说明理由。",
+      "en": "Explain which of the written-test statements are propositions and which are not, giving your reasons.",
+      "theme": "个人简答：笔试复盘与技术讲解",
+      "mode": "oral",
+      "answerMode": "knowledge",
+      "sourceIds": [
+        "xhs-6753be3700000000060176cc"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6753be3700000000060176cc",
+          "quote": "命题哪些是哪些不是为什么"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q083",
+      "title": "解释条件概率",
+      "zh": "在你刚完成的条件概率题中，条件是什么？相关事件分别是什么？",
+      "en": "In the conditional-probability question you just attempted, what is the condition, and what are the relevant events?",
+      "theme": "个人简答：笔试复盘与技术讲解",
+      "mode": "oral",
+      "answerMode": "knowledge",
+      "sourceIds": [
+        "xhs-6753be3700000000060176cc"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6753be3700000000060176cc",
+          "quote": "哪个是条件，事件是什么"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q084",
+      "title": "笔试难度",
+      "zh": "今天的笔试难不难？具体哪一部分最难？",
+      "en": "Was today's written test difficult? Which part was the most difficult?",
+      "theme": "个人简答：笔试复盘与技术讲解",
+      "mode": "oral",
+      "answerMode": "mixed",
+      "sourceIds": [
+        "xhs-69a76f47000000001b01e425"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69a76f47000000001b01e425",
+          "quote": "今天的笔试题难不难"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q085",
+      "title": "笔试成绩自评",
+      "zh": "你认为自己今天的笔试能达到 80 分吗？",
+      "en": "Do you think you could score 80 on today's written test?",
+      "theme": "个人简答：笔试复盘与技术讲解",
+      "mode": "oral",
+      "answerMode": "mixed",
+      "sourceIds": [
+        "xhs-69a76f47000000001b01e425"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69a76f47000000001b01e425",
+          "quote": "能考80分吗"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q086",
+      "title": "编程题的思路与完成情况",
+      "zh": "请说明你在笔试编程题中的思路，以及实际写到了哪一步。",
+      "en": "Explain your approach to the written programming question and how much of the solution you completed.",
+      "theme": "个人简答：笔试复盘与技术讲解",
+      "mode": "oral",
+      "answerMode": "mixed",
+      "sourceIds": [
+        "xhs-692bb7a8000000001b024d3a"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692bb7a8000000001b024d3a",
+          "quote": "在卷子上写了多少"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q087",
+      "title": "罗马数字转换的其他解法",
+      "zh": "你觉得刚才的罗马数字转换编程题怎样？除了已经采用的方法，是否还有其他解法？",
+      "en": "What did you think of the Roman-numeral conversion problem? Are there other solutions besides the method you used?",
+      "theme": "个人简答：笔试复盘与技术讲解",
+      "mode": "oral",
+      "answerMode": "mixed",
+      "sourceIds": [
+        "xhs-692cf0a9000000001f00eb1c"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692cf0a9000000001f00eb1c",
+          "quote": "有没有别的解法"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q088",
+      "title": "相邻递增题的理解",
+      "zh": "在相邻递增数对计数题中，应该统计哪些数对？请解释你的理解和代码思路。",
+      "en": "Which pairs should be counted in the adjacent-increasing-pairs question? Explain your interpretation and coding approach.",
+      "theme": "个人简答：笔试复盘与技术讲解",
+      "mode": "oral",
+      "answerMode": "knowledge",
+      "sourceIds": [
+        "xhs-6753be3700000000060176cc"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6753be3700000000060176cc",
+          "quote": "所有有序上升数对"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q089",
+      "title": "九枚硬币找轻假币",
+      "zh": "9 枚硬币中有 1 枚假币，且假币比其他硬币轻。使用天平，如何用最少的称重次数找出假币？请在纸上写出思路。",
+      "en": "Among 9 coins, 1 is counterfeit and lighter than the others. How can you identify it using the fewest balance-scale weighings? Write your reasoning on paper.",
+      "theme": "个人简答：逻辑推理",
+      "mode": "oral",
+      "answerMode": "knowledge",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "9 个硬币"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q090",
+      "title": "两次股票交易的最大利润",
+      "zh": "给定一个包含 n 天股票价格的数组。在两次交易的限制下，如何求最大利润？每次开始新交易前，上一次交易必须已经完成。请讨论解题思路。",
+      "en": "Given an array of stock prices over n days, how can you maximise profit under a 2-transaction limit? A previous transaction must be completed before starting another. Discuss your approach.",
+      "theme": "小组讨论：算法解题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-69226d79000000001e02355d"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69226d79000000001e02355d",
+          "quote": "包含n天股票的价格"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q091",
+      "title": "骰子点数和",
+      "zh": "有 n 个骰子，每个骰子有 m 面，点数为 1 至 m。如何计算所有骰子的点数之和为 x 的情况数？请讨论算法思路。",
+      "en": "There are n dice, each with m faces numbered from 1 to m. How can you count the outcomes whose total is x? Discuss an algorithm.",
+      "theme": "小组讨论：算法解题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-692c1764000000001f0057fa",
+        "xhs-695bbe4300000000220305e9",
+        "xhs-692cf0a9000000001f00eb1c",
+        "xhs-692bb7a8000000001b024d3a"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692c1764000000001f0057fa",
+          "quote": "n个骰子"
+        },
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "n个骰子"
+        },
+        {
+          "sourceId": "xhs-692cf0a9000000001f00eb1c",
+          "quote": "每个骰子m面"
+        },
+        {
+          "sourceId": "xhs-692bb7a8000000001b024d3a",
+          "quote": "点数是1-m"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q092",
+      "title": "对组员解法作补充",
+      "zh": "听完组员的解题思路后，你是否有补充意见或不同方法？",
+      "en": "After hearing your group member's solution, do you have anything to add or a different approach?",
+      "theme": "小组讨论：算法解题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-692bb7a8000000001b024d3a"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692bb7a8000000001b024d3a",
+          "quote": "补充或者不同的想法"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q093",
+      "title": "三个 AI／CS／DS 关键词",
+      "zh": "请提出三个与 AI、计算机科学或数据科学相关的关键词。",
+      "en": "Suggest 3 keywords related to AI, computer science, or data science.",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-696df9a8000000000e03e4ca",
+        "xhs-696cdba2000000000b01386d"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696df9a8000000000e03e4ca",
+          "quote": "每人给 3个"
+        },
+        {
+          "sourceId": "xhs-696cdba2000000000b01386d",
+          "quote": "3个ai cs ds"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q094",
+      "title": "AI 对人类智慧的影响",
+      "zh": "讨论 AI 对人类智慧的影响：有哪些好处和坏处？未来 5 年可能怎样发展？",
+      "en": "Discuss AI's impact on human intelligence, including benefits, drawbacks, and possible developments over the next 5 years.",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-696df9a8000000000e03e4ca"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696df9a8000000000e03e4ca",
+          "quote": "ai 对人类智慧"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q095",
+      "title": "三个兴趣关键词",
+      "zh": "请提出三个你感兴趣的关键词，用于选择讨论话题。",
+      "en": "Suggest 3 keywords that interest you, to help choose a discussion topic.",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-696b5f91000000001a0306c9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b5f91000000001a0306c9",
+          "quote": "3个感兴趣的词汇"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q096",
+      "title": "AI 辅助编程",
+      "zh": "讨论 AI 辅助编程的当下背景、好处、坏处和未来发展。小组讨论后作简短陈述，并与另一组互相提问和回答。",
+      "en": "Discuss the current context, benefits, drawbacks, and future of AI-assisted coding. After the group discussion, give a short presentation and exchange questions and answers with another group.",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-696b5f91000000001a0306c9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b5f91000000001a0306c9",
+          "quote": "ai-assisted coding"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q097",
+      "title": "AI 对教育的影响",
+      "zh": "两人一组，讨论 AI 对教育的影响。",
+      "en": "In pairs, discuss the impact of AI on education.",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-69f70eda0000000038036255"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69f70eda0000000038036255",
+          "quote": "ai对教育影响"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q098",
+      "title": "使用 AI 时失去了什么",
+      "zh": "在使用 AI 的过程中，我们失去了什么？",
+      "en": "What have we lost through using AI?",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-696b61bf000000000e03ef45"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b61bf000000000e03ef45",
+          "quote": "失去"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q099",
+      "title": "为什么仍然使用 AI",
+      "zh": "为什么我们仍然选择使用 AI？",
+      "en": "Why do we continue to use AI?",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-696b61bf000000000e03ef45"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b61bf000000000e03ef45",
+          "quote": "为何依然选择使用"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q100",
+      "title": "如何应对 AI 的发展",
+      "zh": "我们应该如何应对 AI 的发展？",
+      "en": "How should we respond to the development of AI?",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-696b61bf000000000e03ef45"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b61bf000000000e03ef45",
+          "quote": "应对 AI 的发展"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q101",
+      "title": "AI 关键词",
+      "zh": "提到 AI，你会想到哪些关键词？",
+      "en": "Which keywords come to mind when you think of AI?",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-696b61bf000000000e03ef45"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b61bf000000000e03ef45",
+          "quote": "提到AI能想到的词汇"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q102",
+      "title": "Healthcare Agent 展示",
+      "zh": "围绕 Healthcare Agent 主题，分组完成展示，由组员分别负责一部分内容。展示后，两组互相提问并回答。",
+      "en": "Prepare a group presentation on Healthcare Agents, with each member responsible for part of it. Afterwards, the 2 groups ask and answer each other's questions.",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-696cdba2000000000b01386d"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696cdba2000000000b01386d",
+          "quote": "healthcare agent"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q103",
+      "title": "向腾讯 CEO 提案",
+      "zh": "假设你是腾讯员工，需要向 CEO 提案：未来 5 至 10 年，公司应该在哪些方向发力？请小组讨论并陈述。",
+      "en": "Imagine you work for Tencent and must make a proposal to the CEO. Which areas should the company focus on over the next 5 to 10 years? Discuss and present as a group.",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-692c6b6d000000001b027237"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692c6b6d000000001b027237",
+          "quote": "腾讯员工"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q104",
+      "title": "AI 的生活应用",
+      "zh": "AI 在生活中有哪些应用？",
+      "en": "What applications does AI have in everyday life?",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-69229a81000000001e02e5ce"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69229a81000000001e02e5ce",
+          "quote": "ai在生活中的应用"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q105",
+      "title": "AI 的缺点与情感支持",
+      "zh": "AI 有哪些缺点？你如何看待 AI 提供情感支持的作用？",
+      "en": "What are AI's drawbacks, and what is your view of its role in providing emotional support?",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-69229a81000000001e02e5ce"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69229a81000000001e02e5ce",
+          "quote": "emotional support"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q106",
+      "title": "AI 未来与伦理",
+      "zh": "讨论 AI 未来的发展，以及相关的伦理问题。",
+      "en": "Discuss the future development of AI and the ethical issues involved.",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-69633a45000000001a02895a"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69633a45000000001a02895a",
+          "quote": "ai未来发展和伦理"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q107",
+      "title": "未来十年的科技",
+      "zh": "你认为未来十年哪些科技有发展前景？",
+      "en": "Which technologies do you think have strong prospects over the next 10 years?",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "未来十年很有前景"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q108",
+      "title": "多媒体的未来",
+      "zh": "你如何看待多媒体技术未来的发展？",
+      "en": "What is your view of the future of multimedia technology?",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-696b1ea8000000002202cc72"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b1ea8000000002202cc72",
+          "quote": "multimedia未来的发展"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q109",
+      "title": "AI 是否会取代人类",
+      "zh": "AI 会取代人类吗？",
+      "en": "Will AI replace human beings?",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-696b1ea8000000002202cc72"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b1ea8000000002202cc72",
+          "quote": "ai会取代人类么"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q110",
+      "title": "避免过度依赖 AI",
+      "zh": "在个人学习和学校教育中，如何避免过度依赖 AI？",
+      "en": "How can individuals and schools avoid excessive dependence on AI in learning and education?",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-696b1ea8000000002202cc72"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696b1ea8000000002202cc72",
+          "quote": "如何避免ai的过度依赖"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q111",
+      "title": "七舍八入与 GDP",
+      "zh": "如果将四舍五入改为七舍八入，会对中国 GDP 产生什么影响？",
+      "en": "What would happen to China's GDP if the usual rounding rule were changed to rounding down through 7 and up from 8?",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "七舍八入"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q112",
+      "title": "中国企业的全球前十前景",
+      "zh": "讨论中国是否可能在未来 5 年内出现全球 Top 10 企业。",
+      "en": "Discuss whether a Chinese company could become one of the world's Top 10 companies within the next 5 years.",
+      "theme": "小组讨论：开放话题",
+      "mode": "oral",
+      "answerMode": "discussion",
+      "sourceIds": [
+        "xhs-69566ccd000000001d03f7a4"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69566ccd000000001d03f7a4",
+          "quote": "中国5年内"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q113",
+      "title": "是否禁止小学生使用 AI 聊天工具",
+      "zh": "是否应该禁止小学生使用 AI 聊天工具？分为正反两方，组内讨论后陈述立场，并进行交叉提问与回答。",
+      "en": "Should primary-school pupils be prohibited from using AI chat tools? Divide into opposing teams, discuss within each team, state your positions, and exchange questions and responses.",
+      "theme": "分组辩论",
+      "mode": "oral",
+      "answerMode": "debate",
+      "sourceIds": [
+        "xhs-6944fc20000000001e00d8cb",
+        "xhs-692bd25c000000001f00647d",
+        "xhs-695bbe4300000000220305e9"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-6944fc20000000001e00d8cb",
+          "quote": "禁止小学生"
+        },
+        {
+          "sourceId": "xhs-692bd25c000000001f00647d",
+          "quote": "禁止小学生"
+        },
+        {
+          "sourceId": "xhs-695bbe4300000000220305e9",
+          "quote": "禁止小学生"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q114",
+      "title": "医院用一个大模型还是三个小模型",
+      "zh": "医院应采用一个通用大模型，还是由三个小模型组成的处理流程？分组选择立场，讨论并辩论两种方案。",
+      "en": "Should a hospital use 1 general-purpose large model or a pipeline of 3 smaller models? Take opposing positions, discuss, and debate the 2 approaches.",
+      "theme": "分组辩论",
+      "mode": "oral",
+      "answerMode": "debate",
+      "sourceIds": [
+        "xhs-69fab2f4000000001b021477",
+        "xhs-6a02c8c8000000003601a528"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69fab2f4000000001b021477",
+          "quote": "医院场景"
+        },
+        {
+          "sourceId": "xhs-6a02c8c8000000003601a528",
+          "quote": "三个小模型的pipline"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q115",
+      "title": "系统重写还是局部重构",
+      "zh": "你是创业公司的一名员工。公司现有系统高度耦合，新合同要求增加三个功能。\n方案 A：先重写整个系统，预计需要 6 至 7 个月且可能无法完成，再用几天增加新功能。\n方案 B：局部重构代码，同时增加新功能。\n分组讨论，为各自方案辩护。",
+      "en": "You work at a startup whose existing system is highly coupled. A new contract requires 3 additional features. Option A is to rewrite the entire system, taking an estimated 6 to 7 months with a risk of not finishing, then add the features in a few days. Option B is to refactor parts of the code while adding the features. Discuss in groups and defend your assigned option.",
+      "theme": "分组辩论",
+      "mode": "oral",
+      "answerMode": "debate",
+      "sourceIds": [
+        "xhs-69f71f2d000000003502414b"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-69f71f2d000000003502414b",
+          "quote": "创业公司的员工"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q116",
+      "title": "AI 监管",
+      "zh": "围绕 AI 监管（Regulation of AI）展开辩论。",
+      "en": "Debate the regulation of AI.",
+      "theme": "分组辩论",
+      "mode": "oral",
+      "answerMode": "debate",
+      "sourceIds": [
+        "xhs-696cb6d50000000022021403"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-696cb6d50000000022021403",
+          "quote": "regulation of AI"
+        }
+      ],
+      "intent": "围绕原问题说明个人经历、知识或论证思路"
+    },
+    {
+      "id": "hku-cs-q117",
+      "title": "4000以内十进制数转罗马数字",
+      "zh": "编写程序，将4000以内的十进制数转换为罗马数字。可使用 C、C++、Java 或 Python。",
+      "en": "Write a program in C, C++, Java, or Python to convert a decimal integer within 4000 to Roman numerals.",
+      "theme": "大题：编程与算法",
+      "mode": "written",
+      "answerMode": "written",
+      "sourceIds": [
+        "xhs-692cf0a9000000001f00eb1c"
+      ],
+      "support": [
+        {
+          "sourceId": "xhs-692cf0a9000000001f00eb1c",
+          "quote": "4000以内"
+        }
+      ],
+      "intent": "按原题范围实现转换"
+    }
+  ],
+  "interviewFlow": {
+    "overview": "历史笔面试包括笔试和小组面试。笔试常为45分钟，面试约40至60分钟，部分历史场次要求用英语讨论或辩论；具体任务、分组及先后顺序随场次变化。",
+    "steps": [
+      {
+        "title": "笔试",
+        "description": "历史笔试包含选择题和编程题，常见时长为45分钟。",
+        "preparation": "",
+        "basis": "history",
+        "sourceIds": [
+          "xhs-696df9a8000000000e03e4ca"
+        ],
+        "materialIds": [],
+        "support": [
+          {
+            "sourceId": "xhs-696df9a8000000000e03e4ca",
+            "quote": "11 个选择+1 个算法题，45mins"
+          }
+        ]
+      },
+      {
+        "title": "自我介绍与个人问答",
+        "description": "部分场次先进行简短自我介绍，再围绕CV、PS、项目经历或申请动机提问。",
+        "preparation": "",
+        "basis": "history",
+        "sourceIds": [
+          "xhs-692c1764000000001f0057fa",
+          "xhs-69fab2f4000000001b021477",
+          "xhs-69655d4d0000000022009e26"
+        ],
+        "materialIds": [],
+        "support": [
+          {
+            "sourceId": "xhs-692c1764000000001f0057fa",
+            "quote": "一分钟计时自我介绍"
+          },
+          {
+            "sourceId": "xhs-69fab2f4000000001b021477",
+            "quote": "会对着每个人的cv/ps轮流提问"
+          },
+          {
+            "sourceId": "xhs-69655d4d0000000022009e26",
+            "quote": "why HK"
+          }
+        ]
+      },
+      {
+        "title": "笔试复盘与技术讲解",
+        "description": "部分场次要求解释笔试难题、讲解算法，或在纸上重新完成题目。",
+        "preparation": "",
+        "basis": "history",
+        "sourceIds": [
+          "xhs-69655d4d0000000022009e26",
+          "xhs-692bb7a8000000001b024d3a"
+        ],
+        "materialIds": [],
+        "support": [
+          {
+            "sourceId": "xhs-69655d4d0000000022009e26",
+            "quote": "每个人纸上写一道斐波那契算法"
+          },
+          {
+            "sourceId": "xhs-692bb7a8000000001b024d3a",
+            "quote": "教授依次问思路，问在卷子上写了多少"
+          }
+        ]
+      },
+      {
+        "title": "小组讨论与辩论",
+        "description": "围绕算法问题或开放话题组内讨论，再陈述思路、提问与回应；部分场次采用正反方辩论。",
+        "preparation": "",
+        "basis": "history",
+        "sourceIds": [
+          "xhs-692bb7a8000000001b024d3a",
+          "xhs-6944fc20000000001e00d8cb"
+        ],
+        "materialIds": [],
+        "support": [
+          {
+            "sourceId": "xhs-692bb7a8000000001b024d3a",
+            "quote": "先讨论五分钟（需要用英语讨论）"
+          },
+          {
+            "sourceId": "xhs-6944fc20000000001e00d8cb",
+            "quote": "正方代表1min发言-反方五人轮流提问"
+          }
+        ]
+      },
+      {
+        "title": "向考官提问",
+        "description": "部分场次留有向考官提问的环节。",
+        "preparation": "",
+        "basis": "history",
+        "sourceIds": [
+          "xhs-692bb7a8000000001b024d3a"
+        ],
+        "materialIds": [],
+        "support": [
+          {
+            "sourceId": "xhs-692bb7a8000000001b024d3a",
+            "quote": "反问环节"
+          }
+        ]
+      }
+    ],
+    "variations": [
+      "有的场次先面试后笔试，也有先笔试后面试的安排。",
+      "自我介绍、讨论及反问的设置因场次而异，实际安排以学校邀请和当场要求为准。"
+    ]
+  },
+  "writtenExam": {
+    "status": "present",
+    "evidence": [
+      {
+        "sourceId": "xhs-696df9a8000000000e03e4ca",
+        "quote": "11 个选择+1 个算法题，45mins",
+        "finding": "present"
+      },
+      {
+        "sourceId": "xhs-692cf0a9000000001f00eb1c",
+        "quote": "笔试部分11选择+1算法，时长45min",
+        "finding": "present"
+      }
+    ],
+    "questions": [
+      {
+        "id": "hku-cs-q001",
+        "text": "插入排序（Insertion Sort）在最坏情况下的时间复杂度是多少？",
+        "sourceIds": [
+          "xhs-69226d79000000001e02355d",
+          "xhs-69226e48000000001b02008d",
+          "xhs-69566ccd000000001d03f7a4"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q002",
+        "text": "抽象类与接口有什么区别？涉及多继承和实现多个接口时，应如何区分相关概念？",
+        "sourceIds": [
+          "xhs-69226d79000000001e02355d",
+          "xhs-69226e48000000001b02008d",
+          "xhs-69566ccd000000001d03f7a4"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q003",
+        "text": "垃圾回收（Garbage Collection）的作用是什么？",
+        "sourceIds": [
+          "xhs-69226d79000000001e02355d",
+          "xhs-69226e48000000001b02008d",
+          "xhs-69566ccd000000001d03f7a4"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q004",
+        "text": "static 在面向对象编程中表示什么？",
+        "sourceIds": [
+          "xhs-69226d79000000001e02355d",
+          "xhs-69f70eda0000000038036255",
+          "xhs-69226e48000000001b02008d"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q005",
+        "text": "什么是内存泄漏？如何判断有关内存管理和内存泄漏的说法是否正确？",
+        "sourceIds": [
+          "xhs-69217cad000000001f00a901",
+          "xhs-6944fc20000000001e00d8cb"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q006",
+        "text": "平衡二叉树的插入和删除操作，其时间复杂度分别是多少？",
+        "sourceIds": [
+          "xhs-696df9a8000000000e03e4ca"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q007",
+        "text": "面向对象编程遵循哪些基本原则？",
+        "sourceIds": [
+          "xhs-696df9a8000000000e03e4ca"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q008",
+        "text": "unsigned int 是什么类型？它与有符号整数有什么区别？",
+        "sourceIds": [
+          "xhs-696df9a8000000000e03e4ca",
+          "xhs-696cb6d50000000022021403"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q009",
+        "text": "元素属于集合与集合之间的包含关系有什么区别？",
+        "sourceIds": [
+          "xhs-6944fc20000000001e00d8cb",
+          "xhs-692c1764000000001f0057fa",
+          "xhs-692cf0a9000000001f00eb1c"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q010",
+        "text": "计算 j 从 0 到 8 时，3^j - 2^j 的总和。",
+        "sourceIds": [
+          "xhs-69226d79000000001e02355d",
+          "xhs-69566ccd000000001d03f7a4"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q011",
+        "text": "计算 i 从 0 到 8 时，1 + (-1)^i 的总和。",
+        "sourceIds": [
+          "xhs-6944fc20000000001e00d8cb",
+          "xhs-692c1764000000001f0057fa",
+          "xhs-692cf0a9000000001f00eb1c"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q012",
+        "text": "与 y = x² 相比，y = (x - 2)² 的图像发生了怎样的平移？",
+        "sourceIds": [
+          "xhs-696df9a8000000000e03e4ca"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q013",
+        "text": "30 名学生中有 18 名男生、12 名女生。随机选出 3 人，选到 2 名男生、1 名女生的概率是多少？",
+        "sourceIds": [
+          "xhs-696df9a8000000000e03e4ca"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q014",
+        "text": "一组数据的中位数为 21、众数为 19。加入一个数 24 后，新中位数与 21 相比可能怎样变化？",
+        "sourceIds": [
+          "xhs-69226d79000000001e02355d",
+          "xhs-6944fc20000000001e00d8cb",
+          "xhs-692c1764000000001f0057fa",
+          "xhs-692cf0a9000000001f00eb1c"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q015",
+        "text": "右偏分布中，均值和中位数通常是什么大小关系？",
+        "sourceIds": [
+          "xhs-696b5f91000000001a0306c9"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q016",
+        "text": "初始有 4000 个细胞，每年增长 50%。3 年后移除 2000 个细胞，再按原增长率增长 2 年，此时共有多少个细胞？",
+        "sourceIds": [
+          "xhs-692a572a000000000d037091"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q017",
+        "text": "一组数据为 60、62、68、70、75。加入 72 后，均值和中位数分别如何变化？",
+        "sourceIds": [
+          "xhs-692a572a000000000d037091"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q018",
+        "text": "哪种数据结构具有后进先出（Last In, First Out）的特征？",
+        "sourceIds": [
+          "xhs-69f70eda0000000038036255"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q019",
+        "text": "对于有 n 个顶点、e 条边的图，深度优先搜索（DFS）的时间复杂度如何分析？",
+        "sourceIds": [
+          "xhs-692bd25c000000001f00647d",
+          "xhs-69f71f2d000000003502414b",
+          "xhs-692c6b6d000000001b027237",
+          "xhs-692cf0a9000000001f00eb1c",
+          "xhs-6944fc20000000001e00d8cb",
+          "xhs-692c1764000000001f0057fa"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q020",
+        "text": "什么是内存分配（Memory Allocation）？",
+        "sourceIds": [
+          "xhs-692bd25c000000001f00647d",
+          "xhs-692c6b6d000000001b027237",
+          "xhs-692c1764000000001f0057fa"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q021",
+        "text": "面向对象编程中的重写（Overriding）是什么意思？",
+        "sourceIds": [
+          "xhs-69fab2f4000000001b021477",
+          "xhs-692a572a000000000d037091"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q022",
+        "text": "面向对象编程中的封装（Encapsulation）是什么意思？",
+        "sourceIds": [
+          "xhs-696cb6d50000000022021403"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q023",
+        "text": "将二进制数 00110100 转换为十进制数。",
+        "sourceIds": [
+          "xhs-692cf0a9000000001f00eb1c"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q024",
+        "text": "将排列数 5P3 写成阶乘的形式。",
+        "sourceIds": [
+          "xhs-692bd25c000000001f00647d"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q025",
+        "text": "从数字 1、2、3、4、5 中选取不重复的数字，可以组成多少个三位数？",
+        "sourceIds": [
+          "xhs-692c1764000000001f0057fa"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q026",
+        "text": "“对同一块动态内存执行两次 delete 可以确保删除干净”，这一说法是否正确？",
+        "sourceIds": [
+          "xhs-692cf0a9000000001f00eb1c"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q027",
+        "text": "求 f(x) = x sin(x) + cos(x) 的二阶导数。",
+        "sourceIds": [
+          "xhs-692cf0a9000000001f00eb1c"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q028",
+        "text": "在 SQL 中，如何移除重复行？",
+        "sourceIds": [
+          "xhs-692a572a000000000d037091"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q029",
+        "text": "面向对象编程有哪些基本特征？递归是否属于面向对象编程的特征？",
+        "sourceIds": [
+          "xhs-69633a45000000001a02895a"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q031",
+        "text": "判断下列语句是否为命题：\n（1）What a beautiful day!\n（2）This is a pen.\n（3）Don't step on the grass.",
+        "sourceIds": [
+          "xhs-6753be3700000000060176cc"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q032",
+        "text": "用数学归纳法证明：\n1² + 2² + … + n² = n(n + 1)(2n + 1) / 6。",
+        "sourceIds": [
+          "xhs-6753be3700000000060176cc"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q033",
+        "text": "已有 8L 水，另有一个 5L 桶和一个 3L 桶。通过倒出部分水或全部水，如何量出 4L 水？",
+        "sourceIds": [
+          "xhs-678b23020000000016033348"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q034",
+        "text": "对于事件 A、B，已知 P(A)、P(A|非B)、P(非A|B)，如何求 P(A|B) 和 P(非A|非B)？",
+        "sourceIds": [
+          "xhs-67552efb000000000600ec2a"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q035",
+        "text": "输入一个数字序列，统计后一项大于前一项的相邻数对数量。只比较相邻两项。",
+        "sourceIds": [
+          "xhs-67552efb000000000600ec2a",
+          "xhs-6753be3700000000060176cc"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q036",
+        "text": "输入 n 和一个长度为 n 的序列，输出该序列的所有排列。\n例如：n = 3，序列为 123，输出 123、132、213、231、312、321。",
+        "sourceIds": [
+          "xhs-678b23020000000016033348"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q037",
+        "text": "编写程序，将 12 小时制时间转换为 24 小时制时间。",
+        "sourceIds": [
+          "xhs-69217cad000000001f00a901"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q038",
+        "text": "给定一个字符串，求只包含两种不同字符的最长子串。要求时间复杂度为 O(n)。",
+        "sourceIds": [
+          "xhs-69655d4d0000000022009e26"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q039",
+        "text": "给定若干 [a, b] 关系，表示修课程 a 之前必须先修课程 b。判断这些先修关系是否存在矛盾。\n例如，[1, 2] 与 [2, 1] 同时存在时构成循环依赖。",
+        "sourceIds": [
+          "xhs-696b5f91000000001a0306c9",
+          "xhs-696b61bf000000000e03ef45"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q040",
+        "text": "给定一个整数数组，调整数组元素的顺序，将它们拼接成最大的整数。\n例如，[10, 2] 可以拼接成 210。",
+        "sourceIds": [
+          "xhs-696df9a8000000000e03e4ca",
+          "xhs-696cdba2000000000b01386d",
+          "xhs-696e7f29000000002203b0ab"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q041",
+        "text": "编写程序，将十进制整数转换为罗马数字。",
+        "sourceIds": [
+          "xhs-6944fc20000000001e00d8cb",
+          "xhs-692bd25c000000001f00647d",
+          "xhs-69f71f2d000000003502414b",
+          "xhs-692c1764000000001f0057fa"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q042",
+        "text": "给定数组 nums 和目标值 target，选择三个数，使它们的和最接近 target。要求时间复杂度优于 O(n³)。",
+        "sourceIds": [
+          "xhs-692a572a000000000d037091"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q043",
+        "text": "输入一个数字序列，统计后一项小于前一项的相邻数对数量。只比较相邻两项。",
+        "sourceIds": [
+          "xhs-6739e30c000000001b0287e7"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q044",
+        "text": "给定一个字符串，计算它的所有子串中元音出现次数的总和。",
+        "sourceIds": [
+          "xhs-696b1ea8000000002202cc72"
+        ],
+        "completeness": "recall"
+      },
+      {
+        "id": "hku-cs-q117",
+        "text": "编写程序，将4000以内的十进制数转换为罗马数字。可使用 C、C++、Java 或 Python。",
+        "sourceIds": [
+          "xhs-692cf0a9000000001f00eb1c"
+        ],
+        "completeness": "recall"
+      }
+    ]
+  }
+}

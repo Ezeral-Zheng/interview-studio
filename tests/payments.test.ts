@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { confirmParsedMaterials, setup, call, admin, other } from "./harness";
 import { handleApi } from "../lib/api";
 import { Store } from "../lib/store";
+import { applyInterviewQuestionMinimum } from "../lib/programme-availability";
 import { refundUnavailableKnowledge } from "../lib/knowledge-refund";
 import { sampleMaterials, makeSampleReport } from "../lib/sample";
 import {
@@ -138,6 +139,50 @@ async function providerResponse(method: string, data: Record<string, unknown>) {
     { headers: { "Content-Type": "application/json" } },
   );
 }
+
+test("a signed late Alipay payment for a delisted project is refunded without parsing materials", async () => {
+  const h = configured();
+  h.env.BACKGROUND_PROCESSING = "true";
+  const first = await checkout(h);
+  const store = new Store(h.env);
+  const programme = await store.programme(first.order.programmeId);
+  const unavailable = applyInterviewQuestionMinimum(programme);
+  unavailable.version++;
+  await store.programmePatch(unavailable, programme.version);
+  let refunds = 0;
+  const restore = fakeProvider(h, async (method, biz) => {
+    assert.equal(method, "alipay.trade.refund");
+    refunds++;
+    return providerResponse(method, {
+      code: "10000",
+      out_trade_no: biz.out_trade_no,
+      out_request_no: biz.out_request_no,
+      refund_fee: "99.00",
+      fund_change: "Y",
+    });
+  });
+  try {
+    const response = await notification(h, first.payment);
+    assert.equal(await response.text(), "success");
+    const result = await store.order(first.order.id);
+    assert.equal(result.status, "refunded");
+    assert.equal(result.paymentStatus, "refunded");
+    assert.equal(result.refunds?.length, 1);
+    assert.equal(result.report, undefined);
+    assert.equal(
+      result.materials.some((m) => m.parsed),
+      false,
+    );
+    assert.equal(refunds, 1);
+    assert.equal(
+      await (await notification(h, first.payment)).text(),
+      "success",
+    );
+    assert.equal(refunds, 1);
+  } finally {
+    restore();
+  }
+});
 function fakeProvider(
   h: ReturnType<typeof configured>,
   callback: (method: string, biz: any) => Promise<Response>,
@@ -971,7 +1016,7 @@ test("webhook background continuation generates once for concurrent valid notifi
         {
           message: {
             content: JSON.stringify(
-              payload.max_tokens === 2200
+              payload.tool_choice?.function?.name === "submit_report_audit"
                 ? { passed: true, issues: [], needsInput: "" }
                 : report,
             ),

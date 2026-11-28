@@ -270,7 +270,7 @@ function makeDue(sql: any, id: string) {
     )
     .run(id);
 }
-test("paid order reads resume pending parsing without consuming generation attempts or exposing task IDs", async () => {
+test("paid order reads resume parsing after 24 hours without new submissions or consuming attempts", async () => {
   const fixture = await pdfOrder(),
     provider = fakeProvider({ pending: true });
   const original = globalThis.fetch;
@@ -300,6 +300,11 @@ test("paid order reads resume pending parsing without consuming generation attem
       ).status,
       404,
     );
+    fixture.sql
+      .prepare(
+        "UPDATE materials SET data=json_set(data,'$.documentParse.submittedAt',?) WHERE order_id=? AND json_extract(data,'$.documentParse.taskId') IS NOT NULL",
+      )
+      .run(Date.now() - 2 * 86400000, fixture.id);
     for (let i = 0; i < 4; i++) {
       makeDue(fixture.sql, fixture.id);
       const next = await call(fixture.env, `/orders/${fixture.id}`, "GET");

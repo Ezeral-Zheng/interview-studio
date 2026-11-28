@@ -49,10 +49,16 @@ import {
   stageText,
 } from "./ui";
 import { ReportView } from "./report";
+import { CollectionArchivePanel } from "./collection-archive";
 import { EmailLogin } from "./email-login";
 import { Readiness } from "./operations-readiness";
 import { PostLinks } from "./post-links";
 import { referencedSources } from "@/lib/post-links";
+import { knowledgePreparationIssues } from "@/lib/knowledge-preparation";
+import {
+  isProgrammeUnavailable,
+  programmeUnavailableMessage,
+} from "@/lib/programme-availability";
 type Tab = "overview" | "library" | "orders" | "jobs" | "support" | "settings";
 export function Admin() {
   const [loginOpen, setLoginOpen] = useState(false);
@@ -1211,6 +1217,15 @@ export function Admin() {
               </div>
               <Status value={programme.status} />
             </div>
+            {programme.status === "needs_review" &&
+              knowledgePreparationIssues(
+                programme,
+                Boolean(data?.settings.providerConfigured),
+              ).map((issue) => (
+                <Notice key={issue.code} error>
+                  {issue.message}
+                </Notice>
+              ))}
             <label className="field">
               专业摘要
               <textarea
@@ -1229,22 +1244,25 @@ export function Admin() {
               </Button>
               <Button
                 variant="secondary"
-                disabled={busy}
+                disabled={busy || isProgrammeUnavailable(programme)}
                 onClick={() =>
-                  saveProgramme({
-                    status:
-                      programme.status === "paused"
-                        ? programme.sources?.length &&
-                          programme.questions?.length
-                          ? "ready"
-                          : !programme.sources?.length
-                            ? "accepted"
-                            : "needs_review"
-                        : "paused",
-                  })
+                  programme.status === "paused"
+                    ? act(async () => {
+                        const r = await post<{ programme: Programme }>(
+                          `/admin/programmes/${programme.id}/resume`,
+                        );
+                        setProgramme(r.programme);
+                        await reload();
+                        setSuccess("项目已恢复接单，保留原采集记录与资料版本");
+                      })
+                    : saveProgramme({ status: "paused" })
                 }
               >
-                {programme.status === "paused" ? "恢复项目" : "暂停新订单"}
+                {isProgrammeUnavailable(programme)
+                  ? "已自动下架"
+                  : programme.status === "paused"
+                    ? "恢复项目"
+                    : "暂停新订单"}
               </Button>
               {["pending", "new"].includes(programme.status) && (
                 <Button
@@ -1274,6 +1292,7 @@ export function Admin() {
                 "needs_review",
                 "insufficient",
                 "accepted",
+                "unavailable",
               ].includes(programme.status) && (
                 <Button
                   variant="secondary"
@@ -1296,6 +1315,15 @@ export function Admin() {
             <p className="small-copy">
               已入库项目直接复用。资料变更保存新版本；已有报告继续引用原版本。
             </p>
+            <CollectionArchivePanel key={programme.id} programmeId={programme.id} version={programme.version} />
+            {isProgrammeUnavailable(programme) && (
+              <Notice error>
+                {programmeUnavailableMessage()} 有效面试题：
+                {programme.unavailability?.interviewQuestionCount ?? 0}
+                道；开放要求：至少21道。{" "}
+                已付款未交付订单已发起全额退款，实际到账以支付渠道确认为准。补齐并核验至少21道有效面试题后才能重新开放。
+              </Notice>
+            )}
             {!!programme.sources?.length && (
               <div className="paper mt">
                 <h3>文档交付格式</h3>
@@ -1304,6 +1332,31 @@ export function Admin() {
                   按实际题型分类。总结包含全部历史题；准备版逐题提供双语回答。来源、ID与核验记录仅在后台保存。
                 </p>
                 <div className="flex-actions">
+                  {knowledgePreparationIssues(programme, true).some(
+                    (i) => i.code === "KNOWLEDGE_READ_INCOMPLETE",
+                  ) && (
+                    <Button
+                      variant="secondary"
+                      disabled={busy}
+                      onClick={() =>
+                        act(async () => {
+                          const r = await post<{
+                            programme: Programme;
+                            pending: boolean;
+                          }>(`/admin/programmes/${programme.id}/resume-images`);
+                          setProgramme(r.programme);
+                          await reload();
+                          setSuccess(
+                            r.pending
+                              ? "已保存图片读取进度，原订单将自动继续补读"
+                              : "图片补读完成，已恢复等待中的原订单，未重复采集帖子",
+                          );
+                        })
+                      }
+                    >
+                      补读未完成图片（复用缓存）
+                    </Button>
+                  )}
                   <Button
                     variant="secondary"
                     disabled={busy}
@@ -1902,13 +1955,12 @@ export function Admin() {
                 </h3>
                 <div className="flex-actions">
                   <a
-                    href={`/api/orders/${detailOrder.id}/export`}
-                    target="_blank"
-                    rel="noreferrer"
+                    href={`/api/orders/${detailOrder.id}/export.pdf`}
+                    download
                     className="btn btn-secondary"
                   >
                     <Download size={15} />
-                    打印 / 另存 PDF
+                    下载 PDF
                   </a>
                   <Button
                     variant="secondary"
@@ -1932,6 +1984,23 @@ export function Admin() {
                   report={detailOrder.report}
                   orderId={detailOrder.id}
                 />
+                <details className="paper mt">
+                  <summary>内部核验记录</summary>
+                  <p className="small-copy">
+                    知识库版本 {detailOrder.report.knowledgeVersion}
+                  </p>
+                  {detailOrder.report.checks.map((check, index) => (
+                    <p key={index}>
+                      {check.passed ? "通过" : "需处理"} · {check.name}：
+                      {check.detail}
+                    </p>
+                  ))}
+                  {detailOrder.report.facts.map((fact) => (
+                    <p key={fact.id}>
+                      {fact.id} / {fact.materialId}：{fact.quote}
+                    </p>
+                  ))}
+                </details>
               </>
             ) : (
               <p className="small-copy mt">尚未交付报告。</p>
@@ -1968,8 +2037,7 @@ export function Admin() {
               disabled={
                 busy ||
                 !["failed", "needs_input"].includes(detailJob.status) ||
-                detailJob.attempts >= 3 ||
-                ["TOKEN_BUDGET", "ORDER_TOKEN_BUDGET", "RETRY_BUDGET"].includes(
+                ["TOKEN_BUDGET", "ORDER_TOKEN_BUDGET"].includes(
                   detailJob.errorCode || "",
                 )
               }

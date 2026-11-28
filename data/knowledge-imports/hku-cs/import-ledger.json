@@ -1,0 +1,2718 @@
+{
+  "kind": "existing-cache-import",
+  "programmeId": "target-5d29f897894f3c729736049b9311a6c0f8f3a265fd9027a40ef023af6420e58a",
+  "retrievedAt": "2026-11-05",
+  "verifiedAt": "2026-11-07T06:58:09.517949+00:00",
+  "newPaidRequests": 0,
+  "scope": "HKU MSc CS所有track共用资料库；按AGENTS.md复用25Fall/26Fall历史HKUCS记录，保留来源原始方向信息，不声称本次实时抓取或各方向统一现行安排。",
+  "originalSourceFiles": [
+    {
+      "path": "hku-cs-research/student-full/internal-ledger.json",
+      "sha256": "eff707f00ea1f90503d1b5170b6d52e7a950827dfd0eb6e3deecf2809e567694"
+    },
+    {
+      "path": "hku-cs-research/compendium/compendium.json",
+      "sha256": "10f8007353b9de494466366c06fc7fa77ee9ee60272f2f0aeadd3f43cbb8c179"
+    }
+  ],
+  "excludedSources": {},
+  "questionMappings": [
+    {
+      "originalNumber": 1,
+      "imported": true,
+      "questionId": "hku-cs-q001",
+      "originalRefs": [
+        "S037-W01",
+        "S021-W01",
+        "S035-W01"
+      ],
+      "importedRefs": [
+        "S037-W01",
+        "S021-W01",
+        "S035-W01"
+      ],
+      "evidence": [
+        {
+          "ref": "S037-W01",
+          "sourceNumber": 37,
+          "location": "正文第4行（采集文本）",
+          "quote": "Insertion Sort"
+        },
+        {
+          "ref": "S021-W01",
+          "sourceNumber": 21,
+          "location": "正文第3行（采集文本）",
+          "quote": "插入排序最坏"
+        },
+        {
+          "ref": "S035-W01",
+          "sourceNumber": 35,
+          "location": "正文第9行（采集文本）",
+          "quote": "Insertion Sort"
+        }
+      ]
+    },
+    {
+      "originalNumber": 2,
+      "imported": true,
+      "questionId": "hku-cs-q002",
+      "originalRefs": [
+        "S037-W02",
+        "S021-W04",
+        "S035-W02"
+      ],
+      "importedRefs": [
+        "S037-W02",
+        "S021-W04",
+        "S035-W02"
+      ],
+      "evidence": [
+        {
+          "ref": "S037-W02",
+          "sourceNumber": 37,
+          "location": "正文第5行（采集文本）",
+          "quote": "抽象类和接口"
+        },
+        {
+          "ref": "S021-W04",
+          "sourceNumber": 21,
+          "location": "正文第4行（采集文本）",
+          "quote": "abstract classes"
+        },
+        {
+          "ref": "S035-W02",
+          "sourceNumber": 35,
+          "location": "正文第10行（采集文本）",
+          "quote": "抽象类和接口"
+        }
+      ]
+    },
+    {
+      "originalNumber": 3,
+      "imported": true,
+      "questionId": "hku-cs-q003",
+      "originalRefs": [
+        "S037-W03",
+        "S021-W03",
+        "S035-W03"
+      ],
+      "importedRefs": [
+        "S037-W03",
+        "S021-W03",
+        "S035-W03"
+      ],
+      "evidence": [
+        {
+          "ref": "S037-W03",
+          "sourceNumber": 37,
+          "location": "正文第6行（采集文本）",
+          "quote": "GC的作用"
+        },
+        {
+          "ref": "S021-W03",
+          "sourceNumber": 21,
+          "location": "正文第4行（采集文本）",
+          "quote": "garbage collection"
+        },
+        {
+          "ref": "S035-W03",
+          "sourceNumber": 35,
+          "location": "正文第11行（采集文本）",
+          "quote": "GC的作用"
+        }
+      ]
+    },
+    {
+      "originalNumber": 4,
+      "imported": true,
+      "questionId": "hku-cs-q004",
+      "originalRefs": [
+        "S037-W10",
+        "S001-W03",
+        "S021-W02"
+      ],
+      "importedRefs": [
+        "S037-W10",
+        "S001-W03",
+        "S021-W02"
+      ],
+      "evidence": [
+        {
+          "ref": "S037-W10",
+          "sourceNumber": 37,
+          "location": "正文第13行（采集文本）",
+          "quote": "static在面向对象"
+        },
+        {
+          "ref": "S001-W03",
+          "sourceNumber": 1,
+          "location": "正文第2行（采集文本）",
+          "quote": "static"
+        },
+        {
+          "ref": "S021-W02",
+          "sourceNumber": 21,
+          "location": "正文第4行（采集文本）",
+          "quote": "static 变量"
+        }
+      ]
+    },
+    {
+      "originalNumber": 5,
+      "imported": true,
+      "questionId": "hku-cs-q005",
+      "originalRefs": [
+        "S010-W03",
+        "S045-W03"
+      ],
+      "importedRefs": [
+        "S010-W03",
+        "S045-W03"
+      ],
+      "evidence": [
+        {
+          "ref": "S010-W03",
+          "sourceNumber": 10,
+          "location": "正文第4行（采集文本）",
+          "quote": "内存和内存泄露"
+        },
+        {
+          "ref": "S045-W03",
+          "sourceNumber": 45,
+          "location": "正文第4行（采集文本）",
+          "quote": "内存泄漏概念"
+        }
+      ]
+    },
+    {
+      "originalNumber": 6,
+      "imported": true,
+      "questionId": "hku-cs-q006",
+      "originalRefs": [
+        "S019-W01"
+      ],
+      "importedRefs": [
+        "S019-W01"
+      ],
+      "evidence": [
+        {
+          "ref": "S019-W01",
+          "sourceNumber": 19,
+          "location": "正文第2行（采集文本）",
+          "quote": "插入删除"
+        }
+      ]
+    },
+    {
+      "originalNumber": 7,
+      "imported": true,
+      "questionId": "hku-cs-q007",
+      "originalRefs": [
+        "S019-W02"
+      ],
+      "importedRefs": [
+        "S019-W02"
+      ],
+      "evidence": [
+        {
+          "ref": "S019-W02",
+          "sourceNumber": 19,
+          "location": "正文第3行（采集文本）",
+          "quote": "oop 规则"
+        }
+      ]
+    },
+    {
+      "originalNumber": 8,
+      "imported": true,
+      "questionId": "hku-cs-q008",
+      "originalRefs": [
+        "S019-W03",
+        "S017-W03"
+      ],
+      "importedRefs": [
+        "S019-W03",
+        "S017-W03"
+      ],
+      "evidence": [
+        {
+          "ref": "S019-W03",
+          "sourceNumber": 19,
+          "location": "正文第4行（采集文本）",
+          "quote": "unsigned int"
+        },
+        {
+          "ref": "S017-W03",
+          "sourceNumber": 17,
+          "location": "正文第3行（采集文本）",
+          "quote": "无符号整型变量定义"
+        }
+      ]
+    },
+    {
+      "originalNumber": 9,
+      "imported": true,
+      "questionId": "hku-cs-q009",
+      "originalRefs": [
+        "S045-W04",
+        "S007-W04",
+        "S040-W02"
+      ],
+      "importedRefs": [
+        "S045-W04",
+        "S007-W04",
+        "S040-W02"
+      ],
+      "evidence": [
+        {
+          "ref": "S045-W04",
+          "sourceNumber": 45,
+          "location": "正文第5行（采集文本）",
+          "quote": "集合定义"
+        },
+        {
+          "ref": "S007-W04",
+          "sourceNumber": 7,
+          "location": "正文第9行（采集文本）",
+          "quote": "属于符号"
+        },
+        {
+          "ref": "S040-W02",
+          "sourceNumber": 40,
+          "location": "正文第5行（采集文本）",
+          "quote": "元素属于集合"
+        }
+      ]
+    },
+    {
+      "originalNumber": 10,
+      "imported": true,
+      "questionId": "hku-cs-q010",
+      "originalRefs": [
+        "S037-W04",
+        "S035-W04"
+      ],
+      "importedRefs": [
+        "S037-W04",
+        "S035-W04"
+      ],
+      "evidence": [
+        {
+          "ref": "S037-W04",
+          "sourceNumber": 37,
+          "location": "正文第7行（采集文本）",
+          "quote": "3^j-2^j"
+        },
+        {
+          "ref": "S035-W04",
+          "sourceNumber": 35,
+          "location": "正文第12行（采集文本）",
+          "quote": "3^j-2^j"
+        }
+      ]
+    },
+    {
+      "originalNumber": 11,
+      "imported": true,
+      "questionId": "hku-cs-q011",
+      "originalRefs": [
+        "S045-W07",
+        "S007-W07",
+        "S040-W06"
+      ],
+      "importedRefs": [
+        "S045-W07",
+        "S007-W07",
+        "S040-W06"
+      ],
+      "evidence": [
+        {
+          "ref": "S045-W07",
+          "sourceNumber": 45,
+          "location": "正文第8行（采集文本）",
+          "quote": "1+(-1)^i"
+        },
+        {
+          "ref": "S007-W07",
+          "sourceNumber": 7,
+          "location": "正文第12行（采集文本）",
+          "quote": "i从0-8"
+        },
+        {
+          "ref": "S040-W06",
+          "sourceNumber": 40,
+          "location": "正文第9行（采集文本）",
+          "quote": "n=0到8"
+        }
+      ]
+    },
+    {
+      "originalNumber": 12,
+      "imported": true,
+      "questionId": "hku-cs-q012",
+      "originalRefs": [
+        "S019-W04"
+      ],
+      "importedRefs": [
+        "S019-W04"
+      ],
+      "evidence": [
+        {
+          "ref": "S019-W04",
+          "sourceNumber": 19,
+          "location": "正文第5行（采集文本）",
+          "quote": "y=（x-2）^2"
+        }
+      ]
+    },
+    {
+      "originalNumber": 13,
+      "imported": true,
+      "questionId": "hku-cs-q013",
+      "originalRefs": [
+        "S019-W05"
+      ],
+      "importedRefs": [
+        "S019-W05"
+      ],
+      "evidence": [
+        {
+          "ref": "S019-W05",
+          "sourceNumber": 19,
+          "location": "正文第6行（采集文本）",
+          "quote": "18 男 12 女"
+        }
+      ]
+    },
+    {
+      "originalNumber": 14,
+      "imported": true,
+      "questionId": "hku-cs-q014",
+      "originalRefs": [
+        "S037-W09",
+        "S045-W08",
+        "S007-W09",
+        "S040-W07"
+      ],
+      "importedRefs": [
+        "S037-W09",
+        "S045-W08",
+        "S007-W09",
+        "S040-W07"
+      ],
+      "evidence": [
+        {
+          "ref": "S037-W09",
+          "sourceNumber": 37,
+          "location": "正文第12行（采集文本）",
+          "quote": "中位数是21"
+        },
+        {
+          "ref": "S045-W08",
+          "sourceNumber": 45,
+          "location": "正文第9行（采集文本）",
+          "quote": "众数19"
+        },
+        {
+          "ref": "S007-W09",
+          "sourceNumber": 7,
+          "location": "正文第14行（采集文本）",
+          "quote": "中位数21"
+        },
+        {
+          "ref": "S040-W07",
+          "sourceNumber": 40,
+          "location": "正文第10行（采集文本）",
+          "quote": "中位数21"
+        }
+      ]
+    },
+    {
+      "originalNumber": 15,
+      "imported": true,
+      "questionId": "hku-cs-q015",
+      "originalRefs": [
+        "S029-W03"
+      ],
+      "importedRefs": [
+        "S029-W03"
+      ],
+      "evidence": [
+        {
+          "ref": "S029-W03",
+          "sourceNumber": 29,
+          "location": "正文第7行（采集文本）",
+          "quote": "右偏分布的特点"
+        }
+      ]
+    },
+    {
+      "originalNumber": 16,
+      "imported": true,
+      "questionId": "hku-cs-q016",
+      "originalRefs": [
+        "S053-W04"
+      ],
+      "importedRefs": [
+        "S053-W04"
+      ],
+      "evidence": [
+        {
+          "ref": "S053-W04",
+          "sourceNumber": 53,
+          "location": "正文第6行（采集文本）",
+          "quote": "4000个细胞"
+        }
+      ]
+    },
+    {
+      "originalNumber": 17,
+      "imported": true,
+      "questionId": "hku-cs-q017",
+      "originalRefs": [
+        "S053-W06"
+      ],
+      "importedRefs": [
+        "S053-W06"
+      ],
+      "evidence": [
+        {
+          "ref": "S053-W06",
+          "sourceNumber": 53,
+          "location": "正文第8行（采集文本）",
+          "quote": "60，62，68，70，75"
+        }
+      ]
+    },
+    {
+      "originalNumber": 18,
+      "imported": true,
+      "questionId": "hku-cs-q018",
+      "originalRefs": [
+        "S001-W02"
+      ],
+      "importedRefs": [
+        "S001-W02"
+      ],
+      "evidence": [
+        {
+          "ref": "S001-W02",
+          "sourceNumber": 1,
+          "location": "正文第2行（采集文本）",
+          "quote": "后进先出"
+        }
+      ]
+    },
+    {
+      "originalNumber": 19,
+      "imported": true,
+      "questionId": "hku-cs-q019",
+      "originalRefs": [
+        "S002-W01",
+        "S004-W01",
+        "S006-W01",
+        "S040-W01",
+        "S045-W01"
+      ],
+      "importedRefs": [
+        "S002-W01",
+        "S004-W01",
+        "S006-W01",
+        "S040-W01",
+        "S045-W01",
+        "S007-W01"
+      ],
+      "evidence": [
+        {
+          "ref": "S002-W01",
+          "sourceNumber": 2,
+          "location": "正文第3行（采集文本）",
+          "quote": "深度搜索"
+        },
+        {
+          "ref": "S004-W01",
+          "sourceNumber": 4,
+          "location": "正文第4行（采集文本）",
+          "quote": "DFS时间复杂度"
+        },
+        {
+          "ref": "S006-W01",
+          "sourceNumber": 6,
+          "location": "正文第2行（采集文本）",
+          "quote": "DFS时间复杂度"
+        },
+        {
+          "ref": "S040-W01",
+          "sourceNumber": 40,
+          "location": "正文第4行（采集文本）",
+          "quote": "DFS时间复杂度"
+        },
+        {
+          "ref": "S045-W01",
+          "sourceNumber": 45,
+          "location": "正文第2行（采集文本）",
+          "quote": "DFS的时间复杂度"
+        },
+        {
+          "ref": "S007-W01",
+          "sourceNumber": 7,
+          "location": "正文第6行（采集文本）",
+          "quote": "n个顶点"
+        }
+      ]
+    },
+    {
+      "originalNumber": 20,
+      "imported": true,
+      "questionId": "hku-cs-q020",
+      "originalRefs": [
+        "S002-W03",
+        "S006-W03",
+        "S007-W02"
+      ],
+      "importedRefs": [
+        "S002-W03",
+        "S006-W03",
+        "S007-W02"
+      ],
+      "evidence": [
+        {
+          "ref": "S002-W03",
+          "sourceNumber": 2,
+          "location": "正文第5行（采集文本）",
+          "quote": "allocation"
+        },
+        {
+          "ref": "S006-W03",
+          "sourceNumber": 6,
+          "location": "正文第4行（采集文本）",
+          "quote": "memory allocation"
+        },
+        {
+          "ref": "S007-W02",
+          "sourceNumber": 7,
+          "location": "正文第7行（采集文本）",
+          "quote": "allocation"
+        }
+      ]
+    },
+    {
+      "originalNumber": 21,
+      "imported": true,
+      "questionId": "hku-cs-q021",
+      "originalRefs": [
+        "S005-W02",
+        "S053-W03"
+      ],
+      "importedRefs": [
+        "S005-W02",
+        "S053-W03"
+      ],
+      "evidence": [
+        {
+          "ref": "S005-W02",
+          "sourceNumber": 5,
+          "location": "正文第9行（采集文本）",
+          "quote": "override定义"
+        },
+        {
+          "ref": "S053-W03",
+          "sourceNumber": 53,
+          "location": "正文第5行（采集文本）",
+          "quote": "重写overriding"
+        }
+      ]
+    },
+    {
+      "originalNumber": 22,
+      "imported": true,
+      "questionId": "hku-cs-q022",
+      "originalRefs": [
+        "S017-W02"
+      ],
+      "importedRefs": [
+        "S017-W02"
+      ],
+      "evidence": [
+        {
+          "ref": "S017-W02",
+          "sourceNumber": 17,
+          "location": "正文第3行（采集文本）",
+          "quote": "封装定义"
+        }
+      ]
+    },
+    {
+      "originalNumber": 23,
+      "imported": true,
+      "questionId": "hku-cs-q023",
+      "originalRefs": [
+        "S040-W03"
+      ],
+      "importedRefs": [
+        "S040-W03"
+      ],
+      "evidence": [
+        {
+          "ref": "S040-W03",
+          "sourceNumber": 40,
+          "location": "正文第6行（采集文本）",
+          "quote": "00110100"
+        }
+      ]
+    },
+    {
+      "originalNumber": 24,
+      "imported": true,
+      "questionId": "hku-cs-q024",
+      "originalRefs": [
+        "S002-W08"
+      ],
+      "importedRefs": [
+        "S002-W08"
+      ],
+      "evidence": [
+        {
+          "ref": "S002-W08",
+          "sourceNumber": 2,
+          "location": "正文第11行（采集文本）",
+          "quote": "5P3"
+        }
+      ]
+    },
+    {
+      "originalNumber": 25,
+      "imported": true,
+      "questionId": "hku-cs-q025",
+      "originalRefs": [
+        "S007-W08"
+      ],
+      "importedRefs": [
+        "S007-W08"
+      ],
+      "evidence": [
+        {
+          "ref": "S007-W08",
+          "sourceNumber": 7,
+          "location": "正文第13行（采集文本）",
+          "quote": "1-5不重复"
+        }
+      ]
+    },
+    {
+      "originalNumber": 26,
+      "imported": true,
+      "questionId": "hku-cs-q026",
+      "originalRefs": [
+        "S040-W04"
+      ],
+      "importedRefs": [
+        "S040-W04"
+      ],
+      "evidence": [
+        {
+          "ref": "S040-W04",
+          "sourceNumber": 40,
+          "location": "正文第7行（采集文本）",
+          "quote": "delete两次"
+        }
+      ]
+    },
+    {
+      "originalNumber": 27,
+      "imported": true,
+      "questionId": "hku-cs-q027",
+      "originalRefs": [
+        "S040-W08"
+      ],
+      "importedRefs": [
+        "S040-W08"
+      ],
+      "evidence": [
+        {
+          "ref": "S040-W08",
+          "sourceNumber": 40,
+          "location": "正文第11行（采集文本）",
+          "quote": "xsinx+cosx"
+        }
+      ]
+    },
+    {
+      "originalNumber": 28,
+      "imported": true,
+      "questionId": "hku-cs-q028",
+      "originalRefs": [
+        "S053-W01"
+      ],
+      "importedRefs": [
+        "S053-W01"
+      ],
+      "evidence": [
+        {
+          "ref": "S053-W01",
+          "sourceNumber": 53,
+          "location": "正文第3行（采集文本）",
+          "quote": "sql语言移除重复rows"
+        }
+      ]
+    },
+    {
+      "originalNumber": 29,
+      "imported": true,
+      "questionId": "hku-cs-q029",
+      "originalRefs": [
+        "S027-W01"
+      ],
+      "importedRefs": [
+        "S027-W01"
+      ],
+      "evidence": [
+        {
+          "ref": "S027-W01",
+          "sourceNumber": 27,
+          "location": "正文第4行（采集文本）",
+          "quote": "面向对象的特征"
+        }
+      ]
+    },
+    {
+      "originalNumber": 30,
+      "imported": false,
+      "reason": "抽屉与硬币的抽样机制缺失，无法唯一确定条件概率；不补造等概率假设。",
+      "originalRefs": [
+        "S019-W06"
+      ]
+    },
+    {
+      "originalNumber": 31,
+      "imported": true,
+      "questionId": "hku-cs-q031",
+      "originalRefs": [
+        "S043-W02"
+      ],
+      "importedRefs": [
+        "S043-W02"
+      ],
+      "evidence": [
+        {
+          "ref": "S043-W02",
+          "sourceNumber": 43,
+          "location": "正文第3行（采集文本）",
+          "quote": "what a beautiful day"
+        }
+      ]
+    },
+    {
+      "originalNumber": 32,
+      "imported": true,
+      "questionId": "hku-cs-q032",
+      "originalRefs": [
+        "S043-W03"
+      ],
+      "importedRefs": [
+        "S043-W03"
+      ],
+      "evidence": [
+        {
+          "ref": "S043-W03",
+          "sourceNumber": 43,
+          "location": "正文第8行（采集文本）",
+          "quote": "n(n+1)(2n+1)/6"
+        }
+      ]
+    },
+    {
+      "originalNumber": 33,
+      "imported": true,
+      "questionId": "hku-cs-q033",
+      "originalRefs": [
+        "S023-W03"
+      ],
+      "importedRefs": [
+        "S023-W03"
+      ],
+      "evidence": [
+        {
+          "ref": "S023-W03",
+          "sourceNumber": 23,
+          "location": "正文第8行（采集文本）",
+          "quote": "有8L水"
+        }
+      ]
+    },
+    {
+      "originalNumber": 34,
+      "imported": true,
+      "questionId": "hku-cs-q034",
+      "originalRefs": [
+        "S020-W05"
+      ],
+      "importedRefs": [
+        "S020-W05"
+      ],
+      "evidence": [
+        {
+          "ref": "S020-W05",
+          "sourceNumber": 20,
+          "location": "正文第7行（采集文本）",
+          "quote": "PA｜B非"
+        }
+      ]
+    },
+    {
+      "originalNumber": 35,
+      "imported": true,
+      "questionId": "hku-cs-q035",
+      "originalRefs": [
+        "S020-W01",
+        "S043-W01"
+      ],
+      "importedRefs": [
+        "S020-W01",
+        "S043-W01"
+      ],
+      "evidence": [
+        {
+          "ref": "S020-W01",
+          "sourceNumber": 20,
+          "location": "正文第3行（采集文本）",
+          "quote": "后一个数字比前一个数字大"
+        },
+        {
+          "ref": "S043-W01",
+          "sourceNumber": 43,
+          "location": "正文第1行（采集文本）",
+          "quote": "只考虑两两相邻"
+        }
+      ]
+    },
+    {
+      "originalNumber": 36,
+      "imported": true,
+      "questionId": "hku-cs-q036",
+      "originalRefs": [
+        "S023-W01"
+      ],
+      "importedRefs": [
+        "S023-W01"
+      ],
+      "evidence": [
+        {
+          "ref": "S023-W01",
+          "sourceNumber": 23,
+          "location": "正文第2行（采集文本）",
+          "quote": "输入n，和一串序列"
+        }
+      ]
+    },
+    {
+      "originalNumber": 37,
+      "imported": true,
+      "questionId": "hku-cs-q037",
+      "originalRefs": [
+        "S010-W07"
+      ],
+      "importedRefs": [
+        "S010-W07"
+      ],
+      "evidence": [
+        {
+          "ref": "S010-W07",
+          "sourceNumber": 10,
+          "location": "正文第9行（采集文本）",
+          "quote": "12小时制转24小时制"
+        }
+      ]
+    },
+    {
+      "originalNumber": 38,
+      "imported": true,
+      "questionId": "hku-cs-q038",
+      "originalRefs": [
+        "S011-W06"
+      ],
+      "importedRefs": [
+        "S011-W06"
+      ],
+      "evidence": [
+        {
+          "ref": "S011-W06",
+          "sourceNumber": 11,
+          "location": "正文第11行（采集文本）",
+          "quote": "只包含两个不同字母"
+        }
+      ]
+    },
+    {
+      "originalNumber": 39,
+      "imported": true,
+      "questionId": "hku-cs-q039",
+      "originalRefs": [
+        "S029-W04",
+        "S008-W06"
+      ],
+      "importedRefs": [
+        "S029-W04",
+        "S008-W06"
+      ],
+      "evidence": [
+        {
+          "ref": "S029-W04",
+          "sourceNumber": 29,
+          "location": "正文第8行（采集文本）",
+          "quote": "有无矛盾"
+        },
+        {
+          "ref": "S008-W06",
+          "sourceNumber": 8,
+          "location": "正文第28行（采集文本）",
+          "quote": "课程总数"
+        }
+      ]
+    },
+    {
+      "originalNumber": 40,
+      "imported": true,
+      "questionId": "hku-cs-q040",
+      "originalRefs": [
+        "S019-W10",
+        "S009-W06",
+        "S031-W01"
+      ],
+      "importedRefs": [
+        "S019-W10",
+        "S009-W06",
+        "S031-W01"
+      ],
+      "evidence": [
+        {
+          "ref": "S019-W10",
+          "sourceNumber": 19,
+          "location": "正文第15行（采集文本）",
+          "quote": "求数字排列组合出的最大值"
+        },
+        {
+          "ref": "S009-W06",
+          "sourceNumber": 9,
+          "location": "正文第5行（采集文本）",
+          "quote": "input[10,2]"
+        },
+        {
+          "ref": "S031-W01",
+          "sourceNumber": 31,
+          "location": "正文第8行（采集文本）",
+          "quote": "考场上观察示例2"
+        }
+      ]
+    },
+    {
+      "originalNumber": 41,
+      "imported": true,
+      "questionId": "hku-cs-q041",
+      "originalRefs": [
+        "S045-W11",
+        "S002-W10",
+        "S004-W05",
+        "S007-W12",
+        "S040-W12"
+      ],
+      "importedRefs": [
+        "S045-W11",
+        "S002-W10",
+        "S004-W05",
+        "S007-W12"
+      ],
+      "evidence": [
+        {
+          "ref": "S045-W11",
+          "sourceNumber": 45,
+          "location": "正文第13行（采集文本）",
+          "quote": "数字转罗马字符"
+        },
+        {
+          "ref": "S002-W10",
+          "sourceNumber": 2,
+          "location": "正文第13行（采集文本）",
+          "quote": "数字转罗马字符"
+        },
+        {
+          "ref": "S004-W05",
+          "sourceNumber": 4,
+          "location": "正文第9行（采集文本）",
+          "quote": "十进制数转成罗马数字"
+        },
+        {
+          "ref": "S007-W12",
+          "sourceNumber": 7,
+          "location": "正文第17行（采集文本）",
+          "quote": "把数字转化成罗马字母"
+        }
+      ]
+    },
+    {
+      "originalNumber": 42,
+      "imported": true,
+      "questionId": "hku-cs-q042",
+      "originalRefs": [
+        "S053-W11"
+      ],
+      "importedRefs": [
+        "S053-W11"
+      ],
+      "evidence": [
+        {
+          "ref": "S053-W11",
+          "sourceNumber": 53,
+          "location": "正文第15行（采集文本）",
+          "quote": "最接近target"
+        }
+      ]
+    },
+    {
+      "originalNumber": 43,
+      "imported": true,
+      "questionId": "hku-cs-q043",
+      "originalRefs": [
+        "S082-W01"
+      ],
+      "importedRefs": [
+        "S082-W01"
+      ],
+      "evidence": [
+        {
+          "ref": "S082-W01",
+          "sourceNumber": 82,
+          "location": "配图2文字第12行（采集文本）",
+          "quote": "比前一个数字小"
+        }
+      ]
+    },
+    {
+      "originalNumber": 44,
+      "imported": true,
+      "questionId": "hku-cs-q044",
+      "originalRefs": [
+        "S084-W08"
+      ],
+      "importedRefs": [
+        "S084-W08"
+      ],
+      "evidence": [
+        {
+          "ref": "S084-W08",
+          "sourceNumber": 84,
+          "location": "正文第19行（采集文本）",
+          "quote": "各子串元音总数"
+        }
+      ]
+    },
+    {
+      "originalNumber": 45,
+      "imported": true,
+      "questionId": "hku-cs-q045",
+      "originalRefs": [
+        "S019-I01",
+        "S029-I01",
+        "S037-I01",
+        "S045-I01",
+        "S007-I01",
+        "S008-I01",
+        "S009-I01",
+        "S040-I01",
+        "S044-I01",
+        "S084-I01"
+      ],
+      "importedRefs": [
+        "S019-I01",
+        "S029-I01",
+        "S037-I01",
+        "S045-I01",
+        "S007-I01",
+        "S008-I01",
+        "S009-I01",
+        "S040-I01",
+        "S044-I01",
+        "S084-I01"
+      ],
+      "evidence": [
+        {
+          "ref": "S019-I01",
+          "sourceNumber": 19,
+          "location": "正文第17行（采集文本）",
+          "quote": "自我介绍 1min"
+        },
+        {
+          "ref": "S029-I01",
+          "sourceNumber": 29,
+          "location": "正文第2行（采集文本）",
+          "quote": "1min自我介绍"
+        },
+        {
+          "ref": "S037-I01",
+          "sourceNumber": 37,
+          "location": "正文第20行（采集文本）",
+          "quote": "每人一分钟自我介绍"
+        },
+        {
+          "ref": "S045-I01",
+          "sourceNumber": 45,
+          "location": "正文第17行（采集文本）",
+          "quote": "自我介绍1min"
+        },
+        {
+          "ref": "S007-I01",
+          "sourceNumber": 7,
+          "location": "正文第21行（采集文本）",
+          "quote": "一分钟计时自我介绍"
+        },
+        {
+          "ref": "S008-I01",
+          "sourceNumber": 8,
+          "location": "正文第7行（采集文本）",
+          "quote": "限时 1 分钟"
+        },
+        {
+          "ref": "S009-I01",
+          "sourceNumber": 9,
+          "location": "正文第2行（采集文本）",
+          "quote": "一分钟自我介绍"
+        },
+        {
+          "ref": "S040-I01",
+          "sourceNumber": 40,
+          "location": "正文第18行（采集文本）",
+          "quote": "一分钟自我介绍"
+        },
+        {
+          "ref": "S044-I01",
+          "sourceNumber": 44,
+          "location": "正文第4行（采集文本）",
+          "quote": "每个人一分钟"
+        },
+        {
+          "ref": "S084-I01",
+          "sourceNumber": 84,
+          "location": "正文第3行（采集文本）",
+          "quote": "1min自我介绍"
+        }
+      ]
+    },
+    {
+      "originalNumber": 46,
+      "imported": true,
+      "questionId": "hku-cs-q046",
+      "originalRefs": [
+        "S023-I01",
+        "S082-I01"
+      ],
+      "importedRefs": [
+        "S023-I01",
+        "S082-I01"
+      ],
+      "evidence": [
+        {
+          "ref": "S023-I01",
+          "sourceNumber": 23,
+          "location": "正文第13行（采集文本）",
+          "quote": "自我介绍2分钟"
+        },
+        {
+          "ref": "S082-I01",
+          "sourceNumber": 82,
+          "location": "正文第8行（采集文本）",
+          "quote": "每个人自我介绍2min"
+        }
+      ]
+    },
+    {
+      "originalNumber": 47,
+      "imported": true,
+      "questionId": "hku-cs-q047",
+      "originalRefs": [
+        "S029-I02"
+      ],
+      "importedRefs": [
+        "S029-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S029-I02",
+          "sourceNumber": 29,
+          "location": "正文第2行（采集文本）",
+          "quote": "论文是几作"
+        }
+      ]
+    },
+    {
+      "originalNumber": 48,
+      "imported": true,
+      "questionId": "hku-cs-q048",
+      "originalRefs": [
+        "S002-I01",
+        "S010-I01",
+        "S017-I01",
+        "S020-I01",
+        "S035-I01",
+        "S043-I01"
+      ],
+      "importedRefs": [
+        "S002-I01",
+        "S010-I01",
+        "S017-I01",
+        "S020-I01",
+        "S035-I01",
+        "S043-I01"
+      ],
+      "evidence": [
+        {
+          "ref": "S002-I01",
+          "sourceNumber": 2,
+          "location": "正文第16行（采集文本）",
+          "quote": "流程：自我介绍"
+        },
+        {
+          "ref": "S010-I01",
+          "sourceNumber": 10,
+          "location": "正文第10行（采集文本）",
+          "quote": "自我介绍（她告诉你介绍些什么）"
+        },
+        {
+          "ref": "S017-I01",
+          "sourceNumber": 17,
+          "location": "正文第10行（采集文本）",
+          "quote": "1）自我介绍"
+        },
+        {
+          "ref": "S020-I01",
+          "sourceNumber": 20,
+          "location": "正文第10行（采集文本）",
+          "quote": "1.自我介绍"
+        },
+        {
+          "ref": "S035-I01",
+          "sourceNumber": 35,
+          "location": "正文第18行（采集文本）",
+          "quote": "1️⃣自我介绍"
+        },
+        {
+          "ref": "S043-I01",
+          "sourceNumber": 43,
+          "location": "正文第15行（采集文本）",
+          "quote": "1.自我介绍"
+        }
+      ]
+    },
+    {
+      "originalNumber": 49,
+      "imported": true,
+      "questionId": "hku-cs-q049",
+      "originalRefs": [
+        "S038-I01"
+      ],
+      "importedRefs": [
+        "S038-I01"
+      ],
+      "evidence": [
+        {
+          "ref": "S038-I01",
+          "sourceNumber": 38,
+          "location": "正文第4行（采集文本）",
+          "quote": "your name/major"
+        }
+      ]
+    },
+    {
+      "originalNumber": 50,
+      "imported": true,
+      "questionId": "hku-cs-q050",
+      "originalRefs": [
+        "S004-I01"
+      ],
+      "importedRefs": [
+        "S004-I01"
+      ],
+      "evidence": [
+        {
+          "ref": "S004-I01",
+          "sourceNumber": 4,
+          "location": "正文第1行（采集文本）",
+          "quote": "遇到了哪些困难"
+        }
+      ]
+    },
+    {
+      "originalNumber": 51,
+      "imported": true,
+      "questionId": "hku-cs-q051",
+      "originalRefs": [
+        "S005-I01"
+      ],
+      "importedRefs": [
+        "S005-I01"
+      ],
+      "evidence": [
+        {
+          "ref": "S005-I01",
+          "sourceNumber": 5,
+          "location": "正文第6行（采集文本）",
+          "quote": "组件的输入输出"
+        }
+      ]
+    },
+    {
+      "originalNumber": 52,
+      "imported": true,
+      "questionId": "hku-cs-q052",
+      "originalRefs": [
+        "S012-I01"
+      ],
+      "importedRefs": [
+        "S012-I01"
+      ],
+      "evidence": [
+        {
+          "ref": "S012-I01",
+          "sourceNumber": 12,
+          "location": "正文第5行（采集文本）",
+          "quote": "遇到最难的问题"
+        }
+      ]
+    },
+    {
+      "originalNumber": 53,
+      "imported": true,
+      "questionId": "hku-cs-q053",
+      "originalRefs": [
+        "S016-I04"
+      ],
+      "importedRefs": [
+        "S016-I04"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I04",
+          "sourceNumber": 16,
+          "location": "正文第11行（采集文本）",
+          "quote": "实习里主要干了什么"
+        }
+      ]
+    },
+    {
+      "originalNumber": 54,
+      "imported": true,
+      "questionId": "hku-cs-q054",
+      "originalRefs": [
+        "S016-I11"
+      ],
+      "importedRefs": [
+        "S016-I11"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I11",
+          "sourceNumber": 16,
+          "location": "正文第21行（采集文本）",
+          "quote": "具体角色"
+        }
+      ]
+    },
+    {
+      "originalNumber": 55,
+      "imported": true,
+      "questionId": "hku-cs-q055",
+      "originalRefs": [
+        "S016-I13"
+      ],
+      "importedRefs": [
+        "S016-I13"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I13",
+          "sourceNumber": 16,
+          "location": "正文第23行（采集文本）",
+          "quote": "最有挑战性的项目"
+        }
+      ]
+    },
+    {
+      "originalNumber": 56,
+      "imported": true,
+      "questionId": "hku-cs-q056",
+      "originalRefs": [
+        "S016-I03"
+      ],
+      "importedRefs": [
+        "S016-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I03",
+          "sourceNumber": 16,
+          "location": "正文第10行（采集文本）",
+          "quote": "ds有关的项目"
+        }
+      ]
+    },
+    {
+      "originalNumber": 57,
+      "imported": true,
+      "questionId": "hku-cs-q057",
+      "originalRefs": [
+        "S001-I02"
+      ],
+      "importedRefs": [
+        "S001-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S001-I02",
+          "sourceNumber": 1,
+          "location": "正文第3行（采集文本）",
+          "quote": "最复杂的不依赖ai"
+        }
+      ]
+    },
+    {
+      "originalNumber": 58,
+      "imported": true,
+      "questionId": "hku-cs-q058",
+      "originalRefs": [
+        "S001-I01"
+      ],
+      "importedRefs": [
+        "S001-I01"
+      ],
+      "evidence": [
+        {
+          "ref": "S001-I01",
+          "sourceNumber": 1,
+          "location": "正文第3行（采集文本）",
+          "quote": "使用的ai"
+        }
+      ]
+    },
+    {
+      "originalNumber": 59,
+      "imported": true,
+      "questionId": "hku-cs-q059",
+      "originalRefs": [
+        "S029-I02"
+      ],
+      "importedRefs": [
+        "S029-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S029-I02",
+          "sourceNumber": 29,
+          "location": "正文第2行（采集文本）",
+          "quote": "论文是几作"
+        }
+      ]
+    },
+    {
+      "originalNumber": 60,
+      "imported": true,
+      "questionId": "hku-cs-q060",
+      "originalRefs": [
+        "S016-I01"
+      ],
+      "importedRefs": [
+        "S016-I01"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I01",
+          "sourceNumber": 16,
+          "location": "正文第8行（采集文本）",
+          "quote": "在统计课上学了什么"
+        }
+      ]
+    },
+    {
+      "originalNumber": 61,
+      "imported": true,
+      "questionId": "hku-cs-q061",
+      "originalRefs": [
+        "S016-I02"
+      ],
+      "importedRefs": [
+        "S016-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I02",
+          "sourceNumber": 16,
+          "location": "正文第9行（采集文本）",
+          "quote": "在人工智能课上学了什么"
+        }
+      ]
+    },
+    {
+      "originalNumber": 62,
+      "imported": true,
+      "questionId": "hku-cs-q062",
+      "originalRefs": [
+        "S016-I06"
+      ],
+      "importedRefs": [
+        "S016-I06"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I06",
+          "sourceNumber": 16,
+          "location": "正文第13行（采集文本）",
+          "quote": "最满意的一门课程"
+        }
+      ]
+    },
+    {
+      "originalNumber": 63,
+      "imported": true,
+      "questionId": "hku-cs-q063",
+      "originalRefs": [
+        "S016-I09"
+      ],
+      "importedRefs": [
+        "S016-I09"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I09",
+          "sourceNumber": 16,
+          "location": "正文第19行（采集文本）",
+          "quote": "最喜欢的专业课"
+        }
+      ]
+    },
+    {
+      "originalNumber": 64,
+      "imported": true,
+      "questionId": "hku-cs-q064",
+      "originalRefs": [
+        "S049-I06"
+      ],
+      "importedRefs": [
+        "S049-I06"
+      ],
+      "evidence": [
+        {
+          "ref": "S049-I06",
+          "sourceNumber": 49,
+          "location": "正文第16行（采集文本）",
+          "quote": "你学过xxx课吗"
+        }
+      ]
+    },
+    {
+      "originalNumber": 65,
+      "imported": true,
+      "questionId": "hku-cs-q065",
+      "originalRefs": [
+        "S011-I04",
+        "S016-I10",
+        "S049-I03"
+      ],
+      "importedRefs": [
+        "S011-I04",
+        "S016-I10",
+        "S049-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S011-I04",
+          "sourceNumber": 11,
+          "location": "正文第32行（采集文本）",
+          "quote": "why HK"
+        },
+        {
+          "ref": "S016-I10",
+          "sourceNumber": 16,
+          "location": "正文第20行（采集文本）",
+          "quote": "为什么选择香港"
+        },
+        {
+          "ref": "S049-I03",
+          "sourceNumber": 49,
+          "location": "正文第10行（采集文本）",
+          "quote": "为什么选择hk/hku"
+        }
+      ]
+    },
+    {
+      "originalNumber": 66,
+      "imported": true,
+      "questionId": "hku-cs-q066",
+      "originalRefs": [
+        "S010-I02"
+      ],
+      "importedRefs": [
+        "S010-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S010-I02",
+          "sourceNumber": 10,
+          "location": "正文第10行（采集文本）",
+          "quote": "未来career规划"
+        }
+      ]
+    },
+    {
+      "originalNumber": 67,
+      "imported": true,
+      "questionId": "hku-cs-q067",
+      "originalRefs": [
+        "S043-I06"
+      ],
+      "importedRefs": [
+        "S043-I06"
+      ],
+      "evidence": [
+        {
+          "ref": "S043-I06",
+          "sourceNumber": 43,
+          "location": "正文第20行（采集文本）",
+          "quote": "为什么不直接找工作"
+        }
+      ]
+    },
+    {
+      "originalNumber": 68,
+      "imported": true,
+      "questionId": "hku-cs-q068",
+      "originalRefs": [
+        "S043-I06"
+      ],
+      "importedRefs": [
+        "S043-I06"
+      ],
+      "evidence": [
+        {
+          "ref": "S043-I06",
+          "sourceNumber": 43,
+          "location": "正文第20行（采集文本）",
+          "quote": "为什么不直接找工作"
+        }
+      ]
+    },
+    {
+      "originalNumber": 69,
+      "imported": true,
+      "questionId": "hku-cs-q069",
+      "originalRefs": [
+        "S006-I01",
+        "S016-I10"
+      ],
+      "importedRefs": [
+        "S006-I01",
+        "S016-I10"
+      ],
+      "evidence": [
+        {
+          "ref": "S006-I01",
+          "sourceNumber": 6,
+          "location": "正文第16行（采集文本）",
+          "quote": "为什么选择cs master"
+        },
+        {
+          "ref": "S016-I10",
+          "sourceNumber": 16,
+          "location": "正文第20行（采集文本）",
+          "quote": "为什么选择香港"
+        }
+      ]
+    },
+    {
+      "originalNumber": 70,
+      "imported": true,
+      "questionId": "hku-cs-q070",
+      "originalRefs": [
+        "S016-I10",
+        "S035-I02",
+        "S049-I03"
+      ],
+      "importedRefs": [
+        "S016-I10",
+        "S035-I02",
+        "S049-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I10",
+          "sourceNumber": 16,
+          "location": "正文第20行（采集文本）",
+          "quote": "为什么选择香港"
+        },
+        {
+          "ref": "S035-I02",
+          "sourceNumber": 35,
+          "location": "正文第19行（采集文本）",
+          "quote": "为什么来港大"
+        },
+        {
+          "ref": "S049-I03",
+          "sourceNumber": 49,
+          "location": "正文第10行（采集文本）",
+          "quote": "为什么选择hk/hku"
+        }
+      ]
+    },
+    {
+      "originalNumber": 71,
+      "imported": true,
+      "questionId": "hku-cs-q071",
+      "originalRefs": [
+        "S049-I07"
+      ],
+      "importedRefs": [
+        "S049-I07"
+      ],
+      "evidence": [
+        {
+          "ref": "S049-I07",
+          "sourceNumber": 49,
+          "location": "正文第17行（采集文本）",
+          "quote": "为什么不去别的国家"
+        }
+      ]
+    },
+    {
+      "originalNumber": 72,
+      "imported": true,
+      "questionId": "hku-cs-q072",
+      "originalRefs": [
+        "S016-I12"
+      ],
+      "importedRefs": [
+        "S016-I12"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I12",
+          "sourceNumber": 16,
+          "location": "正文第22行（采集文本）",
+          "quote": "研究兴趣"
+        }
+      ]
+    },
+    {
+      "originalNumber": 73,
+      "imported": true,
+      "questionId": "hku-cs-q073",
+      "originalRefs": [
+        "S016-I05"
+      ],
+      "importedRefs": [
+        "S016-I05"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I05",
+          "sourceNumber": 16,
+          "location": "正文第12行（采集文本）",
+          "quote": "所选方向或其他方向"
+        }
+      ]
+    },
+    {
+      "originalNumber": 74,
+      "imported": true,
+      "questionId": "hku-cs-q074",
+      "originalRefs": [
+        "S016-I08"
+      ],
+      "importedRefs": [
+        "S016-I08"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I08",
+          "sourceNumber": 16,
+          "location": "正文第17行（采集文本）",
+          "quote": "为什么要回来重新上学"
+        }
+      ]
+    },
+    {
+      "originalNumber": 75,
+      "imported": true,
+      "questionId": "hku-cs-q075",
+      "originalRefs": [
+        "S016-I08"
+      ],
+      "importedRefs": [
+        "S016-I08"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I08",
+          "sourceNumber": 16,
+          "location": "正文第17行（采集文本）",
+          "quote": "为什么要回来重新上学"
+        }
+      ]
+    },
+    {
+      "originalNumber": 76,
+      "imported": true,
+      "questionId": "hku-cs-q076",
+      "originalRefs": [
+        "S049-I04"
+      ],
+      "importedRefs": [
+        "S049-I04"
+      ],
+      "evidence": [
+        {
+          "ref": "S049-I04",
+          "sourceNumber": 49,
+          "location": "正文第11行（采集文本）",
+          "quote": "ranking多少"
+        }
+      ]
+    },
+    {
+      "originalNumber": 77,
+      "imported": true,
+      "questionId": "hku-cs-q077",
+      "originalRefs": [
+        "S049-I05"
+      ],
+      "importedRefs": [
+        "S049-I05"
+      ],
+      "evidence": [
+        {
+          "ref": "S049-I05",
+          "sourceNumber": 49,
+          "location": "正文第12行（采集文本）",
+          "quote": "拿到offer一定会来"
+        }
+      ]
+    },
+    {
+      "originalNumber": 78,
+      "imported": true,
+      "questionId": "hku-cs-q078",
+      "originalRefs": [
+        "S011-I01",
+        "S043-I02"
+      ],
+      "importedRefs": [
+        "S011-I01",
+        "S043-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S011-I01",
+          "sourceNumber": 11,
+          "location": "正文第24行（采集文本）",
+          "quote": "最难的一题"
+        },
+        {
+          "ref": "S043-I02",
+          "sourceNumber": 43,
+          "location": "正文第16行（采集文本）",
+          "quote": "问有没有感觉哪里难"
+        }
+      ]
+    },
+    {
+      "originalNumber": 79,
+      "imported": true,
+      "questionId": "hku-cs-q079",
+      "originalRefs": [
+        "S011-I02"
+      ],
+      "importedRefs": [
+        "S011-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S011-I02",
+          "sourceNumber": 11,
+          "location": "正文第27行（采集文本）",
+          "quote": "O（n）时间复杂度具体"
+        }
+      ]
+    },
+    {
+      "originalNumber": 80,
+      "imported": true,
+      "questionId": "hku-cs-q080",
+      "originalRefs": [
+        "S011-I03"
+      ],
+      "importedRefs": [
+        "S011-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S011-I03",
+          "sourceNumber": 11,
+          "location": "正文第29行（采集文本）",
+          "quote": "纸上写一道斐波那契"
+        }
+      ]
+    },
+    {
+      "originalNumber": 81,
+      "imported": true,
+      "questionId": "hku-cs-q081",
+      "originalRefs": [
+        "S043-I02"
+      ],
+      "importedRefs": [
+        "S043-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S043-I02",
+          "sourceNumber": 43,
+          "location": "正文第16行（采集文本）",
+          "quote": "问有没有感觉哪里难"
+        }
+      ]
+    },
+    {
+      "originalNumber": 82,
+      "imported": true,
+      "questionId": "hku-cs-q082",
+      "originalRefs": [
+        "S043-I04"
+      ],
+      "importedRefs": [
+        "S043-I04"
+      ],
+      "evidence": [
+        {
+          "ref": "S043-I04",
+          "sourceNumber": 43,
+          "location": "正文第18行（采集文本）",
+          "quote": "命题哪些是哪些不是为什么"
+        }
+      ]
+    },
+    {
+      "originalNumber": 83,
+      "imported": true,
+      "questionId": "hku-cs-q083",
+      "originalRefs": [
+        "S043-I05"
+      ],
+      "importedRefs": [
+        "S043-I05"
+      ],
+      "evidence": [
+        {
+          "ref": "S043-I05",
+          "sourceNumber": 43,
+          "location": "正文第19行（采集文本）",
+          "quote": "哪个是条件，事件是什么"
+        }
+      ]
+    },
+    {
+      "originalNumber": 84,
+      "imported": true,
+      "questionId": "hku-cs-q084",
+      "originalRefs": [
+        "S049-I01"
+      ],
+      "importedRefs": [
+        "S049-I01"
+      ],
+      "evidence": [
+        {
+          "ref": "S049-I01",
+          "sourceNumber": 49,
+          "location": "正文第8行（采集文本）",
+          "quote": "今天的笔试题难不难"
+        }
+      ]
+    },
+    {
+      "originalNumber": 85,
+      "imported": true,
+      "questionId": "hku-cs-q085",
+      "originalRefs": [
+        "S049-I02"
+      ],
+      "importedRefs": [
+        "S049-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S049-I02",
+          "sourceNumber": 49,
+          "location": "正文第9行（采集文本）",
+          "quote": "能考80分吗"
+        }
+      ]
+    },
+    {
+      "originalNumber": 86,
+      "imported": true,
+      "questionId": "hku-cs-q086",
+      "originalRefs": [
+        "S044-I02"
+      ],
+      "importedRefs": [
+        "S044-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S044-I02",
+          "sourceNumber": 44,
+          "location": "正文第6行（采集文本）",
+          "quote": "在卷子上写了多少"
+        }
+      ]
+    },
+    {
+      "originalNumber": 87,
+      "imported": true,
+      "questionId": "hku-cs-q087",
+      "originalRefs": [
+        "S040-I02"
+      ],
+      "importedRefs": [
+        "S040-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S040-I02",
+          "sourceNumber": 40,
+          "location": "正文第19行（采集文本）",
+          "quote": "有没有别的解法"
+        }
+      ]
+    },
+    {
+      "originalNumber": 88,
+      "imported": true,
+      "questionId": "hku-cs-q088",
+      "originalRefs": [
+        "S043-I03"
+      ],
+      "importedRefs": [
+        "S043-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S043-I03",
+          "sourceNumber": 43,
+          "location": "正文第17行（采集文本）",
+          "quote": "所有有序上升数对"
+        }
+      ]
+    },
+    {
+      "originalNumber": 89,
+      "imported": true,
+      "questionId": "hku-cs-q089",
+      "originalRefs": [
+        "S016-I17"
+      ],
+      "importedRefs": [
+        "S016-I17"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I17",
+          "sourceNumber": 16,
+          "location": "正文第18行（采集文本）",
+          "quote": "9 个硬币"
+        }
+      ]
+    },
+    {
+      "originalNumber": 90,
+      "imported": true,
+      "questionId": "hku-cs-q090",
+      "originalRefs": [
+        "S037-I02"
+      ],
+      "importedRefs": [
+        "S037-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S037-I02",
+          "sourceNumber": 37,
+          "location": "正文第20行（采集文本）",
+          "quote": "包含n天股票的价格"
+        }
+      ]
+    },
+    {
+      "originalNumber": 91,
+      "imported": true,
+      "questionId": "hku-cs-q091",
+      "originalRefs": [
+        "S007-I02",
+        "S016-I15",
+        "S040-I03",
+        "S044-I03"
+      ],
+      "importedRefs": [
+        "S007-I02",
+        "S016-I15",
+        "S040-I03",
+        "S044-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S007-I02",
+          "sourceNumber": 7,
+          "location": "正文第22行（采集文本）",
+          "quote": "n个骰子"
+        },
+        {
+          "ref": "S016-I15",
+          "sourceNumber": 16,
+          "location": "正文第15行（采集文本）",
+          "quote": "n个骰子"
+        },
+        {
+          "ref": "S040-I03",
+          "sourceNumber": 40,
+          "location": "正文第20行（采集文本）",
+          "quote": "每个骰子m面"
+        },
+        {
+          "ref": "S044-I03",
+          "sourceNumber": 44,
+          "location": "正文第12行（采集文本）",
+          "quote": "点数是1-m"
+        }
+      ]
+    },
+    {
+      "originalNumber": 92,
+      "imported": true,
+      "questionId": "hku-cs-q092",
+      "originalRefs": [
+        "S044-I04"
+      ],
+      "importedRefs": [
+        "S044-I04"
+      ],
+      "evidence": [
+        {
+          "ref": "S044-I04",
+          "sourceNumber": 44,
+          "location": "正文第8行（采集文本）",
+          "quote": "补充或者不同的想法"
+        }
+      ]
+    },
+    {
+      "originalNumber": 93,
+      "imported": true,
+      "questionId": "hku-cs-q093",
+      "originalRefs": [
+        "S019-I02",
+        "S009-I02"
+      ],
+      "importedRefs": [
+        "S019-I02",
+        "S009-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S019-I02",
+          "sourceNumber": 19,
+          "location": "正文第18行（采集文本）",
+          "quote": "每人给 3个"
+        },
+        {
+          "ref": "S009-I02",
+          "sourceNumber": 9,
+          "location": "正文第2行（采集文本）",
+          "quote": "3个ai cs ds"
+        }
+      ]
+    },
+    {
+      "originalNumber": 94,
+      "imported": true,
+      "questionId": "hku-cs-q094",
+      "originalRefs": [
+        "S019-I03"
+      ],
+      "importedRefs": [
+        "S019-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S019-I03",
+          "sourceNumber": 19,
+          "location": "正文第19行（采集文本）",
+          "quote": "ai 对人类智慧"
+        }
+      ]
+    },
+    {
+      "originalNumber": 95,
+      "imported": true,
+      "questionId": "hku-cs-q095",
+      "originalRefs": [
+        "S029-I03"
+      ],
+      "importedRefs": [
+        "S029-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S029-I03",
+          "sourceNumber": 29,
+          "location": "正文第3行（采集文本）",
+          "quote": "3个感兴趣的词汇"
+        }
+      ]
+    },
+    {
+      "originalNumber": 96,
+      "imported": true,
+      "questionId": "hku-cs-q096",
+      "originalRefs": [
+        "S029-I04"
+      ],
+      "importedRefs": [
+        "S029-I04"
+      ],
+      "evidence": [
+        {
+          "ref": "S029-I04",
+          "sourceNumber": 29,
+          "location": "正文第3行（采集文本）",
+          "quote": "ai-assisted coding"
+        }
+      ]
+    },
+    {
+      "originalNumber": 97,
+      "imported": true,
+      "questionId": "hku-cs-q097",
+      "originalRefs": [
+        "S001-I03"
+      ],
+      "importedRefs": [
+        "S001-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S001-I03",
+          "sourceNumber": 1,
+          "location": "正文第3行（采集文本）",
+          "quote": "ai对教育影响"
+        }
+      ]
+    },
+    {
+      "originalNumber": 98,
+      "imported": true,
+      "questionId": "hku-cs-q098",
+      "originalRefs": [
+        "S008-I03"
+      ],
+      "importedRefs": [
+        "S008-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S008-I03",
+          "sourceNumber": 8,
+          "location": "正文第10行（采集文本）",
+          "quote": "失去"
+        }
+      ]
+    },
+    {
+      "originalNumber": 99,
+      "imported": true,
+      "questionId": "hku-cs-q099",
+      "originalRefs": [
+        "S008-I04"
+      ],
+      "importedRefs": [
+        "S008-I04"
+      ],
+      "evidence": [
+        {
+          "ref": "S008-I04",
+          "sourceNumber": 8,
+          "location": "正文第11行（采集文本）",
+          "quote": "为何依然选择使用"
+        }
+      ]
+    },
+    {
+      "originalNumber": 100,
+      "imported": true,
+      "questionId": "hku-cs-q100",
+      "originalRefs": [
+        "S008-I05"
+      ],
+      "importedRefs": [
+        "S008-I05"
+      ],
+      "evidence": [
+        {
+          "ref": "S008-I05",
+          "sourceNumber": 8,
+          "location": "正文第12行（采集文本）",
+          "quote": "应对 AI 的发展"
+        }
+      ]
+    },
+    {
+      "originalNumber": 101,
+      "imported": true,
+      "questionId": "hku-cs-q101",
+      "originalRefs": [
+        "S008-I02"
+      ],
+      "importedRefs": [
+        "S008-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S008-I02",
+          "sourceNumber": 8,
+          "location": "正文第9行（采集文本）",
+          "quote": "提到AI能想到的词汇"
+        }
+      ]
+    },
+    {
+      "originalNumber": 102,
+      "imported": true,
+      "questionId": "hku-cs-q102",
+      "originalRefs": [
+        "S009-I03"
+      ],
+      "importedRefs": [
+        "S009-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S009-I03",
+          "sourceNumber": 9,
+          "location": "正文第2行（采集文本）",
+          "quote": "healthcare agent"
+        }
+      ]
+    },
+    {
+      "originalNumber": 103,
+      "imported": true,
+      "questionId": "hku-cs-q103",
+      "originalRefs": [
+        "S006-I02"
+      ],
+      "importedRefs": [
+        "S006-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S006-I02",
+          "sourceNumber": 6,
+          "location": "正文第18行（采集文本）",
+          "quote": "腾讯员工"
+        }
+      ]
+    },
+    {
+      "originalNumber": 104,
+      "imported": true,
+      "questionId": "hku-cs-q104",
+      "originalRefs": [
+        "S038-I03"
+      ],
+      "importedRefs": [
+        "S038-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S038-I03",
+          "sourceNumber": 38,
+          "location": "正文第7行（采集文本）",
+          "quote": "ai在生活中的应用"
+        }
+      ]
+    },
+    {
+      "originalNumber": 105,
+      "imported": true,
+      "questionId": "hku-cs-q105",
+      "originalRefs": [
+        "S038-I05"
+      ],
+      "importedRefs": [
+        "S038-I05"
+      ],
+      "evidence": [
+        {
+          "ref": "S038-I05",
+          "sourceNumber": 38,
+          "location": "正文第7行（采集文本）",
+          "quote": "emotional support"
+        }
+      ]
+    },
+    {
+      "originalNumber": 106,
+      "imported": true,
+      "questionId": "hku-cs-q106",
+      "originalRefs": [
+        "S027-I01"
+      ],
+      "importedRefs": [
+        "S027-I01"
+      ],
+      "evidence": [
+        {
+          "ref": "S027-I01",
+          "sourceNumber": 27,
+          "location": "正文第10行（采集文本）",
+          "quote": "ai未来发展和伦理"
+        }
+      ]
+    },
+    {
+      "originalNumber": 107,
+      "imported": true,
+      "questionId": "hku-cs-q107",
+      "originalRefs": [
+        "S016-I07"
+      ],
+      "importedRefs": [
+        "S016-I07"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I07",
+          "sourceNumber": 16,
+          "location": "正文第14行（采集文本）",
+          "quote": "未来十年很有前景"
+        }
+      ]
+    },
+    {
+      "originalNumber": 108,
+      "imported": true,
+      "questionId": "hku-cs-q108",
+      "originalRefs": [
+        "S084-I02"
+      ],
+      "importedRefs": [
+        "S084-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S084-I02",
+          "sourceNumber": 84,
+          "location": "正文第4行（采集文本）",
+          "quote": "multimedia未来的发展"
+        }
+      ]
+    },
+    {
+      "originalNumber": 109,
+      "imported": true,
+      "questionId": "hku-cs-q109",
+      "originalRefs": [
+        "S084-I03"
+      ],
+      "importedRefs": [
+        "S084-I03"
+      ],
+      "evidence": [
+        {
+          "ref": "S084-I03",
+          "sourceNumber": 84,
+          "location": "正文第5行（采集文本）",
+          "quote": "ai会取代人类么"
+        }
+      ]
+    },
+    {
+      "originalNumber": 110,
+      "imported": true,
+      "questionId": "hku-cs-q110",
+      "originalRefs": [
+        "S084-I04"
+      ],
+      "importedRefs": [
+        "S084-I04"
+      ],
+      "evidence": [
+        {
+          "ref": "S084-I04",
+          "sourceNumber": 84,
+          "location": "正文第6行（采集文本）",
+          "quote": "如何避免ai的过度依赖"
+        }
+      ]
+    },
+    {
+      "originalNumber": 111,
+      "imported": true,
+      "questionId": "hku-cs-q111",
+      "originalRefs": [
+        "S016-I16"
+      ],
+      "importedRefs": [
+        "S016-I16"
+      ],
+      "evidence": [
+        {
+          "ref": "S016-I16",
+          "sourceNumber": 16,
+          "location": "正文第16行（采集文本）",
+          "quote": "七舍八入"
+        }
+      ]
+    },
+    {
+      "originalNumber": 112,
+      "imported": true,
+      "questionId": "hku-cs-q112",
+      "originalRefs": [
+        "S035-I05"
+      ],
+      "importedRefs": [
+        "S035-I05"
+      ],
+      "evidence": [
+        {
+          "ref": "S035-I05",
+          "sourceNumber": 35,
+          "location": "正文第23行（采集文本）",
+          "quote": "中国5年内"
+        }
+      ]
+    },
+    {
+      "originalNumber": 113,
+      "imported": true,
+      "questionId": "hku-cs-q113",
+      "originalRefs": [
+        "S045-I02",
+        "S002-I02",
+        "S016-I14"
+      ],
+      "importedRefs": [
+        "S045-I02",
+        "S002-I02",
+        "S016-I14"
+      ],
+      "evidence": [
+        {
+          "ref": "S045-I02",
+          "sourceNumber": 45,
+          "location": "正文第18行（采集文本）",
+          "quote": "禁止小学生"
+        },
+        {
+          "ref": "S002-I02",
+          "sourceNumber": 2,
+          "location": "正文第16行（采集文本）",
+          "quote": "禁止小学生"
+        },
+        {
+          "ref": "S016-I14",
+          "sourceNumber": 16,
+          "location": "正文第24行（采集文本）",
+          "quote": "禁止小学生"
+        }
+      ]
+    },
+    {
+      "originalNumber": 114,
+      "imported": true,
+      "questionId": "hku-cs-q114",
+      "originalRefs": [
+        "S005-I02",
+        "S012-I02"
+      ],
+      "importedRefs": [
+        "S005-I02",
+        "S012-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S005-I02",
+          "sourceNumber": 5,
+          "location": "正文第7行（采集文本）",
+          "quote": "医院场景"
+        },
+        {
+          "ref": "S012-I02",
+          "sourceNumber": 12,
+          "location": "正文第6行（采集文本）",
+          "quote": "三个小模型的pipline"
+        }
+      ]
+    },
+    {
+      "originalNumber": 115,
+      "imported": true,
+      "questionId": "hku-cs-q115",
+      "originalRefs": [
+        "S004-I02"
+      ],
+      "importedRefs": [
+        "S004-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S004-I02",
+          "sourceNumber": 4,
+          "location": "正文第1行（采集文本）",
+          "quote": "创业公司的员工"
+        }
+      ]
+    },
+    {
+      "originalNumber": 116,
+      "imported": true,
+      "questionId": "hku-cs-q116",
+      "originalRefs": [
+        "S017-I02"
+      ],
+      "importedRefs": [
+        "S017-I02"
+      ],
+      "evidence": [
+        {
+          "ref": "S017-I02",
+          "sourceNumber": 17,
+          "location": "正文第11行（采集文本）",
+          "quote": "regulation of AI"
+        }
+      ]
+    },
+    {
+      "originalNumber": 41,
+      "imported": true,
+      "questionId": "hku-cs-q117",
+      "importedRefs": [
+        "S040-W12"
+      ],
+      "reason": "保留该来源明确的4000以内约束；与未记范围的通用任务分开。"
+    }
+  ],
+  "counts": {
+    "sources": 31,
+    "questions": 116,
+    "oral": 72,
+    "written": 44,
+    "categories": 11
+  }
+}

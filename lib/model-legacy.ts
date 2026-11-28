@@ -13,6 +13,7 @@ export async function generateLegacyReport(
   previousErrors = "",
   onUsage?: (tokens: number) => Promise<void>,
   onBeforeCall?: () => Promise<void>,
+  fetcher: typeof fetch = fetch,
 ) {
   const s = await store.settings(),
     key = await providerKey(store);
@@ -39,7 +40,7 @@ export async function generateLegacyReport(
 对象必须包含字段：summary(中文)、priorities(3条中文)、overview(历史面经范围与局限)、interviewFlow(独立面试流程情况)、themes[{name,intent,avoid}]、positioning(个人表达主线)、strengths[{title,evidence}]、core(8至12题)、extensions(12至20题)、plan[{day,tasks}]、gaps(string[])、sources、facts[{id,materialId,quote}]。
 core每题字段{id,zh,en,type,priority,intent,logic,english,chinese,tips,sourceIds,evidence}，type必须为history/personal/practice；history需有效来源，personal/practice需明确非历史真题。logic是中文作答逻辑数组，english是可以口述的完整英文逐字稿，chinese为完整对应中文稿，关键数字、职位、角色及事实必须一致。每题至少有一个evidence指向真实facts。不要所有题目复制相同答案。extensions每题{zh,en,intent,outline,sourceIds}，只给思路。六部分必须充实；核心材料不足无法生成完整报告时输出{"needsInput":"具体缺口"}。若面试邀请显示目标学校或专业与所选项目冲突则输出needsInput请求确认，不可静默改项目。不要宣称有本次真题或面试形式，未知时明确写未知。`;
   await onBeforeCall?.();
-  const res = await fetch("https://api.deepseek.com/chat/completions", {
+  const res = await fetcher("https://api.deepseek.com/chat/completions", {
     method: "POST",
     headers: {
       Authorization: "Bearer " + key,
@@ -55,7 +56,6 @@ core每题字段{id,zh,en,type,priority,intent,logic,english,chinese,tips,source
       max_tokens: 14000,
       temperature: 0.3,
     }),
-    signal: AbortSignal.timeout(120000),
   });
   if (!res.ok)
     throw new ApiError(

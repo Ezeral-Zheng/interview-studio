@@ -2,15 +2,9 @@ import { sandboxPayment } from "./alipay-sandbox";
 import { alipayConfigured } from "./alipay";
 import { assertCheckoutEligibility, checkoutEligibilitySql } from "./checkout";
 import { operationsReadiness, cacheMetrics } from "./readiness";
-import { currentReportHtml } from "./report-print";
 import { documentFilename, assertDeliveryKnowledge } from "./document-format";
 import { reportDocx } from "./report-docx";
-import { reportInterviewFlow, flowBasisLabel } from "./interview-flow";
-import {
-  reportWrittenExam,
-  writtenExamStatus,
-  programmeWrittenExam,
-} from "./written-exam";
+import { programmeWrittenExam } from "./written-exam";
 import { authorizeMaintenance, runMaintenance } from "./maintenance";
 import {
   authMode,
@@ -32,12 +26,7 @@ import {
 } from "./payments";
 import { Store, uid, now } from "./store";
 import type { RuntimeEnv } from "./store";
-import {
-  ApiError,
-  assertProcessable,
-  assertMaterialsSubmitted,
-  escapeHtml,
-} from "./core";
+import { ApiError, assertProcessable, assertMaterialsSubmitted } from "./core";
 import { sampleMaterials, makeSampleReport } from "./sample";
 import { makeProgrammeSummary } from "./programme-summary";
 import { encryptSecret } from "./crypto";
@@ -53,8 +42,17 @@ import {
 } from "./work-queue";
 import { deleteMaterialObjects } from "./baidu-parser";
 import { usageJobDataSql } from "./usage";
-import { withQuestionPostLinks, referencedSources } from "./post-links";
+import { withQuestionPostLinks } from "./post-links";
 import { resolveOrderProgramme } from "./order-programme";
+import {
+  assertProgrammeAvailable,
+  isProgrammeUnavailable,
+  programmeUnavailableMessage,
+  interviewQuestionCount,
+  MIN_INTERVIEW_QUESTIONS,
+  applyInterviewQuestionMinimum,
+} from "./programme-availability";
+import { refundUnavailableProgrammeOrders } from "./knowledge-refund";
 import type {
   User,
   Order,
@@ -63,7 +61,6 @@ import type {
   Feedback,
   Refund,
   Job,
-  Report,
   Source,
   KnowledgeQuestion,
 } from "./types";
@@ -84,11 +81,10 @@ async function runProcess(store: Store, id: string, retain?: Retain) {
       current.job?.status === "pending" &&
       current.job.errorCode === "DOCUMENT_PARSE_WAITING"
     ) {
-      // Bounded best-effort continuation. Persistent task IDs and order reads recover after runtime shutdown.
+      // Continue querying persisted tasks until completion or cancellation.
       retain(
         (async () => {
-          const deadline = Date.now() + 20000;
-          while (Date.now() < deadline) {
+          while (true) {
             const order = await store.order(id).catch(() => null);
             if (
               !order ||
@@ -98,7 +94,6 @@ async function runProcess(store: Store, id: string, retain?: Retain) {
             )
               return;
             const delay = Math.max(0, (order.job.nextRunAt || 0) - Date.now());
-            if (Date.now() + delay > deadline) return;
             await new Promise((resolve) => setTimeout(resolve, delay));
             await processOrder(store, id);
           }
@@ -366,29 +361,6 @@ async function upload(store: Store, o: Order, req: Request) {
   return store.order(o.id);
 }
 
-function printReport(report: Report) {
-  if (report.formatVersion === 4) return currentReportHtml(report);
-  const h = escapeHtml;
-  const links = (ids: string[]) => {
-    const sources = referencedSources(report.sources, ids);
-    return sources.length
-      ? `<div class="post-links"><b>相关小红书帖子</b><ul>${sources.map((s) => `<li><a href="${h(s.url)}" target="_blank" rel="noreferrer">${h(s.title)}</a><br><a href="${h(s.url)}" target="_blank" rel="noreferrer">${h(s.url)}</a></li>`).join("")}</ul></div>`
-      : "<p>个人／延伸练习，无对应历史帖子。</p>";
-  };
-  const exam = reportWrittenExam(report);
-  const writtenHtml = `<h2>笔试情况与题目</h2><p>${h(writtenExamStatus[exam.status])}</p>${exam.evidence.map((e) => `<p>${h((e.imageIndex ? `图片${e.imageIndex}：` : "") + e.quote)}</p>${links([e.sourceId])}`).join("")}${exam.questions.map((q, i) => `<article><h3>笔试题 ${i + 1}</h3><p>${h(q.text)}</p>${q.locations?.length ? `<p>图片依据：${q.locations.map((l) => `${h(l.sourceId)} 图片${l.imageIndex}`).join("；")}</p>` : ""}<p>${q.completeness === "partial" ? "考点或不完整回忆，题目条件尚不完整。" : "历史题目回忆；具体条件以原帖为准。"}</p>${links(q.sourceIds)}</article>`).join("")}${exam.questions.length ? "" : "<p>当前资料未保存可列出的笔试题干。</p>"}`;
-  if (report.productType === "summary")
-    return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${h(report.title)}</title><style>body{font:15px/1.7 system-ui;max-width:850px;margin:40px auto}article{break-inside:avoid;border-top:1px solid #ccc}a{overflow-wrap:anywhere}@media print{button{display:none}@page{size:A4;margin:18mm}}</style></head><body><button onclick="window.print()">打印 / 另存为 PDF</button><h1>${h(report.title)}</h1><p>${h(report.summary)}</p><p>版本 ${report.version} · 知识库版本 ${report.knowledgeVersion}</p><h2>项目面经概览</h2><p>${h(report.overview)}</p><h2>历史题目与考察意图</h2>${(report.summaryQuestions ?? []).map((q) => `<article><h3>${h(q.zh)}</h3><p>${h(q.en)}</p><p><b>考察意图：</b>${h(q.intent)}</p>${links(q.sourceIds)}</article>`).join("")}${writtenHtml}<h2>来源列表</h2>${report.sources.map((s) => `<article><h3>${h(s.title)}</h3><p>${h(s.publishedAt ?? "")} · ${h(s.type)}</p><p>${h(s.excerpt)}</p><a href="${h(s.url)}">${h(s.url)}</a></article>`).join("")}<h2>资料说明</h2>${report.gaps.map((g) => `<p>${h(g)}</p>`).join("")}</body></html>`;
-  const cards = report.core
-    .map(
-      (q) =>
-        `<article><h3>${h(q.zh)}</h3><p>${h(q.en)}</p><p><b>考察意图：</b>${h(q.intent)}</p><p>${h(q.logic.join(" → "))}</p><p>${h(q.english)}</p><p>${h(q.chinese)}</p>${links(q.sourceIds)}<p>事实：${h(q.evidence.join(", "))}</p></article>`,
-    )
-    .join("");
-  const flow = reportInterviewFlow(report);
-  const flowHtml = `<h2>一、面试流程情况</h2><p>${h(flow.overview)}</p>${flow.steps.map((step, index) => `<article><h3>${index + 1}. ${h(step.title)}</h3><p>依据：${h(flowBasisLabel[step.basis])}</p><p>${h(step.description)}</p><p>你可以准备：${h(step.preparation)}</p>${step.basis === "invitation" ? "<p>依据材料：已提交的面试邀请</p>" : ""}${step.sourceIds.length ? links(step.sourceIds) : ""}</article>`).join("")}<h3>场次差异与未确认事项</h3>${flow.variations.map((item) => `<p>${h(item)}</p>`).join("")}`;
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${h(report.title)}</title><style>body{font:15px/1.7 system-ui,sans-serif;max-width:850px;margin:40px auto;color:#152b28}h1,h2,h3{line-height:1.35}article{break-inside:avoid;border-top:1px solid #ccd8d4;padding:12px 0}button{padding:10px 16px}p{white-space:pre-line}a{overflow-wrap:anywhere}.post-links li{margin:8px 0;break-inside:avoid}@media print{button{display:none}body{margin:0;max-width:none}@page{size:A4;margin:18mm}}</style></head><body><button onclick="window.print()">打印 / 另存为 PDF</button><h1>${h(report.title)}</h1><p>${h(report.summary)}</p><p>版本 ${report.version} · ${h(report.createdAt)} · 知识库版本 ${report.knowledgeVersion}</p><h2>优先练习</h2><ol>${report.priorities.map((x) => `<li>${h(x)}</li>`).join("")}</ol>${flowHtml}<h2>二、项目面经概览</h2><p>${h(report.overview)}</p>${report.themes.map((t) => `<p><b>${h(t.name)}</b>：${h(t.intent)}；${h(t.avoid)}</p>`).join("")}<h2>三、个人定位</h2><p>${h(report.positioning)}</p>${report.strengths.map((s) => `<p><b>${h(s.title)}</b>：${h(s.evidence)}</p>`).join("")}<h2>四、核心双语问答</h2>${cards}<h2>五、扩展追问</h2>${report.extensions.map((q) => `<article><h3>${h(q.zh)}</h3><p>${h(q.en)}</p><p>${h(q.intent)}</p><p>${h(q.outline.join(" → "))}</p>${links(q.sourceIds)}</article>`).join("")}<h2>六、练习计划</h2>${report.plan.map((p) => `<p><b>${h(p.day)}</b>：${h(p.tasks.join("；"))}</p>`).join("")}${writtenHtml}<h2>待核实与限制</h2>${report.gaps.map((g) => `<p>${h(g)}</p>`).join("")}<h2>来源与个人事实依据</h2>${report.sources.map((s) => `<p>${h(s.id)} · ${h(s.title)} · ${h(s.type)}<br>${h(s.excerpt)}<br><a href="${h(s.url)}">${h(s.url)}</a></p>`).join("")}${report.facts.map((f) => `<p>${h(f.id)} / ${h(f.materialId)}：${h(f.quote)}</p>`).join("")}<p>历史原始链接可能失效，依据为已保存历史记录。报告不保证命中面试题或录取。</p></body></html>`;
-}
 export async function handleApi(
   request: Request,
   env: RuntimeEnv,
@@ -586,7 +558,7 @@ export async function handleApi(
       }
       const adminExport =
         u.isAdmin &&
-        ["export", "export.docx"].includes(path[2]) &&
+        ["export", "export.docx", "export.pdf"].includes(path[2]) &&
         method === "GET";
       const o = await store.order(path[1], adminExport ? undefined : u.id);
       if (
@@ -613,7 +585,9 @@ export async function handleApi(
         if (
           o.status === "processing" &&
           ((o.job?.status === "pending" &&
-            o.job.errorCode === "DOCUMENT_PARSE_WAITING" &&
+            ["DOCUMENT_PARSE_WAITING", "KNOWLEDGE_IMAGES_WAITING"].includes(
+              o.job.errorCode ?? "",
+            ) &&
             (!o.job.nextRunAt || o.job.nextRunAt <= Date.now())) ||
             (o.job?.status === "running" &&
               o.job.stage === "parse" &&
@@ -875,7 +849,7 @@ export async function handleApi(
         return response({ report });
       }
       if (
-        ["export", "export.docx"].includes(path[2]) &&
+        ["export", "export.docx", "export.pdf"].includes(path[2]) &&
         path.length === 3 &&
         method === "GET"
       ) {
@@ -891,6 +865,23 @@ export async function handleApi(
             "REPORT_NOT_READY",
             "报告尚未交付或该版本不存在",
           );
+        if (path[2] !== "export.docx") {
+          const { reportPdf } = await import("./report-pdf");
+          return new Response((await reportPdf(report)) as BodyInit, {
+            headers: {
+              "Content-Type": "application/pdf",
+              "Content-Disposition":
+                "attachment; filename*=UTF-8''" +
+                encodeURIComponent(
+                  report.formatVersion === 4
+                    ? documentFilename(report)
+                    : report.title + ".pdf",
+                ),
+              "Cache-Control": "private, no-store",
+              "X-Content-Type-Options": "nosniff",
+            },
+          });
+        }
         if (path[2] === "export.docx")
           return new Response(reportDocx(report) as BodyInit, {
             headers: {
@@ -907,15 +898,6 @@ export async function handleApi(
               "X-Content-Type-Options": "nosniff",
             },
           });
-        return new Response(printReport(report), {
-          headers: {
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "private, no-store",
-            "X-Content-Type-Options": "nosniff",
-            "Content-Security-Policy":
-              "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'",
-          },
-        });
       }
       if (path[2] === "feedback" && method === "POST") {
         const b = await body(request);
@@ -1010,6 +992,20 @@ async function adminApi(
   retain?: Retain,
 ): Promise<Response> {
   const method = request.method;
+  if (path[0] === "collection-runs" && path[1] && method === "GET") {
+    const { readCollectionArchive } = await import("./collection-archive");
+    if (path.length === 2) return response(await readCollectionArchive(store, path[1]));
+    if (path.length === 4 && path[2] === "responses") {
+      const row = await store.first<{ data: string }>("SELECT data FROM collection_requests WHERE id=? AND run_id=?", path[3], path[1]);
+      if (!row) throw new ApiError(404, "COLLECTION_RESPONSE_NOT_FOUND", "原始响应记录不存在");
+      const object = await store.env.BUCKET?.get(JSON.parse(row.data).rawKey);
+      if (!object) throw new ApiError(404, "COLLECTION_RESPONSE_NOT_FOUND", "原始响应尚未存档成功，请查看请求记录");
+      return new Response(await object.arrayBuffer(), { headers: {
+        "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "private, no-store",
+        "Content-Disposition": "attachment; filename=collection-response.txt",
+      } });
+    }
+  }
   if (path.length === 1 && path[0] === "readiness" && method === "GET")
     return response({
       readiness: await operationsReadiness(store),
@@ -1100,15 +1096,83 @@ async function adminApi(
     return response({ programme: p });
   }
   if (path[0] === "programmes" && path[1]) {
-    const p = await store.programme(path[1]);
+    let p = await store.programme(path[1]);
+    if (path.length === 3 && path[2] === "collection-runs" && method === "GET") {
+      const rows = await store.all<{ id: string; status: string; created_at: string; data: string }>("SELECT id,status,created_at,data FROM collection_runs WHERE programme_id=? ORDER BY rowid DESC LIMIT 50", p.id);
+      return response({ runs: rows.map((r) => ({ id: r.id, status: r.status, createdAt: r.created_at, ...JSON.parse(r.data) })) });
+    }
+    if (path.length === 3 && path[2] === "recollect" && method === "POST") {
+      const b = await body(request);
+      if (!Number.isInteger(b.expectedVersion) || !["read", "cached-only"].includes(String(b.imageMode ?? "read")))
+        throw new ApiError(400, "INVALID_RECOLLECTION", "请提供当前专业版本及有效图片处理方式");
+      const { collectProgramme } = await import("./collection");
+      const programme = await collectProgramme(store, p, user.id, fetch, undefined, {
+        recollect: { idempotencyKey: required(b.idempotencyKey, "采集批次标识", 100), expectedVersion: b.expectedVersion as number },
+        imageMode: (b.imageMode ?? "read") as "read" | "cached-only",
+      });
+      return response({ programme });
+    }
     if (path.length === 2 && method === "GET")
       return response({ programme: p });
+    if (path.length === 3 && path[2] === "resume" && method === "POST") {
+      assertProgrammeAvailable(p);
+      if (p.status !== "paused")
+        throw new ApiError(
+          409,
+          "PROGRAMME_NOT_PAUSED",
+          "项目未暂停，请刷新后查看当前状态",
+        );
+      const previousCollection = await store.first<{ status: string }>(
+        "SELECT status FROM collections WHERE programme_id=?",
+        p.id,
+      );
+      p.status =
+        p.sources?.length && p.questions?.length
+          ? "ready"
+          : p.sources?.length || p.questions?.length
+            ? "needs_review"
+            : previousCollection
+              ? "insufficient"
+              : "accepted";
+      if (p.status === "ready" && p.questionMinimumPolicy === 1)
+        p = applyInterviewQuestionMinimum(p);
+      checkSources(p.sources ?? [], p.questions ?? []);
+      programmeWrittenExam(p);
+      if (p.status === "ready" && p.formatVersion === 4)
+        assertDeliveryKnowledge(p);
+      p.version++;
+      p.updatedAt = now();
+      await store.programmePatch(p, p.version - 1);
+      if (isProgrammeUnavailable(p))
+        await refundUnavailableProgrammeOrders(store, p);
+      await store.audit(user.id, "resume_programme", p.id + ":" + p.version);
+      return response({ programme: p });
+    }
     if (path.length === 3 && path[2] === "curate" && method === "POST") {
       const { curateKnowledge } = await import("./knowledge-curation");
-      const next = await curateKnowledge(store, p);
+      const collection = await store.first<{ status: string; data: string }>("SELECT status,data FROM collections WHERE programme_id=?", p.id);
+      const state = collection ? JSON.parse(collection.data) : {};
+      let input = p;
+      if (state.candidateKnowledgeKey) {
+        if (collection?.status !== "completed" || state.readsComplete === false)
+          throw new ApiError(409, "COLLECTION_NOT_COMPLETE", "采集尚未完整结束，请先核查原始资料");
+        const object = await store.env.BUCKET?.get(state.candidateKnowledgeKey);
+        if (!object) throw new ApiError(404, "COLLECTION_CANDIDATE_MISSING", "待核验资料快照不存在");
+        input = JSON.parse(new TextDecoder().decode(await object.arrayBuffer()));
+        if (input.id !== p.id) throw new ApiError(409, "COLLECTION_KEY_CONFLICT", "待核验资料归属不匹配");
+        input = { ...input, version: p.version };
+      }
+      const next = await curateKnowledge(store, input);
       next.version = p.version + 1;
       next.updatedAt = now();
       await store.programmePatch(next, p.version);
+      if (state.candidateKnowledgeKey)
+        await store.db.batch([
+          store.db.prepare("UPDATE collections SET data=json_remove(json_set(data,'$.publication','published'),'$.candidateKnowledgeKey') WHERE programme_id=? AND json_extract(data,'$.runId')=?").bind(p.id, state.runId),
+          store.db.prepare("UPDATE collection_runs SET data=json_patch(data,?) WHERE id=? AND programme_id=?").bind(JSON.stringify({ publication: "published", knowledgeVersion: next.version }), state.runId, p.id),
+        ]);
+      if (isProgrammeUnavailable(next))
+        await refundUnavailableProgrammeOrders(store, next);
       await store.audit(
         user.id,
         "curate_existing_knowledge",
@@ -1116,8 +1180,83 @@ async function adminApi(
       );
       return response({ programme: next });
     }
+    if (path.length === 3 && path[2] === "resume-images" && method === "POST") {
+      const b = await body(request);
+      const grouped = new Map<string, (string | undefined)[]>();
+      if (b.images !== undefined) {
+        if (!Array.isArray(b.images) || b.images.length > 100)
+          throw new ApiError(
+            400,
+            "INVALID_IMAGE_MANIFEST",
+            "请按原帖图片序号补充地址",
+          );
+        const { imageUrl } = await import("./post-images");
+        for (const value of b.images) {
+          if (!value || typeof value !== "object" || Array.isArray(value))
+            throw new ApiError(
+              400,
+              "INVALID_IMAGE_MANIFEST",
+              "图片记录格式无效",
+            );
+          const item = value as {
+            sourceId?: string;
+            index?: number;
+            url?: string;
+          };
+          const source = p.sources?.find((s) => s.id === item.sourceId);
+          if (
+            !source ||
+            !/^xhs-[a-f0-9]{24}$/i.test(source.id) ||
+            !Number.isInteger(item.index) ||
+            item.index! < 1 ||
+            item.index! > (source.images?.length ?? 0) ||
+            !source.images?.some((i) => i.index === item.index) ||
+            typeof item.url !== "string" ||
+            item.url.length > 8192 ||
+            !imageUrl(item.url)
+          )
+            throw new ApiError(
+              400,
+              "INVALID_IMAGE_MANIFEST",
+              "原帖、图片序号或图片地址不匹配",
+            );
+          const noteId = source.id.slice(4);
+          if (!grouped.has(noteId)) {
+            const existing = await store.env.BUCKET?.get(
+              `post-ocr/${noteId}/manifest.json`,
+            );
+            const urls = existing
+              ? JSON.parse(
+                  new TextDecoder().decode(await existing.arrayBuffer()),
+                ).urls
+              : new Array(source.images.length);
+            if (!Array.isArray(urls) || urls.length !== source.images.length)
+              throw new ApiError(
+                422,
+                "INVALID_IMAGE_MANIFEST",
+                "图片地址检查点与原帖数量不一致，请核验原图",
+              );
+            grouped.set(noteId, urls);
+          }
+          grouped.get(noteId)![item.index! - 1] = item.url;
+        }
+      }
+      const { resumeProgrammeImages } = await import("./knowledge-images");
+      const result = await resumeProgrammeImages(store, p, {
+        forceRetry: true,
+        manifests: grouped,
+      });
+      await store.audit(user.id, "resume_programme_images", p.id);
+      const { resumeWaitingProgramme } = await import("./process");
+      await resumeWaitingProgramme(store, p.id);
+      return response(result);
+    }
     if (path.length === 2 && method === "PATCH") {
       const b = await body(request);
+      const statusBeforeEdit = p.status;
+      const contentChanged =
+        b.questions !== undefined || b.sources !== undefined;
+      if (contentChanged) p.questionMinimumPolicy = 1;
       if (b.summary !== undefined)
         p.summary = required(b.summary, "资料概述", 3000);
       if (b.writtenExam !== undefined)
@@ -1146,6 +1285,19 @@ async function adminApi(
       checkSources(p.sources ?? [], p.questions ?? []);
       programmeWrittenExam(p);
       if (b.status !== undefined) {
+        if (isProgrammeUnavailable(p) && b.status !== "paused") {
+          if (
+            b.status !== "ready" ||
+            interviewQuestionCount(p) < MIN_INTERVIEW_QUESTIONS
+          )
+            throw new ApiError(
+              409,
+              "PROGRAMME_UNAVAILABLE",
+              programmeUnavailableMessage(),
+            );
+          // A complete replacement library can reopen the project after all existing ready checks.
+          delete p.unavailability;
+        }
         if (
           ![
             "pending",
@@ -1185,11 +1337,21 @@ async function adminApi(
           assertDeliveryKnowledge(p);
         p.status = String(b.status);
       }
+      if (
+        (p.status === "ready" ||
+          statusBeforeEdit === "ready" ||
+          statusBeforeEdit === "paused" ||
+          isProgrammeUnavailable(p)) &&
+        contentChanged
+      )
+        p = applyInterviewQuestionMinimum(p);
       p.version++;
       p.updatedAt = now();
       p.sourceCount = p.sources?.length ?? 0;
       p.questionCount = p.questions?.length ?? 0;
       await store.programmePatch(p, p.version - 1);
+      if (isProgrammeUnavailable(p))
+        await refundUnavailableProgrammeOrders(store, p);
       await store.audit(
         user.id,
         "update_programme_version",
@@ -1329,12 +1491,6 @@ async function adminApi(
           "STALE_INPUT",
           "任务材料版本已过期，请处理当前版本",
         );
-      if (job.attempts >= 3)
-        throw new ApiError(
-          409,
-          "RETRY_BUDGET",
-          "任务已达到最多三次处理上限，请联系学生补充材料或退款",
-        );
       if (job.status === "done") return response({ ok: true });
       if (
         job.status === "running" &&
@@ -1424,11 +1580,12 @@ async function adminApi(
       const restored = resumable
         ? {
             ...o.job,
-            status: o.job!.attempts >= 3 ? "failed" : "pending",
-            error:
-              o.job!.attempts >= 3
-                ? "已达到三次处理上限，请联系学生补充材料或协商退款"
-                : undefined,
+            status: "pending",
+            error: undefined,
+            errorCode:
+              o.job!.errorCode === "RETRY_BUDGET"
+                ? undefined
+                : o.job!.errorCode,
             leaseToken: uid(),
             leaseExpiresAt: 0,
             updatedAt: now(),

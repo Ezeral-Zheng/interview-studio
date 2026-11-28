@@ -6,6 +6,7 @@ import {
 } from "./programme-catalogue";
 import { officialAbbreviationsForProgramme } from "./programme-abbreviations";
 import type { Programme } from "./types";
+import { isHkuCsProgramme } from "./shared-knowledge";
 
 const schools: Record<string, string> = {
   "the-university-of-hong-kong": "HKU",
@@ -33,6 +34,7 @@ function subject(value: string, school: string): string {
     : "";
 }
 export function buildCollectionKeyword(p: Programme): string {
+  if (isHkuCsProgramme(p)) return "HKUCS面经";
   const school = schoolCatalogue.find((s) => matchesProgrammeSchool(p, s));
   const explicit = p.schoolAliases?.find((s) =>
     /^[A-Z][A-Za-z0-9]{1,12}$/.test(s),
@@ -61,9 +63,25 @@ export function buildCollectionKeyword(p: Programme): string {
     ? (officialAbbreviationsForProgramme(entry.id)?.programmeAbbreviations ??
       [])
     : [];
+  // Prefer a verified subject acronym (ECIC) over a degree wrapper such as
+  // MSc(ECom&IComp), whose punctuation-stripped form is not the search acronym.
+  const officialSubject = official.find(
+    (v) => /^[A-Z][A-Z0-9]{1,11}$/.test(v) && !genericDegree.test(v),
+  );
+  const explicitSubject = /^(?:MSc|MEng|MPhil|MRes|MA|MS)\s*\(/i.test(
+    p.shortName.trim(),
+  )
+    ? ""
+    : subject(p.shortName, schoolKey);
   let programmeKey = /\bComputer Science\b/i.test(p.name)
     ? "CS"
-    : [p.shortName, ...official, ...p.aliases]
+    : [
+        explicitSubject,
+        officialSubject ?? "",
+        p.shortName,
+        ...official,
+        ...p.aliases,
+      ]
         .map((v) => subject(v, schoolKey))
         .find(Boolean);
   if (!programmeKey) {

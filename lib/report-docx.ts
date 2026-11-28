@@ -1,9 +1,10 @@
 import { zipSync, strToU8 } from "fflate";
-import { questionGroups } from "./document-format";
+import { questionGroups, answerUsesPoints } from "./document-format";
 import type { Report, QuestionCard } from "./types";
 import { referencedSources } from "./post-links";
 import { reportInterviewFlow, flowBasisLabel } from "./interview-flow";
 import { reportWrittenExam, writtenExamStatus } from "./written-exam";
+import { studentReportOverview, studentSourceType } from "./student-copy";
 const xml = (value: string) =>
   value
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")
@@ -63,7 +64,10 @@ export function reportDocx(report: Report): Uint8Array {
             p(
               "图片依据：" +
                 q.locations
-                  .map((l) => `${l.sourceId} 图片${l.imageIndex}`)
+                  .map(
+                    (l) =>
+                      `${report.sources.find((s) => s.id === l.sourceId)?.title || "相关面经原帖"} 图片${l.imageIndex}`,
+                  )
                   .join("；"),
             ),
           ]
@@ -75,7 +79,9 @@ export function reportDocx(report: Report): Uint8Array {
       ),
       sources(q.sourceIds),
     ]),
-    ...(exam.questions.length ? [] : [p("当前资料未保存可列出的笔试题干。")]),
+    ...(exam.questions.length
+      ? []
+      : [p("本报告暂未收录笔试题目，可查看相关面经原帖。")]),
   ];
   const pageBreak = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
   let bookmarkId = 0;
@@ -125,7 +131,7 @@ export function reportDocx(report: Report): Uint8Array {
                 ...(q.en && q.en !== q.zh ? [p(q.en)] : []),
                 ...(report.productType === "summary"
                   ? []
-                  : a.points?.length
+                  : answerUsesPoints(a)
                     ? [
                         p("论述思路", "Heading2"),
                         ...a.points.map((v, i) => p(`${i + 1}. ${v.zh}`)),
@@ -154,11 +160,9 @@ export function reportDocx(report: Report): Uint8Array {
       ? [
           p(report.title, "Title"),
           p(report.summary),
-          p(
-            `版本 ${report.version} · 知识库版本 ${report.knowledgeVersion} · ${report.createdAt}`,
-          ),
+          p(`报告版本 ${report.version} · ${report.createdAt.slice(0, 10)}`),
           p("项目面经概览", "Heading1"),
-          p(report.overview),
+          p(studentReportOverview(report)),
           p("历史题目与考察意图", "Heading1"),
           ...(report.summaryQuestions ?? []).flatMap((q) => [
             p(q.zh, "Heading2"),
@@ -170,7 +174,7 @@ export function reportDocx(report: Report): Uint8Array {
           p("来源列表", "Heading1"),
           ...report.sources.flatMap((s) => [
             link(s.title, s.url),
-            p(`${s.publishedAt ?? ""} · ${s.type}`),
+            p(`${s.publishedAt ?? ""} · ${studentSourceType(s.type)}`),
             p(s.excerpt),
           ]),
           p("资料说明", "Heading1"),
@@ -180,7 +184,7 @@ export function reportDocx(report: Report): Uint8Array {
           p(report.title, "Title"),
           p(report.summary),
           p(
-            `报告版本 ${report.version} · 知识库版本 ${report.knowledgeVersion} · ${report.createdAt}${report.fictional ? " · 虚构样例" : ""}`,
+            `报告版本 ${report.version} · ${report.createdAt.slice(0, 10)}${report.fictional ? " · 虚构样例" : ""}`,
           ),
           p("一、面试流程情况", "Heading1"),
           p(flow.overview),
@@ -199,7 +203,7 @@ export function reportDocx(report: Report): Uint8Array {
           p("优先练习", "Heading1"),
           ...report.priorities.map((item) => p("• " + item)),
           p("二、项目面经概览", "Heading1"),
-          p(report.overview),
+          p(studentReportOverview(report)),
           ...report.themes.map((theme) =>
             p(`${theme.name}：${theme.intent}\n避免：${theme.avoid}`),
           ),
@@ -212,7 +216,6 @@ export function reportDocx(report: Report): Uint8Array {
           ...report.core.flatMap((question) => [
             p(question.zh, "Heading2"),
             p(question.en),
-            p(`类型：${question.type} · 优先级：${question.priority}`),
             p("考察意图：" + question.intent),
             p("回答逻辑：" + question.logic.join(" → ")),
             p("English script"),
@@ -220,7 +223,10 @@ export function reportDocx(report: Report): Uint8Array {
             p("中文逐字稿"),
             p(question.chinese),
             ...question.tips.map((tip) => p("表达提示：" + tip)),
-            p("个人事实依据：" + question.evidence.join("；")),
+            ...question.evidence.flatMap((id) => {
+              const fact = report.facts.find((f) => f.id === id);
+              return fact ? [p("材料原文：" + fact.quote)] : [];
+            }),
             sources(question.sourceIds),
           ]),
           p("五、扩展追问", "Heading1"),
@@ -240,19 +246,11 @@ export function reportDocx(report: Report): Uint8Array {
           p("待核实与限制", "Heading1"),
           ...report.gaps.map((gap) => p(gap)),
           p("个人事实依据", "Heading1"),
-          ...report.facts.map((fact) =>
-            p(`${fact.id} / ${fact.materialId}：${fact.quote}`),
-          ),
-          p("检查记录", "Heading1"),
-          ...report.checks.map((check) =>
-            p(
-              `${check.passed ? "通过" : "待核实"} · ${check.name}：${check.detail}`,
-            ),
-          ),
+          ...report.facts.map((fact) => p(fact.quote)),
           p("来源列表", "Heading1"),
           ...report.sources.flatMap((source) => [
             p(
-              `${source.id} · ${source.title} · ${source.type}${source.publishedAt ? " · " + source.publishedAt : ""}`,
+              `${source.title} · ${studentSourceType(source.type)}${source.publishedAt ? " · " + source.publishedAt : ""}`,
             ),
             p(source.excerpt),
             link(source.title, source.url),

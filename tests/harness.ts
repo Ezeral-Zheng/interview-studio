@@ -50,6 +50,14 @@ export function setup() {
   };
   const objects = new Map<string, Uint8Array>();
   const BUCKET = {
+    async list({ prefix = "" } = {}) {
+      return {
+        objects: [...objects.keys()]
+          .filter((key) => key.startsWith(prefix))
+          .map((key) => ({ key })),
+        truncated: false,
+      };
+    },
     async put(k: string, v: any) {
       objects.set(k, typeof v === "string" ? new TextEncoder().encode(v) : v);
     },

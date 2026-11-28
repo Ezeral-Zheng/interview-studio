@@ -12,8 +12,11 @@ export type Source = {
 };
 export type PostImageText = {
   index: number;
-  status: "complete" | "empty" | "failed" | "unavailable";
+  status: "complete" | "empty" | "failed" | "unavailable" | "pending";
   text?: string;
+  errorCode?: string;
+  attempts?: number;
+  nextRunAt?: number;
 };
 export type AnswerMode =
   | "personal"
@@ -35,6 +38,13 @@ export type KnowledgeQuestion = {
   intent: string;
 };
 export type Programme = {
+  questionMinimumPolicy?: 1;
+  unavailability?: {
+    code: "INTERVIEW_QUESTION_COUNT_TOO_LOW";
+    interviewQuestionCount: number;
+    minimumRequired: number;
+    checkedAt: string;
+  };
   formatVersion?: 4;
   interviewFlow?: InterviewFlow;
   writtenExam?: WrittenExam;

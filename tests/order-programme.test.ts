@@ -1,8 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { setup, call, user, other, admin } from "./harness";
+import { setup, call, other, admin } from "./harness";
 import { filterSchools } from "../lib/schools";
-import { handleApi } from "../lib/api";
 const stanford = filterSchools("us", "Stanford")[0],
   polyu = filterSchools("hk", "PolyU")[0];
 test("schools and Other programme are saved without pre-approval; equivalent inputs share a library", async () => {
@@ -60,7 +59,7 @@ test("invalid schools, blank Other names, school/programme mismatches and anonym
   });
   assert.equal(reuse.body.order.programmeId, "afa");
 });
-test("no matching interview knowledge automatically refunds test payment; later orders reuse the empty collection", async () => {
+test("no matching interview knowledge refunds the first test payment and blocks later purchases", async () => {
   const { env, sql } = setup();
   env.TIKHUB_API_KEY = "fake-only";
   const original = globalThis.fetch;
@@ -71,12 +70,16 @@ test("no matching interview knowledge automatically refunds test payment; later 
   };
   try {
     for (let i = 0; i < 2; i++) {
-      const id = (
-        await call(env, "/orders", "POST", {
-          schoolId: stanford.id,
-          programmeName: "MS in Statistics",
-        })
-      ).body.order.id;
+      const created = await call(env, "/orders", "POST", {
+        schoolId: stanford.id,
+        programmeName: "MS in Statistics",
+      });
+      if (i === 1) {
+        assert.equal(created.status, 409);
+        assert.equal(created.body.code, "PROGRAMME_UNAVAILABLE");
+        break;
+      }
+      const id = created.body.order.id;
       await call(env, `/orders/${id}/sample-materials`, "POST", {});
       const paid = await call(env, `/orders/${id}/pay`, "POST", {
         provider: "test",
@@ -98,7 +101,7 @@ test("no matching interview knowledge automatically refunds test payment; later 
       assert.equal(payment!.status, "test_refunded");
     }
     assert.equal(searches, 2);
-    assert.equal(sql.prepare("SELECT COUNT(*) n FROM refunds").get()!.n, 2);
+    assert.equal(sql.prepare("SELECT COUNT(*) n FROM refunds").get()!.n, 1);
   } finally {
     globalThis.fetch = original;
   }

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { Report, QuestionCard } from "@/lib/types";
-import { questionGroups } from "@/lib/document-format";
+import { questionGroups, answerUsesPoints } from "@/lib/document-format";
 import { PostLinks } from "./post-links";
 import { referencedSources } from "@/lib/post-links";
 import { Button } from "./ui";
@@ -43,11 +43,10 @@ export function CurrentReportView({
               </a>
               <a
                 className="btn btn-secondary"
-                href={`/api/orders/${orderId}/export?version=${report.version}`}
-                target="_blank"
-                rel="noreferrer"
+                href={`/api/orders/${orderId}/export.pdf?version=${report.version}`}
+                download
               >
-                打印 / 另存 PDF
+                下载 PDF
               </a>
             </>
           )}
@@ -115,7 +114,7 @@ export function CurrentReportView({
                   <p className="english-question">{q.en}</p>
                 )}
                 {report.productType !== "summary" &&
-                  (a.points?.length ? (
+                  (answerUsesPoints(a) ? (
                     <>
                       <h4>论述思路</h4>
                       <ol>

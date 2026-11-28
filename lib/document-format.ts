@@ -7,8 +7,17 @@ import type {
 import { ApiError } from "./core";
 import { buildCollectionKeyword } from "./collection-keyword";
 import { programmeWrittenExam, isWrittenQuestion } from "./written-exam";
+import { hasUnreadPostImages } from "./post-image-status";
 
 export const FORMAT_VERSION = 4 as const;
+export function answerUsesPoints(
+  answer: QuestionCard,
+): answer is QuestionCard & { points: { zh: string; en: string }[] } {
+  return (
+    ["discussion", "debate"].includes(answer.answerMode ?? "") &&
+    !!answer.points?.length
+  );
+}
 export const gapText =
   /待确认|待核实|待补充|信息不足|资料不全|尚未确认|尚未获取|占位/;
 export function documentPrefix(p: Programme) {
@@ -36,7 +45,12 @@ export function knowledgeQuestions(p: Programme): KnowledgeQuestion[] {
     ...exam.questions.map((q) => ({
       id: q.id,
       zh: q.text,
-      en: q.text,
+      en:
+        (p.questions ?? []).find(
+          (known) =>
+            isWrittenQuestion(known) &&
+            (known.id === q.id || known.zh === q.text),
+        )?.en ?? q.text,
       title: q.text.split(/\n|[？?]/)[0].slice(0, 40),
       theme:
         (p.questions ?? []).find((k) => isWrittenQuestion(k) && k.zh === q.text)
@@ -49,6 +63,12 @@ export function knowledgeQuestions(p: Programme): KnowledgeQuestion[] {
   ];
 }
 export function assertDeliveryKnowledge(p: Programme) {
+  if (hasUnreadPostImages(p))
+    throw new ApiError(
+      422,
+      "KNOWLEDGE_READ_INCOMPLETE",
+      "面经图片尚未完整读取，不能交付资料",
+    );
   const exam = programmeWrittenExam(p);
   if (
     !["present", "absent"].includes(exam.status) ||
@@ -72,6 +92,7 @@ export function assertDeliveryKnowledge(p: Programme) {
   const flow = p.interviewFlow;
   if (
     !flow ||
+    !flow.overview.trim() ||
     !flow.steps.length ||
     flow.steps.some((s) => s.basis === "unknown") ||
     gapText.test(
@@ -106,13 +127,19 @@ export function questionGroups(r: Report) {
   const questions: (KnowledgeQuestion | QuestionCard)[] =
     r.productType === "summary"
       ? [
-          ...(r.summaryQuestions ?? []),
+          ...(r.summaryQuestions ?? []).filter((q) => !isWrittenQuestion(q)),
           ...(r.writtenExam?.status === "present"
             ? r.writtenExam.questions.map((q) => ({
                 id: q.id,
                 zh: q.text,
                 en: "",
-                theme: "笔试题目",
+                title: (r.summaryQuestions ?? []).find(
+                  (k) => isWrittenQuestion(k) && k.zh === q.text,
+                )?.title,
+                theme:
+                  (r.summaryQuestions ?? []).find(
+                    (k) => isWrittenQuestion(k) && k.zh === q.text,
+                  )?.theme || "笔试题目",
                 mode: "written" as const,
                 sourceIds: q.sourceIds,
                 intent: "",
@@ -142,7 +169,7 @@ export function questionGroups(r: Report) {
     group.questions.push(q);
   }
   return groups.sort(
-    (a, b) => Number(a.phase === "written") - Number(b.phase === "written"),
+    (a, b) => Number(b.phase === "written") - Number(a.phase === "written"),
   );
 }
 export function checkCurrentReport(
@@ -209,9 +236,7 @@ export function checkCurrentReport(
     check(
       "双语关键数字",
       r.core.every((q) => {
-        const values = (v: string) =>
-          (v.match(/\d+(?:\.\d+)?%?/g) ?? []).sort().join(",");
-        return values(q.english) === values(q.chinese);
+        return numericClaims(q.english) === numericClaims(q.chinese);
       }),
       "两种语言的数字保持一致",
     ),
@@ -244,3 +269,4 @@ export function checkCurrentReport(
     ),
   ];
 }
+import { numericClaims } from "./bilingual-numbers";

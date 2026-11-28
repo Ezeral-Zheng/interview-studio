@@ -38,7 +38,7 @@ test("real provider adapter and independent audit can publish a complete checked
     calls++;
     const payload = JSON.parse(init.body);
     const content =
-      payload.max_tokens === 2200
+      payload.tool_choice?.function?.name === "submit_report_audit"
         ? JSON.stringify({ passed: true, issues: [], needsInput: "" })
         : JSON.stringify(report);
     return Response.json({
@@ -69,7 +69,7 @@ for (const fence of ["refund", "input-version", "cancel"])
       original = globalThis.fetch;
     globalThis.fetch = (async (_url: any, init: any) => {
       const payload = JSON.parse(init.body);
-      if (payload.max_tokens === 2200) {
+      if (payload.tool_choice?.function?.name === "submit_report_audit") {
         if (fence === "refund")
           await store.run(
             "UPDATE orders SET status='refunding' WHERE id=?",
@@ -131,7 +131,8 @@ test("SQL publication predicate rejects a refund arriving after the final applic
         {
           message: {
             content: JSON.stringify(
-              JSON.parse(init.body).max_tokens === 2200
+              JSON.parse(init.body).tool_choice?.function?.name ===
+                "submit_report_audit"
                 ? { passed: true, issues: [] }
                 : report,
             ),
@@ -178,7 +179,7 @@ test("expired worker lease is recoverable and the old runner cannot overwrite th
   let generations = 0;
   globalThis.fetch = (async (_url: any, init: any) => {
     const payload = JSON.parse(init.body);
-    if (payload.max_tokens === 2200)
+    if (payload.tool_choice?.function?.name === "submit_report_audit")
       return Response.json({
         choices: [
           {
@@ -235,7 +236,10 @@ test("generation usage survives a later audit failure and bounds cumulative retr
     original = globalThis.fetch;
   let generations = 0;
   globalThis.fetch = (async (_url: any, init: any) => {
-    if (JSON.parse(init.body).max_tokens === 2200)
+    if (
+      JSON.parse(init.body).tool_choice?.function?.name ===
+      "submit_report_audit"
+    )
       return new Response("provider unavailable", { status: 503 });
     generations++;
     return Response.json({
@@ -268,7 +272,10 @@ test("malformed provider report cannot publish or reach the model audit", async 
   let auditCalls = 0;
   delete (report as any).gaps;
   globalThis.fetch = (async (_url: any, init: any) => {
-    if (JSON.parse(init.body).max_tokens === 2200) {
+    if (
+      JSON.parse(init.body).tool_choice?.function?.name ===
+      "submit_report_audit"
+    ) {
       auditCalls++;
       return Response.json({
         choices: [
@@ -314,7 +321,10 @@ test("in-flight usage reservations survive refund cancellation and a replacement
   let generations = 0,
     audits = 0;
   globalThis.fetch = (async (_url: any, init: any) => {
-    if (JSON.parse(init.body).max_tokens === 2200) {
+    if (
+      JSON.parse(init.body).tool_choice?.function?.name ===
+      "submit_report_audit"
+    ) {
       audits++;
       return Response.json({
         choices: [
@@ -386,7 +396,8 @@ test("SQL publication rejects an outbox lease that expires after application che
         {
           message: {
             content: JSON.stringify(
-              JSON.parse(init.body).max_tokens === 2200
+              JSON.parse(init.body).tool_choice?.function?.name ===
+                "submit_report_audit"
                 ? { passed: true, issues: [] }
                 : report,
             ),

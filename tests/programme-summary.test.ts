@@ -6,6 +6,7 @@ import { handleApi } from "../lib/api";
 import { unzipSync, strFromU8 } from "fflate";
 import { Store } from "../lib/store";
 import { drainWorkQueue } from "../lib/work-queue";
+import { extractText } from "unpdf";
 
 test("summary can be paid without materials and delivers only sourced programme knowledge", async () => {
   const { env, sql } = setup();
@@ -59,7 +60,7 @@ test("summary can be paid without materials and delivers only sourced programme 
   );
   const history = await call(env, "/orders");
   assert.equal(history.body.orders[0].productType, "summary");
-  for (const endpoint of ["export", "export.docx"]) {
+  for (const endpoint of ["export", "export.pdf", "export.docx"]) {
     const response = await handleApi(
       new Request(`https://test.local/api/orders/${o.id}/${endpoint}`),
       env,
@@ -67,8 +68,12 @@ test("summary can be paid without materials and delivers only sourced programme 
     );
     assert.equal(response.status, 200);
     const content =
-      endpoint === "export"
-        ? await response.text()
+      endpoint !== "export.docx"
+        ? (
+            await extractText(new Uint8Array(await response.arrayBuffer()), {
+              mergePages: true,
+            })
+          ).text
         : strFromU8(
             unzipSync(new Uint8Array(await response.arrayBuffer()))[
               "word/document.xml"

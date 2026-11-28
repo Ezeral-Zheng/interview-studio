@@ -36,7 +36,7 @@ export function WrittenExamSection({ report }: { report: Report }) {
                   {q.locations
                     .map(
                       (l) =>
-                        `${report.sources.find((s) => s.id === l.sourceId)?.title ?? l.sourceId} · 图片${l.imageIndex}`,
+                        `${report.sources.find((s) => s.id === l.sourceId)?.title ?? "相关面经原帖"} · 图片${l.imageIndex}`,
                     )
                     .join("；")}
                 </p>
@@ -54,7 +54,7 @@ export function WrittenExamSection({ report }: { report: Report }) {
         </>
       ) : (
         <p className="small-copy">
-          当前资料未保存可列出的笔试题干，不以预测题补充历史题目。
+          本报告暂未收录笔试题目，可查看相关面经原帖。
         </p>
       )}
     </section>

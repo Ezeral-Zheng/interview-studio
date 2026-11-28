@@ -1,3 +1,5 @@
+import { taskHeartbeat } from "./task-heartbeat";
+import { invalidateGenerationCheckpoints } from "./generation-artifacts";
 import {
   assertProcessable,
   assertMaterialsSubmitted,
@@ -13,9 +15,18 @@ import { makeSampleReport } from "./sample";
 import { knowledgeQuestions } from "./document-format";
 import { attachWrittenExam } from "./written-exam";
 import { ensureCurrentKnowledge } from "./knowledge-curation";
+import { isHkuCsProgramme, sharedKnowledgeView } from "./shared-knowledge";
+import { resolveOrderProgramme } from "./order-programme";
 import { makeProgrammeSummary } from "./programme-summary";
-import { refundUnavailableKnowledge } from "./knowledge-refund";
-import type { Job, Material, Report } from "./types";
+import {
+  refundUnavailableKnowledge,
+  refundUnavailableProgrammeOrders,
+} from "./knowledge-refund";
+import {
+  isProgrammeUnavailable,
+  programmeUnavailableMessage,
+} from "./programme-availability";
+import type { Job, Material, Report, Order } from "./types";
 import {
   orderTokenBudget,
   usageJobDataSql,
@@ -25,6 +36,8 @@ import {
 } from "./usage";
 import { assertWorkLease, enqueueWork, type WorkLease } from "./work-queue";
 import { reviewableParseError } from "./material-review";
+import { knowledgePreparationIssues } from "./knowledge-preparation";
+import { hasUnreadPostImages } from "./post-image-status";
 type RuntimeJob = Job & {
   versionTokenBudget?: number;
   leaseToken?: string;
@@ -79,12 +92,27 @@ async function ensureKnowledge(
   store: Store,
   programmeId: string,
   actor: string,
-  origin: { orderId: string; version: number; fence: () => Promise<unknown> },
+  origin: {
+    orderId: string;
+    version: number;
+    fence: () => Promise<unknown>;
+    fetcher?: typeof fetch;
+  },
 ) {
   let programme = await store.programme(programmeId);
+  if (isHkuCsProgramme(programme)) {
+    programmeId = (await resolveOrderProgramme(store, { programmeId })).id;
+    programme = sharedKnowledgeView(await store.programme(programmeId));
+  }
+  if (isProgrammeUnavailable(programme))
+    throw new ApiError(
+      422,
+      "KNOWLEDGE_UNAVAILABLE",
+      programmeUnavailableMessage(),
+    );
   if (programme.status === "ready") return programme;
-  let run = await store.first<{ status: string }>(
-    "SELECT status FROM collections WHERE programme_id=?",
+  let run = await store.first<{ status: string; data: string }>(
+    "SELECT status,data FROM collections WHERE programme_id=?",
     programmeId,
   );
   if (!run && programme.status === "accepted") {
@@ -104,28 +132,72 @@ async function ensureKnowledge(
     attempt < (store.env.BACKGROUND_PROCESSING === "true" ? 1 : 20);
     attempt++
   ) {
-    programme = await store.programme(programmeId);
+    programme = sharedKnowledgeView(await store.programme(programmeId));
+    if (isProgrammeUnavailable(programme))
+      throw new ApiError(
+        422,
+        "KNOWLEDGE_UNAVAILABLE",
+        programmeUnavailableMessage(),
+      );
     if (programme.status === "ready") return programme;
-    run = await store.first<{ status: string }>(
-      "SELECT status FROM collections WHERE programme_id=?",
+    run = await store.first<{ status: string; data: string }>(
+      "SELECT status,data FROM collections WHERE programme_id=?",
       programmeId,
     );
-    if (run?.status === "completed" && programme.status !== "ready")
+    if (run?.status === "completed" && programme.status === "insufficient")
       throw new ApiError(
         422,
         "KNOWLEDGE_UNAVAILABLE",
         "未找到足以生成该学校及专业面试报告的相关面经，将自动退款。",
       );
-    if (!run || run.status !== "running")
+    if (!run || run.status !== "running") {
+      if (
+        store.env.REPORT_FORMAT_VERSION === "4" &&
+        run?.status === "completed" &&
+        programme.status === "needs_review"
+      ) {
+        const collectionState = JSON.parse(run.data) as {
+          pendingImageNoteIds?: string[];
+          readsComplete?: boolean;
+        };
+        if (collectionState.readsComplete === false)
+          throw new ApiError(
+            422,
+            "KNOWLEDGE_NOT_READY",
+            "原帖详情或检索结果未完整读取，保留现有结果供核查，不重复收费采集",
+          );
+        const pending = collectionState.pendingImageNoteIds;
+        if (hasUnreadPostImages(programme) || pending?.length) {
+          const { resumeProgrammeImages } = await import("./knowledge-images");
+          const recovered = await resumeProgrammeImages(store, programme, {
+            fence: origin.fence,
+          });
+          programme = recovered.programme;
+          if (recovered.pending)
+            throw new ApiError(
+              202,
+              "KNOWLEDGE_IMAGES_WAITING",
+              "面经图片已保存读取进度，将自动继续补读",
+            );
+        }
+        if ((await store.settings()).providerConfigured)
+          return ensureCurrentKnowledge(store, programme, origin.fetcher);
+      }
+      const issue = knowledgePreparationIssues(
+        programme,
+        (await store.settings()).providerConfigured,
+      )[0];
+      if (issue) throw new ApiError(422, issue.code, issue.message);
       throw new ApiError(
         422,
         "KNOWLEDGE_NOT_READY",
         "首次专业资料的归属或覆盖仍不足，等待运营者补充资料或协商退款；不会重复自动采集或伪造历史题",
       );
+    }
     if (store.env.BACKGROUND_PROCESSING !== "true")
       await new Promise((resolve) => setTimeout(resolve, 200));
   }
-  programme = await store.programme(programmeId);
+  programme = sharedKnowledgeView(await store.programme(programmeId));
   if (programme.status === "ready") return programme;
   throw new ApiError(
     422,
@@ -140,13 +212,17 @@ export async function processOrder(
 ) {
   const initial = await store.order(id);
   assertProcessable(initial);
+  const initialProgramme = await store.programme(initial.programmeId);
+  if (isProgrammeUnavailable(initialProgramme)) {
+    await refundUnavailableProgrammeOrders(store, initialProgramme);
+    return;
+  }
   assertMaterialsSubmitted(initial);
   const version = initial.materialVersion;
   let job: RuntimeJob = await ensureJob(store, id);
   if (
     job.status === "done" ||
     job.status === "cancelled" ||
-    job.attempts >= 3 ||
     (job.nextRunAt && job.nextRunAt > Date.now())
   )
     return;
@@ -183,10 +259,8 @@ export async function processOrder(
         "任务已取消或被恢复处理，本次结果不会发布",
       );
   }
-  async function fence() {
+  const heartbeat = taskHeartbeat(async () => {
     if (workLease) await assertWorkLease(store, workLease);
-    if ((job.leaseExpiresAt || 0) <= Date.now())
-      throw new ApiError(409, "LEASE_LOST", "任务租约已过期");
     const order = await store.order(id);
     assertProcessable(order);
     assertMaterialsSubmitted(order);
@@ -201,8 +275,20 @@ export async function processOrder(
         "STALE_INPUT",
         "材料版本已变化或任务已取消，本次结果不会发布",
       );
+    const until = Date.now() + 600000;
+    const renewed = await store.run(
+      "UPDATE jobs SET data=json_set(data,'$.leaseExpiresAt',?) WHERE id=? AND status='running' AND json_extract(data,'$.leaseToken')=? AND json_extract(data,'$.leaseExpiresAt')>?",
+      until,
+      job.id,
+      job.leaseToken,
+      Date.now(),
+    );
+    if (!renewed.meta.changes)
+      throw new ApiError(409, "LEASE_LOST", "任务租约已失效");
+    job.leaseExpiresAt = until;
     return order;
-  }
+  });
+  const fence = heartbeat.check as () => Promise<Order>;
   async function stage(name: string, detail: string) {
     await fence();
     job.stage = name;
@@ -282,15 +368,6 @@ export async function processOrder(
             m.kind === "invitation" || m.kind === "extra" ? 1 : 30;
           try {
             if (!initial.fictional && usesBaidu(m.name, store.env)) {
-              if (
-                m.documentParse?.status === "pending" &&
-                Date.now() - m.documentParse.submittedAt > 86400000
-              )
-                throw new ApiError(
-                  422,
-                  "DOCUMENT_PARSE_TIMEOUT",
-                  "文档解析已等待超过24小时，已暂停自动轮询，请运营者核查原任务或重新上传可读材料",
-                );
               const result = await parseWithBaidu({
                 env: store.env,
                 bytes,
@@ -298,6 +375,7 @@ export async function processOrder(
                 sourceKey: row.object_key,
                 state: m.documentParse,
                 fence,
+                fetcher: heartbeat.fetcher(),
                 saveState: async (state) => {
                   await fence();
                   m.documentParse = state;
@@ -402,7 +480,7 @@ export async function processOrder(
       store,
       initial.programmeId,
       initial.userId,
-      { orderId: id, version, fence },
+      { orderId: id, version, fence, fetcher: heartbeat.fetcher() },
     );
     if (
       programme.status !== "ready" ||
@@ -415,9 +493,23 @@ export async function processOrder(
         "该专业资料尚未达到交付条件，请联系运营者完善或申请退款",
       );
     if (!initial.fictional && store.env.REPORT_FORMAT_VERSION === "4")
-      programme = await ensureCurrentKnowledge(store, programme);
+      programme = await ensureCurrentKnowledge(
+        store,
+        programme,
+        heartbeat.fetcher(),
+      );
+    if (isProgrammeUnavailable(programme))
+      throw new ApiError(
+        422,
+        "KNOWLEDGE_UNAVAILABLE",
+        programmeUnavailableMessage(),
+      );
     if (programme.formatVersion === 4)
-      versionTokenBudget = orderTokenBudget(store);
+      versionTokenBudget = Math.max(
+        orderTokenBudget(store),
+        job.versionTokenBudget ?? 0,
+        Math.min(2000000, knowledgeQuestions(programme).length * 5000 + 60000),
+      );
     job.versionTokenBudget = versionTokenBudget;
     await saveOwned();
     await fence();
@@ -466,7 +558,12 @@ export async function processOrder(
         "",
         accounting.record,
         accounting.start,
-        { accountingFactory: () => providerAccounting("generate") },
+        {
+          accountingFactory: () => providerAccounting("generate"),
+          checkpointPrefix: `report-generation/${id}/${version}`,
+          fence,
+          fetcher: heartbeat.fetcher(),
+        },
       );
       report = result.report;
     }
@@ -494,9 +591,14 @@ export async function processOrder(
         report,
         programme,
         materials,
-        undefined,
+        heartbeat.fetcher(),
         auditAccounting.record,
         auditAccounting.start,
+        {
+          checkpointPrefix: `report-generation/${id}/${version}`,
+          fence,
+          accountingFactory: () => providerAccounting("audit"),
+        },
       );
       checks.push({
         name: "模型辅助事实检查",
@@ -505,6 +607,20 @@ export async function processOrder(
       });
     }
     if (!summaryOnly && checks.some((c) => !c.passed) && !initial.fictional) {
+      const issueIds = new Set(
+        checks
+          .filter((check) => !check.passed)
+          .flatMap((check) => check.detail.split(/[^\w-]+/)),
+      );
+      const repairQuestionIds = report.core
+        .map((question) => question.id)
+        .filter((questionId) => issueIds.has(questionId));
+      await invalidateGenerationCheckpoints(
+        store.env,
+        id,
+        version,
+        repairQuestionIds.length ? repairQuestionIds : undefined,
+      );
       if (
         (await usageTotals(store, id, version)).committed >
         versionTokenBudget - 30000
@@ -523,7 +639,15 @@ export async function processOrder(
         JSON.stringify(checks.filter((c) => !c.passed)),
         correctionAccounting.record,
         correctionAccounting.start,
-        { accountingFactory: () => providerAccounting("generate") },
+        {
+          accountingFactory: () => providerAccounting("generate"),
+          repairQuestionIds: repairQuestionIds.length
+            ? repairQuestionIds
+            : undefined,
+          checkpointPrefix: `report-generation/${id}/${version}`,
+          fence,
+          fetcher: heartbeat.fetcher(),
+        },
       );
       report = correction.report;
       checks = checkReport(
@@ -539,9 +663,14 @@ export async function processOrder(
           report,
           programme,
           materials,
-          undefined,
+          heartbeat.fetcher(),
           correctedAuditAccounting.record,
           correctedAuditAccounting.start,
+          {
+            checkpointPrefix: `report-generation/${id}/${version}`,
+            fence,
+            accountingFactory: () => providerAccounting("audit"),
+          },
         );
         checks.push({
           name: "模型辅助事实检查",
@@ -557,7 +686,8 @@ export async function processOrder(
         "生成达到预算上限，未发布，请联系运营者",
       );
     report.checks = checks;
-    if (checks.some((c) => !c.passed))
+    if (checks.some((c) => !c.passed)) {
+      await invalidateGenerationCheckpoints(store.env, id, version);
       throw new ApiError(
         422,
         "QUALITY_CHECK_FAILED",
@@ -568,7 +698,8 @@ export async function processOrder(
             .join("、") +
           "。请联系运营者或补充材料",
       );
-    await stage("export", "网页与打印版使用同一份已检查报告");
+    }
+    await stage("export", "网页与下载文件使用同一份已检查报告");
     const current = await fence();
     if (!canPublish(current, version, true))
       throw new ApiError(409, "PUBLICATION_BLOCKED", "当前订单状态不允许发布");
@@ -580,6 +711,7 @@ export async function processOrder(
     const predicate =
       "id=? AND material_version=? AND payment_status IN ('paid','test_paid') AND status NOT IN ('refunding','refunded','cancelled') AND COALESCE(json_extract(orders.data,'$.awaitingMaterials'),0)=0 AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND jobs.status='running' AND json_extract(jobs.data,'$.leaseToken')=?) AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id AND version=orders.material_version)<=" +
       versionTokenBudget +
+      " AND EXISTS(SELECT 1 FROM programmes WHERE programmes.id=json_extract(orders.data,'$.programmeId') AND json_extract(programmes.data,'$.status')!='unavailable' AND json_extract(programmes.data,'$.unavailability') IS NULL)" +
       " AND (SELECT COALESCE(SUM(COALESCE(actual_tokens,reserved_tokens)),0) FROM usage_calls WHERE order_id=orders.id)<=? AND EXISTS(SELECT 1 FROM jobs WHERE jobs.id=? AND COALESCE(json_extract(jobs.data,'$.leaseExpiresAt'),0)>CAST((julianday('now')-2440587.5)*86400000 AS INTEGER))" +
       workPredicate;
     const completedJob = {
@@ -606,7 +738,7 @@ export async function processOrder(
           version,
           job.id,
           job.leaseToken,
-          orderTokenBudget(store),
+          Math.max(orderTokenBudget(store), versionTokenBudget),
           job.id,
           ...workParams,
         ),
@@ -620,7 +752,7 @@ export async function processOrder(
           version,
           job.id,
           job.leaseToken,
-          orderTokenBudget(store),
+          Math.max(orderTokenBudget(store), versionTokenBudget),
           job.id,
           ...workParams,
           id,
@@ -649,8 +781,14 @@ export async function processOrder(
       error instanceof ApiError
         ? error
         : new ApiError(500, "PROCESS_FAILED", "处理失败，请重试或联系运营者");
+    const currentProgramme = await store.programme(initial.programmeId);
+    if (isProgrammeUnavailable(currentProgramme)) {
+      await refundUnavailableProgrammeOrders(store, currentProgramme);
+      return;
+    }
     if (
       e.code === "DOCUMENT_PARSE_WAITING" ||
+      e.code === "KNOWLEDGE_IMAGES_WAITING" ||
       (store.env.BACKGROUND_PROCESSING === "true" &&
         e.code === "KNOWLEDGE_WAITING")
     ) {
@@ -671,7 +809,15 @@ export async function processOrder(
     // Legacy synchronous waiting keeps its existing presentation, but no generation was attempted.
     if (e.code === "KNOWLEDGE_WAITING")
       job.attempts = Math.max(0, job.attempts - 1);
-    if (e.code === "MATERIAL_REVIEW_REQUIRED")
+    if (
+      [
+        "MATERIAL_REVIEW_REQUIRED",
+        "KNOWLEDGE_READ_INCOMPLETE",
+        "KNOWLEDGE_SERVICE_UNCONFIGURED",
+        "KNOWLEDGE_IMAGE_SOURCE_MISSING",
+        "KNOWLEDGE_IMAGE_SOURCE_CHANGED",
+      ].includes(e.code)
+    )
       job.attempts = Math.max(0, job.attempts - 1);
     job.error = e.message;
     job.errorCode = e.code;
@@ -710,5 +856,7 @@ export async function processOrder(
       (await store.programme(initial.programmeId)).status === "ready"
     )
       await processOrder(store, id);
+  } finally {
+    await heartbeat.stop();
   }
 }

@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { handleApi } from "../lib/api";
+import { extractText } from "unpdf";
 import { setup, call, user, admin, other, payAndConfirm } from "./harness";
 test("anonymous protected APIs and admin APIs enforce server identity", async () => {
   const { env } = setup();
@@ -296,10 +297,15 @@ test("admin correction creates a checked report version and can export paid repo
     admin,
   );
   assert.equal(exported.status, 200);
-  assert.match(exported.headers.get("Content-Type") ?? "", /text\/html/);
-  assert.match(await exported.text(), /另存为 PDF/);
+  assert.equal(exported.headers.get("Content-Type"), "application/pdf");
+  assert.equal(
+    new TextDecoder().decode(
+      new Uint8Array(await exported.arrayBuffer()).slice(0, 5),
+    ),
+    "%PDF-",
+  );
 });
-test("three processing attempts cap provider retries for a fixed material version", async () => {
+test("explicit retries remain available after three processing failures", async () => {
   const { env } = setup();
   const id = (await call(env, "/orders", "POST", { programmeId: "afa" })).body
     .order.id;
@@ -316,11 +322,11 @@ test("three processing attempts cap provider retries for a fixed material versio
   for (let i = 0; i < 4; i++)
     await call(env, `/orders/${id}/process`, "POST", {});
   const o = (await call(env, `/orders/${id}`)).body.order;
-  assert.equal(o.job.attempts, 3);
+  assert.equal(o.job.attempts, 5);
   assert.equal(
     (await call(env, `/admin/jobs/${o.job.id}/retry`, "POST", {}, admin))
       .status,
-    409,
+    200,
   );
 });
 test("rejecting a pre-delivery refund restores a safely claimable generation job", async () => {
@@ -377,10 +383,10 @@ test("export version query selects exactly the requested historical report", asy
     user,
   );
   assert.equal(old.status, 200);
-  assert.equal(
-    (await old.text()).includes("版本 " + first.version + " ·"),
-    true,
-  );
+  const { text } = await extractText(new Uint8Array(await old.arrayBuffer()), {
+    mergePages: true,
+  });
+  assert.ok(text.includes(first.core[0].zh));
   assert.equal(
     (
       await handleApi(

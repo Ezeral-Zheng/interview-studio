@@ -1,6 +1,10 @@
 import type { Material, KnowledgeQuestion, Report } from "./types";
 import { checkCurrentReport } from "./document-format";
-import { reportSchema, schemaIssuePaths } from "./report-schema";
+import {
+  reportSchema,
+  currentReportSchema,
+  schemaIssuePaths,
+} from "./report-schema";
 export class ApiError extends Error {
   status: number;
   code: string;
@@ -58,7 +62,14 @@ export function checkReport(
   materials: Material[],
   expectedQuestions?: KnowledgeQuestion[],
 ) {
-  const parsed = reportSchema.safeParse(input);
+  const current =
+    !!input &&
+    typeof input === "object" &&
+    "formatVersion" in input &&
+    input.formatVersion === 4;
+  const parsed = (current ? currentReportSchema : reportSchema).safeParse(
+    input,
+  );
   if (!parsed.success)
     return [
       {

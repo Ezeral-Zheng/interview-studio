@@ -1,9 +1,8 @@
+import { imageReadComplete } from "@/lib/post-image-status";
 import type { Source } from "@/lib/types";
 export function PostImageText({ source }: { source: Source }) {
   if (!source.images?.length) return null;
-  const unread = source.images.filter(
-    (i) => i.status === "failed" || i.status === "unavailable",
-  ).length;
+  const unread = source.images.filter((i) => !imageReadComplete(i)).length;
   return (
     <details className="mt">
       <summary>

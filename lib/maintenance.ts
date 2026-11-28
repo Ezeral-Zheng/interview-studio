@@ -4,6 +4,7 @@ import { deleteMaterialObjects } from "./baidu-parser";
 import { alipayConfigured } from "./alipay";
 import { reconcilePendingPayments, reconcilePendingRefunds } from "./payments";
 import { recoverWork, drainWorkQueue } from "./work-queue";
+import { retryUnavailableProgrammeRefunds } from "./knowledge-refund";
 import type { Material } from "./types";
 export function boundedInteger(
   value: string | undefined,
@@ -92,18 +93,22 @@ export async function expireMaterials(store: Store, limit = 50) {
   return expired;
 }
 export async function expireCollections(store: Store) {
-  // A ten-minute claim is stalled; retain billed calls and require review instead of recrawling.
+  // Expire only workers with no heartbeat; long-running live tasks keep their claim.
   const rows = await store.all<{ programme_id: string }>(
-    "SELECT programme_id FROM collections WHERE status='running' AND COALESCE(json_extract(data,'$.startedAt'),'')<? LIMIT 20",
+    "SELECT programme_id FROM collections WHERE status='running' AND COALESCE(json_extract(data,'$.heartbeatAt'),json_extract(data,'$.startedAt'),'')<? LIMIT 20",
     new Date(Date.now() - 600000).toISOString(),
   );
   for (const row of rows)
     await store.db.batch([
       store.db
         .prepare(
-          "UPDATE collections SET status='failed',data=json_set(data,'$.code','COLLECTION_STALLED','$.failedAt',?) WHERE programme_id=? AND status='running'",
+          "UPDATE collections SET status='failed',data=json_set(data,'$.code','COLLECTION_STALLED','$.failedAt',?) WHERE programme_id=? AND status='running' AND COALESCE(json_extract(data,'$.heartbeatAt'),json_extract(data,'$.startedAt'),'')<?",
         )
-        .bind(now(), row.programme_id),
+        .bind(
+          now(),
+          row.programme_id,
+          new Date(Date.now() - 600000).toISOString(),
+        ),
       store.db
         .prepare(
           "UPDATE programmes SET data=json_set(data,'$.status','needs_review','$.summary','首次采集处理中断，请核查已记录的请求和资料；不会重新自动采集。') WHERE id=? AND json_extract(data,'$.status')='collecting' AND EXISTS(SELECT 1 FROM collections WHERE programme_id=programmes.id AND status='failed')",
@@ -143,6 +148,7 @@ export async function runMaintenance(store: Store) {
     const refunds = alipayConfigured(store.env)
       ? await reconcilePendingRefunds(store, 3)
       : { checked: 0 };
+    await retryUnavailableProgrammeRefunds(store);
     const work = await drainWorkQueue(store, 1);
     const materials = await expireMaterials(store);
     // Keep code request timestamps one day for abuse limits; expired sessions have no purpose.

@@ -17,6 +17,7 @@ import { PostLinks } from "./post-links";
 import { ProgrammeSummaryView } from "./programme-summary";
 import { WrittenExamSection } from "./written-exam";
 import { PostImageText } from "./post-image-text";
+import { studentReportOverview, studentSourceType } from "@/lib/student-copy";
 import { reportInterviewFlow, flowBasisLabel } from "@/lib/interview-flow";
 import type { Report, QuestionCard, Source } from "@/lib/types";
 import { Button, Tag, Modal, External, Notice } from "./ui";
@@ -131,12 +132,11 @@ export function ReportView({
           {orderId && (
             <a
               className="btn btn-secondary"
-              href={`/api/orders/${orderId}/export?version=${report.version}`}
-              target="_blank"
-              rel="noreferrer"
+              href={`/api/orders/${orderId}/export.pdf?version=${report.version}`}
+              download
             >
               <Download size={15} />
-              打印 / 另存 PDF
+              下载 PDF
             </a>
           )}
         </div>
@@ -212,7 +212,7 @@ export function ReportView({
                 03 / UNDERSTAND THE INTERVIEW
               </span>
               <h2>这个项目，想了解怎样的你？</h2>
-              <p className="body-copy">{report.overview}</p>
+              <p className="body-copy">{studentReportOverview(report)}</p>
               <div className="theme-list">
                 {report.themes.map((t, i) => (
                   <div key={i}>
@@ -373,13 +373,9 @@ export function ReportView({
                           return (
                             <p key={j}>
                               {fact ? (
-                                <>
-                                  <b>{fact.id}</b> · 材料 {fact.materialId}
-                                  <br />
-                                  {fact.quote}
-                                </>
+                                <>{fact.quote}</>
                               ) : (
-                                e
+                                "材料依据暂不可用，请联系客服核对。"
                               )}
                             </p>
                           );
@@ -456,28 +452,11 @@ export function ReportView({
       {tab === "sources" && (
         <div className="paper">
           <SectionSources sources={report.sources} />
-          <div className="checks">
-            <h3>报告自动检查</h3>
-            {report.checks.map((c, i) => (
-              <div key={i}>
-                <Tag tone={c.passed ? "green" : "orange"}>
-                  {c.passed ? "通过" : "需留意"}
-                </Tag>
-                <span>
-                  {c.name} · {c.detail}
-                </span>
-              </div>
-            ))}
-          </div>
           {report.facts.length > 0 && (
             <details className="evidence">
               <summary>个人事实与材料对应</summary>
               {report.facts.map((f, i) => (
-                <p key={i}>
-                  <b>{f.id}</b> · {f.materialId}
-                  <br />
-                  {f.quote}
-                </p>
+                <p key={i}>{f.quote}</p>
               ))}
             </details>
           )}
@@ -510,9 +489,8 @@ function SectionSources({ sources }: { sources: Source[] }) {
       {sources.map((s) => (
         <article key={s.id}>
           <div className="tag-row">
-            <Tag>{s.id}</Tag>
             <span className="muted">
-              {s.type}
+              {studentSourceType(s.type)}
               {s.publishedAt ? " · " + s.publishedAt : ""}
             </span>
           </div>

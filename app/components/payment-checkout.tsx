@@ -109,7 +109,10 @@ export function PaymentCheckout({
       await fn();
     } catch (e) {
       setError((e as Error).message);
-      if (e instanceof RequestError && e.code === "PROGRAMME_NOT_READY")
+      if (
+        e instanceof RequestError &&
+        ["PROGRAMME_NOT_READY", "PROGRAMME_UNAVAILABLE"].includes(e.code || "")
+      )
         setUnavailable(true);
       if (
         e instanceof RequestError &&
@@ -183,7 +186,7 @@ export function PaymentCheckout({
             className="text-link"
             onClick={() => setReadAttempt((attempt) => attempt + 1)}
           >
-            重试读取
+            重新加载
           </button>
         </Notice>
       )}
@@ -205,16 +208,14 @@ export function PaymentCheckout({
       )}
       {isExpired && (
         <Notice>
-          收银台已过期。请先核对付款结果；如已扣款或状态不明，请联系运营者。核对前请勿重复付款。
+          收银台已过期。请先核对付款结果；如已扣款或状态不明，请联系客服。核对前请勿重复付款。
         </Notice>
       )}
       {payment?.status === "needs_review" && (
-        <Notice>
-          这笔付款需要运营者核对，暂不继续收款或生成。请联系运营者。
-        </Notice>
+        <Notice>付款结果需要核对，请联系客服；确认前请勿重复付款。</Notice>
       )}
       {!payment && !methods.length && (
-        <Notice>付款暂不可用，请联系运营者了解后续安排。</Notice>
+        <Notice>付款暂不可用，请稍后重试或联系客服。</Notice>
       )}
       {!blocked && !isExpired && methods.length > 0 && (
         <>
@@ -240,13 +241,13 @@ export function PaymentCheckout({
           </label>
           {settings.alipayEnvironment === "sandbox" && (
             <Notice>
-              当前为支付宝沙箱联调，使用沙箱账户，不扣除真实款项。
+              当前为测试付款，请使用支付宝测试账户，不会扣除真实款项。
             </Notice>
           )}
           {issue && <Notice error>{issue.message}</Notice>}
           {!issue && unavailable && (
             <Notice error>
-              该项目暂时无法接单，请联系运营者或选择其他项目。
+              该项目暂时无法接单，请联系客服或选择其他项目。
             </Notice>
           )}
           {methods.includes("alipay") &&
@@ -291,12 +292,12 @@ export function PaymentCheckout({
                 {busy
                   ? "正在确认…"
                   : settings.alipayEnvironment === "sandbox"
-                    ? "前往支付宝沙箱测试（不扣真实款）"
+                    ? "前往支付宝测试付款"
                     : payment?.status === "pending"
                       ? "继续前往支付宝"
                       : order.productType === "summary"
                         ? "支付宝付款，获取面经汇总"
-                        : "支付宝付款并解析材料"}
+                        : "支付宝付款，开始准备"}
               </Button>
             )}
           {methods.includes("test") && !payment && (

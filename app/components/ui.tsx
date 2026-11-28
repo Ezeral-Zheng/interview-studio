@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
+import { studentErrorMessage } from "@/lib/student-copy";
 import {
   X,
   ArrowUpRight,
@@ -19,13 +20,23 @@ export class RequestError extends Error {
   }
 }
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch("/api" + path, {
-    ...init,
-    headers:
-      init?.body instanceof FormData
-        ? init.headers
-        : { "Content-Type": "application/json", ...init?.headers },
-  });
+  let response: Response;
+  try {
+    response = await fetch("/api" + path, {
+      ...init,
+      headers:
+        init?.body instanceof FormData
+          ? init.headers
+          : { "Content-Type": "application/json", ...init?.headers },
+    });
+  } catch (error) {
+    if (init?.signal?.aborted) throw error;
+    throw new RequestError(
+      "网络连接暂不可用，请检查网络后重试。",
+      0,
+      "NETWORK_ERROR",
+    );
+  }
   const data = (await response
     .json()
     .catch(() => ({ error: "服务返回了无法读取的响应，请稍后重试" }))) as {
@@ -35,7 +46,13 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   };
   if (!response.ok)
     throw new RequestError(
-      data.error || `请求失败（${response.status}）`,
+      path.startsWith("/admin")
+        ? data.error || "请求未完成，请稍后重试"
+        : studentErrorMessage(
+            data.code,
+            data.error || "暂时无法完成此操作，请稍后重试。",
+            response.status,
+          ),
       response.status,
       data.code,
       data.retryAfter ?? Number(response.headers.get("Retry-After") || 0),
@@ -206,7 +223,7 @@ export const statusText: Record<string, string> = {
   processing: "生成中",
   queued: "排队中",
   running: "处理中",
-  needs_input: "待补充材料",
+  needs_input: "需要处理",
   material_review: "待核对材料",
   failed: "需要处理",
   delivered: "已交付",
@@ -232,15 +249,16 @@ export const statusText: Record<string, string> = {
   new: "未建库",
   active: "可购买",
   paused: "已暂停",
+  unavailable: "已下架 · 面试题不足",
 };
 export const stageText: Record<string, string> = {
   parse: "读取材料",
   review: "核对材料",
   knowledge: "整理项目面经",
   generate: "准备回答",
-  check: "检查报告",
+  check: "校对内容",
   export: "整理报告",
-  done: "自动交付",
+  done: "报告已完成",
 };
 export function Status({ value }: { value: string }) {
   return (
@@ -258,7 +276,7 @@ export function Status({ value }: { value: string }) {
           "active",
         ].includes(value)
           ? "green"
-          : ["failed", "cancelled"].includes(value)
+          : ["failed", "cancelled", "unavailable"].includes(value)
             ? "red"
             : [
                   "needs_input",

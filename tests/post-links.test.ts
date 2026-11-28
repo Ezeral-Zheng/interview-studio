@@ -4,6 +4,7 @@ import { normalizePostUrl, withQuestionPostLinks } from "../lib/post-links";
 import { seedProgrammes } from "../lib/seed";
 import { setup, call, admin, user } from "./harness";
 import { handleApi } from "../lib/api";
+import { PDFDocument, PDFName, PDFDict, PDFArray } from "pdf-lib";
 const post = "https://www.xiaohongshu.com/explore/6757a343000000000600cb0a";
 
 test("XHS shared note URLs normalize to one post; unrelated or malformed links fail", () => {
@@ -96,7 +97,7 @@ test("question links persist atomically in a new knowledge version, invalid link
   assert.deepEqual(after, saved);
 });
 
-test("printed core and extension questions expose their related URLs, including historical reports", async () => {
+test("PDF core and extension questions preserve their related URLs, including historical reports", async () => {
   const { env, sql } = setup();
   const id = (await call(env, "/orders", "POST", { programmeId: "afa" })).body
     .order.id;
@@ -126,10 +127,18 @@ test("printed core and extension questions expose their related URLs, including 
     user,
   );
   assert.equal(exported.status, 200);
-  const html = await exported.text();
-  const core = html.split("四、核心双语问答")[1].split("五、扩展追问")[0];
-  assert.match(core, /相关小红书帖子/);
-  assert.ok(core.includes(`href="${post}"`));
-  const extensions = html.split("五、扩展追问")[1].split("六、练习计划")[0];
-  assert.ok(extensions.includes(`href="${post}"`));
+  const pdf = await PDFDocument.load(await exported.arrayBuffer());
+  const links = pdf.getPages().flatMap((page) => {
+    const annotations = page.node.lookupMaybe(PDFName.of("Annots"), PDFArray);
+    return (annotations?.asArray() ?? []).flatMap((ref) => {
+      const action = pdf.context
+        .lookup(ref, PDFDict)
+        .lookupMaybe(PDFName.of("A"), PDFDict);
+      const uri = action?.get(PDFName.of("URI"));
+      return uri && "decodeText" in uri
+        ? [(uri as { decodeText(): string }).decodeText()]
+        : [];
+    });
+  });
+  assert.ok(links.filter((url) => url === post).length >= 2);
 });

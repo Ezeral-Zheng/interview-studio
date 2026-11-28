@@ -3,7 +3,7 @@ import { now, uid } from "./store";
 import type { Store } from "./store";
 export function orderTokenBudget(store: Store) {
   const value = Number(store.env.ORDER_TOKEN_BUDGET || 180000);
-  return Number.isInteger(value) && value >= 60000 && value <= 600000
+  return Number.isInteger(value) && value >= 60000 && value <= 2000000
     ? value
     : 180000;
 }
@@ -54,7 +54,7 @@ export async function reserveUsage(
     reservation,
     versionBudget,
     reservation,
-    orderTokenBudget(store),
+    Math.max(orderTokenBudget(store), versionBudget),
   );
   if (!result.meta.changes) {
     const order = await store.order(orderId);
@@ -121,7 +121,8 @@ export async function reconcileUsage(
     call.job_id,
   );
   if (
-    (total?.committed || 0) > orderTokenBudget(store) ||
+    (total?.committed || 0) >
+      Math.max(orderTokenBudget(store), budgetRow?.budget ?? 60000) ||
     (await usageTotals(store, call.order_id, call.version)).committed >
       (budgetRow?.budget ?? 60000)
   )

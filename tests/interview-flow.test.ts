@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { unzipSync, strFromU8 } from "fflate";
+import { extractText } from "unpdf";
 import { checkReport } from "../lib/core";
 import { makeSampleReport, sampleMaterials } from "../lib/sample";
 import { seedProgrammes } from "../lib/seed";
@@ -182,7 +183,10 @@ test("legacy Word and print exports disclose absent flow without inventing arran
     { userId: "u1", email: "student@test.local", displayName: "Student" },
   );
   assert.equal(printed.status, 200);
-  const html = await printed.text();
-  assert.ok(html.includes("面试流程情况"));
-  assert.ok(html.includes("旧版报告尚未包含独立流程说明"));
+  const { text } = await extractText(
+    new Uint8Array(await printed.arrayBuffer()),
+    { mergePages: true },
+  );
+  assert.ok(text.includes("面试流程"));
+  assert.ok(text.includes("旧版报告尚未包含独立流程说明"));
 });

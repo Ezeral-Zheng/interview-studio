@@ -20,6 +20,17 @@ test("collection always uses separate abbreviation-based 面经 and 面试 queri
   ]);
 });
 
+test("ECIC uses its verified subject acronym instead of the degree wrapper", () => {
+  const p = {
+    schoolId: "the-university-of-hong-kong",
+    school: "香港大学",
+    name: "Master of Science in Electronic Commerce and Internet Computing",
+    shortName: "MSc(ECom&IComp)",
+    aliases: ["MSc(ECom&IComp)", "MSc ECIC", "ECIC"],
+  } as Programme;
+  assert.deepEqual(buildCollectionKeywords(p), ["HKUECIC面经", "HKUECIC面试"]);
+});
+
 async function searchFixture() {
   const { env, sql } = setup();
   env.TIKHUB_API_KEY = "fake";
@@ -57,6 +68,66 @@ function detailResponse(url: URL) {
     },
   });
 }
+
+test("preserves parsed post bodies before keyword and programme attribution filters discard them", async () => {
+  const { store, programme } = await searchFixture();
+  const notes = [
+    {
+      id: noteId(1),
+      title: "测试学校 测试专业 课程记录",
+      desc: "课程和校园记录，不包含考核经历。",
+    },
+    {
+      id: noteId(2),
+      title: "其他学校 其他专业 面经",
+      desc: "面试问了项目经历。user@example.com token=private-value",
+    },
+    {
+      id: noteId(3),
+      title: "测试学校 测试专业 面经",
+      desc: "测试学校 测试专业面试：自我介绍，Why申请动机，项目经历和Python工具。",
+    },
+  ];
+  let requests = 0;
+  const result = await collectProgramme(
+    store,
+    programme,
+    "test",
+    async (input) => {
+      requests++;
+      const url = new URL(String(input));
+      if (url.pathname.endsWith("search_notes"))
+        return Response.json({
+          code: 200,
+          data: { items: notes, has_more: false },
+        });
+      const note = notes.find((n) => n.id === url.searchParams.get("note_id"));
+      assert.ok(note);
+      return Response.json({ code: 200, data: { note_list: [note] } });
+    },
+  );
+  assert.deepEqual(
+    result.sources?.map((s) => s.id),
+    ["xhs-" + noteId(3)],
+  );
+  for (const note of notes) {
+    const saved = await store.env.BUCKET!.get(`post-ocr/${note.id}/note.json`);
+    assert.ok(saved, "even a filtered-out post must keep its body checkpoint");
+    const text = new TextDecoder().decode(await saved.arrayBuffer());
+    const body = JSON.parse(text);
+    assert.equal(body.id, note.id);
+    assert.equal(body.title, note.title);
+    assert.ok(body.content.length > 0);
+    if (note.id !== noteId(2)) assert.equal(body.content, note.desc);
+    assert.ok(!text.includes("user@example.com"));
+    assert.ok(!text.includes("private-value"));
+  }
+  assert.equal(
+    requests,
+    5,
+    "two searches and three unique details, without replay",
+  );
+});
 
 test("reads the first 30 results per query across pages, retaining separate cursors and deduplicating details", async () => {
   const { store, programme, sql } = await searchFixture();
@@ -246,7 +317,7 @@ test("existing research library never calls TikHub again", async () => {
   );
   assert.equal(calls, 0);
 });
-test("unattributed sources remain insufficient after one bounded collection", async () => {
+test("unattributed sources delist the programme after one completed collection", async () => {
   const { env } = setup();
   env.TIKHUB_API_KEY = "fake-test";
   const store = new Store(env);
@@ -294,12 +365,12 @@ test("unattributed sources remain insufficient after one bounded collection", as
   const result = await collectProgramme(store, p, "admin", fetcher);
   assert.equal(calls, 10);
   assert.equal(result.sourceCount, 0);
-  assert.equal(result.status, "insufficient");
+  assert.equal(result.status, "unavailable");
   assert.ok(!JSON.stringify(result).includes("user@example.com"));
   assert.ok(!JSON.stringify(result).includes("should-never-store"));
   await assert.rejects(
     () => collectProgramme(store, result, "admin", fetcher),
-    /已有|已启动/,
+    /已有|已启动|不支持购买/,
   );
   assert.equal(calls, 10);
 });
@@ -417,7 +488,7 @@ test("programme edits are rejected atomically while first collection is running"
   release();
   const completed = await collection;
   assert.equal(edit.status, 409);
-  assert.equal(completed.status, "ready");
+  assert.equal(completed.status, "unavailable");
   const latest = await store.programme(p.id),
     snapshot = sql
       .prepare(

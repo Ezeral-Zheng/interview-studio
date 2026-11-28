@@ -122,7 +122,6 @@ export function canRetryOrder(order: Order): boolean {
     !order.awaitingMaterials &&
     ["paid", "test_paid"].includes(order.paymentStatus) &&
     order.job?.status === "failed" &&
-    order.job.attempts < 3 &&
     [
       "BAIDU_NETWORK",
       "BAIDU_UNAVAILABLE",
@@ -130,6 +129,7 @@ export function canRetryOrder(order: Order): boolean {
       "BAIDU_TOKEN_EXPIRED",
       "BAIDU_RESULT_MISSING",
       "PROCESS_FAILED",
+      "RETRY_BUDGET",
       "MODEL_GENERATION_FAILED",
       "MODEL_INCOMPLETE",
       "MODEL_JSON_INVALID",
